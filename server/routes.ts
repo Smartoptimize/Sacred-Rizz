@@ -3,6 +3,7 @@ import type { Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { allAvatars, freeAvatars, premiumAvatars, getAvatarById } from "../shared/avatars";
 import {
   claimDailyReward,
   processSessionCompletion,
@@ -1224,6 +1225,112 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error updating settings:", error);
       res.status(500).json({ message: "Failed to update settings" });
+    }
+  });
+
+  // ==========================================
+  // AVATAR / PROFILE PICTURE ROUTES
+  // ==========================================
+
+  app.get("/api/avatars", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      const unlockedAvatars = user?.unlockedAvatars || freeAvatars.map(a => a.id);
+      
+      const avatarsWithStatus = allAvatars.map(avatar => ({
+        ...avatar,
+        unlocked: unlockedAvatars.includes(avatar.id),
+        equipped: user?.equippedAvatarId === avatar.id,
+      }));
+      
+      res.json({
+        avatars: avatarsWithStatus,
+        equippedAvatarId: user?.equippedAvatarId || null,
+        userAp: user?.ap || 0,
+      });
+    } catch (error) {
+      console.error("Error fetching avatars:", error);
+      res.status(500).json({ message: "Failed to fetch avatars" });
+    }
+  });
+
+  app.post("/api/avatars/equip", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { avatarId } = req.body;
+      
+      const user = await storage.getUser(userId);
+      const unlockedAvatars = user?.unlockedAvatars || freeAvatars.map(a => a.id);
+      
+      if (!unlockedAvatars.includes(avatarId)) {
+        return res.status(400).json({ message: "Avatar not unlocked" });
+      }
+      
+      const avatar = getAvatarById(avatarId);
+      if (!avatar) {
+        return res.status(404).json({ message: "Avatar not found" });
+      }
+      
+      await storage.updateUser(userId, { 
+        equippedAvatarId: avatarId,
+        profileImageUrl: avatar.imageUrl 
+      });
+      
+      res.json({ success: true, equippedAvatarId: avatarId });
+    } catch (error) {
+      console.error("Error equipping avatar:", error);
+      res.status(500).json({ message: "Failed to equip avatar" });
+    }
+  });
+
+  app.post("/api/avatars/purchase", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { avatarId } = req.body;
+      
+      const avatar = getAvatarById(avatarId);
+      if (!avatar) {
+        return res.status(404).json({ message: "Avatar not found" });
+      }
+      
+      if (avatar.category === "free") {
+        return res.status(400).json({ message: "This avatar is free" });
+      }
+      
+      const user = await storage.getUser(userId);
+      const currentAp = user?.ap || 0;
+      const unlockedAvatars = user?.unlockedAvatars || freeAvatars.map(a => a.id);
+      
+      if (unlockedAvatars.includes(avatarId)) {
+        return res.status(400).json({ message: "Avatar already unlocked" });
+      }
+      
+      if (currentAp < avatar.apCost) {
+        return res.status(400).json({ 
+          message: "Not enough AP", 
+          required: avatar.apCost, 
+          current: currentAp 
+        });
+      }
+      
+      const newUnlockedAvatars = [...unlockedAvatars, avatarId];
+      await storage.updateUser(userId, { 
+        ap: currentAp - avatar.apCost,
+        unlockedAvatars: newUnlockedAvatars
+      });
+      
+      const updatedUser = await storage.getUser(userId);
+      
+      res.json({ 
+        success: true, 
+        unlockedAvatarId: avatarId,
+        remainingAp: updatedUser?.ap || 0,
+        unlockedAvatars: newUnlockedAvatars 
+      });
+    } catch (error) {
+      console.error("Error purchasing avatar:", error);
+      res.status(500).json({ message: "Failed to purchase avatar" });
     }
   });
 

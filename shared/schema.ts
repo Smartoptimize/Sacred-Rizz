@@ -69,6 +69,8 @@ export const users = pgTable("users", {
   youtubeUrl: varchar("youtube_url"),
   personaNickname: varchar("persona_nickname"),
   profileComplete: boolean("profile_complete").default(false),
+  equippedAvatarId: varchar("equipped_avatar_id"),
+  unlockedAvatars: text("unlocked_avatars").array().default(sql`ARRAY['flame-heart', 'mystic-rose', 'starlight', 'ocean-wave', 'cosmic-swirl', 'sunset-glow', 'emerald-dream', 'velvet-night']`),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

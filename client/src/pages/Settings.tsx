@@ -1,17 +1,22 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Settings as SettingsIcon, Volume2, VolumeX, Bell, BellOff, 
   Eye, EyeOff, Shield, Users, Swords, Trophy, Mail, Vibrate,
-  Sparkles, Moon, Sun, ChevronRight, Check, X, Twitter, Instagram, Link2, Youtube
+  Sparkles, Moon, Sun, ChevronRight, Check, X, Twitter, Instagram, Link2, Youtube,
+  Lock, Coins, Camera
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import { getRarityColor, getRarityGlow, type Avatar } from "@shared/avatars";
 
 import mirrorImage from "@assets/generated_images/mirror_reflection_self_discovery.png";
 
@@ -99,11 +104,56 @@ function SettingSection({ title, children }: { title: string; children: React.Re
   );
 }
 
+interface AvatarWithStatus extends Avatar {
+  unlocked: boolean;
+  equipped: boolean;
+}
+
+interface AvatarsResponse {
+  avatars: AvatarWithStatus[];
+  equippedAvatarId: string | null;
+  userAp: number;
+}
+
 export default function Settings() {
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
   const [localSettings, setLocalSettings] = useState<UserSettings>(defaultSettings);
   const [hasChanges, setHasChanges] = useState(false);
+  const [showAvatarPicker, setShowAvatarPicker] = useState(false);
+  const [selectedAvatar, setSelectedAvatar] = useState<AvatarWithStatus | null>(null);
+  
+  const { data: avatarsData } = useQuery<AvatarsResponse>({
+    queryKey: ["/api/avatars"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/avatars");
+      return res.json();
+    },
+    enabled: isAuthenticated,
+  });
+
+  const equipMutation = useMutation({
+    mutationFn: async (avatarId: string) => {
+      const res = await apiRequest("POST", "/api/avatars/equip", { avatarId });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/avatars"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setSelectedAvatar(null);
+    },
+  });
+
+  const purchaseMutation = useMutation({
+    mutationFn: async (avatarId: string) => {
+      const res = await apiRequest("POST", "/api/avatars/purchase", { avatarId });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/avatars"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
   
   const [socialLinks, setSocialLinks] = useState({
     twitterHandle: "",
@@ -242,6 +292,229 @@ export default function Settings() {
           </div>
         </div>
       </motion.div>
+
+      <SettingSection title="Profile Picture">
+        <div className="flex items-center justify-between py-4">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <motion.div 
+                whileHover={{ scale: 1.05 }}
+                className={`w-20 h-20 rounded-full overflow-hidden border-2 ${avatarsData?.equippedAvatarId ? 'border-[#F04D98]' : 'border-white/20'}`}
+              >
+                <img 
+                  src={avatarsData?.avatars.find(a => a.equipped)?.imageUrl || user?.profileImageUrl || 'https://api.dicebear.com/7.x/shapes/svg?seed=default&backgroundColor=6366f1'}
+                  alt="Profile" 
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.1 }}
+                className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#F04D98] flex items-center justify-center cursor-pointer"
+                onClick={() => setShowAvatarPicker(true)}
+              >
+                <Camera className="h-4 w-4 text-white" />
+              </motion.div>
+            </div>
+            <div>
+              <p className="text-white font-medium">Your Avatar</p>
+              <p className="text-gray-500 text-sm">
+                {avatarsData?.avatars.find(a => a.equipped)?.name || 'Default'}
+              </p>
+              <div className="flex items-center gap-1 mt-1 text-amber-400 text-xs">
+                <Coins className="h-3 w-3" />
+                <span>{avatarsData?.userAp || 0} AP</span>
+              </div>
+            </div>
+          </div>
+          <Button 
+            data-testid="button-change-avatar"
+            variant="outline" 
+            onClick={() => setShowAvatarPicker(true)}
+            className="border-[#F04D98]/50 text-[#F04D98] hover:bg-[#F04D98]/10"
+          >
+            Change Avatar
+          </Button>
+        </div>
+      </SettingSection>
+
+      <Dialog open={showAvatarPicker} onOpenChange={setShowAvatarPicker}>
+        <DialogContent className="bg-[#1a1625] border-white/10 max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Camera className="h-5 w-5 text-[#F04D98]" />
+              Choose Your Avatar
+            </DialogTitle>
+            <DialogDescription>
+              Select a free avatar or unlock premium ones with your AP
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex items-center justify-between mb-4">
+            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">
+              <Coins className="h-3 w-3 mr-1" />
+              {avatarsData?.userAp || 0} AP Available
+            </Badge>
+          </div>
+
+          <Tabs defaultValue="free" className="w-full">
+            <TabsList className="bg-white/5 border border-white/10 mb-4">
+              <TabsTrigger value="free" data-testid="tab-free-avatars">
+                Free ({avatarsData?.avatars.filter(a => a.category === 'free').length || 0})
+              </TabsTrigger>
+              <TabsTrigger value="premium" data-testid="tab-premium-avatars">
+                Premium ({avatarsData?.avatars.filter(a => a.category === 'premium').length || 0})
+              </TabsTrigger>
+              <TabsTrigger value="unlocked" data-testid="tab-unlocked-avatars">
+                Unlocked ({avatarsData?.avatars.filter(a => a.unlocked).length || 0})
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="free" className="mt-0">
+              <div className="grid grid-cols-4 gap-3">
+                {avatarsData?.avatars.filter(a => a.category === 'free').map(avatar => (
+                  <motion.div
+                    key={avatar.id}
+                    data-testid={`avatar-${avatar.id}`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedAvatar(avatar)}
+                    className={`relative cursor-pointer p-2 rounded-xl border transition-all ${
+                      avatar.equipped 
+                        ? 'border-[#F04D98] bg-[#F04D98]/10' 
+                        : selectedAvatar?.id === avatar.id
+                          ? 'border-white/50 bg-white/5'
+                          : 'border-white/10 hover:border-white/30'
+                    }`}
+                  >
+                    <img src={avatar.imageUrl} alt={avatar.name} className="w-full aspect-square rounded-lg" />
+                    <p className="text-xs text-center mt-2 text-white/80 truncate">{avatar.name}</p>
+                    {avatar.equipped && (
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#F04D98] flex items-center justify-center">
+                        <Check className="h-3 w-3 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="premium" className="mt-0">
+              <div className="grid grid-cols-4 gap-3">
+                {avatarsData?.avatars.filter(a => a.category === 'premium').map(avatar => (
+                  <motion.div
+                    key={avatar.id}
+                    data-testid={`avatar-${avatar.id}`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedAvatar(avatar)}
+                    className={`relative cursor-pointer p-2 rounded-xl border transition-all ${getRarityGlow(avatar.rarity)} ${
+                      avatar.equipped 
+                        ? 'border-[#F04D98] bg-[#F04D98]/10' 
+                        : selectedAvatar?.id === avatar.id
+                          ? 'border-white/50 bg-white/5'
+                          : `border-white/10 hover:border-white/30 ${!avatar.unlocked ? 'opacity-70' : ''}`
+                    }`}
+                  >
+                    <img src={avatar.imageUrl} alt={avatar.name} className="w-full aspect-square rounded-lg" />
+                    <p className="text-xs text-center mt-1 text-white/80 truncate">{avatar.name}</p>
+                    <Badge className={`text-[10px] mt-1 ${getRarityColor(avatar.rarity)} bg-transparent`}>
+                      {avatar.rarity}
+                    </Badge>
+                    {!avatar.unlocked && (
+                      <div className="absolute inset-0 bg-black/50 rounded-xl flex flex-col items-center justify-center">
+                        <Lock className="h-5 w-5 text-amber-400 mb-1" />
+                        <span className="text-xs text-amber-400 font-medium">{avatar.apCost} AP</span>
+                      </div>
+                    )}
+                    {avatar.equipped && (
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#F04D98] flex items-center justify-center">
+                        <Check className="h-3 w-3 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="unlocked" className="mt-0">
+              <div className="grid grid-cols-4 gap-3">
+                {avatarsData?.avatars.filter(a => a.unlocked).map(avatar => (
+                  <motion.div
+                    key={avatar.id}
+                    data-testid={`avatar-unlocked-${avatar.id}`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedAvatar(avatar)}
+                    className={`relative cursor-pointer p-2 rounded-xl border transition-all ${getRarityGlow(avatar.rarity)} ${
+                      avatar.equipped 
+                        ? 'border-[#F04D98] bg-[#F04D98]/10' 
+                        : selectedAvatar?.id === avatar.id
+                          ? 'border-white/50 bg-white/5'
+                          : 'border-white/10 hover:border-white/30'
+                    }`}
+                  >
+                    <img src={avatar.imageUrl} alt={avatar.name} className="w-full aspect-square rounded-lg" />
+                    <p className="text-xs text-center mt-2 text-white/80 truncate">{avatar.name}</p>
+                    {avatar.equipped && (
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#F04D98] flex items-center justify-center">
+                        <Check className="h-3 w-3 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {selectedAvatar && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10"
+            >
+              <div className="flex items-center gap-4">
+                <img src={selectedAvatar.imageUrl} alt={selectedAvatar.name} className="w-16 h-16 rounded-xl" />
+                <div className="flex-1">
+                  <h4 className="font-medium text-white">{selectedAvatar.name}</h4>
+                  <Badge className={`${getRarityColor(selectedAvatar.rarity)} bg-transparent text-xs`}>
+                    {selectedAvatar.rarity}
+                  </Badge>
+                  {selectedAvatar.unlockRequirement && !selectedAvatar.unlocked && (
+                    <p className="text-xs text-gray-400 mt-1">"{selectedAvatar.unlockRequirement}"</p>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  {selectedAvatar.unlocked ? (
+                    <Button
+                      data-testid="button-equip-avatar"
+                      onClick={() => equipMutation.mutate(selectedAvatar.id)}
+                      disabled={selectedAvatar.equipped || equipMutation.isPending}
+                      className="bg-[#F04D98] hover:bg-[#d4427f]"
+                    >
+                      {selectedAvatar.equipped ? 'Equipped' : equipMutation.isPending ? 'Equipping...' : 'Equip'}
+                    </Button>
+                  ) : (
+                    <Button
+                      data-testid="button-purchase-avatar"
+                      onClick={() => purchaseMutation.mutate(selectedAvatar.id)}
+                      disabled={(avatarsData?.userAp || 0) < selectedAvatar.apCost || purchaseMutation.isPending}
+                      className="bg-amber-500 hover:bg-amber-600 text-black"
+                    >
+                      <Coins className="h-4 w-4 mr-1" />
+                      {purchaseMutation.isPending ? 'Unlocking...' : `Unlock (${selectedAvatar.apCost} AP)`}
+                    </Button>
+                  )}
+                </div>
+              </div>
+              {!selectedAvatar.unlocked && (avatarsData?.userAp || 0) < selectedAvatar.apCost && (
+                <p className="text-xs text-red-400 mt-2">
+                  You need {selectedAvatar.apCost - (avatarsData?.userAp || 0)} more AP to unlock this avatar
+                </p>
+              )}
+            </motion.div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <SettingSection title="Sound & Feedback">
         <SettingRow
