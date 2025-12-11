@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import type { Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
+import OpenAI from "openai";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { allAvatars, freeAvatars, premiumAvatars, getAvatarById } from "../shared/avatars";
@@ -907,14 +908,11 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  // Premium Text Conversations routes
+  // Premium Text Conversations routes (paywall disabled for testing)
   app.get("/api/premium/text-conversations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const conversations = await storage.getTextConversations(userId);
       res.json(conversations);
     } catch (error) {
@@ -926,10 +924,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.post("/api/premium/text-conversations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const conversation = await storage.createTextConversation({ userId, ...req.body });
       res.json(conversation);
     } catch (error) {
@@ -941,10 +936,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.get("/api/premium/text-conversations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const conversationId = parseInt(req.params.id);
       const conversation = await storage.getTextConversation(conversationId);
       if (!conversation || conversation.userId !== userId) {
@@ -961,27 +953,88 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.post("/api/premium/text-messages", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const { conversationId, content, sender } = req.body;
       
-      // Generate AI analysis for incoming messages
-      let sentimentScore = Math.floor(Math.random() * 40) + 40;
+      // Get the conversation for context
+      const conversation = await storage.getTextConversation(conversationId);
+      if (!conversation) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+      const existingMessages = await storage.getTextMessages(conversationId);
+      
+      // Generate AI analysis for incoming messages using OpenAI with Sacred Rizz principles
+      let sentimentScore = 50;
       let sentimentAnalysis = null;
       let suggestedReply = null;
       let replyReasoning = null;
+      let ladderStep = existingMessages.length > 0 
+        ? Math.min((existingMessages[existingMessages.length - 1]?.conversationLadderStep || 1), 6)
+        : 1;
       
       if (sender === "them") {
-        sentimentAnalysis = {
-          insight: "They seem interested! The message shows openness and curiosity. This is a good sign.",
-          tone: "Warm and engaging",
-          interest: "Medium-high"
-        };
-        suggestedReply = "That sounds amazing! I'd love to hear more about it over coffee sometime 😊";
-        replyReasoning = "Keep the conversation light but hint at meeting in person. This moves you up the conversation ladder.";
-        sentimentScore = Math.floor(Math.random() * 30) + 60;
+        try {
+          const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || process.env.AI_INTEGRATIONS_OPENAI_API_KEY });
+          const messageHistory = existingMessages.map((m: any) => `${m.sender === 'them' ? conversation?.contactName || 'Them' : 'You'}: ${m.content}`).join('\n');
+          
+          const prompt = `You are Saphira, the Sacred Rizz dating coach. Analyze this text conversation and help the user climb the "conversation ladder" toward securing a date.
+
+CONVERSATION LADDER STAGES:
+1. Ice Breaking - Initial contact, building rapport
+2. Building Interest - Creating curiosity and attraction  
+3. Flirting - Playful banter and chemistry building
+4. Deep Connection - Meaningful conversations, vulnerability
+5. Date Planning - Moving towards meeting in person
+6. Date Confirmed - Successfully secured a date
+
+CONVERSATION GOAL: ${conversation?.conversationGoal || 'Get a date'}
+CONTACT NAME: ${conversation?.contactName || 'Unknown'}
+
+PREVIOUS MESSAGES:
+${messageHistory || 'No previous messages'}
+
+THEIR NEW MESSAGE: "${content}"
+
+Analyze their message and provide:
+1. A sentiment score (0-100) based on their interest level, warmth, and engagement
+2. A sentiment analysis with: insight (what their message reveals about their feelings), tone (emotional quality), interest level (low/medium/high/very high)
+3. A suggested reply that embodies Sacred Rizz principles: confident but not arrogant, playful yet authentic, warm yet mysterious
+4. Brief reasoning for why this reply will move up the ladder
+5. Current ladder step (1-6) based on conversation progress
+
+Respond in JSON format:
+{
+  "sentimentScore": number,
+  "sentimentAnalysis": { "insight": string, "tone": string, "interest": string },
+  "suggestedReply": string,
+  "replyReasoning": string,
+  "ladderStep": number
+}`;
+
+          const response = await openai.chat.completions.create({
+            model: "gpt-4o-mini",
+            messages: [{ role: "user", content: prompt }],
+            response_format: { type: "json_object" },
+            max_tokens: 500,
+          });
+
+          const aiResult = JSON.parse(response.choices[0].message.content || "{}");
+          sentimentScore = aiResult.sentimentScore || 65;
+          sentimentAnalysis = aiResult.sentimentAnalysis || { insight: "Analysis pending", tone: "Neutral", interest: "Medium" };
+          suggestedReply = aiResult.suggestedReply || "I'd love to hear more about that!";
+          replyReasoning = aiResult.replyReasoning || "Keep building connection.";
+          ladderStep = aiResult.ladderStep || ladderStep;
+        } catch (aiError) {
+          console.error("OpenAI error, using fallback:", aiError);
+          sentimentAnalysis = {
+            insight: "They seem interested! The message shows openness and curiosity.",
+            tone: "Warm and engaging",
+            interest: "Medium-high"
+          };
+          suggestedReply = "That sounds amazing! I'd love to hear more about it over coffee sometime 😊";
+          replyReasoning = "Keep the conversation light but hint at meeting in person. This moves you up the ladder.";
+          sentimentScore = 70;
+        }
       }
       
       const message = await storage.createTextMessage({
@@ -992,7 +1045,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         sentimentAnalysis,
         suggestedReply,
         replyReasoning,
-        conversationLadderStep: 1,
+        conversationLadderStep: ladderStep,
       });
       res.json(message);
     } catch (error) {
@@ -1001,14 +1054,11 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  // Premium Date Evaluations routes
+  // Premium Date Evaluations routes (paywall disabled for testing)
   app.get("/api/premium/date-evaluations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const evaluations = await storage.getDateEvaluations(userId);
       res.json(evaluations);
     } catch (error) {
@@ -1020,16 +1070,59 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.post("/api/premium/date-evaluations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       
       const successRating = Math.floor((req.body.overallRating + req.body.connectionRating + req.body.chemistryRating) / 3);
-      const saphiraAnalysis = `Based on your ratings, this date with ${req.body.dateWith} at ${req.body.dateLocation} showed ${successRating > 6 ? "strong potential" : "areas for growth"}. Your conversation rating of ${req.body.conversationRating}/10 suggests ${req.body.conversationRating > 6 ? "good verbal chemistry" : "some room to improve your conversation flow"}.`;
-      const saphiraAdvice = req.body.overallRating > 6 
-        ? "Consider following up within 24-48 hours. Keep the momentum going with a casual message referencing something specific from your date."
-        : "Take time to reflect on what felt off. Focus on being more present and curious in your next interaction.";
+      
+      // Use OpenAI for personalized analysis
+      let saphiraAnalysis = "";
+      let saphiraAdvice = "";
+      
+      try {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || process.env.AI_INTEGRATIONS_OPENAI_API_KEY });
+        
+        const prompt = `You are Saphira, the Sacred Rizz dating coach. A user just had a date and wants your analysis.
+
+DATE DETAILS:
+- Date with: ${req.body.dateWith}
+- Location: ${req.body.dateLocation}
+- Type: ${req.body.dateType}
+- Overall Rating: ${req.body.overallRating}/10
+- Connection Rating: ${req.body.connectionRating}/10
+- Conversation Rating: ${req.body.conversationRating}/10
+- Chemistry Rating: ${req.body.chemistryRating}/10
+- What went well: ${req.body.whatWentWell || 'Not specified'}
+- What could improve: ${req.body.whatCouldImprove || 'Not specified'}
+
+Provide:
+1. A warm, insightful analysis (2-3 sentences) of how the date went based on their ratings
+2. Specific, actionable advice (2-3 sentences) for their next steps
+
+Your tone should be supportive, confident, and encouraging. Use "Sacred Rizz" principles: authentic confidence, genuine connection, and self-improvement.
+
+Respond in JSON:
+{
+  "analysis": string,
+  "advice": string
+}`;
+
+        const response = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [{ role: "user", content: prompt }],
+          response_format: { type: "json_object" },
+          max_tokens: 300,
+        });
+
+        const aiResult = JSON.parse(response.choices[0].message.content || "{}");
+        saphiraAnalysis = aiResult.analysis || "";
+        saphiraAdvice = aiResult.advice || "";
+      } catch (aiError) {
+        console.error("OpenAI error, using fallback:", aiError);
+        saphiraAnalysis = `Based on your ratings, this date with ${req.body.dateWith} at ${req.body.dateLocation} showed ${successRating > 6 ? "strong potential" : "areas for growth"}. Your conversation rating of ${req.body.conversationRating}/10 suggests ${req.body.conversationRating > 6 ? "good verbal chemistry" : "some room to improve your conversation flow"}.`;
+        saphiraAdvice = req.body.overallRating > 6 
+          ? "Consider following up within 24-48 hours. Keep the momentum going with a casual message referencing something specific from your date."
+          : "Take time to reflect on what felt off. Focus on being more present and curious in your next interaction.";
+      }
       
       const evaluation = await storage.createDateEvaluation({
         userId,
@@ -1049,10 +1142,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.get("/api/premium/date-evaluations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const evaluationId = parseInt(req.params.id);
       const evaluation = await storage.getDateEvaluation(evaluationId);
       if (!evaluation || evaluation.userId !== userId) {
@@ -1069,11 +1159,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.post("/api/premium/date-evaluations/chat", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
-        return res.status(403).json({ message: "Premium feature" });
-      }
+      // Paywall disabled for testing
       const { evaluationId, content } = req.body;
+      
+      // Get the evaluation for context
+      const evaluation = await storage.getDateEvaluation(evaluationId);
+      const existingMessages = await storage.getDateEvalMessages(evaluationId);
       
       // Save user message
       await storage.createDateEvalMessage({
@@ -1082,8 +1173,46 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         content,
       });
       
-      // Generate Saphira's response
-      const saphiraResponse = generateSaphiraResponse(content);
+      // Generate Saphira's response using OpenAI
+      let saphiraResponse = "";
+      
+      try {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || process.env.AI_INTEGRATIONS_OPENAI_API_KEY });
+        
+        const messageHistory = existingMessages.map((m: any) => 
+          `${m.role === 'user' ? 'User' : 'Saphira'}: ${m.content}`
+        ).join('\n');
+        
+        const prompt = `You are Saphira, the Sacred Rizz dating coach. You're having a warm, supportive conversation about a user's recent date.
+
+DATE CONTEXT:
+- Date with: ${evaluation?.dateWith || 'Unknown'}
+- Location: ${evaluation?.dateLocation || 'Unknown'}
+- Type: ${evaluation?.dateType || 'Unknown'}
+- Overall Rating: ${evaluation?.overallRating || 'Unknown'}/10
+- What went well: ${evaluation?.whatWentWell || 'Not specified'}
+- What could improve: ${evaluation?.whatCouldImprove || 'Not specified'}
+- Initial Analysis: ${evaluation?.saphiraAnalysis || 'None'}
+
+CONVERSATION SO FAR:
+${messageHistory || 'None'}
+
+USER'S NEW MESSAGE: "${content}"
+
+Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive but honest. Help them grow their dating confidence. Keep response to 2-4 sentences. Use playful yet wise tone.`;
+
+        const response = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [{ role: "user", content: prompt }],
+          max_tokens: 200,
+        });
+
+        saphiraResponse = response.choices[0].message.content || "I sense there's more to explore here. Tell me more about how that made you feel.";
+      } catch (aiError) {
+        console.error("OpenAI error, using fallback:", aiError);
+        saphiraResponse = generateSaphiraResponse(content);
+      }
+      
       const saphiraMessage = await storage.createDateEvalMessage({
         evaluationId,
         role: "assistant",

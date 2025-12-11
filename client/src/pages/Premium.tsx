@@ -220,18 +220,12 @@ export default function Premium() {
         </motion.h2>
 
         <div className="grid md:grid-cols-2 gap-6 mb-16">
-          <Link href={isPremium ? "/premium/text-muse" : "#subscribe"} data-testid="link-text-muse">
+          <Link href="/premium/text-muse" data-testid="link-text-muse">
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
               style={{ borderRadius: '24px' }}
-              onClick={(e) => {
-                if (!isPremium) {
-                  e.preventDefault();
-                  document.getElementById('subscribe-section')?.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
             >
               <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />
@@ -263,18 +257,12 @@ export default function Premium() {
             </motion.div>
           </Link>
 
-          <Link href={isPremium ? "/premium/date-evaluator" : "#subscribe"} data-testid="link-date-evaluator">
+          <Link href="/premium/date-evaluator" data-testid="link-date-evaluator">
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
               style={{ borderRadius: '24px' }}
-              onClick={(e) => {
-                if (!isPremium) {
-                  e.preventDefault();
-                  document.getElementById('subscribe-section')?.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
             >
               <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />

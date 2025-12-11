@@ -81,12 +81,12 @@ export default function DateEvaluator() {
 
   const { data: evaluations = [], isLoading } = useQuery<DateEvaluation[]>({
     queryKey: ["/api/premium/date-evaluations"],
-    enabled: isAuthenticated && isPremium,
+    enabled: isAuthenticated, // Paywall disabled for testing
   });
 
   const { data: currentEvaluation } = useQuery<DateEvaluation & { messages: ChatMessage[] }>({
     queryKey: ["/api/premium/date-evaluations", selectedEvaluation],
-    enabled: !!selectedEvaluation && isPremium,
+    enabled: !!selectedEvaluation, // Paywall disabled for testing
   });
 
   const createEvaluationMutation = useMutation({
@@ -139,7 +139,7 @@ export default function DateEvaluator() {
     );
   }
 
-  if (!isPremium) {
+  if (!isPremium && false) { // Disabled paywall for testing
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
         <motion.div

@@ -59,12 +59,12 @@ export default function TextMuse() {
 
   const { data: conversations = [], isLoading } = useQuery<Conversation[]>({
     queryKey: ["/api/premium/text-conversations"],
-    enabled: isAuthenticated && isPremium,
+    enabled: isAuthenticated, // Paywall disabled for testing
   });
 
   const { data: currentConversation } = useQuery<Conversation & { messages: Message[] }>({
     queryKey: ["/api/premium/text-conversations", selectedConversation],
-    enabled: !!selectedConversation && isPremium,
+    enabled: !!selectedConversation, // Paywall disabled for testing
   });
 
   const createConversationMutation = useMutation({
@@ -110,7 +110,7 @@ export default function TextMuse() {
     );
   }
 
-  if (!isPremium) {
+  if (!isPremium && false) { // Disabled paywall for testing
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
         <motion.div
