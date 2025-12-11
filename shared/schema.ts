@@ -903,6 +903,75 @@ export const userCompatibilityScores = pgTable("user_compatibility_scores", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Cosmic Events - cached local events from external APIs
+export const cosmicEvents = pgTable("cosmic_events", {
+  id: serial("id").primaryKey(),
+  externalId: varchar("external_id").unique(),
+  source: varchar("source").default("ticketmaster"),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  imageUrl: varchar("image_url"),
+  venue: varchar("venue"),
+  city: varchar("city"),
+  state: varchar("state"),
+  country: varchar("country"),
+  latitude: varchar("latitude"),
+  longitude: varchar("longitude"),
+  startDate: timestamp("start_date"),
+  endDate: timestamp("end_date"),
+  category: varchar("category"),
+  subcategory: varchar("subcategory"),
+  priceMin: integer("price_min"),
+  priceMax: integer("price_max"),
+  url: varchar("url"),
+  vibeTags: text("vibe_tags").array(),
+  rawData: jsonb("raw_data"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// User Event Preferences - privacy and visibility settings
+export const userEventPreferences = pgTable("user_event_preferences", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  shareEventInterest: boolean("share_event_interest").default(false),
+  showOnlyToCompatible: boolean("show_only_to_compatible").default(true),
+  minCompatibilityScore: integer("min_compatibility_score").default(60),
+  preferredRadius: integer("preferred_radius").default(50),
+  preferredCity: varchar("preferred_city"),
+  preferredCategories: text("preferred_categories").array(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// User Event RSVPs - user interest in events
+export const userEventRsvps = pgTable("user_event_rsvps", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  eventId: integer("event_id").notNull().references(() => cosmicEvents.id),
+  status: varchar("status").default("interested"),
+  notifyMatches: boolean("notify_matches").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Event Attendee Matches - cached compatibility between attendees
+export const eventAttendeeMatches = pgTable("event_attendee_matches", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id").notNull().references(() => cosmicEvents.id),
+  userAId: varchar("user_a_id").notNull().references(() => users.id),
+  userBId: varchar("user_b_id").notNull().references(() => users.id),
+  compatibilityScore: integer("compatibility_score"),
+  astroMatch: varchar("astro_match"),
+  matchReason: text("match_reason"),
+  bothVisible: boolean("both_visible").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCosmicEventSchema = createInsertSchema(cosmicEvents).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertUserEventPreferencesSchema = createInsertSchema(userEventPreferences).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertUserEventRsvpSchema = createInsertSchema(userEventRsvps).omit({ id: true, createdAt: true });
+export const insertEventAttendeeMatchSchema = createInsertSchema(eventAttendeeMatches).omit({ id: true, createdAt: true });
+
 export const insertUserBirthDataSchema = createInsertSchema(userBirthData).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertUserAstroProfileSchema = createInsertSchema(userAstroProfiles).omit({ id: true, createdAt: true });
 export const insertUserHumanDesignSchema = createInsertSchema(userHumanDesign).omit({ id: true, createdAt: true });
@@ -991,3 +1060,11 @@ export type UserPersonalityDimension = typeof userPersonalityDimensions.$inferSe
 export type InsertUserPersonalityDimension = z.infer<typeof insertUserPersonalityDimensionSchema>;
 export type UserCompatibilityScore = typeof userCompatibilityScores.$inferSelect;
 export type InsertUserCompatibilityScore = z.infer<typeof insertUserCompatibilityScoreSchema>;
+export type CosmicEvent = typeof cosmicEvents.$inferSelect;
+export type InsertCosmicEvent = z.infer<typeof insertCosmicEventSchema>;
+export type UserEventPreferences = typeof userEventPreferences.$inferSelect;
+export type InsertUserEventPreferences = z.infer<typeof insertUserEventPreferencesSchema>;
+export type UserEventRsvp = typeof userEventRsvps.$inferSelect;
+export type InsertUserEventRsvp = z.infer<typeof insertUserEventRsvpSchema>;
+export type EventAttendeeMatch = typeof eventAttendeeMatches.$inferSelect;
+export type InsertEventAttendeeMatch = z.infer<typeof insertEventAttendeeMatchSchema>;
