@@ -84,30 +84,39 @@ export default function Challenges() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8 h-40"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 h-32 sm:h-40 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={swordsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 50%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 h-full flex items-center p-8">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
-            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Intimate Duels</h1>
-            <p className="text-white/70 italic-whisper">Cross swords with worthy rivals... winner takes all</p>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">Intimate Duels</h1>
+            <p className="text-white/70 text-sm sm:text-base italic-whisper">Cross swords with worthy rivals... winner takes all</p>
           </div>
         </div>
       </motion.div>
 
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
+      <div className="luxury-card p-4 sm:p-6 mb-6 sm:mb-8">
         <h2 className="text-xl font-semibold text-white mb-4">Find Your Rival</h2>
         
         <div className="flex gap-3 mb-4">

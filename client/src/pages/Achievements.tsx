@@ -98,25 +98,34 @@ export default function Achievements() {
   }
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8 h-44"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 h-32 sm:h-44 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={phoenixImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 h-full flex items-center p-8">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.15), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
-            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Sacred Badges</h1>
-            <p className="text-white/70 italic-whisper text-lg">Trophies of seduction... earned through mastery</p>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">Sacred Badges</h1>
+            <p className="text-white/70 text-sm sm:text-lg italic-whisper">Trophies of seduction... earned through mastery</p>
           </div>
         </div>
       </motion.div>
@@ -125,21 +134,21 @@ export default function Achievements() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border border-white/10 rounded-2xl p-6 mb-8"
+        className="luxury-card p-4 sm:p-6 mb-6 sm:mb-8"
       >
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div>
-            <p className="text-2xl font-bold">{unlockedCount} / {totalAchievements}</p>
-            <p className="text-sm text-gray-400">Achievements Unlocked</p>
+            <p className="text-xl sm:text-2xl font-bold font-display text-glow-strong">{unlockedCount} / {totalAchievements}</p>
+            <p className="text-xs sm:text-sm text-gray-400">Unlocked</p>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-bold text-[#F04D98]">{Math.round(progress)}%</p>
-            <p className="text-sm text-gray-400">Completion</p>
+            <p className="text-xl sm:text-2xl font-bold text-[#F04D98] text-glow-strong">{Math.round(progress)}%</p>
+            <p className="text-xs sm:text-sm text-gray-400">Complete</p>
           </div>
         </div>
-        <Progress value={progress} className="h-3 bg-white/10" />
+        <Progress value={progress} className="h-2 sm:h-3 bg-white/10" />
         
-        <div className="flex justify-between mt-4 text-xs text-gray-400">
+        <div className="flex flex-wrap justify-between gap-2 mt-3 sm:mt-4 text-[10px] sm:text-xs text-gray-400">
           <span className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-full bg-gray-400" /> Common
           </span>

@@ -59,49 +59,58 @@ export default function Feed() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
+    <div className="max-w-2xl mx-auto p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8 h-40"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 h-32 sm:h-40 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.2) 0%, transparent 50%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.3) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 h-full flex items-center p-8">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.15), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
-            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">The Pulse</h1>
-            <p className="text-white/70 italic-whisper">Feel the heartbeat of the community...</p>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">The Pulse</h1>
+            <p className="text-white/70 text-sm sm:text-base italic-whisper">Feel the heartbeat of the community...</p>
           </div>
         </div>
       </motion.div>
 
       {isAuthenticated && (
-        <div className="flex justify-end gap-2 mb-6">
+        <div className="flex justify-center sm:justify-end gap-2 mb-4 sm:mb-6">
           <Button
             data-testid="button-feed-following"
             variant={mode === "following" ? "default" : "outline"}
             onClick={() => setMode("following")}
-            className={mode === "following" ? "bg-[#F04D98]" : ""}
+            className={`btn-luxury text-sm ${mode === "following" ? "" : "bg-white/5 border-white/20"}`}
             style={{ borderRadius: '16px' }}
           >
-            <Users className="h-4 w-4 mr-2" />
+            <Users className="h-4 w-4 mr-1 sm:mr-2" />
             Following
           </Button>
           <Button
             data-testid="button-feed-global"
             variant={mode === "global" ? "default" : "outline"}
             onClick={() => setMode("global")}
-            className={mode === "global" ? "bg-[#F04D98]" : ""}
+            className={`btn-luxury text-sm ${mode === "global" ? "" : "bg-white/5 border-white/20"}`}
             style={{ borderRadius: '16px' }}
           >
-            <Globe className="h-4 w-4 mr-2" />
+            <Globe className="h-4 w-4 mr-1 sm:mr-2" />
             Global
           </Button>
         </div>

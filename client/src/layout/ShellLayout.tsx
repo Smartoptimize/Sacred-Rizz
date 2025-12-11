@@ -14,10 +14,18 @@ const navItems = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/gamification", label: "Rewards", icon: Zap },
-  { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
+  { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/achievements", label: "Badges", icon: Award },
   { href: "/clubs", label: "Clubs", icon: Users },
   { href: "/challenges", label: "Duels", icon: Swords },
+];
+
+const mobileNavItems = [
+  { href: "/", label: "Home", icon: Sparkles },
+  { href: "/score", label: "Practice", icon: Mic },
+  { href: "/gamification", label: "Rewards", icon: Zap },
+  { href: "/leaderboard", label: "Ranks", icon: Trophy },
+  { href: "/profile", label: "Profile", icon: User },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -119,7 +127,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto relative z-10">
+      <main className="max-w-7xl mx-auto relative z-10 pb-24 md:pb-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -128,6 +136,52 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           {children}
         </motion.div>
       </main>
+
+      {/* Premium Mobile Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-safe-area">
+        <div className="glass-premium border-t border-[#F04D98]/20 px-2 pt-2 pb-1">
+          <div className="flex justify-around items-center">
+            {mobileNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location === item.href;
+              return (
+                <Link 
+                  key={item.href} 
+                  href={item.href}
+                  data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                  className="flex-1"
+                >
+                  <motion.div 
+                    className={`flex flex-col items-center py-2 px-1 rounded-2xl transition-all mobile-touch-target ${
+                      isActive ? "bg-[#F04D98]/20" : ""
+                    }`}
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    <motion.div
+                      className={`relative p-2 rounded-xl ${isActive ? "glow-pulse" : ""}`}
+                      animate={isActive ? { scale: [1, 1.05, 1] } : {}}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <Icon className={`h-5 w-5 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                      {isActive && (
+                        <motion.div
+                          className="absolute inset-0 rounded-xl bg-[#F04D98]/30 blur-md"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: [0.3, 0.6, 0.3] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                        />
+                      )}
+                    </motion.div>
+                    <span className={`text-xs mt-1 font-medium ${isActive ? "text-[#F04D98]" : "text-gray-500"}`}>
+                      {item.label}
+                    </span>
+                  </motion.div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }

@@ -114,29 +114,43 @@ export default function Profile() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={moonImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-[#0B0714]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/50" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.25) 0%, transparent 60%)' }}
+          animate={{ opacity: [0.4, 0.8, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 p-8">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-          <Avatar className="h-24 w-24 border-4 border-[#F04D98]/50">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(240, 77, 152, 0.1), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 p-4 sm:p-8">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
+          <motion.div
+            animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
+            transition={{ duration: 2.5, repeat: Infinity }}
+          >
+            <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-[#F04D98]/50">
             <AvatarImage src={user.profileImageUrl || undefined} />
-            <AvatarFallback className="bg-[#F04D98] text-white text-3xl">
+            <AvatarFallback className="bg-[#F04D98] text-white text-2xl sm:text-3xl">
               {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
             </AvatarFallback>
           </Avatar>
+          </motion.div>
 
           <div className="flex-1 text-center md:text-left">
             {isEditing ? (
@@ -178,16 +192,16 @@ export default function Profile() {
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
-                  <h1 className="text-3xl font-bold">{user.username || user.firstName || "Anonymous"}</h1>
+                <div className="flex items-center gap-3 justify-center md:justify-start mb-1 sm:mb-2">
+                  <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">{user.username || user.firstName || "Anonymous"}</h1>
                   {user.isOnline && (
-                    <span className="w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+                    <span className="w-2 h-2 sm:w-3 sm:h-3 bg-green-400 rounded-full animate-pulse" />
                   )}
                 </div>
-                <p className="text-[#F04D98] font-medium mb-2">{user.title || "Aspiring Charmer"}</p>
-                <p className="text-gray-400 mb-4">{user.bio || "A mysterious charmer..."}</p>
+                <p className="text-[#F04D98] font-medium text-sm sm:text-base mb-1 sm:mb-2">{user.title || "Aspiring Charmer"}</p>
+                <p className="text-gray-400 text-sm mb-3 sm:mb-4 italic-whisper">{user.bio || "A mysterious charmer..."}</p>
 
-                <div className="flex gap-4 justify-center md:justify-start text-sm">
+                <div className="flex gap-4 justify-center md:justify-start text-xs sm:text-sm">
                   <span className="text-gray-400">
                     <strong className="text-white">{followerCount}</strong> followers
                   </span>
@@ -226,7 +240,7 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
           <ImageStatBox image={starsImage} value={user.highestScore || 0} label="Best Score" />
           <ImageStatBox image={energyImage} value={user.xp || 0} label="XP" />
           <ImageStatBox image={fireImage} value={user.streak || 0} label="Streak" />

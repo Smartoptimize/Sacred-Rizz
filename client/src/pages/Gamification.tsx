@@ -106,25 +106,34 @@ export default function Gamification() {
   const xpProgress = (gameStatus.xp / gameStatus.xpToNextLevel) * 100;
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8 h-44"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 h-32 sm:h-44 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 h-full flex items-center p-8">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.15), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
-            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Tonight's Temptations</h1>
-            <p className="text-white/70 italic-whisper text-lg">Indulge in your rewards... you've earned them</p>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">Tonight's Temptations</h1>
+            <p className="text-white/70 text-sm sm:text-lg italic-whisper">Indulge in your rewards... you've earned them</p>
           </div>
         </div>
       </motion.div>
@@ -150,37 +159,41 @@ export default function Gamification() {
       )}
 
       {/* Main Stats Grid */}
-      <div className="grid md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
         {/* Level & XP Card */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="md:col-span-2 bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 border border-white/10 rounded-2xl p-6"
+          className="col-span-2 luxury-card p-4 sm:p-6"
         >
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-16 h-16 rounded-full bg-[#F04D98] flex items-center justify-center text-2xl font-bold">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <motion.div 
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#F04D98] flex items-center justify-center text-lg sm:text-2xl font-bold glow-pulse"
+                animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
                 {gameStatus.level}
-              </div>
+              </motion.div>
               <div>
-                <p className="text-sm text-gray-400">Level</p>
-                <p className="text-2xl font-bold">{gameStatus.level}</p>
+                <p className="text-xs sm:text-sm text-gray-400">Level</p>
+                <p className="text-xl sm:text-2xl font-bold text-glow-strong">{gameStatus.level}</p>
                 {gameStatus.prestigeLevel > 0 && (
                   <p className="text-xs text-yellow-400">Prestige {gameStatus.prestigeLevel}</p>
                 )}
               </div>
             </div>
             <div className="text-right">
-              <p className="text-sm text-gray-400">Total XP</p>
-              <p className="text-xl font-bold text-[#F04D98]">{gameStatus.totalXp.toLocaleString()}</p>
+              <p className="text-xs sm:text-sm text-gray-400">Total XP</p>
+              <p className="text-lg sm:text-xl font-bold text-[#F04D98]">{gameStatus.totalXp.toLocaleString()}</p>
             </div>
           </div>
           <div className="space-y-2">
-            <div className="flex justify-between text-sm">
+            <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-gray-400">Progress to Level {gameStatus.level + 1}</span>
               <span className="text-[#F04D98]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
             </div>
-            <Progress value={xpProgress} className="h-3 bg-white/10" />
+            <Progress value={xpProgress} className="h-2 sm:h-3 bg-white/10" />
           </div>
         </motion.div>
 
@@ -189,14 +202,14 @@ export default function Gamification() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="luxury-card p-3 sm:p-6"
         >
-          <div className="flex items-center gap-3 mb-2">
-            <Star className="h-6 w-6 text-yellow-400" />
-            <span className="text-gray-400">Attraction Points</span>
+          <div className="flex items-center gap-2 mb-1 sm:mb-2">
+            <Star className="h-5 w-5 sm:h-6 sm:w-6 text-yellow-400" />
+            <span className="text-xs sm:text-sm text-gray-400">AP</span>
           </div>
-          <p className="text-3xl font-bold text-yellow-400">{gameStatus.ap.toLocaleString()}</p>
-          <p className="text-xs text-gray-500 mt-1">Spend on power-ups & God Mode</p>
+          <p className="text-xl sm:text-3xl font-bold text-yellow-400 text-glow-strong">{gameStatus.ap.toLocaleString()}</p>
+          <p className="text-[10px] sm:text-xs text-gray-500 mt-1 hidden sm:block">Spend on power-ups</p>
         </motion.div>
 
         {/* Streak Card */}
@@ -204,25 +217,25 @@ export default function Gamification() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="luxury-card p-3 sm:p-6"
         >
-          <div className="flex items-center gap-3 mb-2">
-            <Flame className="h-6 w-6 text-orange-400" />
-            <span className="text-gray-400">Streak</span>
+          <div className="flex items-center gap-2 mb-1 sm:mb-2">
+            <Flame className="h-5 w-5 sm:h-6 sm:w-6 text-orange-400" />
+            <span className="text-xs sm:text-sm text-gray-400">Streak</span>
           </div>
-          <p className="text-3xl font-bold text-orange-400">{gameStatus.streak} days</p>
-          <p className="text-xs text-gray-500 mt-1">Best: {gameStatus.longestStreak} days</p>
+          <p className="text-xl sm:text-3xl font-bold text-orange-400 text-glow-strong">{gameStatus.streak} days</p>
+          <p className="text-[10px] sm:text-xs text-gray-500 mt-1">Best: {gameStatus.longestStreak}</p>
         </motion.div>
       </div>
 
       {/* Daily Reward & Combo */}
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
+      <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Daily Reward */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="luxury-card p-4 sm:p-6"
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold flex items-center gap-2">

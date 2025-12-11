@@ -50,19 +50,19 @@ export default function Home() {
   });
 
   return (
-    <div className="p-6">
+    <div className="p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="mb-6 sm:mb-8"
       >
-        <h1 className="text-4xl font-display font-semibold mb-3 text-gradient-warm text-shadow-glow">
+        <h1 className="text-2xl sm:text-4xl font-display font-semibold mb-2 sm:mb-3 text-shimmer">
           The night awaits, {user?.username || user?.firstName || "beautiful"}
         </h1>
-        <p className="text-gray-400 italic-whisper text-lg">Let your voice work its magic...</p>
+        <p className="text-gray-400 italic-whisper text-base sm:text-lg">Let your voice work its magic...</p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <ImageStatCard 
           image={energyImage}
           label="XP"
@@ -89,44 +89,54 @@ export default function Home() {
         />
       </div>
 
-      <div className="mb-8">
+      <div className="mb-6 sm:mb-8">
         <Link href="/score" data-testid="button-start-session">
           <motion.div
-            whileHover={{ scale: 1.02, boxShadow: "0 0 60px rgba(240, 77, 152, 0.5)" }}
+            whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
-            className="relative overflow-hidden rounded-3xl cursor-pointer h-48"
-            style={{ borderRadius: '28px' }}
+            className="relative overflow-hidden cursor-pointer h-36 sm:h-48 glow-pulse"
+            style={{ borderRadius: '24px' }}
           >
             <img 
               src={lipsImage} 
               alt="" 
               className="absolute inset-0 w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
             <motion.div 
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F04D98]/20 to-transparent"
-              animate={{ x: ["-100%", "100%"] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0"
+              style={{ 
+                background: 'linear-gradient(90deg, transparent, rgba(240, 77, 152, 0.3), transparent)',
+                backgroundSize: '200% 100%'
+              }}
+              animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
             />
-            <div className="relative z-10 h-full flex items-center justify-between p-8">
-              <div>
-                <h2 className="text-3xl font-display font-bold mb-2 text-white text-shadow-glow">Begin the Ritual</h2>
-                <p className="text-white/80 text-lg italic-whisper">Let Saphira trace your voice and ignite your charm...</p>
+            <motion.div
+              className="absolute inset-0"
+              style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.3) 0%, transparent 50%)' }}
+              animate={{ opacity: [0.4, 0.8, 0.4] }}
+              transition={{ duration: 2.5, repeat: Infinity }}
+            />
+            <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-8">
+              <div className="flex-1">
+                <h2 className="text-xl sm:text-3xl font-display font-bold mb-1 sm:mb-2 text-white text-glow-strong">Begin the Ritual</h2>
+                <p className="text-white/80 text-sm sm:text-lg italic-whisper hidden sm:block">Let Saphira trace your voice and ignite your charm...</p>
+                <p className="text-white/80 text-xs italic-whisper sm:hidden">Ignite your charm with Saphira</p>
               </div>
               <motion.div
-                animate={{ scale: [1, 1.15, 1], opacity: [0.8, 1, 0.8] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
-                className="w-20 h-20 rounded-full bg-[#F04D98]/30 backdrop-blur-sm flex items-center justify-center border border-[#F04D98]/50"
-                style={{ boxShadow: '0 0 40px rgba(240, 77, 152, 0.4)' }}
+                animate={{ scale: [1, 1.15, 1], boxShadow: ['0 0 30px rgba(240, 77, 152, 0.3)', '0 0 50px rgba(240, 77, 152, 0.6)', '0 0 30px rgba(240, 77, 152, 0.3)'] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#F04D98]/30 backdrop-blur-sm flex items-center justify-center border border-[#F04D98]/50 flex-shrink-0"
               >
-                <Mic className="h-10 w-10 text-white" />
+                <Mic className="h-7 w-7 sm:h-10 sm:w-10 text-white" />
               </motion.div>
             </div>
           </motion.div>
         </Link>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <FeatureCard 
           href="/score" 
           title="Voice Training"
@@ -245,22 +255,32 @@ export default function Home() {
 function ImageStatCard({ image, label, value, subtext }: { image: string; label: string; value: string; subtext: string }) {
   return (
     <motion.div 
-      whileHover={{ scale: 1.03, boxShadow: "0 0 40px rgba(240, 77, 152, 0.25)" }}
-      className="relative overflow-hidden h-32"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.98 }}
+      className="relative overflow-hidden h-28 sm:h-32 glow-border"
       style={{ borderRadius: '20px' }}
     >
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
       <motion.div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.1) 0%, transparent 50%)' }}
-        animate={{ opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 3, repeat: Infinity }}
+        style={{ background: 'radial-gradient(circle at 50% 90%, rgba(240, 77, 152, 0.25) 0%, transparent 60%)' }}
+        animate={{ opacity: [0.4, 0.8, 0.4] }}
+        transition={{ duration: 2.5, repeat: Infinity }}
       />
-      <div className="relative z-10 h-full flex flex-col justify-end p-4">
-        <span className="text-gray-300 text-xs font-body uppercase tracking-wider">{label}</span>
-        <p className="text-2xl font-display font-bold text-white text-shadow-glow">{value}</p>
-        <p className="text-xs text-gray-400 italic-whisper">{subtext}</p>
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{ 
+          background: 'linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%)',
+          backgroundSize: '200% 200%'
+        }}
+        animate={{ backgroundPosition: ['0% 0%', '200% 200%'] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+      />
+      <div className="relative z-10 h-full flex flex-col justify-end p-3 sm:p-4">
+        <span className="text-gray-300 text-[10px] sm:text-xs font-body uppercase tracking-wider">{label}</span>
+        <p className="text-xl sm:text-2xl font-display font-bold text-white text-glow-strong">{value}</p>
+        <p className="text-[10px] sm:text-xs text-gray-400 italic-whisper">{subtext}</p>
       </div>
     </motion.div>
   );
@@ -270,26 +290,37 @@ function FeatureCard({ href, title, description, image }: { href: string; title:
   return (
     <Link href={href} data-testid={`feature-${title.toLowerCase().replace(/\s/g, "-")}`}>
       <motion.div
-        whileHover={{ scale: 1.02, boxShadow: "0 0 50px rgba(240, 77, 152, 0.25)" }}
-        whileTap={{ scale: 0.98 }}
-        className="relative overflow-hidden cursor-pointer h-56"
-        style={{ borderRadius: '28px' }}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.97 }}
+        className="relative overflow-hidden cursor-pointer h-44 sm:h-56 glow-border group"
+        style={{ borderRadius: '24px' }}
       >
-        <img 
+        <motion.img 
           src={image} 
           alt="" 
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+          className="absolute inset-0 w-full h-full object-cover"
+          whileHover={{ scale: 1.08 }}
+          transition={{ duration: 0.6 }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/60 to-transparent" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.25) 0%, transparent 70%)' }}
+          animate={{ opacity: [0.4, 0.9, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
-          <h3 className="text-xl font-display font-semibold mb-2 text-white text-shadow-glow">{title}</h3>
-          <p className="text-sm text-white/70 italic-whisper leading-relaxed">{description}</p>
+        <motion.div
+          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 z-10">
+          <h3 className="text-lg sm:text-xl font-display font-semibold mb-1 sm:mb-2 text-white text-glow-strong">{title}</h3>
+          <p className="text-xs sm:text-sm text-white/80 italic-whisper leading-relaxed line-clamp-2">{description}</p>
         </div>
       </motion.div>
     </Link>

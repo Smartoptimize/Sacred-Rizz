@@ -37,60 +37,72 @@ export default function Leaderboard() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto p-4 sm:p-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden mb-8 h-40"
-        style={{ borderRadius: '28px' }}
+        className="relative overflow-hidden mb-6 sm:mb-8 h-32 sm:h-40 glow-pulse"
+        style={{ borderRadius: '24px' }}
       >
         <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(240, 77, 152, 0.2) 0%, transparent 50%)' }}
-          animate={{ opacity: [0.5, 0.8, 0.5] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.25) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.9, 0.5] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         />
-        <div className="relative z-10 h-full flex items-center justify-between p-8">
+        <motion.div
+          className="absolute inset-0 pointer-events-none"
+          style={{ 
+            background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.15), transparent)',
+            backgroundSize: '200% 100%'
+          }}
+          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+        />
+        <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
-            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">The Most Desired</h1>
-            <p className="text-white/70 italic-whisper">Where legends rise and hearts surrender...</p>
+            <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">The Most Desired</h1>
+            <p className="text-white/70 text-sm sm:text-base italic-whisper">Where legends rise and hearts surrender...</p>
           </div>
         </div>
       </motion.div>
       
-      <div className="flex justify-end mb-6">
-        <div className="flex gap-2">
+      <div className="flex justify-center sm:justify-end mb-4 sm:mb-6">
+        <div className="flex gap-2 overflow-x-auto">
           <Button
             data-testid="button-period-all"
             variant={period === "all" ? "default" : "outline"}
             onClick={() => setPeriod("all")}
-            className={period === "all" ? "bg-[#F04D98]" : ""}
+            className={`btn-luxury text-sm ${period === "all" ? "" : "bg-white/5 border-white/20"}`}
             style={{ borderRadius: '16px' }}
           >
-            <TrendingUp className="h-4 w-4 mr-2" />
-            All Time
+            <TrendingUp className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">All Time</span>
+            <span className="sm:hidden">All</span>
           </Button>
           <Button
             data-testid="button-period-weekly"
             variant={period === "weekly" ? "default" : "outline"}
             onClick={() => setPeriod("weekly")}
-            className={period === "weekly" ? "bg-[#F04D98]" : ""}
+            className={`btn-luxury text-sm ${period === "weekly" ? "" : "bg-white/5 border-white/20"}`}
             style={{ borderRadius: '16px' }}
           >
-            <Calendar className="h-4 w-4 mr-2" />
-            Weekly
+            <Calendar className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Weekly</span>
+            <span className="sm:hidden">Week</span>
           </Button>
           <Button
             data-testid="button-period-daily"
             variant={period === "daily" ? "default" : "outline"}
             onClick={() => setPeriod("daily")}
-            className={period === "daily" ? "bg-[#F04D98]" : ""}
+            className={`btn-luxury text-sm ${period === "daily" ? "" : "bg-white/5 border-white/20"}`}
             style={{ borderRadius: '16px' }}
           >
-            <Clock className="h-4 w-4 mr-2" />
-            Daily
+            <Clock className="h-4 w-4 mr-1 sm:mr-2" />
+            <span className="hidden sm:inline">Daily</span>
+            <span className="sm:hidden">Day</span>
           </Button>
         </div>
       </div>
