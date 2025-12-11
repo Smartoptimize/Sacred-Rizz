@@ -16,6 +16,10 @@ import { formatDistanceToNow } from "date-fns";
 import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
 
 import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
+import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
+import fireImage from "@assets/generated_images/fire_reflected_in_eyes.png";
+import hourglassImage from "@assets/generated_images/golden_hourglass_flowing_sand.png";
+import energyImage from "@assets/generated_images/golden_lightning_velvet_energy.png";
 
 type ProfileData = {
   user: UserType;
@@ -223,10 +227,10 @@ export default function Profile() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-          <StatBox icon={<Star className="h-5 w-5 text-[#F04D98]" />} value={user.highestScore || 0} label="Best Score" />
-          <StatBox icon={<Zap className="h-5 w-5 text-yellow-400" />} value={user.xp || 0} label="XP" />
-          <StatBox icon={<Flame className="h-5 w-5 text-orange-400" />} value={user.streak || 0} label="Streak" />
-          <StatBox icon={<Target className="h-5 w-5 text-purple-400" />} value={user.totalSessions || 0} label="Sessions" />
+          <ImageStatBox image={starsImage} value={user.highestScore || 0} label="Best Score" />
+          <ImageStatBox image={energyImage} value={user.xp || 0} label="XP" />
+          <ImageStatBox image={fireImage} value={user.streak || 0} label="Streak" />
+          <ImageStatBox image={hourglassImage} value={user.totalSessions || 0} label="Sessions" />
         </div>
         </div>
       </motion.div>
@@ -309,12 +313,25 @@ export default function Profile() {
   );
 }
 
-function StatBox({ icon, value, label }: { icon: React.ReactNode; value: number; label: string }) {
+function ImageStatBox({ image, value, label }: { image: string; value: number; label: string }) {
   return (
-    <div className="bg-white/5 rounded-xl p-4 text-center">
-      <div className="flex justify-center mb-2">{icon}</div>
-      <p className="text-2xl font-bold">{value.toLocaleString()}</p>
-      <p className="text-xs text-gray-400">{label}</p>
-    </div>
+    <motion.div 
+      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(240, 77, 152, 0.2)" }}
+      className="relative overflow-hidden h-24"
+      style={{ borderRadius: '16px' }}
+    >
+      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}
+        animate={{ opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      <div className="relative z-10 h-full flex flex-col justify-end p-3 text-center">
+        <p className="text-xl font-display font-bold text-white text-shadow-glow">{value.toLocaleString()}</p>
+        <p className="text-xs text-gray-300 italic-whisper">{label}</p>
+      </div>
+    </motion.div>
   );
 }

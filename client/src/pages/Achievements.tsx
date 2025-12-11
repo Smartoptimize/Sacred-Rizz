@@ -7,6 +7,16 @@ import { Progress } from "@/components/ui/progress";
 import phoenixImage from "@assets/generated_images/golden_phoenix_rising_flames.png";
 import crystalImage from "@assets/generated_images/glowing_purple_crystal_orb.png";
 import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
+import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
+import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
+
+const RARITY_IMAGES: Record<string, string> = {
+  common: roseImage,
+  uncommon: moonImage,
+  rare: crystalImage,
+  epic: crownImage,
+  legendary: phoenixImage,
+};
 
 interface Achievement {
   id: number;
@@ -177,6 +187,7 @@ export default function Achievements() {
                 const isUnlocked = unlockedIds.has(achievement.id);
                 const colors = RARITY_COLORS[rarity];
                 const userAchievement = userAchievements?.find(ua => ua.achievementId === achievement.id);
+                const rarityImage = RARITY_IMAGES[rarity];
 
                 return (
                   <motion.div
@@ -185,30 +196,41 @@ export default function Achievements() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.3 + index * 0.05 }}
-                    whileHover={{ scale: 1.03 }}
-                    className={`relative bg-gradient-to-br ${colors.bg} ${colors.border} border rounded-xl p-4 transition-all ${
-                      isUnlocked ? `shadow-lg ${colors.glow}` : "opacity-60 grayscale"
+                    whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(240, 77, 152, 0.2)" }}
+                    className={`relative overflow-hidden h-44 ${
+                      isUnlocked ? "" : "opacity-60 grayscale"
                     }`}
+                    style={{ borderRadius: '20px' }}
                   >
+                    <img src={rarityImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+                    
+                    <motion.div
+                      className="absolute inset-0"
+                      style={{ background: `radial-gradient(circle at 50% 80%, ${rarity === 'legendary' ? 'rgba(245, 158, 11, 0.2)' : rarity === 'epic' ? 'rgba(168, 85, 247, 0.2)' : 'rgba(240, 77, 152, 0.15)'} 0%, transparent 50%)` }}
+                      animate={{ opacity: [0.4, 0.7, 0.4] }}
+                      transition={{ duration: 3, repeat: Infinity }}
+                    />
+
                     {!isUnlocked && (
-                      <div className="absolute top-2 right-2">
-                        <Lock className="h-4 w-4 text-gray-500" />
+                      <div className="absolute top-3 right-3 z-20">
+                        <Lock className="h-5 w-5 text-gray-400" />
                       </div>
                     )}
 
-                    <div className="text-center">
-                      <div className={`text-4xl mb-2 ${isUnlocked ? "" : "filter grayscale"}`}>
+                    <div className="relative z-10 h-full flex flex-col justify-end p-4 text-center">
+                      <div className={`text-3xl mb-2 ${isUnlocked ? "" : "filter grayscale"}`}>
                         {achievement.icon}
                       </div>
-                      <h3 className="font-semibold text-sm mb-1">{achievement.title}</h3>
-                      <p className="text-xs text-gray-400 mb-2">{achievement.description}</p>
+                      <h3 className="font-display font-semibold text-sm mb-1 text-white text-shadow-glow">{achievement.title}</h3>
+                      <p className="text-xs text-gray-300 italic-whisper mb-1 line-clamp-2">{achievement.description}</p>
                       
                       <div className={`text-xs ${colors.text} font-medium`}>
                         +{achievement.xpReward} XP
                       </div>
 
                       {isUnlocked && userAchievement && (
-                        <p className="text-xs text-gray-500 mt-2">
+                        <p className="text-xs text-gray-400 mt-1">
                           Unlocked {new Date(userAchievement.unlockedAt).toLocaleDateString()}
                         </p>
                       )}
@@ -216,10 +238,11 @@ export default function Achievements() {
 
                     {isUnlocked && rarity === "legendary" && (
                       <motion.div
-                        className="absolute inset-0 rounded-xl pointer-events-none"
+                        className="absolute inset-0 pointer-events-none"
                         style={{
-                          background: "linear-gradient(45deg, transparent 40%, rgba(255,215,0,0.1) 50%, transparent 60%)",
+                          background: "linear-gradient(45deg, transparent 40%, rgba(255,215,0,0.15) 50%, transparent 60%)",
                           backgroundSize: "200% 200%",
+                          borderRadius: '20px',
                         }}
                         animate={{
                           backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],

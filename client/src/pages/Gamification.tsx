@@ -13,6 +13,10 @@ import { apiRequest } from "@/lib/queryClient";
 import giftImage from "@assets/generated_images/satin_ribbon_gift_unwrapping.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
 import phoenixImage from "@assets/generated_images/golden_phoenix_rising_flames.png";
+import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
+import fireImage from "@assets/generated_images/fire_reflected_in_eyes.png";
+import hourglassImage from "@assets/generated_images/golden_hourglass_flowing_sand.png";
+import energyImage from "@assets/generated_images/golden_lightning_velvet_energy.png";
 
 interface GameStatus {
   level: number;
@@ -403,21 +407,34 @@ export default function Gamification() {
         transition={{ delay: 0.7 }}
         className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"
       >
-        <StatCard icon={<Trophy className="h-5 w-5 text-yellow-400" />} label="Highest Score" value={gameStatus.highestScore} />
-        <StatCard icon={<Award className="h-5 w-5 text-purple-400" />} label="Perfect Scores" value={gameStatus.perfectScores} />
-        <StatCard icon={<Target className="h-5 w-5 text-green-400" />} label="Total Sessions" value={gameStatus.totalSessions} />
-        <StatCard icon={<Star className="h-5 w-5 text-[#F04D98]" />} label="Prestige Level" value={gameStatus.prestigeLevel} />
+        <ImageStatCard image={crownImage} label="Highest Score" value={gameStatus.highestScore} />
+        <ImageStatCard image={starsImage} label="Perfect Scores" value={gameStatus.perfectScores} />
+        <ImageStatCard image={hourglassImage} label="Total Sessions" value={gameStatus.totalSessions} />
+        <ImageStatCard image={phoenixImage} label="Prestige Level" value={gameStatus.prestigeLevel} />
       </motion.div>
     </div>
   );
 }
 
-function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
+function ImageStatCard({ image, label, value }: { image: string; label: string; value: number }) {
   return (
-    <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-      <div className="flex justify-center mb-2">{icon}</div>
-      <p className="text-2xl font-bold">{value}</p>
-      <p className="text-xs text-gray-400">{label}</p>
-    </div>
+    <motion.div 
+      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(240, 77, 152, 0.2)" }}
+      className="relative overflow-hidden h-28"
+      style={{ borderRadius: '20px' }}
+    >
+      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}
+        animate={{ opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      <div className="relative z-10 h-full flex flex-col justify-end p-4 text-center">
+        <p className="text-2xl font-display font-bold text-white text-shadow-glow">{value.toLocaleString()}</p>
+        <p className="text-xs text-gray-300 italic-whisper">{label}</p>
+      </div>
+    </motion.div>
   );
 }
