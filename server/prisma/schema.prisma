@@ -151,3 +151,11 @@ model UserMission {
   
   @@unique([userId, missionId])
 }
+
+model Partner {
+  id        Int      @id @default(autoincrement())
+  name      String
+  secret    String
+  token     String?  @unique
+  createdAt DateTime @default(now())
+}

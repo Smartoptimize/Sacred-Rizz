@@ -12,6 +12,9 @@ import subscriptionRoutes from "./routes/subscriptions";
 import museRoutes from "./routes/muses";
 import ritualRoutes from "./routes/rituals";
 import analyticsRoutes from "./routes/analytics";
+import billingRoutes from "./routes/billing";
+import complianceRoutes from "./routes/compliance";
+import partnerRoutes from "./routes/partner";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -29,6 +32,9 @@ export async function registerRoutes(
   app.use("/api/muses", museRoutes);
   app.use("/api/rituals", ritualRoutes);
   app.use("/api/analytics", analyticsRoutes);
+  app.use("/api/billing", billingRoutes);
+  app.use("/api/compliance", complianceRoutes);
+  app.use("/api/partner", partnerRoutes);
 
   return httpServer;
 }
