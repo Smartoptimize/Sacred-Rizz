@@ -97,7 +97,7 @@ export default function Premium() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden h-64 sm:h-80"
+        className="relative overflow-hidden h-32 sm:h-48"
       >
         <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714]/30 via-[#0B0714]/60 to-[#0B0714]" />
@@ -116,40 +116,91 @@ export default function Premium() {
           animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
         />
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-6">
+        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center p-4 sm:p-6">
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", delay: 0.2 }}
-            className="mb-4"
+            className="mb-2 sm:mb-4"
           >
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 flex items-center justify-center shadow-xl shadow-amber-500/30">
-              <Crown className="h-10 w-10 text-black" />
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 flex items-center justify-center shadow-xl shadow-amber-500/30">
+              <Crown className="h-6 w-6 sm:h-8 sm:w-8 text-black" />
             </div>
           </motion.div>
-          <h1 className="text-3xl sm:text-5xl font-display font-bold text-white mb-2 text-glow-strong">
+          <h1 className="text-xl sm:text-4xl font-display font-bold text-white mb-1 text-glow-strong">
             The Amara Collective
           </h1>
-          <p className="text-white/80 text-lg italic-whisper max-w-xl">
-            Unlock the full power of your allure. Premium tools for those who demand excellence.
+          <p className="text-white/80 text-sm sm:text-lg italic-whisper max-w-xl hidden sm:block">
+            Unlock the full power of your allure.
           </p>
         </div>
       </motion.div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-4 sm:-mt-8">
+        {/* Premium Tools - Show first on mobile */}
+        <motion.h2
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-lg sm:text-2xl font-display font-bold text-center mb-4 sm:mb-6 text-glow"
+        >
+          Premium Tools
+        </motion.h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+          <Link href="/premium/text-muse" data-testid="link-text-muse-top">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse"
+              style={{ borderRadius: '16px' }}
+            >
+              <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-transparent" />
+              <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Text Message Muse</h3>
+                  <p className="text-white/70 text-xs sm:text-sm italic-whisper">AI-powered text game coach</p>
+                </div>
+                <ArrowRight className="h-6 w-6 text-[#F04D98]" />
+              </div>
+            </motion.div>
+          </Link>
+
+          <Link href="/premium/date-evaluator" data-testid="link-date-evaluator-top">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse"
+              style={{ borderRadius: '16px' }}
+            >
+              <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-transparent" />
+              <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Date Evaluator</h3>
+                  <p className="text-white/70 text-xs sm:text-sm italic-whisper">Post-date coaching with Saphira</p>
+                </div>
+                <ArrowRight className="h-6 w-6 text-purple-400" />
+              </div>
+            </motion.div>
+          </Link>
+        </div>
+
         {isPremium ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="relative overflow-hidden mb-12 p-8 text-center glow-pulse"
-            style={{ borderRadius: '24px' }}
+            className="relative overflow-hidden mb-8 p-4 sm:p-6 text-center glow-pulse"
+            style={{ borderRadius: '16px' }}
           >
             <div className="absolute inset-0 bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20" />
-            <div className="absolute inset-0 border border-amber-500/30 rounded-3xl" />
-            <div className="relative z-10">
-              <Crown className="h-12 w-12 mx-auto mb-4 text-amber-400" />
-              <h2 className="text-2xl font-display font-bold text-white mb-2">You're Part of the Collective</h2>
-              <p className="text-white/70 italic-whisper">All premium features are unlocked for you</p>
+            <div className="absolute inset-0 border border-amber-500/30 rounded-2xl" />
+            <div className="relative z-10 flex items-center justify-center gap-3">
+              <Crown className="h-8 w-8 text-amber-400" />
+              <div className="text-left">
+                <h2 className="text-lg font-display font-bold text-white">You're Part of the Collective</h2>
+                <p className="text-white/70 text-sm italic-whisper">All premium features unlocked</p>
+              </div>
             </div>
           </motion.div>
         ) : null}
@@ -157,12 +208,12 @@ export default function Premium() {
         <motion.h2
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="text-2xl sm:text-3xl font-display font-bold text-center mb-8 text-glow"
+          className="text-lg sm:text-2xl font-display font-bold text-center mb-4 sm:mb-6 text-glow hidden sm:block"
         >
-          Exclusive Premium Features
+          Feature Details
         </motion.h2>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
+        <div className="hidden sm:grid md:grid-cols-3 gap-6 mb-16">
           {premiumFeatures.map((feature, index) => (
             <motion.div
               key={feature.id}
@@ -211,15 +262,7 @@ export default function Premium() {
           ))}
         </div>
 
-        <motion.h2
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-2xl sm:text-3xl font-display font-bold text-center mb-8 text-glow"
-        >
-          Access Premium Tools
-        </motion.h2>
-
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
+        <div className="hidden sm:grid md:grid-cols-2 gap-6 mb-16">
           <Link href="/premium/text-muse" data-testid="link-text-muse">
             <motion.div
               whileHover={{ scale: 1.02 }}
