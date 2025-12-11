@@ -142,11 +142,11 @@ export default function Home() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="card-seductive bg-silk p-6"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-semibold flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-[#F04D98]" />
+            <h3 className="text-xl font-display font-semibold flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-[#F04D98] animate-candlelight" />
               Tonight's Most Irresistible
             </h3>
             <Link href="/leaderboard">
@@ -183,11 +183,11 @@ export default function Home() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="card-seductive bg-candlelight p-6"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-semibold flex items-center gap-2">
-              <Activity className="h-5 w-5 text-purple-400" />
+            <h3 className="text-xl font-display font-semibold flex items-center gap-2">
+              <Activity className="h-5 w-5 text-purple-400 animate-candlelight" />
               Recent Activity
             </h3>
             <Link href="/feed">
@@ -232,14 +232,17 @@ export default function Home() {
 
 function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode; label: string; value: string; subtext: string }) {
   return (
-    <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+    <motion.div 
+      whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(240, 77, 152, 0.15)" }}
+      className="card-seductive bg-silk p-4 hover-caress"
+    >
       <div className="flex items-center gap-3 mb-2">
         {icon}
-        <span className="text-gray-400 text-sm">{label}</span>
+        <span className="text-gray-400 text-sm font-body">{label}</span>
       </div>
-      <p className="text-2xl font-bold">{value}</p>
-      <p className="text-xs text-gray-500">{subtext}</p>
-    </div>
+      <p className="text-2xl font-display font-semibold">{value}</p>
+      <p className="text-xs text-gray-500 italic-whisper">{subtext}</p>
+    </motion.div>
   );
 }
 
@@ -248,18 +251,18 @@ function QuickAction({ href, icon, title, description, color }: { href: string; 
     <Link href={href}>
       <a data-testid={`quick-action-${title.toLowerCase().replace(/\s/g, "-")}`}>
         <motion.div
-          whileHover={{ scale: 1.02 }}
+          whileHover={{ scale: 1.02, boxShadow: `0 0 40px ${color}30` }}
           whileTap={{ scale: 0.98 }}
-          className="bg-white/5 border border-white/10 rounded-xl p-5 cursor-pointer hover:bg-white/10 transition-colors"
+          className="card-seductive bg-candlelight p-5 cursor-pointer hover-caress"
         >
           <div 
-            className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
+            className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 glow-merlot"
             style={{ backgroundColor: `${color}20`, color }}
           >
             {icon}
           </div>
-          <h3 className="font-semibold mb-1">{title}</h3>
-          <p className="text-sm text-gray-400">{description}</p>
+          <h3 className="font-display font-semibold mb-1">{title}</h3>
+          <p className="text-sm text-gray-400 italic-whisper">{description}</p>
         </motion.div>
       </a>
     </Link>
