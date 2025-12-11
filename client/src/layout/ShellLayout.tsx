@@ -32,9 +32,9 @@ const navItems = [
 const mobileNavItems = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/score", label: "Practice", icon: Mic },
-  { href: "/gamification", label: "Rewards", icon: Zap },
+  { href: "/cosmic-events", label: "Events", icon: Calendar },
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
-  { href: "/profile", label: "Profile", icon: User },
+  { href: "/profile", label: "More", icon: User },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
