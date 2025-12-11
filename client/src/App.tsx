@@ -1,6 +1,7 @@
-import React from "react";
 import { Switch, Route } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
 import ShellLayout from "./layout/ShellLayout";
+import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import RizzScore from "./pages/RizzScore";
 import Profile from "./pages/Profile";
@@ -9,10 +10,14 @@ import Premium from "./pages/Premium";
 import AdminDashboard from "./pages/AdminDashboard";
 import Onboarding from "./pages/Onboarding";
 import SessionReplay from "./pages/SessionReplay";
+import Leaderboard from "./pages/Leaderboard";
+import Feed from "./pages/Feed";
+import Clubs from "./pages/Clubs";
+import Challenges from "./pages/Challenges";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
-export default function App() {
+function AuthenticatedRoutes() {
   return (
     <ShellLayout>
       <MicPermissionModal />
@@ -20,13 +25,56 @@ export default function App() {
         <Route path="/" component={Home} />
         <Route path="/score" component={RizzScore} />
         <Route path="/profile" component={Profile} />
+        <Route path="/profile/:userId" component={Profile} />
         <Route path="/achievements" component={Achievements} />
         <Route path="/premium" component={Premium} />
         <Route path="/admin" component={AdminDashboard} />
         <Route path="/onboarding" component={Onboarding} />
         <Route path="/replay" component={SessionReplay} />
+        <Route path="/leaderboard" component={Leaderboard} />
+        <Route path="/feed" component={Feed} />
+        <Route path="/clubs" component={Clubs} />
+        <Route path="/challenges" component={Challenges} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
   );
+}
+
+function PublicRoutes() {
+  return (
+    <Switch>
+      <Route path="/" component={Landing} />
+      <Route path="/leaderboard">
+        <ShellLayout><Leaderboard /></ShellLayout>
+      </Route>
+      <Route path="/feed">
+        <ShellLayout><Feed /></ShellLayout>
+      </Route>
+      <Route path="/clubs">
+        <ShellLayout><Clubs /></ShellLayout>
+      </Route>
+      <Route path="/profile/:userId">
+        <ShellLayout><Profile /></ShellLayout>
+      </Route>
+      <Route component={Landing} />
+    </Switch>
+  );
+}
+
+export default function App() {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-[#F04D98] border-t-transparent rounded-full animate-spin" />
+          <p className="text-[#F04D98] animate-pulse">Awakening your rizz...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? <AuthenticatedRoutes /> : <PublicRoutes />;
 }

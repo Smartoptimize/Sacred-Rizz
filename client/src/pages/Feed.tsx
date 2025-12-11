@@ -1,0 +1,138 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { Activity, Heart, MessageCircle, Flame, Zap, Users, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useAuth } from "@/hooks/useAuth";
+import { formatDistanceToNow } from "date-fns";
+import type { Activity as ActivityType, User } from "@shared/schema";
+
+type FeedMode = "following" | "global";
+
+export default function Feed() {
+  const [mode, setMode] = useState<FeedMode>("global");
+  const { isAuthenticated } = useAuth();
+  const queryClient = useQueryClient();
+
+  const { data: activities = [], isLoading } = useQuery<(ActivityType & { user: User })[]>({
+    queryKey: ["/api/feed", mode],
+    queryFn: async () => {
+      const endpoint = mode === "following" ? "/api/feed" : "/api/feed/global";
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error("Failed to fetch feed");
+      return res.json();
+    },
+  });
+
+  const getActivityIcon = (type: string) => {
+    switch (type) {
+      case "score": return <Zap className="h-5 w-5 text-yellow-400" />;
+      case "follow": return <Users className="h-5 w-5 text-blue-400" />;
+      case "challenge": return <Flame className="h-5 w-5 text-orange-400" />;
+      case "club_joined": return <Users className="h-5 w-5 text-purple-400" />;
+      case "club_created": return <Users className="h-5 w-5 text-[#F04D98]" />;
+      default: return <Activity className="h-5 w-5 text-gray-400" />;
+    }
+  };
+
+  const getActivityText = (activity: ActivityType & { user: User }) => {
+    const name = activity.user.username || activity.user.firstName || "Someone";
+    const meta = activity.metadata as any;
+    
+    switch (activity.type) {
+      case "score":
+        return <><strong>{name}</strong> scored <span className="text-[#F04D98] font-bold">{meta?.score}</span> in a session</>;
+      case "follow":
+        return <><strong>{name}</strong> followed a new charmer</>;
+      case "challenge":
+        return <><strong>{name}</strong> issued a Rizz Duel challenge!</>;
+      case "club_joined":
+        return <><strong>{name}</strong> joined a club</>;
+      case "club_created":
+        return <><strong>{name}</strong> created the club <strong>{meta?.clubName}</strong></>;
+      default:
+        return <><strong>{name}</strong> did something mysterious</>;
+    }
+  };
+
+  return (
+    <div className="max-w-2xl mx-auto p-6">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <Activity className="h-8 w-8 text-[#F04D98]" />
+          <h1 className="text-3xl font-bold text-white">Activity Feed</h1>
+        </div>
+
+        {isAuthenticated && (
+          <div className="flex gap-2">
+            <Button
+              data-testid="button-feed-following"
+              variant={mode === "following" ? "default" : "outline"}
+              onClick={() => setMode("following")}
+              className={mode === "following" ? "bg-[#F04D98]" : ""}
+            >
+              <Users className="h-4 w-4 mr-2" />
+              Following
+            </Button>
+            <Button
+              data-testid="button-feed-global"
+              variant={mode === "global" ? "default" : "outline"}
+              onClick={() => setMode("global")}
+              className={mode === "global" ? "bg-[#F04D98]" : ""}
+            >
+              <Globe className="h-4 w-4 mr-2" />
+              Global
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {isLoading ? (
+        <div className="flex justify-center py-20">
+          <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+            <Activity className="h-6 w-6 animate-spin" />
+            <span>Loading activity...</span>
+          </div>
+        </div>
+      ) : activities.length === 0 ? (
+        <div className="text-center py-20 text-gray-400">
+          <Activity className="h-16 w-16 mx-auto mb-4 opacity-20" />
+          <p>No activity yet. Start scoring to see updates!</p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {activities.map((activity, index) => (
+            <motion.div
+              key={activity.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+              data-testid={`card-activity-${activity.id}`}
+              className="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors"
+            >
+              <div className="flex items-start gap-4">
+                <Avatar className="h-10 w-10 border border-white/20">
+                  <AvatarImage src={activity.user.profileImageUrl || undefined} />
+                  <AvatarFallback className="bg-[#F04D98] text-white">
+                    {(activity.user.firstName?.[0] || "?").toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    {getActivityIcon(activity.type)}
+                    <p className="text-white">{getActivityText(activity)}</p>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">
+                    {activity.createdAt ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true }) : "just now"}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

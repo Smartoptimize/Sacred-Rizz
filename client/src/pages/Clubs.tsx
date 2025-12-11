@@ -1,0 +1,199 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { Users, Plus, Crown, Sparkles, Shield } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import type { Club } from "@shared/schema";
+
+export default function Clubs() {
+  const { isAuthenticated, user } = useAuth();
+  const queryClient = useQueryClient();
+  const [newClubName, setNewClubName] = useState("");
+  const [newClubDescription, setNewClubDescription] = useState("");
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  const { data: clubs = [], isLoading } = useQuery<Club[]>({
+    queryKey: ["/api/clubs"],
+  });
+
+  const { data: myClubs = [] } = useQuery<Club[]>({
+    queryKey: ["/api/my-clubs"],
+    enabled: isAuthenticated,
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/clubs", { name: newClubName, description: newClubDescription });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/clubs"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/my-clubs"] });
+      setNewClubName("");
+      setNewClubDescription("");
+      setDialogOpen(false);
+    },
+  });
+
+  const joinMutation = useMutation({
+    mutationFn: async (clubId: number) => {
+      return apiRequest("POST", `/api/clubs/${clubId}/join`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/clubs"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/my-clubs"] });
+    },
+  });
+
+  const leaveMutation = useMutation({
+    mutationFn: async (clubId: number) => {
+      return apiRequest("POST", `/api/clubs/${clubId}/leave`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/clubs"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/my-clubs"] });
+    },
+  });
+
+  const isMember = (clubId: number) => myClubs.some(c => c.id === clubId);
+
+  return (
+    <div className="max-w-4xl mx-auto p-6">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <Users className="h-8 w-8 text-[#F04D98]" />
+          <h1 className="text-3xl font-bold text-white">Clubs</h1>
+        </div>
+
+        {isAuthenticated && (
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button data-testid="button-create-club" className="bg-[#F04D98] hover:bg-[#d4427f]">
+                <Plus className="h-4 w-4 mr-2" />
+                Create Club
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-[#151320] border-white/10">
+              <DialogHeader>
+                <DialogTitle className="text-white">Create a New Club</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 pt-4">
+                <Input
+                  data-testid="input-club-name"
+                  placeholder="Club name..."
+                  value={newClubName}
+                  onChange={(e) => setNewClubName(e.target.value)}
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Input
+                  data-testid="input-club-description"
+                  placeholder="Description..."
+                  value={newClubDescription}
+                  onChange={(e) => setNewClubDescription(e.target.value)}
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Button
+                  data-testid="button-submit-club"
+                  onClick={() => createMutation.mutate()}
+                  disabled={!newClubName || createMutation.isPending}
+                  className="w-full bg-[#F04D98] hover:bg-[#d4427f]"
+                >
+                  {createMutation.isPending ? "Creating..." : "Create Club"}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        )}
+      </div>
+
+      {isLoading ? (
+        <div className="flex justify-center py-20">
+          <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+            <Users className="h-6 w-6 animate-bounce" />
+            <span>Loading clubs...</span>
+          </div>
+        </div>
+      ) : clubs.length === 0 ? (
+        <div className="text-center py-20 text-gray-400">
+          <Users className="h-16 w-16 mx-auto mb-4 opacity-20" />
+          <p>No clubs yet. Be the first to create one!</p>
+        </div>
+      ) : (
+        <div className="grid md:grid-cols-2 gap-6">
+          {clubs.map((club, index) => (
+            <motion.div
+              key={club.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              data-testid={`card-club-${club.id}`}
+              className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div 
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                    style={{ backgroundColor: `${club.color}30` }}
+                  >
+                    {club.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-white">{club.name}</h3>
+                    <p className="text-sm text-gray-400">{club.memberCount} members</p>
+                  </div>
+                </div>
+                {user?.id === club.ownerId && (
+                  <Crown className="h-5 w-5 text-yellow-400" />
+                )}
+              </div>
+
+              <p className="text-gray-400 mb-4 line-clamp-2">{club.description || "A sacred gathering of rizz masters."}</p>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-sm text-gray-500">
+                  <Sparkles className="h-4 w-4" />
+                  <span>{club.totalXp?.toLocaleString() || 0} Total XP</span>
+                </div>
+
+                {isAuthenticated && (
+                  isMember(club.id) ? (
+                    <Button
+                      data-testid={`button-leave-club-${club.id}`}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => leaveMutation.mutate(club.id)}
+                      disabled={leaveMutation.isPending || user?.id === club.ownerId}
+                      className="border-white/20 text-white hover:bg-white/10"
+                    >
+                      {user?.id === club.ownerId ? (
+                        <>
+                          <Shield className="h-4 w-4 mr-1" />
+                          Owner
+                        </>
+                      ) : (
+                        "Leave"
+                      )}
+                    </Button>
+                  ) : (
+                    <Button
+                      data-testid={`button-join-club-${club.id}`}
+                      size="sm"
+                      onClick={() => joinMutation.mutate(club.id)}
+                      disabled={joinMutation.isPending}
+                      className="bg-[#F04D98] hover:bg-[#d4427f]"
+                    >
+                      Join
+                    </Button>
+                  )
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

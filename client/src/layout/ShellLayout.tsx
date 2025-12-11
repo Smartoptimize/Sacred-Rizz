@@ -1,50 +1,108 @@
 import React from "react";
-import { Link } from "wouter";
-import { theme } from "../theme";
+import { Link, useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { 
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User
+} from "lucide-react";
+
+const navItems = [
+  { href: "/", label: "Home", icon: Sparkles },
+  { href: "/score", label: "Practice", icon: Mic },
+  { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
+  { href: "/feed", label: "Feed", icon: Activity },
+  { href: "/clubs", label: "Clubs", icon: Users },
+  { href: "/challenges", label: "Duels", icon: Swords },
+];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      background: theme.colors.bg,
-      color: theme.colors.text,
-      minHeight: "100vh",
-      display: "flex",
-      flexDirection: "column",
-      fontFamily: "Inter, sans-serif"
-    }}>
-      
-      <nav style={{
-        padding: "16px 24px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        background: "#110B1A",
-        borderBottom: "1px solid rgba(255,255,255,0.12)"
-      }}>
-        <div style={{ fontWeight: "600", letterSpacing: "0.1em", fontSize: "1.2rem" }}>
-          Sacred Rizz
-        </div>
+  const { user, isAuthenticated } = useAuth();
+  const [location] = useLocation();
 
-        <div style={{ display:"flex", gap:"20px", fontSize: "0.9rem" }}>
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white">
+      <nav className="sticky top-0 z-50 px-6 py-3 bg-[#110B1A]/90 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/">
-            <a style={{ textDecoration: "none", color: "inherit" }}>Home</a>
+            <a className="flex items-center gap-2 hover:opacity-80 transition-opacity" data-testid="link-home">
+              <Sparkles className="h-6 w-6 text-[#F04D98]" />
+              <span className="text-xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+                Sacred Rizz
+              </span>
+            </a>
           </Link>
-          <Link href="/score">
-            <a style={{ textDecoration: "none", color: "inherit" }}>Get Your Rizz Score</a>
-          </Link>
-          <Link href="/profile">
-            <a style={{ textDecoration: "none", color: "inherit" }}>Profile</a>
-          </Link>
-          <Link href="/achievements">
-            <a style={{ textDecoration: "none", color: "inherit" }}>Achievements</a>
-          </Link>
-          <Link href="/premium">
-            <a style={{ textDecoration: "none", color: "inherit" }}>Amara Collective</a>
-          </Link>
+
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location === item.href;
+              return (
+                <Link key={item.href} href={item.href}>
+                  <a
+                    data-testid={`nav-${item.label.toLowerCase()}`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+                      isActive 
+                        ? "bg-[#F04D98]/20 text-[#F04D98]" 
+                        : "text-gray-400 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span className="text-sm font-medium">{item.label}</span>
+                  </a>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-3">
+            {isAuthenticated ? (
+              <>
+                <Link href="/premium">
+                  <a data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
+                    <Crown className="h-4 w-4" />
+                    <span className="text-sm hidden sm:inline">Premium</span>
+                  </a>
+                </Link>
+                
+                <Link href="/profile">
+                  <a data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    <Avatar className="h-8 w-8 border border-[#F04D98]/50">
+                      <AvatarImage src={user?.profileImageUrl || undefined} />
+                      <AvatarFallback className="bg-[#F04D98] text-white text-sm">
+                        {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="hidden sm:block text-left">
+                      <p className="text-sm font-medium">{user?.username || user?.firstName || "Charmer"}</p>
+                      <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
+                    </div>
+                  </a>
+                </Link>
+                
+                <a href="/api/logout">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    data-testid="button-logout"
+                    className="text-gray-400 hover:text-white"
+                  >
+                    <LogOut className="h-4 w-4" />
+                  </Button>
+                </a>
+              </>
+            ) : (
+              <a href="/api/login">
+                <Button data-testid="button-login" className="bg-[#F04D98] hover:bg-[#d4427f]">
+                  Sign In
+                </Button>
+              </a>
+            )}
+          </div>
         </div>
       </nav>
 
-      <main style={{ padding:"28px", flex:1 }}>
+      <main className="max-w-7xl mx-auto">
         {children}
       </main>
     </div>

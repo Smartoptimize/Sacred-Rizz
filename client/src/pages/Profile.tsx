@@ -1,10 +1,307 @@
-import React from "react";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRoute } from "wouter";
+import { motion } from "framer-motion";
+import { 
+  User, Trophy, Flame, Zap, Star, Users, Edit2, Check, X,
+  Calendar, Target, TrendingUp
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import { formatDistanceToNow } from "date-fns";
+import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
+
+type ProfileData = {
+  user: UserType;
+  scores: RizzScore[];
+  achievements: (Achievement & { unlockedAt: Date })[];
+  followerCount: number;
+  followingCount: number;
+};
 
 export default function Profile() {
+  const { user: currentUser, isAuthenticated } = useAuth();
+  const queryClient = useQueryClient();
+  const [, params] = useRoute("/profile/:userId");
+  const profileUserId = params?.userId || currentUser?.id;
+  const isOwnProfile = !params?.userId || params.userId === currentUser?.id;
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [editUsername, setEditUsername] = useState("");
+  const [editBio, setEditBio] = useState("");
+
+  const { data: profile, isLoading } = useQuery<ProfileData>({
+    queryKey: ["/api/profile", profileUserId],
+    queryFn: async () => {
+      const res = await fetch(`/api/profile/${profileUserId}`);
+      if (!res.ok) throw new Error("Failed to fetch profile");
+      return res.json();
+    },
+    enabled: !!profileUserId,
+  });
+
+  const { data: isFollowing = false } = useQuery<boolean>({
+    queryKey: ["/api/is-following", profileUserId],
+    queryFn: async () => {
+      const res = await fetch(`/api/is-following/${profileUserId}`);
+      const data = await res.json();
+      return data.isFollowing;
+    },
+    enabled: isAuthenticated && !isOwnProfile && !!profileUserId,
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("PATCH", "/api/profile", { username: editUsername, bio: editBio });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setIsEditing(false);
+    },
+  });
+
+  const followMutation = useMutation({
+    mutationFn: async () => {
+      if (isFollowing) {
+        return apiRequest("DELETE", `/api/follow/${profileUserId}`);
+      } else {
+        return apiRequest("POST", `/api/follow/${profileUserId}`);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/is-following", profileUserId] });
+      queryClient.invalidateQueries({ queryKey: ["/api/profile", profileUserId] });
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-20">
+        <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+          <User className="h-6 w-6 animate-bounce" />
+          <span>Loading profile...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="text-center py-20 text-gray-400">
+        <User className="h-16 w-16 mx-auto mb-4 opacity-20" />
+        <p>Profile not found</p>
+      </div>
+    );
+  }
+
+  const { user, scores, achievements, followerCount, followingCount } = profile;
+
+  const startEdit = () => {
+    setEditUsername(user.username || "");
+    setEditBio(user.bio || "");
+    setIsEditing(true);
+  };
+
   return (
-    <>
-      <h1>Your Profile</h1>
-      <p>Rizz history and settings coming soon.</p>
-    </>
+    <div className="max-w-4xl mx-auto p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 border border-white/10 rounded-2xl p-8 mb-8"
+      >
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+          <Avatar className="h-24 w-24 border-4 border-[#F04D98]/50">
+            <AvatarImage src={user.profileImageUrl || undefined} />
+            <AvatarFallback className="bg-[#F04D98] text-white text-3xl">
+              {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+
+          <div className="flex-1 text-center md:text-left">
+            {isEditing ? (
+              <div className="space-y-3">
+                <Input
+                  data-testid="input-username"
+                  value={editUsername}
+                  onChange={(e) => setEditUsername(e.target.value)}
+                  placeholder="Username"
+                  className="bg-white/10 border-white/20 text-white"
+                />
+                <Input
+                  data-testid="input-bio"
+                  value={editBio}
+                  onChange={(e) => setEditBio(e.target.value)}
+                  placeholder="Bio"
+                  className="bg-white/10 border-white/20 text-white"
+                />
+                <div className="flex gap-2">
+                  <Button
+                    data-testid="button-save-profile"
+                    onClick={() => updateMutation.mutate()}
+                    disabled={updateMutation.isPending}
+                    className="bg-[#F04D98]"
+                  >
+                    <Check className="h-4 w-4 mr-1" />
+                    Save
+                  </Button>
+                  <Button
+                    data-testid="button-cancel-edit"
+                    variant="outline"
+                    onClick={() => setIsEditing(false)}
+                    className="border-white/20"
+                  >
+                    <X className="h-4 w-4 mr-1" />
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
+                  <h1 className="text-3xl font-bold">{user.username || user.firstName || "Anonymous"}</h1>
+                  {user.isOnline && (
+                    <span className="w-3 h-3 bg-green-400 rounded-full animate-pulse" />
+                  )}
+                </div>
+                <p className="text-[#F04D98] font-medium mb-2">{user.title || "Aspiring Charmer"}</p>
+                <p className="text-gray-400 mb-4">{user.bio || "A mysterious charmer..."}</p>
+
+                <div className="flex gap-4 justify-center md:justify-start text-sm">
+                  <span className="text-gray-400">
+                    <strong className="text-white">{followerCount}</strong> followers
+                  </span>
+                  <span className="text-gray-400">
+                    <strong className="text-white">{followingCount}</strong> following
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="flex gap-2">
+            {isOwnProfile ? (
+              !isEditing && (
+                <Button 
+                  data-testid="button-edit-profile"
+                  onClick={startEdit}
+                  variant="outline" 
+                  className="border-white/20"
+                >
+                  <Edit2 className="h-4 w-4 mr-2" />
+                  Edit Profile
+                </Button>
+              )
+            ) : isAuthenticated && (
+              <Button
+                data-testid="button-follow"
+                onClick={() => followMutation.mutate()}
+                disabled={followMutation.isPending}
+                className={isFollowing ? "bg-white/10" : "bg-[#F04D98]"}
+              >
+                <Users className="h-4 w-4 mr-2" />
+                {isFollowing ? "Unfollow" : "Follow"}
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+          <StatBox icon={<Star className="h-5 w-5 text-[#F04D98]" />} value={user.highestScore || 0} label="Best Score" />
+          <StatBox icon={<Zap className="h-5 w-5 text-yellow-400" />} value={user.xp || 0} label="XP" />
+          <StatBox icon={<Flame className="h-5 w-5 text-orange-400" />} value={user.streak || 0} label="Streak" />
+          <StatBox icon={<Target className="h-5 w-5 text-purple-400" />} value={user.totalSessions || 0} label="Sessions" />
+        </div>
+      </motion.div>
+
+      <Tabs defaultValue="scores" className="w-full">
+        <TabsList className="bg-white/5 border border-white/10">
+          <TabsTrigger value="scores" data-testid="tab-scores">Recent Scores</TabsTrigger>
+          <TabsTrigger value="achievements" data-testid="tab-achievements">Achievements</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="scores" className="mt-6">
+          {scores.length === 0 ? (
+            <div className="text-center py-12 text-gray-400">
+              <Trophy className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <p>No scores yet</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {scores.map((score) => (
+                <motion.div
+                  key={score.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  data-testid={`score-${score.id}`}
+                  className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="text-3xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+                      {score.score}
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-400">
+                        {score.createdAt ? formatDistanceToNow(new Date(score.createdAt), { addSuffix: true }) : "recently"}
+                      </p>
+                      <p className="text-xs text-gray-500">{score.mode || "classic"} mode</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 text-xs">
+                    <span className="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">C: {score.confidence}</span>
+                    <span className="bg-pink-500/20 text-pink-400 px-2 py-1 rounded">W: {score.warmth}</span>
+                    <span className="bg-purple-500/20 text-purple-400 px-2 py-1 rounded">P: {score.playfulness}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="achievements" className="mt-6">
+          {achievements.length === 0 ? (
+            <div className="text-center py-12 text-gray-400">
+              <Trophy className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <p>No achievements unlocked yet</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 gap-4">
+              {achievements.map((achievement) => (
+                <motion.div
+                  key={achievement.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  data-testid={`achievement-${achievement.id}`}
+                  className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-4"
+                >
+                  <div className="text-4xl">{achievement.icon}</div>
+                  <div>
+                    <p className="font-semibold">{achievement.title}</p>
+                    <p className="text-sm text-gray-400">{achievement.description}</p>
+                    <p className="text-xs text-[#F04D98] mt-1">
+                      Unlocked {formatDistanceToNow(new Date(achievement.unlockedAt), { addSuffix: true })}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function StatBox({ icon, value, label }: { icon: React.ReactNode; value: number; label: string }) {
+  return (
+    <div className="bg-white/5 rounded-xl p-4 text-center">
+      <div className="flex justify-center mb-2">{icon}</div>
+      <p className="text-2xl font-bold">{value.toLocaleString()}</p>
+      <p className="text-xs text-gray-400">{label}</p>
+    </div>
   );
 }
