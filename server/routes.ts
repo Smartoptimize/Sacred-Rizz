@@ -2755,6 +2755,346 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // =================== WEEKLY CHALLENGES ===================
+
+  app.get("/api/weekly-challenges", async (req, res) => {
+    try {
+      const status = req.query.status as string | undefined;
+      const challenges = await storage.getWeeklyChallenges(status);
+      res.json(challenges);
+    } catch (error) {
+      console.error("Error fetching weekly challenges:", error);
+      res.status(500).json({ message: "Failed to fetch challenges" });
+    }
+  });
+
+  app.get("/api/weekly-challenges/active", async (req, res) => {
+    try {
+      const challenge = await storage.getActiveWeeklyChallenge();
+      if (!challenge) {
+        return res.status(404).json({ message: "No active challenge" });
+      }
+      res.json(challenge);
+    } catch (error) {
+      console.error("Error fetching active challenge:", error);
+      res.status(500).json({ message: "Failed to fetch active challenge" });
+    }
+  });
+
+  app.get("/api/weekly-challenges/:id", async (req, res) => {
+    try {
+      const challenge = await storage.getWeeklyChallenge(parseInt(req.params.id));
+      if (!challenge) {
+        return res.status(404).json({ message: "Challenge not found" });
+      }
+      res.json(challenge);
+    } catch (error) {
+      console.error("Error fetching challenge:", error);
+      res.status(500).json({ message: "Failed to fetch challenge" });
+    }
+  });
+
+  app.get("/api/weekly-challenges/:id/leaderboard", async (req, res) => {
+    try {
+      const leaderboard = await storage.getWeeklyChallengeLeaderboard(parseInt(req.params.id));
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching challenge leaderboard:", error);
+      res.status(500).json({ message: "Failed to fetch leaderboard" });
+    }
+  });
+
+  app.post("/api/weekly-challenges/:id/join", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const challengeId = parseInt(req.params.id);
+      const participation = await storage.joinWeeklyChallenge(challengeId, userId);
+      res.json(participation);
+    } catch (error) {
+      console.error("Error joining challenge:", error);
+      res.status(500).json({ message: "Failed to join challenge" });
+    }
+  });
+
+  app.get("/api/user/challenge-participation", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const participations = await storage.getUserChallengeParticipation(userId);
+      res.json(participations);
+    } catch (error) {
+      console.error("Error fetching participation:", error);
+      res.status(500).json({ message: "Failed to fetch participation" });
+    }
+  });
+
+  // =================== RIZZ MOMENTS ===================
+
+  app.get("/api/moments", async (req, res) => {
+    try {
+      const moments = await storage.getRizzMoments();
+      res.json(moments);
+    } catch (error) {
+      console.error("Error fetching moments:", error);
+      res.status(500).json({ message: "Failed to fetch moments" });
+    }
+  });
+
+  app.get("/api/user/moments", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const moments = await storage.getUserMoments(userId);
+      res.json(moments);
+    } catch (error) {
+      console.error("Error fetching user moments:", error);
+      res.status(500).json({ message: "Failed to fetch moments" });
+    }
+  });
+
+  app.post("/api/moments/:id/view", async (req, res) => {
+    try {
+      await storage.incrementMomentViews(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error tracking view:", error);
+      res.status(500).json({ message: "Failed to track view" });
+    }
+  });
+
+  app.post("/api/moments/:id/share", async (req, res) => {
+    try {
+      await storage.incrementMomentShares(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error tracking share:", error);
+      res.status(500).json({ message: "Failed to track share" });
+    }
+  });
+
+  app.post("/api/moments/create", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { scoreId, momentType, title } = req.body;
+      
+      const score = scoreId ? await storage.getScore(scoreId) : null;
+      
+      const captions: Record<string, string[]> = {
+        high_score: [
+          "Absolutely crushing it today! 🔥",
+          "When the rizz hits different... ✨",
+          "New personal best unlocked 💫",
+          "This is what peak performance looks like",
+        ],
+        streak_milestone: [
+          "Consistency is the name of the game 🎯",
+          "Day after day, getting stronger 💪",
+          "The streak continues... unstoppable! 🔥",
+        ],
+        level_up: [
+          "Level up! The grind never stops 📈",
+          "New level, new possibilities ✨",
+          "Evolution in progress... 🦋",
+        ],
+        achievement: [
+          "Another badge for the collection 🏆",
+          "Achievement unlocked! 🎮",
+          "Milestones are meant to be crushed 💎",
+        ],
+        perfect_session: [
+          "Perfection achieved ✨",
+          "Flawless execution 💯",
+          "When everything just clicks 🎯",
+        ],
+      };
+      
+      const captionOptions = captions[momentType] || captions.high_score;
+      const caption = captionOptions[Math.floor(Math.random() * captionOptions.length)];
+      
+      const moment = await storage.createRizzMoment({
+        userId,
+        scoreId: scoreId || null,
+        momentType: momentType || "high_score",
+        title: title || `Epic Moment`,
+        caption,
+        score: score?.overallScore || null,
+        isPublic: true,
+      });
+      
+      res.json(moment);
+    } catch (error) {
+      console.error("Error creating moment:", error);
+      res.status(500).json({ message: "Failed to create moment" });
+    }
+  });
+
+  app.get("/api/moments/:id", async (req, res) => {
+    try {
+      const moments = await storage.getRizzMoments(1);
+      const moment = moments.find(m => m.id === parseInt(req.params.id));
+      if (!moment) {
+        return res.status(404).json({ message: "Moment not found" });
+      }
+      res.json(moment);
+    } catch (error) {
+      console.error("Error fetching moment:", error);
+      res.status(500).json({ message: "Failed to fetch moment" });
+    }
+  });
+
+  // =================== MENTORSHIP ===================
+
+  app.get("/api/mentors", async (req, res) => {
+    try {
+      const mentors = await storage.getMentorProfiles();
+      res.json(mentors);
+    } catch (error) {
+      console.error("Error fetching mentors:", error);
+      res.status(500).json({ message: "Failed to fetch mentors" });
+    }
+  });
+
+  app.get("/api/mentors/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.getMentorProfile(userId);
+      res.json(profile || null);
+    } catch (error) {
+      console.error("Error fetching mentor profile:", error);
+      res.status(500).json({ message: "Failed to fetch profile" });
+    }
+  });
+
+  app.post("/api/mentors/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const profile = await storage.createMentorProfile({ ...req.body, userId });
+      res.json(profile);
+    } catch (error) {
+      console.error("Error creating mentor profile:", error);
+      res.status(500).json({ message: "Failed to create profile" });
+    }
+  });
+
+  app.get("/api/user/mentorships", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const mentorships = await storage.getUserMentorships(userId);
+      res.json(mentorships);
+    } catch (error) {
+      console.error("Error fetching mentorships:", error);
+      res.status(500).json({ message: "Failed to fetch mentorships" });
+    }
+  });
+
+  // =================== POWER-UPS & AURAS ===================
+
+  app.get("/api/power-ups", async (req, res) => {
+    try {
+      const powerUps = await storage.getPowerUps();
+      res.json(powerUps);
+    } catch (error) {
+      console.error("Error fetching power-ups:", error);
+      res.status(500).json({ message: "Failed to fetch power-ups" });
+    }
+  });
+
+  app.get("/api/user/power-ups", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const powerUps = await storage.getUserPowerUps(userId);
+      res.json(powerUps);
+    } catch (error) {
+      console.error("Error fetching user power-ups:", error);
+      res.status(500).json({ message: "Failed to fetch power-ups" });
+    }
+  });
+
+  app.post("/api/power-ups/:id/purchase", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.purchasePowerUp(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Error purchasing power-up:", error);
+      res.status(400).json({ message: error.message || "Failed to purchase power-up" });
+    }
+  });
+
+  app.post("/api/power-ups/:id/use", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.usePowerUp(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Error using power-up:", error);
+      res.status(400).json({ message: error.message || "Failed to use power-up" });
+    }
+  });
+
+  app.get("/api/auras", async (req, res) => {
+    try {
+      const auras = await storage.getAuras();
+      res.json(auras);
+    } catch (error) {
+      console.error("Error fetching auras:", error);
+      res.status(500).json({ message: "Failed to fetch auras" });
+    }
+  });
+
+  app.get("/api/user/auras", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const auras = await storage.getUserAuras(userId);
+      res.json(auras);
+    } catch (error) {
+      console.error("Error fetching user auras:", error);
+      res.status(500).json({ message: "Failed to fetch auras" });
+    }
+  });
+
+  app.get("/api/user/active-aura", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const aura = await storage.getUserActiveAura(userId);
+      res.json(aura || null);
+    } catch (error) {
+      console.error("Error fetching active aura:", error);
+      res.status(500).json({ message: "Failed to fetch active aura" });
+    }
+  });
+
+  app.post("/api/auras/:id/purchase", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.purchaseAura(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Error purchasing aura:", error);
+      res.status(400).json({ message: error.message || "Failed to purchase aura" });
+    }
+  });
+
+  app.post("/api/auras/:id/equip", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.equipAura(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Error equipping aura:", error);
+      res.status(400).json({ message: error.message || "Failed to equip aura" });
+    }
+  });
+
+  app.post("/api/auras/unequip", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.unequipAura(userId);
+      res.json({ success: true });
+    } catch (error: any) {
+      console.error("Error unequipping aura:", error);
+      res.status(400).json({ message: error.message || "Failed to unequip aura" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 

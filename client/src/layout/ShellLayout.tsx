@@ -24,11 +24,11 @@ const navItems = [
   { href: "/", label: "Home", icon: Sparkles, image: roseImage },
   { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
   { href: "/arena", label: "Arena", icon: Swords, image: swordsImage },
+  { href: "/weekly-challenges", label: "Weekly", icon: Calendar, image: phoenixImage },
   { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
   { href: "/discover", label: "Discover", icon: Users, image: toastImage },
-  { href: "/gamification", label: "Rewards", icon: Zap, image: giftImage },
+  { href: "/power-ups", label: "Power-Ups", icon: Zap, image: giftImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
-  { href: "/clubs", label: "Clubs", icon: Users, image: toastImage },
 ];
 
 const mobileNavItems = [

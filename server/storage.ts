@@ -43,6 +43,16 @@ import {
   duelRounds,
   duelSpectators,
   duelVotes,
+  weeklyChallenges,
+  weeklyChallengeParticipants,
+  rizzMoments,
+  mentorProfiles,
+  mentorships,
+  powerUps,
+  userPowerUps,
+  userInventory,
+  auras,
+  userAuras,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -116,6 +126,24 @@ import {
   type InsertEventAttendeeMatch,
   type Notification,
   type InsertNotification,
+  type WeeklyChallenge,
+  type InsertWeeklyChallenge,
+  type WeeklyChallengeParticipant,
+  type InsertWeeklyChallengeParticipant,
+  type RizzMoment,
+  type InsertRizzMoment,
+  type MentorProfile,
+  type InsertMentorProfile,
+  type Mentorship,
+  type InsertMentorship,
+  type PowerUp,
+  type InsertPowerUp,
+  type UserInventory,
+  type InsertUserInventory,
+  type Aura,
+  type InsertAura,
+  type UserAura,
+  type InsertUserAura,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -1696,6 +1724,325 @@ export class DatabaseStorage implements IStorage {
     await db.update(rizzDuels)
       .set({ votesPlayer1: p1Votes, votesPlayer2: p2Votes })
       .where(eq(rizzDuels.id, duelId));
+  }
+
+  // =================== WEEKLY CHALLENGES ===================
+  
+  async getWeeklyChallenges(status?: string): Promise<WeeklyChallenge[]> {
+    if (status) {
+      return db.select().from(weeklyChallenges).where(eq(weeklyChallenges.status, status)).orderBy(desc(weeklyChallenges.startDate));
+    }
+    return db.select().from(weeklyChallenges).orderBy(desc(weeklyChallenges.startDate));
+  }
+
+  async getActiveWeeklyChallenge(): Promise<WeeklyChallenge | undefined> {
+    const [challenge] = await db.select().from(weeklyChallenges)
+      .where(eq(weeklyChallenges.status, 'active'))
+      .limit(1);
+    return challenge;
+  }
+
+  async getWeeklyChallenge(id: number): Promise<WeeklyChallenge | undefined> {
+    const [challenge] = await db.select().from(weeklyChallenges).where(eq(weeklyChallenges.id, id));
+    return challenge;
+  }
+
+  async createWeeklyChallenge(data: InsertWeeklyChallenge): Promise<WeeklyChallenge> {
+    const [challenge] = await db.insert(weeklyChallenges).values(data).returning();
+    return challenge;
+  }
+
+  async joinWeeklyChallenge(challengeId: number, userId: string): Promise<WeeklyChallengeParticipant> {
+    const existing = await db.select().from(weeklyChallengeParticipants)
+      .where(and(
+        eq(weeklyChallengeParticipants.challengeId, challengeId),
+        eq(weeklyChallengeParticipants.userId, userId)
+      ));
+    if (existing.length > 0) return existing[0];
+    
+    const [participant] = await db.insert(weeklyChallengeParticipants)
+      .values({ challengeId, userId })
+      .returning();
+    return participant;
+  }
+
+  async getWeeklyChallengeLeaderboard(challengeId: number, limit = 50): Promise<(WeeklyChallengeParticipant & { user: User })[]> {
+    const participants = await db.select()
+      .from(weeklyChallengeParticipants)
+      .where(eq(weeklyChallengeParticipants.challengeId, challengeId))
+      .orderBy(desc(weeklyChallengeParticipants.progress))
+      .limit(limit);
+    
+    const results: (WeeklyChallengeParticipant & { user: User })[] = [];
+    for (const p of participants) {
+      const user = await this.getUser(p.userId);
+      if (user) results.push({ ...p, user });
+    }
+    return results;
+  }
+
+  async updateChallengeProgress(challengeId: number, userId: string, progress: number): Promise<void> {
+    await db.update(weeklyChallengeParticipants)
+      .set({ progress })
+      .where(and(
+        eq(weeklyChallengeParticipants.challengeId, challengeId),
+        eq(weeklyChallengeParticipants.userId, userId)
+      ));
+  }
+
+  async getUserChallengeParticipation(userId: string): Promise<(WeeklyChallengeParticipant & { challenge: WeeklyChallenge })[]> {
+    const participations = await db.select().from(weeklyChallengeParticipants)
+      .where(eq(weeklyChallengeParticipants.userId, userId));
+    
+    const results: (WeeklyChallengeParticipant & { challenge: WeeklyChallenge })[] = [];
+    for (const p of participations) {
+      const challenge = await this.getWeeklyChallenge(p.challengeId);
+      if (challenge) results.push({ ...p, challenge });
+    }
+    return results;
+  }
+
+  // =================== RIZZ MOMENTS ===================
+  
+  async createRizzMoment(data: InsertRizzMoment): Promise<RizzMoment> {
+    const [moment] = await db.insert(rizzMoments).values(data).returning();
+    return moment;
+  }
+
+  async getRizzMoments(limit = 50): Promise<(RizzMoment & { user: User })[]> {
+    const moments = await db.select().from(rizzMoments)
+      .where(eq(rizzMoments.isPublic, true))
+      .orderBy(desc(rizzMoments.createdAt))
+      .limit(limit);
+    
+    const results: (RizzMoment & { user: User })[] = [];
+    for (const m of moments) {
+      const user = await this.getUser(m.userId);
+      if (user) results.push({ ...m, user });
+    }
+    return results;
+  }
+
+  async getUserMoments(userId: string): Promise<RizzMoment[]> {
+    return db.select().from(rizzMoments)
+      .where(eq(rizzMoments.userId, userId))
+      .orderBy(desc(rizzMoments.createdAt));
+  }
+
+  async incrementMomentViews(momentId: number): Promise<void> {
+    await db.update(rizzMoments)
+      .set({ viewCount: sql`${rizzMoments.viewCount} + 1` })
+      .where(eq(rizzMoments.id, momentId));
+  }
+
+  async incrementMomentShares(momentId: number): Promise<void> {
+    await db.update(rizzMoments)
+      .set({ shareCount: sql`${rizzMoments.shareCount} + 1` })
+      .where(eq(rizzMoments.id, momentId));
+  }
+
+  // =================== MENTORSHIP ===================
+  
+  async getMentorProfiles(limit = 50): Promise<(MentorProfile & { user: User })[]> {
+    const profiles = await db.select().from(mentorProfiles)
+      .where(eq(mentorProfiles.isActive, true))
+      .orderBy(desc(mentorProfiles.rating))
+      .limit(limit);
+    
+    const results: (MentorProfile & { user: User })[] = [];
+    for (const p of profiles) {
+      const user = await this.getUser(p.userId);
+      if (user) results.push({ ...p, user });
+    }
+    return results;
+  }
+
+  async getMentorProfile(userId: string): Promise<MentorProfile | undefined> {
+    const [profile] = await db.select().from(mentorProfiles)
+      .where(eq(mentorProfiles.userId, userId));
+    return profile;
+  }
+
+  async createMentorProfile(data: InsertMentorProfile): Promise<MentorProfile> {
+    const [profile] = await db.insert(mentorProfiles).values(data).returning();
+    return profile;
+  }
+
+  async updateMentorProfile(userId: string, data: Partial<MentorProfile>): Promise<MentorProfile | undefined> {
+    const [profile] = await db.update(mentorProfiles)
+      .set(data)
+      .where(eq(mentorProfiles.userId, userId))
+      .returning();
+    return profile;
+  }
+
+  async createMentorship(data: InsertMentorship): Promise<Mentorship> {
+    const [mentorship] = await db.insert(mentorships).values(data).returning();
+    return mentorship;
+  }
+
+  async getUserMentorships(userId: string): Promise<Mentorship[]> {
+    return db.select().from(mentorships)
+      .where(eq(mentorships.menteeId, userId))
+      .orderBy(desc(mentorships.createdAt));
+  }
+
+  async getMentorMentees(mentorProfileId: number): Promise<(Mentorship & { mentee: User })[]> {
+    const matches = await db.select().from(mentorships)
+      .where(eq(mentorships.mentorId, mentorProfileId));
+    
+    const results: (Mentorship & { mentee: User })[] = [];
+    for (const m of matches) {
+      const mentee = await this.getUser(m.menteeId);
+      if (mentee) results.push({ ...m, mentee });
+    }
+    return results;
+  }
+
+  // =================== POWER-UPS & AURAS ===================
+
+  async getPowerUps(): Promise<PowerUp[]> {
+    return db.select().from(powerUps).orderBy(powerUps.name);
+  }
+
+  async getPowerUp(id: number): Promise<PowerUp | undefined> {
+    const [powerUp] = await db.select().from(powerUps).where(eq(powerUps.id, id));
+    return powerUp;
+  }
+
+  async getUserPowerUps(userId: string): Promise<any[]> {
+    const items = await db.select()
+      .from(userPowerUps)
+      .where(eq(userPowerUps.userId, userId));
+    
+    const results = [];
+    for (const item of items) {
+      const powerUp = await this.getPowerUp(item.powerUpId);
+      if (powerUp) results.push({ ...item, powerUp });
+    }
+    return results;
+  }
+
+  async purchasePowerUp(userId: string, powerUpId: number): Promise<void> {
+    const powerUp = await this.getPowerUp(powerUpId);
+    if (!powerUp) throw new Error("Power-up not found");
+    
+    const user = await this.getUser(userId);
+    if (!user) throw new Error("User not found");
+    if ((user.ap || 0) < (powerUp.cost || 0)) throw new Error("Insufficient AP");
+    
+    await db.update(users)
+      .set({ ap: sql`${users.ap} - ${powerUp.cost}` })
+      .where(eq(users.id, userId));
+    
+    const existing = await db.select().from(userPowerUps)
+      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+    
+    if (existing.length > 0) {
+      await db.update(userPowerUps)
+        .set({ quantity: sql`${userPowerUps.quantity} + 1` })
+        .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+    } else {
+      await db.insert(userPowerUps).values({ userId, powerUpId, quantity: 1 });
+    }
+  }
+
+  async usePowerUp(userId: string, powerUpId: number): Promise<void> {
+    const existing = await db.select().from(userPowerUps)
+      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+    
+    if (existing.length === 0 || (existing[0].quantity || 0) < 1) {
+      throw new Error("You don't have this power-up");
+    }
+    
+    const powerUp = await this.getPowerUp(powerUpId);
+    if (!powerUp) throw new Error("Power-up not found");
+    
+    await db.update(userPowerUps)
+      .set({ 
+        quantity: sql`${userPowerUps.quantity} - 1`,
+        lastUsed: new Date(),
+      })
+      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+  }
+
+  async getAuras(): Promise<Aura[]> {
+    return db.select().from(auras).orderBy(auras.name);
+  }
+
+  async getAura(id: number): Promise<Aura | undefined> {
+    const [aura] = await db.select().from(auras).where(eq(auras.id, id));
+    return aura;
+  }
+
+  async getUserAuras(userId: string): Promise<(UserAura & { aura: Aura })[]> {
+    const items = await db.select()
+      .from(userAuras)
+      .where(eq(userAuras.userId, userId));
+    
+    const results: (UserAura & { aura: Aura })[] = [];
+    for (const item of items) {
+      const aura = await this.getAura(item.auraId);
+      if (aura) results.push({ ...item, aura });
+    }
+    return results;
+  }
+
+  async getUserActiveAura(userId: string): Promise<(UserAura & { aura: Aura }) | undefined> {
+    const [item] = await db.select()
+      .from(userAuras)
+      .where(and(eq(userAuras.userId, userId), eq(userAuras.isEquipped, true)));
+    
+    if (!item) return undefined;
+    const aura = await this.getAura(item.auraId);
+    if (!aura) return undefined;
+    return { ...item, aura };
+  }
+
+  async purchaseAura(userId: string, auraId: number): Promise<void> {
+    const aura = await this.getAura(auraId);
+    if (!aura) throw new Error("Aura not found");
+    
+    const user = await this.getUser(userId);
+    if (!user) throw new Error("User not found");
+    if ((user.ap || 0) < (aura.cost || 0)) throw new Error("Insufficient AP");
+    
+    const existing = await db.select().from(userAuras)
+      .where(and(eq(userAuras.userId, userId), eq(userAuras.auraId, auraId)));
+    if (existing.length > 0) throw new Error("You already own this aura");
+    
+    await db.update(users)
+      .set({ ap: sql`${users.ap} - ${aura.cost}` })
+      .where(eq(users.id, userId));
+    
+    await db.insert(userAuras).values({ userId, auraId, isEquipped: false });
+  }
+
+  async equipAura(userId: string, auraId: number): Promise<void> {
+    await db.update(userAuras)
+      .set({ isEquipped: false })
+      .where(eq(userAuras.userId, userId));
+    
+    await db.update(userAuras)
+      .set({ isEquipped: true })
+      .where(and(eq(userAuras.userId, userId), eq(userAuras.auraId, auraId)));
+    
+    const aura = await this.getAura(auraId);
+    if (aura) {
+      await db.update(users)
+        .set({ equippedAura: aura.name })
+        .where(eq(users.id, userId));
+    }
+  }
+
+  async unequipAura(userId: string): Promise<void> {
+    await db.update(userAuras)
+      .set({ isEquipped: false })
+      .where(eq(userAuras.userId, userId));
+    
+    await db.update(users)
+      .set({ equippedAura: null })
+      .where(eq(users.id, userId));
   }
 }
 

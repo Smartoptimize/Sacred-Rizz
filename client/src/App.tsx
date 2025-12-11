@@ -24,6 +24,10 @@ import CosmicEvents from "./pages/CosmicEvents";
 import Discover from "./pages/Discover";
 import Messages from "./pages/Messages";
 import Arena from "./pages/Arena";
+import WeeklyChallenges from "./pages/WeeklyChallenges";
+import PowerUps from "./pages/PowerUps";
+import Moments from "./pages/Moments";
+import Mentorship from "./pages/Mentorship";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -56,6 +60,10 @@ function AuthenticatedRoutes() {
         <Route path="/discover" component={Discover} />
         <Route path="/messages" component={Messages} />
         <Route path="/arena" component={Arena} />
+        <Route path="/weekly-challenges" component={WeeklyChallenges} />
+        <Route path="/power-ups" component={PowerUps} />
+        <Route path="/moments" component={Moments} />
+        <Route path="/mentorship" component={Mentorship} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
