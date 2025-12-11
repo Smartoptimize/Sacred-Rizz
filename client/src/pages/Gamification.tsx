@@ -3,12 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import {
   Zap, Flame, Star, Trophy, Gift, Crown, Sparkles, Target,
-  Shield, Clock, TrendingUp, Award, Sword, ChevronRight
+  Shield, Clock, TrendingUp, Award, Sword, ChevronRight, Users
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import { InviteModal } from "@/components/InviteModal";
 
 import giftImage from "@assets/generated_images/satin_ribbon_gift_unwrapping.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
@@ -40,16 +41,35 @@ interface GameStatus {
   quests: any[];
 }
 
+interface ReferralStats {
+  totalReferrals: number;
+  pendingReferrals: number;
+  completedReferrals: number;
+  totalXpEarned: number;
+  totalApEarned: number;
+  rewardPerReferral: { xp: number; ap: number };
+}
+
 export default function Gamification() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [showGodModeModal, setShowGodModeModal] = useState(false);
+  const [showInviteModal, setShowInviteModal] = useState(false);
 
   const { data: gameStatus, isLoading } = useQuery<GameStatus>({
     queryKey: ["/api/game/status"],
     queryFn: async () => {
       const res = await fetch("/api/game/status", { credentials: "include" });
       if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+  });
+
+  const { data: referralStats } = useQuery<ReferralStats>({
+    queryKey: ["/api/referral/stats"],
+    queryFn: async () => {
+      const res = await fetch("/api/referral/stats", { credentials: "include" });
+      if (!res.ok) throw new Error("Failed to fetch referral stats");
       return res.json();
     },
   });
@@ -363,6 +383,54 @@ export default function Gamification() {
         </div>
       </motion.div>
 
+      {/* Referral Rewards Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55 }}
+        className="relative overflow-hidden glow-border mb-6"
+        style={{ borderRadius: '24px' }}
+      >
+        <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.3, 0.6, 0.3] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 p-6">
+          <h3 className="text-xl font-display font-semibold flex items-center gap-2 mb-4 text-glow">
+            <Users className="h-5 w-5 text-amber-400" />
+            Referral Rewards
+          </h3>
+          
+          <div className="grid grid-cols-3 gap-4 mb-4">
+            <div className="luxury-card p-4 text-center">
+              <p className="text-3xl font-display font-bold text-glow">{referralStats?.totalReferrals || 0}</p>
+              <p className="text-xs text-gray-400 italic-whisper">Friends Invited</p>
+            </div>
+            <div className="luxury-card p-4 text-center">
+              <p className="text-3xl font-display font-bold text-amber-400">{referralStats?.totalXpEarned || 0}</p>
+              <p className="text-xs text-gray-400 italic-whisper">XP Earned</p>
+            </div>
+            <div className="luxury-card p-4 text-center">
+              <p className="text-3xl font-display font-bold text-purple-400">{referralStats?.totalApEarned || 0}</p>
+              <p className="text-xs text-gray-400 italic-whisper">AP Earned</p>
+            </div>
+          </div>
+          
+          <Button
+            onClick={() => setShowInviteModal(true)}
+            className="w-full bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:via-amber-400 hover:to-amber-500 text-black font-display font-bold glow-pulse"
+            data-testid="button-invite-friends-gamification"
+          >
+            <Gift className="w-4 h-4 mr-2" />
+            Invite Friends - Earn {referralStats?.rewardPerReferral?.xp || 250} XP + {referralStats?.rewardPerReferral?.ap || 50} AP Each
+          </Button>
+        </div>
+      </motion.div>
+
       {/* God Mode Section */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -425,6 +493,8 @@ export default function Gamification() {
         <ImageStatCard image={hourglassImage} label="Total Sessions" value={gameStatus.totalSessions} />
         <ImageStatCard image={phoenixImage} label="Prestige Level" value={gameStatus.prestigeLevel} />
       </motion.div>
+
+      <InviteModal open={showInviteModal} onOpenChange={setShowInviteModal} />
     </div>
   );
 }

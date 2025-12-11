@@ -1,13 +1,15 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Mic, Trophy, Activity, Users, Swords, Flame, Zap, 
-  TrendingUp, Star, Target
+  TrendingUp, Star, Target, Gift
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
+import { InviteModal } from "@/components/InviteModal";
 import type { User, Activity as ActivityType, RizzScore } from "@shared/schema";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
@@ -24,6 +26,7 @@ import toastImage from "@assets/generated_images/champagne_toast_celebration_han
 
 export default function Home() {
   const { user } = useAuth();
+  const [showInviteModal, setShowInviteModal] = useState(false);
 
   const { data: leaderboard = [] } = useQuery<User[]>({
     queryKey: ["/api/leaderboard/daily"],
@@ -162,6 +165,24 @@ export default function Home() {
           image={roseImage}
         />
       </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="mb-6 sm:mb-8"
+      >
+        <Button
+          onClick={() => setShowInviteModal(true)}
+          className="w-full h-14 sm:h-16 bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:via-amber-400 hover:to-amber-500 text-black font-display font-bold text-lg glow-pulse"
+          data-testid="button-invite-friends"
+        >
+          <Gift className="w-5 h-5 mr-2" />
+          Invite Friends & Earn 250 XP + 50 AP
+        </Button>
+      </motion.div>
+
+      <InviteModal open={showInviteModal} onOpenChange={setShowInviteModal} />
 
       <div className="grid lg:grid-cols-2 gap-6">
         <motion.div
