@@ -6,6 +6,7 @@ import RizzScore from "./pages/RizzScore";
 import Profile from "./pages/Profile";
 import Achievements from "./pages/Achievements";
 import Premium from "./pages/Premium";
+import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/not-found";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/profile" component={Profile} />
         <Route path="/achievements" component={Achievements} />
         <Route path="/premium" component={Premium} />
+        <Route path="/admin" component={AdminDashboard} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>

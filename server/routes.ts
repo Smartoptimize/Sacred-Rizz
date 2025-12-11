@@ -7,6 +7,11 @@ import xpRoutes from "./routes/xp";
 import missionRoutes from "./routes/missions";
 import unlockRoutes from "./routes/unlock";
 import sessionRoutes from "./routes/session";
+import adminRoutes from "./routes/admin";
+import subscriptionRoutes from "./routes/subscriptions";
+import museRoutes from "./routes/muses";
+import ritualRoutes from "./routes/rituals";
+import analyticsRoutes from "./routes/analytics";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -19,6 +24,11 @@ export async function registerRoutes(
   app.use("/api/missions", missionRoutes);
   app.use("/api/unlock", unlockRoutes);
   app.use("/api/session", sessionRoutes);
+  app.use("/api/admin", adminRoutes);
+  app.use("/api/subscriptions", subscriptionRoutes);
+  app.use("/api/muses", museRoutes);
+  app.use("/api/rituals", ritualRoutes);
+  app.use("/api/analytics", analyticsRoutes);
 
   return httpServer;
 }

@@ -11,12 +11,54 @@ model User {
   id            Int               @id @default(autoincrement())
   email         String            @unique
   createdAt     DateTime          @default(now())
+  active        Boolean           @default(true)
   scores        RizzScore[]
   xp            XPProgress?
   stats         UserGameStats?
   userAchievements UserAchievement[]
   unlockedModes String            @default("[]")
   missions      UserMission[]
+  
+  roles         Role[]            @relation("UserRoles")
+  subscription  Subscription?
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  code  String @unique // ADMIN, CREATOR, PREMIUM
+  users User[] @relation("UserRoles")
+}
+
+model Subscription {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique
+  tier         String   // basic, premium, ascendant
+  active       Boolean  @default(true)
+  startedAt    DateTime @default(now())
+  renewedAt    DateTime?
+  
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model Muse {
+  id           Int      @id @default(autoincrement())
+  name         String
+  modeCode     String
+  description  String
+  personality  String // system prompt
+  welcomeLine  String
+  apCost       Int
+  active       Boolean @default(true)
+}
+
+model Ritual {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  script      String
+  minScore    Int
+  premiumOnly Boolean @default(false)
+  active      Boolean @default(true)
 }
 
 model RizzScore {
