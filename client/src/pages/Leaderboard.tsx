@@ -38,8 +38,8 @@ export default function Leaderboard() {
     <div className="max-w-4xl mx-auto p-6">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <Trophy className="h-8 w-8 text-amber-400" />
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">The Most Desired</h1>
+          <Trophy className="h-8 w-8 text-amber-400 animate-candlelight" />
+          <h1 className="text-4xl font-display font-semibold text-gradient-warm text-shadow-glow">The Most Desired</h1>
         </div>
         
         <div className="flex gap-2">

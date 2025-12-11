@@ -44,10 +44,10 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
+        <h1 className="text-4xl font-display font-semibold mb-3 text-gradient-warm text-shadow-glow">
           The night awaits, {user?.username || user?.firstName || "beautiful"}
         </h1>
-        <p className="text-gray-400 italic">Let your voice work its magic...</p>
+        <p className="text-gray-400 italic-whisper text-lg">Let your voice work its magic...</p>
       </motion.div>
 
       <div className="grid lg:grid-cols-4 gap-4 mb-8">

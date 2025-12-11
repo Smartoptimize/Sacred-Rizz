@@ -104,11 +104,11 @@ export default function Gamification() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3 bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
-          <Sparkles className="h-8 w-8 text-amber-400" />
+        <h1 className="text-4xl font-display font-semibold mb-2 flex items-center gap-3 text-gradient-warm text-shadow-glow">
+          <Sparkles className="h-8 w-8 text-amber-400 animate-candlelight" />
           Tonight's Temptations
         </h1>
-        <p className="text-gray-400 italic">Indulge in your rewards... you've earned them</p>
+        <p className="text-gray-400 italic-whisper text-lg">Indulge in your rewards... you've earned them</p>
       </motion.div>
 
       {/* God Mode Banner */}

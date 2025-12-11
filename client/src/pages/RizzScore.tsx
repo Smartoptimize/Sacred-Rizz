@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw } from "lucide-react";
@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import { useSoundscape } from "@/hooks/useSoundscape";
 
 type SessionState = "idle" | "starting" | "active" | "analyzing" | "complete";
 
@@ -30,6 +31,21 @@ export default function RizzScore() {
   const [sessionState, setSessionState] = useState<SessionState>("idle");
   const [result, setResult] = useState<SessionResult | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const { playWhisper, playHeartbeat, playSuccess, playAchievement } = useSoundscape();
+
+  useEffect(() => {
+    if (sessionState === "starting") {
+      playWhisper();
+    } else if (sessionState === "active") {
+      playHeartbeat();
+    } else if (sessionState === "complete" && result) {
+      if (result.score >= 85) {
+        playAchievement();
+      } else {
+        playSuccess();
+      }
+    }
+  }, [sessionState, result]);
 
   const submitScoreMutation = useMutation({
     mutationFn: async (scoreData: Partial<SessionResult>) => {
@@ -128,10 +144,10 @@ export default function RizzScore() {
               </div>
             </motion.div>
             
-            <h1 className="text-3xl font-bold mb-4 bg-gradient-to-r from-white via-rose-200 to-amber-200 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-display font-semibold mb-4 text-gradient-warm text-shadow-glow">
               Saphira Awaits
             </h1>
-            <p className="text-gray-400 mb-6 italic">
+            <p className="text-gray-400 mb-6 italic-whisper text-lg">
               Close your eyes. Speak from the heart. Let her feel your energy...
             </p>
             <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg px-4 py-2 mb-6 text-sm text-rose-300/80">
