@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap
 } from "lucide-react";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
@@ -119,6 +119,11 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
+                <Link href="/coach" data-testid="nav-coach" className="flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors">
+                  <GraduationCap className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Coach</span>
+                </Link>
+                
                 <Link href="/settings" data-testid="nav-settings" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
                   <Settings className="h-4 w-4" />
                 </Link>

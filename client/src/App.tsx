@@ -18,6 +18,7 @@ import Gamification from "./pages/Gamification";
 import Settings from "./pages/Settings";
 import TextMuse from "./pages/TextMuse";
 import DateEvaluator from "./pages/DateEvaluator";
+import CoachPortal from "./pages/CoachPortal";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -43,6 +44,8 @@ function AuthenticatedRoutes() {
         <Route path="/settings" component={Settings} />
         <Route path="/premium/text-muse" component={TextMuse} />
         <Route path="/premium/date-evaluator" component={DateEvaluator} />
+        <Route path="/coach" component={CoachPortal} />
+        <Route path="/coach/join/:token" component={CoachPortal} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
