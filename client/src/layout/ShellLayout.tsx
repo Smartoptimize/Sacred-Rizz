@@ -5,10 +5,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle
 } from "lucide-react";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
+import NotificationCenter from "@/components/NotificationCenter";
+import { useWebSocket } from "@/hooks/useWebSocket";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
@@ -21,10 +23,10 @@ import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 const navItems = [
   { href: "/", label: "Home", icon: Sparkles, image: roseImage },
   { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
+  { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
+  { href: "/discover", label: "Discover", icon: Users, image: toastImage },
   { href: "/gamification", label: "Rewards", icon: Zap, image: giftImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
-  { href: "/achievements", label: "Badges", icon: Award, image: phoenixImage },
-  { href: "/cosmic-events", label: "Events", icon: Calendar, image: toastImage },
   { href: "/clubs", label: "Clubs", icon: Users, image: toastImage },
   { href: "/challenges", label: "Duels", icon: Swords, image: swordsImage },
 ];
@@ -40,6 +42,9 @@ const mobileNavItems = [
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated } = useAuth();
   const [location] = useLocation();
+  
+  // Initialize WebSocket connection for real-time updates across all pages
+  useWebSocket();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white relative overflow-hidden">
@@ -129,6 +134,12 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   <Star className="h-4 w-4" />
                   <span className="text-sm hidden sm:inline">Cosmic</span>
                 </Link>
+                
+                <Link href="/messages" data-testid="nav-messages" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
+                  <MessageCircle className="h-4 w-4" />
+                </Link>
+
+                <NotificationCenter />
                 
                 <Link href="/settings" data-testid="nav-settings" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
                   <Settings className="h-4 w-4" />

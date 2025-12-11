@@ -55,18 +55,42 @@ export function useWebSocket() {
       case "new_score":
         queryClient.invalidateQueries({ queryKey: ["/api/scores/public"] });
         queryClient.invalidateQueries({ queryKey: ["/api/feed"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/feed/global"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/feed/enriched"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/feed/enriched/global"] });
         queryClient.invalidateQueries({ queryKey: ["/api/leaderboard"] });
         break;
       case "new_follow":
         queryClient.invalidateQueries({ queryKey: ["/api/followers"] });
         queryClient.invalidateQueries({ queryKey: ["/api/following"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/discover/trending"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/discover/suggested"] });
         break;
       case "new_challenge":
         queryClient.invalidateQueries({ queryKey: ["/api/challenges"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
         break;
       case "new_reaction":
       case "new_comment":
         queryClient.invalidateQueries({ queryKey: ["/api/scores"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/feed/enriched"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/feed/enriched/global"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+        break;
+      case "new_notification":
+        queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+        break;
+      case "new_dm":
+        queryClient.invalidateQueries({ queryKey: ["/api/messages/threads"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/messages"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+        break;
+      case "new_club_message":
+        const clubId = message.data?.clubId;
+        if (clubId) {
+          queryClient.invalidateQueries({ queryKey: ["/api/clubs", clubId, "details"] });
+        }
         break;
       case "user_online":
       case "user_offline":

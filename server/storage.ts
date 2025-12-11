@@ -7,6 +7,10 @@ import {
   challenges,
   clubs,
   clubMembers,
+  clubMessages,
+  clubEvents,
+  dmThreads,
+  dmMessages,
   activities,
   reactions,
   comments,
@@ -34,6 +38,7 @@ import {
   userEventPreferences,
   userEventRsvps,
   eventAttendeeMatches,
+  notifications,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -45,6 +50,14 @@ import {
   type Club,
   type InsertClub,
   type ClubMember,
+  type ClubMessage,
+  type InsertClubMessage,
+  type ClubEvent,
+  type InsertClubEvent,
+  type DmThread,
+  type InsertDmThread,
+  type DmMessage,
+  type InsertDmMessage,
   type Activity,
   type InsertActivity,
   type Reaction,
@@ -97,6 +110,8 @@ import {
   type InsertUserEventRsvp,
   type EventAttendeeMatch,
   type InsertEventAttendeeMatch,
+  type Notification,
+  type InsertNotification,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -135,6 +150,10 @@ export interface IStorage {
   leaveClub(userId: string, clubId: number): Promise<void>;
   getClubMembers(clubId: number): Promise<User[]>;
   getUserClubs(userId: string): Promise<Club[]>;
+  getClubMessages(clubId: number): Promise<(ClubMessage & { user: User })[]>;
+  createClubMessage(data: InsertClubMessage): Promise<ClubMessage>;
+  getClubEvents(clubId: number): Promise<ClubEvent[]>;
+  createClubEvent(data: InsertClubEvent): Promise<ClubEvent>;
   
   createActivity(data: InsertActivity): Promise<Activity>;
   getFeed(userId: string, limit?: number): Promise<(Activity & { user: User })[]>;
@@ -242,6 +261,23 @@ export interface IStorage {
   getEventAttendeeMatches(eventId: number, userId: string): Promise<(EventAttendeeMatch & { user: User })[]>;
   createEventAttendeeMatch(data: InsertEventAttendeeMatch): Promise<EventAttendeeMatch>;
   getVisibleAttendeesForEvent(eventId: number, forUserId: string): Promise<User[]>;
+  
+  // User Discovery Methods
+  getTrendingUsers(limit?: number): Promise<User[]>;
+  getSuggestedUsers(userId: string, limit?: number): Promise<(User & { suggestion: { reason: string } })[]>;
+  
+  // Direct Message Methods
+  getDmThreads(userId: string): Promise<(DmThread & { otherUser: User; lastMessage?: string; lastMessageAt?: Date; unreadCount: number })[]>;
+  getOrCreateDmThread(userId1: string, userId2: string): Promise<DmThread>;
+  getDmMessages(threadId: number): Promise<(DmMessage & { sender: User })[]>;
+  createDmMessage(data: InsertDmMessage): Promise<DmMessage>;
+  markDmMessagesRead(threadId: number, userId: string): Promise<void>;
+  
+  // Notification Methods
+  getNotifications(userId: string, limit?: number): Promise<(Notification & { actor?: User })[]>;
+  createNotification(data: InsertNotification): Promise<Notification>;
+  markNotificationRead(notificationId: number): Promise<void>;
+  markAllNotificationsRead(userId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -518,6 +554,34 @@ export class DatabaseStorage implements IStorage {
       .where(eq(clubMembers.userId, userId));
     
     return result.map(r => r.clubs);
+  }
+
+  async getClubMessages(clubId: number): Promise<(ClubMessage & { user: User })[]> {
+    const result = await db.select()
+      .from(clubMessages)
+      .innerJoin(users, eq(clubMessages.userId, users.id))
+      .where(eq(clubMessages.clubId, clubId))
+      .orderBy(desc(clubMessages.createdAt))
+      .limit(100);
+    
+    return result.map(r => ({ ...r.club_messages, user: r.users })).reverse();
+  }
+
+  async createClubMessage(data: InsertClubMessage): Promise<ClubMessage> {
+    const [message] = await db.insert(clubMessages).values(data).returning();
+    return message;
+  }
+
+  async getClubEvents(clubId: number): Promise<ClubEvent[]> {
+    return db.select()
+      .from(clubEvents)
+      .where(eq(clubEvents.clubId, clubId))
+      .orderBy(desc(clubEvents.startTime));
+  }
+
+  async createClubEvent(data: InsertClubEvent): Promise<ClubEvent> {
+    const [event] = await db.insert(clubEvents).values(data).returning();
+    return event;
   }
 
   async createActivity(data: InsertActivity): Promise<Activity> {
@@ -1165,6 +1229,218 @@ export class DatabaseStorage implements IStorage {
       }
     }
     return visibleUsers;
+  }
+
+  async getTrendingUsers(limit: number = 20): Promise<User[]> {
+    // Get users with high activity - sorted by recent activity, level, and scores
+    const trendingUsers = await db.select()
+      .from(users)
+      .where(gte(users.level, 1))
+      .orderBy(desc(users.level), desc(users.totalXp), desc(users.highestScore))
+      .limit(limit);
+    
+    return trendingUsers;
+  }
+
+  async getSuggestedUsers(userId: string, limit: number = 20): Promise<(User & { suggestion: { reason: string } })[]> {
+    // Get user's current following to exclude
+    const followingList = await this.getFollowing(userId);
+    const followingIds = new Set(followingList.map(f => f.id));
+    
+    // Get user for context
+    const currentUser = await this.getUser(userId);
+    if (!currentUser) return [];
+
+    const suggestions: (User & { suggestion: { reason: string } })[] = [];
+
+    // Get users at similar level
+    const similarLevel = await db.select()
+      .from(users)
+      .where(
+        and(
+          gte(users.level, Math.max(1, (currentUser.level || 1) - 5)),
+          sql`${users.level} <= ${(currentUser.level || 1) + 5}`,
+          sql`${users.id} != ${userId}`
+        )
+      )
+      .orderBy(desc(users.totalXp))
+      .limit(10);
+    
+    for (const u of similarLevel) {
+      if (!followingIds.has(u.id) && suggestions.length < limit) {
+        suggestions.push({ ...u, suggestion: { reason: "similar_level" } });
+      }
+    }
+
+    // Get trending users not already in suggestions
+    const suggestedIds = new Set(suggestions.map(s => s.id));
+    const trending = await db.select()
+      .from(users)
+      .where(sql`${users.id} != ${userId}`)
+      .orderBy(desc(users.level), desc(users.highestScore))
+      .limit(20);
+    
+    for (const u of trending) {
+      if (!followingIds.has(u.id) && !suggestedIds.has(u.id) && suggestions.length < limit) {
+        suggestions.push({ ...u, suggestion: { reason: "trending" } });
+      }
+    }
+
+    // Get new members
+    const newMembers = await db.select()
+      .from(users)
+      .where(sql`${users.id} != ${userId}`)
+      .orderBy(desc(users.createdAt))
+      .limit(10);
+    
+    for (const u of newMembers) {
+      if (!followingIds.has(u.id) && !suggestedIds.has(u.id) && suggestions.length < limit) {
+        suggestions.push({ ...u, suggestion: { reason: "new_member" } });
+      }
+    }
+
+    return suggestions.slice(0, limit);
+  }
+
+  // Direct Message Methods
+  async getDmThreads(userId: string): Promise<(DmThread & { otherUser: User; lastMessage?: string; lastMessageAt?: Date; unreadCount: number })[]> {
+    const threads = await db.select()
+      .from(dmThreads)
+      .where(or(
+        eq(dmThreads.participant1Id, userId),
+        eq(dmThreads.participant2Id, userId)
+      ))
+      .orderBy(desc(dmThreads.lastMessageAt));
+    
+    const results: (DmThread & { otherUser: User; lastMessage?: string; lastMessageAt?: Date; unreadCount: number })[] = [];
+    
+    for (const thread of threads) {
+      const otherUserId = thread.participant1Id === userId ? thread.participant2Id : thread.participant1Id;
+      const otherUser = await this.getUser(otherUserId);
+      if (!otherUser) continue;
+      
+      // Get last message
+      const lastMsg = await db.select()
+        .from(dmMessages)
+        .where(eq(dmMessages.threadId, thread.id))
+        .orderBy(desc(dmMessages.createdAt))
+        .limit(1);
+      
+      // Count unread messages
+      const unreadResult = await db.select({ count: count() })
+        .from(dmMessages)
+        .where(and(
+          eq(dmMessages.threadId, thread.id),
+          sql`${dmMessages.senderId} != ${userId}`,
+          eq(dmMessages.read, false)
+        ));
+      
+      results.push({
+        ...thread,
+        otherUser,
+        lastMessage: lastMsg[0]?.content,
+        lastMessageAt: lastMsg[0]?.createdAt || undefined,
+        unreadCount: unreadResult[0]?.count || 0,
+      });
+    }
+    
+    return results;
+  }
+
+  async getOrCreateDmThread(userId1: string, userId2: string): Promise<DmThread> {
+    // Check for existing thread
+    const existing = await db.select()
+      .from(dmThreads)
+      .where(or(
+        and(eq(dmThreads.participant1Id, userId1), eq(dmThreads.participant2Id, userId2)),
+        and(eq(dmThreads.participant1Id, userId2), eq(dmThreads.participant2Id, userId1))
+      ))
+      .limit(1);
+    
+    if (existing.length > 0) {
+      return existing[0];
+    }
+    
+    // Create new thread
+    const [thread] = await db.insert(dmThreads)
+      .values({
+        participant1Id: userId1,
+        participant2Id: userId2,
+      })
+      .returning();
+    
+    return thread;
+  }
+
+  async getDmMessages(threadId: number): Promise<(DmMessage & { sender: User })[]> {
+    const messages = await db.select()
+      .from(dmMessages)
+      .where(eq(dmMessages.threadId, threadId))
+      .orderBy(dmMessages.createdAt);
+    
+    const results: (DmMessage & { sender: User })[] = [];
+    for (const msg of messages) {
+      const sender = await this.getUser(msg.senderId);
+      if (sender) {
+        results.push({ ...msg, sender });
+      }
+    }
+    return results;
+  }
+
+  async createDmMessage(data: InsertDmMessage): Promise<DmMessage> {
+    const [message] = await db.insert(dmMessages).values(data).returning();
+    
+    // Update thread's lastMessageAt
+    await db.update(dmThreads)
+      .set({ lastMessageAt: new Date() })
+      .where(eq(dmThreads.id, data.threadId));
+    
+    return message;
+  }
+
+  async markDmMessagesRead(threadId: number, userId: string): Promise<void> {
+    await db.update(dmMessages)
+      .set({ read: true })
+      .where(and(
+        eq(dmMessages.threadId, threadId),
+        sql`${dmMessages.senderId} != ${userId}`
+      ));
+  }
+
+  async getNotifications(userId: string, limit: number = 50): Promise<(Notification & { actor?: User })[]> {
+    const notifs = await db.select()
+      .from(notifications)
+      .where(eq(notifications.userId, userId))
+      .orderBy(desc(notifications.createdAt))
+      .limit(limit);
+    
+    const results: (Notification & { actor?: User })[] = [];
+    for (const n of notifs) {
+      let actor: User | undefined;
+      if (n.actorId) {
+        actor = await this.getUser(n.actorId);
+      }
+      results.push({ ...n, actor });
+    }
+    return results;
+  }
+
+  async createNotification(data: InsertNotification): Promise<Notification> {
+    const [notification] = await db.insert(notifications).values(data).returning();
+    return notification;
+  }
+
+  async markNotificationRead(notificationId: number): Promise<void> {
+    await db.update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.id, notificationId));
+  }
+
+  async markAllNotificationsRead(userId: string): Promise<void> {
+    await db.update(notifications)
+      .set({ isRead: true })
+      .where(eq(notifications.userId, userId));
   }
 }
 

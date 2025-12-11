@@ -995,6 +995,254 @@ export const insertTextMessageSchema = createInsertSchema(textMessages).omit({ i
 export const insertDateEvaluationSchema = createInsertSchema(dateEvaluations).omit({ id: true, createdAt: true });
 export const insertDateEvalMessageSchema = createInsertSchema(dateEvalMessages).omit({ id: true, createdAt: true });
 
+// ============================================
+// COMMUNITY ENGAGEMENT SYSTEM
+// ============================================
+
+// Notifications - Social activity alerts
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  type: varchar("type").notNull(), // follow, reaction, comment, challenge, club_invite, mention, achievement, weekly_challenge
+  title: varchar("title").notNull(),
+  message: text("message"),
+  actorId: varchar("actor_id").references(() => users.id), // who triggered the notification
+  targetType: varchar("target_type"), // score, club, challenge, user, weekly_challenge
+  targetId: integer("target_id"),
+  isRead: boolean("is_read").default(false),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, {
+    fields: [notifications.userId],
+    references: [users.id],
+  }),
+  actor: one(users, {
+    fields: [notifications.actorId],
+    references: [users.id],
+  }),
+}));
+
+// Direct Message Threads
+export const dmThreads = pgTable("dm_threads", {
+  id: serial("id").primaryKey(),
+  participant1Id: varchar("participant1_id").notNull().references(() => users.id),
+  participant2Id: varchar("participant2_id").notNull().references(() => users.id),
+  lastMessageAt: timestamp("last_message_at").defaultNow(),
+  lastMessagePreview: text("last_message_preview"),
+  unreadCount1: integer("unread_count_1").default(0), // unread for participant1
+  unreadCount2: integer("unread_count_2").default(0), // unread for participant2
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const dmThreadsRelations = relations(dmThreads, ({ one, many }) => ({
+  participant1: one(users, {
+    fields: [dmThreads.participant1Id],
+    references: [users.id],
+    relationName: "dmParticipant1",
+  }),
+  participant2: one(users, {
+    fields: [dmThreads.participant2Id],
+    references: [users.id],
+    relationName: "dmParticipant2",
+  }),
+  messages: many(dmMessages),
+}));
+
+// Direct Messages
+export const dmMessages = pgTable("dm_messages", {
+  id: serial("id").primaryKey(),
+  threadId: integer("thread_id").notNull().references(() => dmThreads.id),
+  senderId: varchar("sender_id").notNull().references(() => users.id),
+  content: text("content").notNull(),
+  isRead: boolean("is_read").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const dmMessagesRelations = relations(dmMessages, ({ one }) => ({
+  thread: one(dmThreads, {
+    fields: [dmMessages.threadId],
+    references: [dmThreads.id],
+  }),
+  sender: one(users, {
+    fields: [dmMessages.senderId],
+    references: [users.id],
+  }),
+}));
+
+// Club Chat Messages
+export const clubMessages = pgTable("club_messages", {
+  id: serial("id").primaryKey(),
+  clubId: integer("club_id").notNull().references(() => clubs.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  content: text("content").notNull(),
+  replyToId: integer("reply_to_id"),
+  isPinned: boolean("is_pinned").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const clubMessagesRelations = relations(clubMessages, ({ one }) => ({
+  club: one(clubs, {
+    fields: [clubMessages.clubId],
+    references: [clubs.id],
+  }),
+  user: one(users, {
+    fields: [clubMessages.userId],
+    references: [users.id],
+  }),
+}));
+
+// Club Events
+export const clubEvents = pgTable("club_events", {
+  id: serial("id").primaryKey(),
+  clubId: integer("club_id").notNull().references(() => clubs.id),
+  creatorId: varchar("creator_id").notNull().references(() => users.id),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  eventType: varchar("event_type").default("general"), // practice_session, challenge_night, social, workshop
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time"),
+  maxParticipants: integer("max_participants"),
+  participantCount: integer("participant_count").default(0),
+  xpReward: integer("xp_reward").default(50),
+  status: varchar("status").default("upcoming"), // upcoming, active, completed, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const clubEventsRelations = relations(clubEvents, ({ one, many }) => ({
+  club: one(clubs, {
+    fields: [clubEvents.clubId],
+    references: [clubs.id],
+  }),
+  creator: one(users, {
+    fields: [clubEvents.creatorId],
+    references: [users.id],
+  }),
+  participants: many(clubEventParticipants),
+}));
+
+// Club Event Participants
+export const clubEventParticipants = pgTable("club_event_participants", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id").notNull().references(() => clubEvents.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  status: varchar("status").default("registered"), // registered, attended, no_show
+  joinedAt: timestamp("joined_at").defaultNow(),
+});
+
+export const clubEventParticipantsRelations = relations(clubEventParticipants, ({ one }) => ({
+  event: one(clubEvents, {
+    fields: [clubEventParticipants.eventId],
+    references: [clubEvents.id],
+  }),
+  user: one(users, {
+    fields: [clubEventParticipants.userId],
+    references: [users.id],
+  }),
+}));
+
+// Weekly Community Challenges
+export const weeklyChallenges = pgTable("weekly_challenges", {
+  id: serial("id").primaryKey(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  challengeType: varchar("challenge_type").notNull(), // highest_score, most_sessions, best_streak, most_reactions, most_follows
+  targetValue: integer("target_value").default(0),
+  xpReward: integer("xp_reward").default(500),
+  apReward: integer("ap_reward").default(100),
+  badgeReward: varchar("badge_reward"),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  status: varchar("status").default("active"), // upcoming, active, completed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Weekly Challenge Participants
+export const weeklyChallengeParticipants = pgTable("weekly_challenge_participants", {
+  id: serial("id").primaryKey(),
+  challengeId: integer("challenge_id").notNull().references(() => weeklyChallenges.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  progress: integer("progress").default(0),
+  rank: integer("rank"),
+  rewardClaimed: boolean("reward_claimed").default(false),
+  joinedAt: timestamp("joined_at").defaultNow(),
+});
+
+export const weeklyChallengeParticipantsRelations = relations(weeklyChallengeParticipants, ({ one }) => ({
+  challenge: one(weeklyChallenges, {
+    fields: [weeklyChallengeParticipants.challengeId],
+    references: [weeklyChallenges.id],
+  }),
+  user: one(users, {
+    fields: [weeklyChallengeParticipants.userId],
+    references: [users.id],
+  }),
+}));
+
+// Rizz Moments - Shareable highlight cards
+export const rizzMoments = pgTable("rizz_moments", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  scoreId: integer("score_id").references(() => rizzScores.id),
+  title: varchar("title"),
+  caption: text("caption"), // AI-generated caption
+  momentType: varchar("moment_type").default("high_score"), // high_score, streak_milestone, level_up, achievement, perfect_session
+  score: integer("score"),
+  imageUrl: varchar("image_url"), // Generated card image
+  shareCount: integer("share_count").default(0),
+  viewCount: integer("view_count").default(0),
+  isPublic: boolean("is_public").default(true),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const rizzMomentsRelations = relations(rizzMoments, ({ one }) => ({
+  user: one(users, {
+    fields: [rizzMoments.userId],
+    references: [users.id],
+  }),
+  rizzScore: one(rizzScores, {
+    fields: [rizzMoments.scoreId],
+    references: [rizzScores.id],
+  }),
+}));
+
+// User Following Suggestions - Cached recommendations
+export const followSuggestions = pgTable("follow_suggestions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  suggestedUserId: varchar("suggested_user_id").notNull().references(() => users.id),
+  reason: varchar("reason"), // similar_level, same_club, cosmic_match, trending
+  score: integer("score").default(0), // recommendation strength
+  dismissed: boolean("dismissed").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const followSuggestionsRelations = relations(followSuggestions, ({ one }) => ({
+  user: one(users, {
+    fields: [followSuggestions.userId],
+    references: [users.id],
+  }),
+  suggestedUser: one(users, {
+    fields: [followSuggestions.suggestedUserId],
+    references: [users.id],
+  }),
+}));
+
+// Insert schemas for community tables
+export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
+export const insertDmThreadSchema = createInsertSchema(dmThreads).omit({ id: true, createdAt: true });
+export const insertDmMessageSchema = createInsertSchema(dmMessages).omit({ id: true, createdAt: true });
+export const insertClubMessageSchema = createInsertSchema(clubMessages).omit({ id: true, createdAt: true });
+export const insertClubEventSchema = createInsertSchema(clubEvents).omit({ id: true, createdAt: true });
+export const insertClubEventParticipantSchema = createInsertSchema(clubEventParticipants).omit({ id: true, joinedAt: true });
+export const insertWeeklyChallengeSchema = createInsertSchema(weeklyChallenges).omit({ id: true, createdAt: true });
+export const insertWeeklyChallengeParticipantSchema = createInsertSchema(weeklyChallengeParticipants).omit({ id: true, joinedAt: true });
+export const insertRizzMomentSchema = createInsertSchema(rizzMoments).omit({ id: true, createdAt: true });
+export const insertFollowSuggestionSchema = createInsertSchema(followSuggestions).omit({ id: true, createdAt: true });
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -1070,3 +1318,25 @@ export type UserEventRsvp = typeof userEventRsvps.$inferSelect;
 export type InsertUserEventRsvp = z.infer<typeof insertUserEventRsvpSchema>;
 export type EventAttendeeMatch = typeof eventAttendeeMatches.$inferSelect;
 export type InsertEventAttendeeMatch = z.infer<typeof insertEventAttendeeMatchSchema>;
+
+// Community Engagement Types
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type DmThread = typeof dmThreads.$inferSelect;
+export type InsertDmThread = z.infer<typeof insertDmThreadSchema>;
+export type DmMessage = typeof dmMessages.$inferSelect;
+export type InsertDmMessage = z.infer<typeof insertDmMessageSchema>;
+export type ClubMessage = typeof clubMessages.$inferSelect;
+export type InsertClubMessage = z.infer<typeof insertClubMessageSchema>;
+export type ClubEvent = typeof clubEvents.$inferSelect;
+export type InsertClubEvent = z.infer<typeof insertClubEventSchema>;
+export type ClubEventParticipant = typeof clubEventParticipants.$inferSelect;
+export type InsertClubEventParticipant = z.infer<typeof insertClubEventParticipantSchema>;
+export type WeeklyChallenge = typeof weeklyChallenges.$inferSelect;
+export type InsertWeeklyChallenge = z.infer<typeof insertWeeklyChallengeSchema>;
+export type WeeklyChallengeParticipant = typeof weeklyChallengeParticipants.$inferSelect;
+export type InsertWeeklyChallengeParticipant = z.infer<typeof insertWeeklyChallengeParticipantSchema>;
+export type RizzMoment = typeof rizzMoments.$inferSelect;
+export type InsertRizzMoment = z.infer<typeof insertRizzMomentSchema>;
+export type FollowSuggestion = typeof followSuggestions.$inferSelect;
+export type InsertFollowSuggestion = z.infer<typeof insertFollowSuggestionSchema>;

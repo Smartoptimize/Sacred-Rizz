@@ -21,6 +21,8 @@ import DateEvaluator from "./pages/DateEvaluator";
 import CoachPortal from "./pages/CoachPortal";
 import CosmicIdentity from "./pages/CosmicIdentity";
 import CosmicEvents from "./pages/CosmicEvents";
+import Discover from "./pages/Discover";
+import Messages from "./pages/Messages";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -50,6 +52,8 @@ function AuthenticatedRoutes() {
         <Route path="/coach/join/:token" component={CoachPortal} />
         <Route path="/cosmic-identity" component={CosmicIdentity} />
         <Route path="/cosmic-events" component={CosmicEvents} />
+        <Route path="/discover" component={Discover} />
+        <Route path="/messages" component={Messages} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>

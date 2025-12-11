@@ -210,12 +210,27 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       }
       
       await storage.followUser(followerId, followingId);
+      
+      // Get follower details for notification
+      const follower = await storage.getUser(followerId);
+      
       await storage.createActivity({
         userId: followerId,
         type: "follow",
         targetId: null,
         targetType: "user",
         metadata: { followingId },
+      });
+      
+      // Create notification for the followed user
+      await storage.createNotification({
+        userId: followingId,
+        type: "follow",
+        title: `${follower?.username || follower?.firstName || 'Someone'} started following you`,
+        message: "Check out their profile!",
+        actorId: followerId,
+        targetType: "user",
+        targetId: null,
       });
       
       broadcast({ type: "new_follow", data: { followerId, followingId } });
@@ -235,6 +250,18 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error unfollowing user:", error);
       res.status(500).json({ message: "Failed to unfollow user" });
+    }
+  });
+
+  // Get current user's following list
+  app.get("/api/following", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const following = await storage.getFollowing(userId);
+      res.json(following);
+    } catch (error) {
+      console.error("Error fetching following:", error);
+      res.status(500).json({ message: "Failed to fetch following" });
     }
   });
 
@@ -413,6 +440,86 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Club members
+  app.get("/api/clubs/:id/members", async (req, res) => {
+    try {
+      const members = await storage.getClubMembers(parseInt(req.params.id));
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching club members:", error);
+      res.status(500).json({ message: "Failed to fetch club members" });
+    }
+  });
+
+  // Club messages (chat)
+  app.get("/api/clubs/:id/messages", async (req, res) => {
+    try {
+      const messages = await storage.getClubMessages(parseInt(req.params.id));
+      res.json(messages);
+    } catch (error) {
+      console.error("Error fetching club messages:", error);
+      res.status(500).json({ message: "Failed to fetch club messages" });
+    }
+  });
+
+  app.post("/api/clubs/:id/messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const clubId = parseInt(req.params.id);
+      const { content } = req.body;
+      
+      const message = await storage.createClubMessage({
+        clubId,
+        userId,
+        content,
+      });
+      
+      // Get user for broadcast
+      const user = await storage.getUser(userId);
+      const enrichedMessage = { ...message, user };
+      
+      broadcast({ type: "new_club_message", data: { clubId, message: enrichedMessage } });
+      
+      res.json(enrichedMessage);
+    } catch (error) {
+      console.error("Error creating club message:", error);
+      res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
+  // Club events
+  app.get("/api/clubs/:id/events", async (req, res) => {
+    try {
+      const events = await storage.getClubEvents(parseInt(req.params.id));
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching club events:", error);
+      res.status(500).json({ message: "Failed to fetch club events" });
+    }
+  });
+
+  app.post("/api/clubs/:id/events", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const clubId = parseInt(req.params.id);
+      const { title, description, startTime, endTime } = req.body;
+      
+      const event = await storage.createClubEvent({
+        clubId,
+        creatorId: userId,
+        title,
+        description,
+        startTime: startTime ? new Date(startTime) : null,
+        endTime: endTime ? new Date(endTime) : null,
+      });
+      
+      res.json(event);
+    } catch (error) {
+      console.error("Error creating club event:", error);
+      res.status(500).json({ message: "Failed to create event" });
+    }
+  });
+
   // Activity feed routes
   app.get("/api/feed", isAuthenticated, async (req: any, res) => {
     try {
@@ -435,6 +542,66 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Enriched feed routes with score details
+  app.get("/api/feed/enriched", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const feed = await storage.getFeed(userId, 50);
+      
+      // Enrich score activities with reactions and comments
+      const enrichedFeed = await Promise.all(
+        feed.map(async (activity: any) => {
+          if (activity.type === "score" && activity.metadata?.scoreId) {
+            const [score, reactions, comments] = await Promise.all([
+              storage.getScore(activity.metadata.scoreId),
+              storage.getScoreReactions(activity.metadata.scoreId),
+              storage.getScoreComments(activity.metadata.scoreId),
+            ]);
+            return {
+              ...activity,
+              scoreDetails: score ? { ...score, reactions, comments } : undefined,
+            };
+          }
+          return activity;
+        })
+      );
+      
+      res.json(enrichedFeed);
+    } catch (error) {
+      console.error("Error fetching enriched feed:", error);
+      res.status(500).json({ message: "Failed to fetch enriched feed" });
+    }
+  });
+
+  app.get("/api/feed/enriched/global", async (req, res) => {
+    try {
+      const feed = await storage.getGlobalFeed(50);
+      
+      // Enrich score activities with reactions and comments
+      const enrichedFeed = await Promise.all(
+        feed.map(async (activity: any) => {
+          if (activity.type === "score" && activity.metadata?.scoreId) {
+            const [score, reactions, comments] = await Promise.all([
+              storage.getScore(activity.metadata.scoreId),
+              storage.getScoreReactions(activity.metadata.scoreId),
+              storage.getScoreComments(activity.metadata.scoreId),
+            ]);
+            return {
+              ...activity,
+              scoreDetails: score ? { ...score, reactions, comments } : undefined,
+            };
+          }
+          return activity;
+        })
+      );
+      
+      res.json(enrichedFeed);
+    } catch (error) {
+      console.error("Error fetching global enriched feed:", error);
+      res.status(500).json({ message: "Failed to fetch global enriched feed" });
+    }
+  });
+
   // Reaction routes
   app.post("/api/reactions", isAuthenticated, async (req: any, res) => {
     try {
@@ -442,6 +609,23 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const { scoreId, type } = req.body;
       
       const reaction = await storage.addReaction({ userId, scoreId, type });
+      
+      // Get score to find owner and create notification
+      const score = await storage.getScore(scoreId);
+      if (score && score.userId !== userId) {
+        const reactor = await storage.getUser(userId);
+        const emojiMap: Record<string, string> = { fire: "🔥", heart: "💖", crown: "👑", sparkle: "✨", clap: "👏" };
+        await storage.createNotification({
+          userId: score.userId,
+          type: "reaction",
+          title: `${reactor?.username || reactor?.firstName || 'Someone'} reacted ${emojiMap[type] || '❤️'} to your score`,
+          message: `Your ${score.score}-point session got some love!`,
+          actorId: userId,
+          targetType: "score",
+          targetId: scoreId,
+        });
+      }
+      
       broadcast({ type: "new_reaction", data: reaction });
       
       res.json(reaction);
@@ -469,6 +653,22 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const { scoreId, content } = req.body;
       
       const comment = await storage.addComment({ userId, scoreId, content });
+      
+      // Get score to find owner and create notification
+      const score = await storage.getScore(scoreId);
+      if (score && score.userId !== userId) {
+        const commenter = await storage.getUser(userId);
+        await storage.createNotification({
+          userId: score.userId,
+          type: "comment",
+          title: `${commenter?.username || commenter?.firstName || 'Someone'} commented on your score`,
+          message: content.length > 50 ? content.slice(0, 50) + "..." : content,
+          actorId: userId,
+          targetType: "score",
+          targetId: scoreId,
+        });
+      }
+      
       broadcast({ type: "new_comment", data: comment });
       
       res.json(comment);
@@ -510,6 +710,159 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error searching users:", error);
       res.status(500).json({ message: "Failed to search users" });
+    }
+  });
+
+  // ============================================
+  // NOTIFICATION ROUTES
+  // ============================================
+
+  app.get("/api/notifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notifications = await storage.getNotifications(userId);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ message: "Failed to fetch notifications" });
+    }
+  });
+
+  app.patch("/api/notifications/:id/read", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.markNotificationRead(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking notification as read:", error);
+      res.status(500).json({ message: "Failed to mark notification as read" });
+    }
+  });
+
+  app.post("/api/notifications/read-all", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.markAllNotificationsRead(userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking all notifications as read:", error);
+      res.status(500).json({ message: "Failed to mark all notifications as read" });
+    }
+  });
+
+  // ============================================
+  // DIRECT MESSAGE ROUTES
+  // ============================================
+
+  // Get all message threads for current user
+  app.get("/api/messages/threads", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const threads = await storage.getDmThreads(userId);
+      res.json(threads);
+    } catch (error) {
+      console.error("Error fetching message threads:", error);
+      res.status(500).json({ message: "Failed to fetch message threads" });
+    }
+  });
+
+  // Get messages with a specific user
+  app.get("/api/messages/:otherUserId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const otherUserId = req.params.otherUserId;
+      
+      // Get or create thread
+      const thread = await storage.getOrCreateDmThread(userId, otherUserId);
+      
+      // Mark messages as read
+      await storage.markDmMessagesRead(thread.id, userId);
+      
+      // Get messages
+      const messages = await storage.getDmMessages(thread.id);
+      res.json(messages);
+    } catch (error) {
+      console.error("Error fetching messages:", error);
+      res.status(500).json({ message: "Failed to fetch messages" });
+    }
+  });
+
+  // Send a direct message
+  app.post("/api/messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const senderId = req.user.claims.sub;
+      const { receiverId, content } = req.body;
+      
+      // Get or create thread
+      const thread = await storage.getOrCreateDmThread(senderId, receiverId);
+      
+      // Create message
+      const message = await storage.createDmMessage({
+        threadId: thread.id,
+        senderId,
+        content,
+      });
+      
+      // Get sender for broadcast
+      const sender = await storage.getUser(senderId);
+      
+      // Create notification for receiver
+      await storage.createNotification({
+        userId: receiverId,
+        type: "message",
+        title: `${sender?.username || sender?.firstName || 'Someone'} sent you a message`,
+        message: content.length > 50 ? content.slice(0, 50) + "..." : content,
+        actorId: senderId,
+        targetType: "message",
+        targetId: message.id,
+      });
+      
+      broadcast({ type: "new_dm", data: { threadId: thread.id, message: { ...message, sender } } });
+      
+      res.json({ ...message, sender });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      res.status(500).json({ message: "Failed to send message" });
+    }
+  });
+
+  // Search users for new message
+  app.get("/api/users/search", isAuthenticated, async (req: any, res) => {
+    try {
+      const { q } = req.query;
+      if (!q || (q as string).length < 2) return res.json([]);
+      
+      const user = await storage.getUserByUsername(q as string);
+      res.json(user ? [user] : []);
+    } catch (error) {
+      console.error("Error searching users:", error);
+      res.status(500).json({ message: "Failed to search users" });
+    }
+  });
+
+  // ============================================
+  // DISCOVER / SOCIAL ROUTES
+  // ============================================
+
+  // Get trending users (by activity, scores, level)
+  app.get("/api/discover/trending", async (req, res) => {
+    try {
+      const users = await storage.getTrendingUsers(20);
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching trending users:", error);
+      res.status(500).json({ message: "Failed to fetch trending users" });
+    }
+  });
+
+  // Get suggested users for current user
+  app.get("/api/discover/suggested", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const suggestions = await storage.getSuggestedUsers(userId, 20);
+      res.json(suggestions);
+    } catch (error) {
+      console.error("Error fetching suggested users:", error);
+      res.status(500).json({ message: "Failed to fetch suggested users" });
     }
   });
 
