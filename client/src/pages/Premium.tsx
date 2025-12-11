@@ -99,8 +99,8 @@ export default function Premium() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden h-64 sm:h-80"
       >
-        <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714]/60 via-[#0B0714]/80 to-[#0B0714]" />
+        <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714]/30 via-[#0B0714]/60 to-[#0B0714]" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.3) 0%, transparent 60%)' }}
@@ -173,8 +173,8 @@ export default function Premium() {
               className="relative overflow-hidden group cursor-pointer"
               style={{ borderRadius: '24px' }}
             >
-              <img src={feature.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/80 to-[#0B0714]/40" />
+              <img src={feature.image} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/90 via-[#0B0714]/50 to-transparent" />
               <motion.div
                 className="absolute inset-0"
                 style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.3) 0%, transparent 60%)' }}
@@ -211,70 +211,104 @@ export default function Premium() {
           ))}
         </div>
 
-        {isPremium ? (
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            <Link href="/premium/text-muse" data-testid="link-text-muse">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
-                style={{ borderRadius: '24px' }}
-              >
-                <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
-                <motion.div
-                  className="absolute inset-0"
-                  style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 50%)' }}
-                  animate={{ opacity: [0.4, 0.8, 0.4] }}
-                  transition={{ duration: 2.5, repeat: Infinity }}
-                />
-                <div className="relative z-10 h-full flex items-center justify-between p-8">
-                  <div>
-                    <h3 className="text-2xl font-display font-bold text-white mb-2 text-glow-strong">Text Message Muse</h3>
-                    <p className="text-white/80 italic-whisper">Master your text game...</p>
-                  </div>
-                  <motion.div
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    <ArrowRight className="h-8 w-8 text-white" />
-                  </motion.div>
-                </div>
-              </motion.div>
-            </Link>
+        <motion.h2
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-2xl sm:text-3xl font-display font-bold text-center mb-8 text-glow"
+        >
+          Access Premium Tools
+        </motion.h2>
 
-            <Link href="/premium/date-evaluator" data-testid="link-date-evaluator">
+        <div className="grid md:grid-cols-2 gap-6 mb-16">
+          <Link href={isPremium ? "/premium/text-muse" : "#subscribe"} data-testid="link-text-muse">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
+              style={{ borderRadius: '24px' }}
+              onClick={(e) => {
+                if (!isPremium) {
+                  e.preventDefault();
+                  document.getElementById('subscribe-section')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+            >
+              <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />
               <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
-                style={{ borderRadius: '24px' }}
-              >
-                <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
-                <motion.div
-                  className="absolute inset-0"
-                  style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 50%)' }}
-                  animate={{ opacity: [0.4, 0.8, 0.4] }}
-                  transition={{ duration: 2.5, repeat: Infinity }}
-                />
-                <div className="relative z-10 h-full flex items-center justify-between p-8">
-                  <div>
-                    <h3 className="text-2xl font-display font-bold text-white mb-2 text-glow-strong">Date Evaluator</h3>
-                    <p className="text-white/80 italic-whisper">Analyze and improve...</p>
-                  </div>
+                className="absolute inset-0"
+                style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 50%)' }}
+                animate={{ opacity: [0.4, 0.8, 0.4] }}
+                transition={{ duration: 2.5, repeat: Infinity }}
+              />
+              <div className="relative z-10 h-full flex items-center justify-between p-8">
+                <div>
+                  <h3 className="text-2xl font-display font-bold text-white mb-2 text-glow-strong">Text Message Muse</h3>
+                  <p className="text-white/80 italic-whisper">Master your text game...</p>
+                </div>
+                {isPremium ? (
                   <motion.div
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
                   >
                     <ArrowRight className="h-8 w-8 text-white" />
                   </motion.div>
+                ) : (
+                  <div className="flex items-center gap-2 bg-amber-500/20 px-4 py-2 rounded-full">
+                    <Lock className="h-5 w-5 text-amber-400" />
+                    <span className="text-amber-400 font-medium">Premium</span>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </Link>
+
+          <Link href={isPremium ? "/premium/date-evaluator" : "#subscribe"} data-testid="link-date-evaluator">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-48 glow-pulse"
+              style={{ borderRadius: '24px' }}
+              onClick={(e) => {
+                if (!isPremium) {
+                  e.preventDefault();
+                  document.getElementById('subscribe-section')?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+            >
+              <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />
+              <motion.div
+                className="absolute inset-0"
+                style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 50%)' }}
+                animate={{ opacity: [0.4, 0.8, 0.4] }}
+                transition={{ duration: 2.5, repeat: Infinity }}
+              />
+              <div className="relative z-10 h-full flex items-center justify-between p-8">
+                <div>
+                  <h3 className="text-2xl font-display font-bold text-white mb-2 text-glow-strong">Date Evaluator</h3>
+                  <p className="text-white/80 italic-whisper">Analyze and improve...</p>
                 </div>
-              </motion.div>
-            </Link>
-          </div>
-        ) : (
-          <>
+                {isPremium ? (
+                  <motion.div
+                    animate={{ x: [0, 5, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    <ArrowRight className="h-8 w-8 text-white" />
+                  </motion.div>
+                ) : (
+                  <div className="flex items-center gap-2 bg-purple-500/20 px-4 py-2 rounded-full">
+                    <Lock className="h-5 w-5 text-purple-400" />
+                    <span className="text-purple-400 font-medium">Premium</span>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </Link>
+        </div>
+
+        {!isPremium && (
+          <div id="subscribe-section">
             <motion.h2
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -369,7 +403,7 @@ export default function Premium() {
                 Cancel anytime. Your journey, your pace.
               </p>
             </motion.div>
-          </>
+          </div>
         )}
 
         <motion.div
@@ -378,8 +412,8 @@ export default function Premium() {
           className="relative overflow-hidden p-8 mb-16"
           style={{ borderRadius: '24px' }}
         >
-          <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 to-[#0B0714]/80" />
+          <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 to-[#0B0714]/60" />
           <div className="relative z-10 text-center max-w-2xl mx-auto">
             <Sparkles className="h-10 w-10 mx-auto mb-4 text-[#F04D98]" />
             <h3 className="text-xl font-display font-bold text-white mb-3">
