@@ -98,12 +98,19 @@ export default function Home() {
         </Link>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-6 mb-8">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <QuickAction 
+          href="/gamification" 
+          icon={<Zap className="h-8 w-8" />}
+          title="Rewards"
+          description="Claim daily rewards"
+          color="#FBBF24"
+        />
         <QuickAction 
           href="/leaderboard" 
           icon={<Trophy className="h-8 w-8" />}
           title="Leaderboard"
-          description="See who's leading today"
+          description="See who's leading"
           color="#F04D98"
         />
         <QuickAction 

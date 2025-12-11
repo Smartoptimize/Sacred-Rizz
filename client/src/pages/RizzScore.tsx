@@ -1,94 +1,383 @@
-import React, { useState } from "react";
-import { api } from "../api/apiClient";
-import { useUserStore } from "../store/userStore";
-import VapiPlaceholder from "../components/VapiPlaceholder";
-import VapiSessionHandler from "../components/VapiSessionHandler";
-import EmotionGraph from "../components/EmotionGraph";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { motion, AnimatePresence } from "framer-motion";
+import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+
+type SessionState = "idle" | "starting" | "active" | "analyzing" | "complete";
+
+interface SessionResult {
+  score: number;
+  confidence: number;
+  warmth: number;
+  playfulness: number;
+  courage: number;
+  presence: number;
+  feedback: string;
+  xpEarned: number;
+  apEarned: number;
+  leveledUp: boolean;
+  newLevel?: number;
+  achievements: string[];
+}
 
 export default function RizzScore() {
-  const [result, setResult] = useState<number | null>(null);
-  const email = useUserStore(state => state.email);
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [sessionState, setSessionState] = useState<SessionState>("idle");
+  const [result, setResult] = useState<SessionResult | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
 
-  // Mock data for graph visualization
-  const mockGraphData = [
-      { toneWarmth: 12, vocalConfidence: 10 },
-      { toneWarmth: 14, vocalConfidence: 12 },
-      { toneWarmth: 15, vocalConfidence: 15 },
-      { toneWarmth: 18, vocalConfidence: 16 },
-      { toneWarmth: 16, vocalConfidence: 18 },
-  ];
+  const submitScoreMutation = useMutation({
+    mutationFn: async (scoreData: Partial<SessionResult>) => {
+      const res = await apiRequest("POST", "/api/scores", {
+        score: scoreData.score,
+        confidence: scoreData.confidence,
+        warmth: scoreData.warmth,
+        playfulness: scoreData.playfulness,
+        courage: scoreData.courage,
+        presence: scoreData.presence,
+        feedback: scoreData.feedback,
+        isPublic: true,
+      });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/game/status"] });
+    },
+  });
 
-  const testScore = async () => {
-    if (!email) {
-      alert("Please login first (or use demo email)");
-      return;
-    }
-    const res = await api.getMockScore(email);
-    setResult(res.score);
+  const startSession = () => {
+    setSessionState("starting");
+    setResult(null);
+    
+    setTimeout(() => {
+      setSessionState("active");
+    }, 1500);
   };
-  
-  // Simulate Vapi Start (For testing without actual Vapi widget)
-  const simulateSession = () => {
-      if (window.vapiOnStart) window.vapiOnStart();
-      setTimeout(() => {
-          if (window.vapiOnUserSpeech) window.vapiOnUserSpeech("Hello Saphira, I want to know you.");
-      }, 1000);
-      setTimeout(() => {
-          if (window.vapiOnUserSpeech) window.vapiOnUserSpeech("You are beautiful and I am confident.");
-      }, 3000);
-      setTimeout(() => {
-          if (window.vapiOnEnd) window.vapiOnEnd();
-      }, 5000);
+
+  const endSession = () => {
+    setSessionState("analyzing");
+    
+    setTimeout(() => {
+      const mockResult: SessionResult = {
+        score: Math.floor(Math.random() * 30) + 70,
+        confidence: Math.floor(Math.random() * 30) + 70,
+        warmth: Math.floor(Math.random() * 30) + 70,
+        playfulness: Math.floor(Math.random() * 30) + 70,
+        courage: Math.floor(Math.random() * 30) + 70,
+        presence: Math.floor(Math.random() * 30) + 70,
+        feedback: "Your energy was magnetic! Saphira noticed your confident tone and playful charm. Keep building that presence!",
+        xpEarned: Math.floor(Math.random() * 100) + 150,
+        apEarned: Math.floor(Math.random() * 10) + 5,
+        leveledUp: Math.random() > 0.7,
+        newLevel: (user?.level || 1) + 1,
+        achievements: Math.random() > 0.5 ? ["SCORE_70", "FIRST_SPARK"] : [],
+      };
+      
+      setResult(mockResult);
+      setSessionState("complete");
+      submitScoreMutation.mutate(mockResult);
+      
+      if (mockResult.leveledUp || mockResult.achievements.length > 0) {
+        setShowCelebration(true);
+        setTimeout(() => setShowCelebration(false), 3000);
+      }
+    }, 2500);
+  };
+
+  const resetSession = () => {
+    setSessionState("idle");
+    setResult(null);
   };
 
   return (
-    <>
-      <h1>Get Your Sacred Rizz Score</h1>
-      <p>Tap the button to speak with Saphira.</p>
+    <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center p-6">
+      <AnimatePresence mode="wait">
+        {sessionState === "idle" && (
+          <motion.div
+            key="idle"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="text-center max-w-md"
+          >
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="mb-8"
+            >
+              <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+                <Sparkles className="w-16 h-16 text-white" />
+              </div>
+            </motion.div>
+            
+            <h1 className="text-3xl font-bold mb-4">Practice with Saphira</h1>
+            <p className="text-gray-400 mb-8">
+              Speak naturally and let Saphira analyze your charisma, confidence, and presence in real-time.
+            </p>
+            
+            <Button
+              data-testid="button-start-session"
+              onClick={startSession}
+              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 py-6 text-lg"
+            >
+              <Mic className="mr-2 h-5 w-5" />
+              Start Session
+            </Button>
+            
+            <p className="text-xs text-gray-500 mt-4">
+              Sessions typically last 30-60 seconds
+            </p>
+          </motion.div>
+        )}
 
-      <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-        <button
-            onClick={testScore}
-            style={{
-            padding: "14px 28px",
-            borderRadius: "12px",
-            background: "#F04D98",
-            border: "none",
-            color: "white",
-            cursor: "pointer",
-            }}
-        >
-            Generate Mock Score
-        </button>
-        
-        <button
-            onClick={simulateSession}
-            style={{
-            padding: "14px 28px",
-            borderRadius: "12px",
-            background: "#7f5cff",
-            border: "none",
-            color: "white",
-            cursor: "pointer",
-            }}
-        >
-            Simulate Voice Session
-        </button>
+        {sessionState === "starting" && (
+          <motion.div
+            key="starting"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="text-center"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1], rotate: [0, 180, 360] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-24 h-24 mx-auto mb-8 rounded-full bg-[#F04D98]/20 flex items-center justify-center"
+            >
+              <Sparkles className="w-12 h-12 text-[#F04D98]" />
+            </motion.div>
+            <p className="text-xl text-gray-300">Connecting to Saphira...</p>
+          </motion.div>
+        )}
+
+        {sessionState === "active" && (
+          <motion.div
+            key="active"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="text-center max-w-md"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 0.5, repeat: Infinity }}
+              className="w-40 h-40 mx-auto mb-8 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center relative"
+            >
+              <Mic className="w-20 h-20 text-white" />
+              <motion.div
+                className="absolute inset-0 rounded-full border-4 border-[#F04D98]"
+                animate={{ scale: [1, 1.3], opacity: [1, 0] }}
+                transition={{ duration: 1, repeat: Infinity }}
+              />
+            </motion.div>
+            
+            <h2 className="text-2xl font-bold mb-2 text-[#F04D98]">Listening...</h2>
+            <p className="text-gray-400 mb-8">Speak naturally. Saphira is analyzing your energy.</p>
+            
+            <div className="grid grid-cols-5 gap-2 mb-8">
+              {["Confidence", "Warmth", "Playful", "Courage", "Presence"].map((trait, i) => (
+                <div key={trait} className="text-center">
+                  <motion.div
+                    className="h-16 bg-white/10 rounded-lg relative overflow-hidden"
+                    initial={{ height: 16 }}
+                  >
+                    <motion.div
+                      className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#F04D98] to-purple-400"
+                      animate={{ height: ["30%", "80%", "50%", "90%", "60%"] }}
+                      transition={{ duration: 2, repeat: Infinity, delay: i * 0.1 }}
+                    />
+                  </motion.div>
+                  <p className="text-[10px] text-gray-500 mt-1">{trait}</p>
+                </div>
+              ))}
+            </div>
+            
+            <Button
+              data-testid="button-end-session"
+              onClick={endSession}
+              variant="outline"
+              className="border-red-500 text-red-400 hover:bg-red-500/10"
+            >
+              <MicOff className="mr-2 h-4 w-4" />
+              End Session
+            </Button>
+          </motion.div>
+        )}
+
+        {sessionState === "analyzing" && (
+          <motion.div
+            key="analyzing"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="text-center"
+          >
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              className="w-24 h-24 mx-auto mb-8 rounded-full border-4 border-[#F04D98] border-t-transparent"
+            />
+            <p className="text-xl text-gray-300">Analyzing your Sacred Rizz...</p>
+          </motion.div>
+        )}
+
+        {sessionState === "complete" && result && (
+          <motion.div
+            key="complete"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="w-full max-w-lg"
+          >
+            <div className="text-center mb-8">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", bounce: 0.5 }}
+                className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center"
+              >
+                <span className="text-5xl font-bold text-white">{result.score}</span>
+              </motion.div>
+              <h2 className="text-2xl font-bold mb-2">Sacred Rizz Score</h2>
+              <p className="text-gray-400">{result.feedback}</p>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
+              <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                <Star className="h-5 w-5 text-yellow-400" />
+                Trait Breakdown
+              </h3>
+              <div className="space-y-4">
+                <TraitBar label="Confidence" value={result.confidence} color="#F04D98" />
+                <TraitBar label="Warmth" value={result.warmth} color="#8B5CF6" />
+                <TraitBar label="Playfulness" value={result.playfulness} color="#3B82F6" />
+                <TraitBar label="Courage" value={result.courage} color="#F59E0B" />
+                <TraitBar label="Presence" value={result.presence} color="#10B981" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
+                <Zap className="h-6 w-6 text-yellow-400 mx-auto mb-2" />
+                <p className="text-2xl font-bold text-yellow-400">+{result.xpEarned}</p>
+                <p className="text-xs text-gray-500">XP Earned</p>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
+                <Star className="h-6 w-6 text-[#F04D98] mx-auto mb-2" />
+                <p className="text-2xl font-bold text-[#F04D98]">+{result.apEarned}</p>
+                <p className="text-xs text-gray-500">AP Earned</p>
+              </div>
+            </div>
+
+            {result.leveledUp && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/50 rounded-xl p-4 mb-6 text-center"
+              >
+                <Trophy className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+                <p className="text-lg font-bold text-yellow-400">Level Up!</p>
+                <p className="text-sm text-yellow-300/70">You reached Level {result.newLevel}!</p>
+              </motion.div>
+            )}
+
+            {result.achievements.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.2 }}
+                className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/50 rounded-xl p-4 mb-6"
+              >
+                <p className="text-sm font-semibold text-purple-300 mb-2">Achievements Unlocked!</p>
+                <div className="flex gap-2">
+                  {result.achievements.map(a => (
+                    <span key={a} className="bg-purple-500/30 px-3 py-1 rounded-full text-xs text-purple-200">
+                      {a.replace("_", " ")}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            <div className="flex gap-4">
+              <Button
+                data-testid="button-new-session"
+                onClick={resetSession}
+                className="flex-1 bg-gradient-to-r from-[#F04D98] to-purple-600"
+              >
+                <RotateCcw className="mr-2 h-4 w-4" />
+                New Session
+              </Button>
+              <Button
+                data-testid="button-view-profile"
+                variant="outline"
+                onClick={() => window.location.href = "/profile"}
+              >
+                View Profile
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showCelebration && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center"
+          >
+            {[...Array(20)].map((_, i) => (
+              <motion.div
+                key={i}
+                initial={{ 
+                  x: 0, 
+                  y: 0, 
+                  scale: 0,
+                  rotate: 0,
+                }}
+                animate={{ 
+                  x: (Math.random() - 0.5) * 600,
+                  y: (Math.random() - 0.5) * 600,
+                  scale: [0, 1, 0],
+                  rotate: Math.random() * 360,
+                }}
+                transition={{ duration: 2, delay: i * 0.05 }}
+                className="absolute text-4xl"
+              >
+                {["🎉", "✨", "🔥", "💫", "⭐", "🏆"][i % 6]}
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function TraitBar({ label, value, color }: { label: string; value: number; color: string }) {
+  return (
+    <div>
+      <div className="flex justify-between text-sm mb-1">
+        <span className="text-gray-400">{label}</span>
+        <span style={{ color }}>{value}</span>
       </div>
-
-      {result !== null && (
-        <h2 style={{ marginTop: "20px" }}>Your Score: {result}</h2>
-      )}
-      
-      <EmotionGraph data={mockGraphData} />
-
-      <VapiPlaceholder />
-      
-      <VapiSessionHandler email={email} />
-      
-      <div style={{ marginTop: "22px", opacity: 0.8 }}>
-        <em>Saphira listens to your tone, confidence, and flirtation energy in real time.</em>
+      <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="h-full rounded-full"
+          style={{ backgroundColor: color }}
+        />
       </div>
-    </>
+    </div>
   );
 }

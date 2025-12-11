@@ -12,6 +12,7 @@ const navItems = [
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/gamification", label: "Rewards", icon: Zap },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
+  { href: "/achievements", label: "Badges", icon: Trophy },
   { href: "/clubs", label: "Clubs", icon: Users },
   { href: "/challenges", label: "Duels", icon: Swords },
 ];
