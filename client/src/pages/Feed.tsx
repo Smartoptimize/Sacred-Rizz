@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { formatDistanceToNow } from "date-fns";
 import type { Activity as ActivityType, User } from "@shared/schema";
 
+import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
+
 type FeedMode = "following" | "global";
 
 export default function Feed() {
@@ -58,35 +60,52 @@ export default function Feed() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <Activity className="h-8 w-8 text-amber-400 animate-candlelight" />
-          <h1 className="text-4xl font-display font-semibold text-gradient-warm text-shadow-glow">The Pulse</h1>
-        </div>
-
-        {isAuthenticated && (
-          <div className="flex gap-2">
-            <Button
-              data-testid="button-feed-following"
-              variant={mode === "following" ? "default" : "outline"}
-              onClick={() => setMode("following")}
-              className={mode === "following" ? "bg-[#F04D98]" : ""}
-            >
-              <Users className="h-4 w-4 mr-2" />
-              Following
-            </Button>
-            <Button
-              data-testid="button-feed-global"
-              variant={mode === "global" ? "default" : "outline"}
-              onClick={() => setMode("global")}
-              className={mode === "global" ? "bg-[#F04D98]" : ""}
-            >
-              <Globe className="h-4 w-4 mr-2" />
-              Global
-            </Button>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden mb-8 h-40"
+        style={{ borderRadius: '28px' }}
+      >
+        <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 h-full flex items-center p-8">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">The Pulse</h1>
+            <p className="text-white/70 italic-whisper">Feel the heartbeat of the community...</p>
           </div>
-        )}
-      </div>
+        </div>
+      </motion.div>
+
+      {isAuthenticated && (
+        <div className="flex justify-end gap-2 mb-6">
+          <Button
+            data-testid="button-feed-following"
+            variant={mode === "following" ? "default" : "outline"}
+            onClick={() => setMode("following")}
+            className={mode === "following" ? "bg-[#F04D98]" : ""}
+            style={{ borderRadius: '16px' }}
+          >
+            <Users className="h-4 w-4 mr-2" />
+            Following
+          </Button>
+          <Button
+            data-testid="button-feed-global"
+            variant={mode === "global" ? "default" : "outline"}
+            onClick={() => setMode("global")}
+            className={mode === "global" ? "bg-[#F04D98]" : ""}
+            style={{ borderRadius: '16px' }}
+          >
+            <Globe className="h-4 w-4 mr-2" />
+            Global
+          </Button>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="flex justify-center py-20">

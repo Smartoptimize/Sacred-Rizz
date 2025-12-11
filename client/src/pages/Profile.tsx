@@ -15,6 +15,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
 
+import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
+
 type ProfileData = {
   user: UserType;
   scores: RizzScore[];
@@ -112,8 +114,18 @@ export default function Profile() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 border border-white/10 rounded-2xl p-8 mb-8"
+        className="relative overflow-hidden mb-8"
+        style={{ borderRadius: '28px' }}
       >
+        <img src={moonImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-[#0B0714]/30" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
           <Avatar className="h-24 w-24 border-4 border-[#F04D98]/50">
             <AvatarImage src={user.profileImageUrl || undefined} />
