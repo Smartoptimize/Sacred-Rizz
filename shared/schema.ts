@@ -1231,6 +1231,235 @@ export const followSuggestionsRelations = relations(followSuggestions, ({ one })
   }),
 }));
 
+// ============================================
+// RIZZ BATTLES ARENA - Real-time 1v1 Duels
+// ============================================
+
+// Rizz Duels - 1v1 battle sessions
+export const rizzDuels = pgTable("rizz_duels", {
+  id: serial("id").primaryKey(),
+  player1Id: varchar("player1_id").notNull().references(() => users.id),
+  player2Id: varchar("player2_id").references(() => users.id),
+  status: varchar("status").default("waiting"), // waiting, matched, countdown, active, voting, completed, cancelled
+  matchType: varchar("match_type").default("ranked"), // ranked, casual, tournament
+  stakes: integer("stakes").default(50), // AP stakes
+  player1Score: integer("player1_score").default(0),
+  player2Score: integer("player2_score").default(0),
+  player1Ready: boolean("player1_ready").default(false),
+  player2Ready: boolean("player2_ready").default(false),
+  currentRound: integer("current_round").default(0),
+  totalRounds: integer("total_rounds").default(3),
+  winnerId: varchar("winner_id").references(() => users.id),
+  spectatorCount: integer("spectator_count").default(0),
+  votesPlayer1: integer("votes_player1").default(0),
+  votesPlayer2: integer("votes_player2").default(0),
+  xpReward: integer("xp_reward").default(200),
+  apReward: integer("ap_reward").default(50),
+  matchStartedAt: timestamp("match_started_at"),
+  matchEndedAt: timestamp("match_ended_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const rizzDuelsRelations = relations(rizzDuels, ({ one, many }) => ({
+  player1: one(users, { fields: [rizzDuels.player1Id], references: [users.id], relationName: "duelPlayer1" }),
+  player2: one(users, { fields: [rizzDuels.player2Id], references: [users.id], relationName: "duelPlayer2" }),
+  winner: one(users, { fields: [rizzDuels.winnerId], references: [users.id], relationName: "duelWinner" }),
+  rounds: many(duelRounds),
+  spectators: many(duelSpectators),
+  votes: many(duelVotes),
+}));
+
+// Duel Rounds - Individual rounds within a duel
+export const duelRounds = pgTable("duel_rounds", {
+  id: serial("id").primaryKey(),
+  duelId: integer("duel_id").notNull().references(() => rizzDuels.id),
+  roundNumber: integer("round_number").notNull(),
+  prompt: text("prompt"), // AI-generated scenario/prompt
+  player1Response: text("player1_response"),
+  player2Response: text("player2_response"),
+  player1Score: integer("player1_score").default(0),
+  player2Score: integer("player2_score").default(0),
+  winnerId: varchar("winner_id").references(() => users.id),
+  status: varchar("status").default("pending"), // pending, active, completed
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const duelRoundsRelations = relations(duelRounds, ({ one }) => ({
+  duel: one(rizzDuels, { fields: [duelRounds.duelId], references: [rizzDuels.id] }),
+  winner: one(users, { fields: [duelRounds.winnerId], references: [users.id] }),
+}));
+
+// Duel Spectators - Users watching a duel
+export const duelSpectators = pgTable("duel_spectators", {
+  id: serial("id").primaryKey(),
+  duelId: integer("duel_id").notNull().references(() => rizzDuels.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  joinedAt: timestamp("joined_at").defaultNow(),
+});
+
+export const duelSpectatorsRelations = relations(duelSpectators, ({ one }) => ({
+  duel: one(rizzDuels, { fields: [duelSpectators.duelId], references: [rizzDuels.id] }),
+  user: one(users, { fields: [duelSpectators.userId], references: [users.id] }),
+}));
+
+// Duel Votes - Spectator votes for players
+export const duelVotes = pgTable("duel_votes", {
+  id: serial("id").primaryKey(),
+  duelId: integer("duel_id").notNull().references(() => rizzDuels.id),
+  voterId: varchar("voter_id").notNull().references(() => users.id),
+  votedForId: varchar("voted_for_id").notNull().references(() => users.id),
+  roundNumber: integer("round_number"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const duelVotesRelations = relations(duelVotes, ({ one }) => ({
+  duel: one(rizzDuels, { fields: [duelVotes.duelId], references: [rizzDuels.id] }),
+  voter: one(users, { fields: [duelVotes.voterId], references: [users.id] }),
+  votedFor: one(users, { fields: [duelVotes.votedForId], references: [users.id] }),
+}));
+
+// ============================================
+// POWER-UPS INVENTORY & AURAS
+// ============================================
+
+// User Power-up Inventory - Owned/purchased power-ups
+export const userInventory = pgTable("user_inventory", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  itemType: varchar("item_type").notNull(), // power_up, aura, badge, avatar_frame
+  itemCode: varchar("item_code").notNull(),
+  quantity: integer("quantity").default(1),
+  isEquipped: boolean("is_equipped").default(false),
+  purchasedAt: timestamp("purchased_at").defaultNow(),
+  expiresAt: timestamp("expires_at"),
+});
+
+export const userInventoryRelations = relations(userInventory, ({ one }) => ({
+  user: one(users, { fields: [userInventory.userId], references: [users.id] }),
+}));
+
+// Auras - Visual effects for profiles
+export const auras = pgTable("auras", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  cssEffect: text("css_effect"), // CSS class or animation
+  rarity: varchar("rarity").default("common"), // common, rare, epic, legendary, mythic
+  apCost: integer("ap_cost").default(500),
+  levelRequired: integer("level_required").default(1),
+  unlockCondition: varchar("unlock_condition"), // achievement, level, purchase, event
+  isLimited: boolean("is_limited").default(false),
+  icon: varchar("icon").default("✨"),
+});
+
+// Active Auras on Users
+export const userAuras = pgTable("user_auras", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  auraId: integer("aura_id").notNull().references(() => auras.id),
+  isEquipped: boolean("is_equipped").default(false),
+  unlockedAt: timestamp("unlocked_at").defaultNow(),
+});
+
+export const userAurasRelations = relations(userAuras, ({ one }) => ({
+  user: one(users, { fields: [userAuras.userId], references: [users.id] }),
+  aura: one(auras, { fields: [userAuras.auraId], references: [auras.id] }),
+}));
+
+// ============================================
+// MENTORSHIP SYSTEM
+// ============================================
+
+// Mentor Profiles - Users who can mentor others
+export const mentorProfiles = pgTable("mentor_profiles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  specialty: varchar("specialty"), // confidence, warmth, playfulness, courage, presence
+  bio: text("bio"),
+  yearsExperience: integer("years_experience").default(0),
+  maxMentees: integer("max_mentees").default(3),
+  isAcceptingMentees: boolean("is_accepting_mentees").default(true),
+  totalMentees: integer("total_mentees").default(0),
+  avgMenteeImprovement: integer("avg_mentee_improvement").default(0),
+  rating: integer("rating").default(0), // Out of 500 (5 stars)
+  reviewCount: integer("review_count").default(0),
+  sessionRate: integer("session_rate").default(0), // AP per session
+  isVerified: boolean("is_verified").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const mentorProfilesRelations = relations(mentorProfiles, ({ one, many }) => ({
+  user: one(users, { fields: [mentorProfiles.userId], references: [users.id] }),
+  mentorships: many(mentorships),
+}));
+
+// Mentorship Relationships
+export const mentorships = pgTable("mentorships", {
+  id: serial("id").primaryKey(),
+  mentorId: integer("mentor_id").notNull().references(() => mentorProfiles.id),
+  menteeId: varchar("mentee_id").notNull().references(() => users.id),
+  status: varchar("status").default("pending"), // pending, active, paused, completed, cancelled
+  goals: text("goals"),
+  focusAreas: text("focus_areas").array(),
+  startScore: integer("start_score").default(0),
+  currentScore: integer("current_score").default(0),
+  sessionsCompleted: integer("sessions_completed").default(0),
+  nextSessionAt: timestamp("next_session_at"),
+  menteeNotes: text("mentee_notes"),
+  mentorNotes: text("mentor_notes"),
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const mentorshipsRelations = relations(mentorships, ({ one, many }) => ({
+  mentor: one(mentorProfiles, { fields: [mentorships.mentorId], references: [mentorProfiles.id] }),
+  mentee: one(users, { fields: [mentorships.menteeId], references: [users.id] }),
+  sessions: many(mentorSessions),
+  reviews: many(mentorReviews),
+}));
+
+// Mentor Sessions
+export const mentorSessions = pgTable("mentor_sessions", {
+  id: serial("id").primaryKey(),
+  mentorshipId: integer("mentorship_id").notNull().references(() => mentorships.id),
+  sessionType: varchar("session_type").default("practice"), // practice, review, coaching, challenge
+  topic: varchar("topic"),
+  notes: text("notes"),
+  feedback: text("feedback"),
+  scoreId: integer("score_id").references(() => rizzScores.id),
+  scoreBefore: integer("score_before"),
+  scoreAfter: integer("score_after"),
+  xpEarned: integer("xp_earned").default(0),
+  apEarned: integer("ap_earned").default(0),
+  scheduledAt: timestamp("scheduled_at"),
+  completedAt: timestamp("completed_at"),
+  status: varchar("status").default("scheduled"), // scheduled, active, completed, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const mentorSessionsRelations = relations(mentorSessions, ({ one }) => ({
+  mentorship: one(mentorships, { fields: [mentorSessions.mentorshipId], references: [mentorships.id] }),
+  rizzScore: one(rizzScores, { fields: [mentorSessions.scoreId], references: [rizzScores.id] }),
+}));
+
+// Mentor Reviews
+export const mentorReviews = pgTable("mentor_reviews", {
+  id: serial("id").primaryKey(),
+  mentorshipId: integer("mentorship_id").notNull().references(() => mentorships.id),
+  rating: integer("rating").notNull(), // 1-5 stars (stored as 100-500)
+  review: text("review"),
+  wouldRecommend: boolean("would_recommend").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const mentorReviewsRelations = relations(mentorReviews, ({ one }) => ({
+  mentorship: one(mentorships, { fields: [mentorReviews.mentorshipId], references: [mentorships.id] }),
+}));
+
 // Insert schemas for community tables
 export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertDmThreadSchema = createInsertSchema(dmThreads).omit({ id: true, createdAt: true });
@@ -1242,6 +1471,23 @@ export const insertWeeklyChallengeSchema = createInsertSchema(weeklyChallenges).
 export const insertWeeklyChallengeParticipantSchema = createInsertSchema(weeklyChallengeParticipants).omit({ id: true, joinedAt: true });
 export const insertRizzMomentSchema = createInsertSchema(rizzMoments).omit({ id: true, createdAt: true });
 export const insertFollowSuggestionSchema = createInsertSchema(followSuggestions).omit({ id: true, createdAt: true });
+
+// Rizz Battles schemas
+export const insertRizzDuelSchema = createInsertSchema(rizzDuels).omit({ id: true, createdAt: true });
+export const insertDuelRoundSchema = createInsertSchema(duelRounds).omit({ id: true, createdAt: true });
+export const insertDuelSpectatorSchema = createInsertSchema(duelSpectators).omit({ id: true, joinedAt: true });
+export const insertDuelVoteSchema = createInsertSchema(duelVotes).omit({ id: true, createdAt: true });
+
+// Power-ups & Auras schemas
+export const insertUserInventorySchema = createInsertSchema(userInventory).omit({ id: true, purchasedAt: true });
+export const insertAuraSchema = createInsertSchema(auras).omit({ id: true });
+export const insertUserAuraSchema = createInsertSchema(userAuras).omit({ id: true, unlockedAt: true });
+
+// Mentorship schemas
+export const insertMentorProfileSchema = createInsertSchema(mentorProfiles).omit({ id: true, createdAt: true });
+export const insertMentorshipSchema = createInsertSchema(mentorships).omit({ id: true, createdAt: true });
+export const insertMentorSessionSchema = createInsertSchema(mentorSessions).omit({ id: true, createdAt: true });
+export const insertMentorReviewSchema = createInsertSchema(mentorReviews).omit({ id: true, createdAt: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -1340,3 +1586,31 @@ export type RizzMoment = typeof rizzMoments.$inferSelect;
 export type InsertRizzMoment = z.infer<typeof insertRizzMomentSchema>;
 export type FollowSuggestion = typeof followSuggestions.$inferSelect;
 export type InsertFollowSuggestion = z.infer<typeof insertFollowSuggestionSchema>;
+
+// Rizz Battles Types
+export type RizzDuel = typeof rizzDuels.$inferSelect;
+export type InsertRizzDuel = z.infer<typeof insertRizzDuelSchema>;
+export type DuelRound = typeof duelRounds.$inferSelect;
+export type InsertDuelRound = z.infer<typeof insertDuelRoundSchema>;
+export type DuelSpectator = typeof duelSpectators.$inferSelect;
+export type InsertDuelSpectator = z.infer<typeof insertDuelSpectatorSchema>;
+export type DuelVote = typeof duelVotes.$inferSelect;
+export type InsertDuelVote = z.infer<typeof insertDuelVoteSchema>;
+
+// Power-ups & Auras Types
+export type UserInventory = typeof userInventory.$inferSelect;
+export type InsertUserInventory = z.infer<typeof insertUserInventorySchema>;
+export type Aura = typeof auras.$inferSelect;
+export type InsertAura = z.infer<typeof insertAuraSchema>;
+export type UserAura = typeof userAuras.$inferSelect;
+export type InsertUserAura = z.infer<typeof insertUserAuraSchema>;
+
+// Mentorship Types
+export type MentorProfile = typeof mentorProfiles.$inferSelect;
+export type InsertMentorProfile = z.infer<typeof insertMentorProfileSchema>;
+export type Mentorship = typeof mentorships.$inferSelect;
+export type InsertMentorship = z.infer<typeof insertMentorshipSchema>;
+export type MentorSession = typeof mentorSessions.$inferSelect;
+export type InsertMentorSession = z.infer<typeof insertMentorSessionSchema>;
+export type MentorReview = typeof mentorReviews.$inferSelect;
+export type InsertMentorReview = z.infer<typeof insertMentorReviewSchema>;
