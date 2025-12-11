@@ -85,6 +85,31 @@ router.post("/queue/leave", isAuthenticated, async (req: any, res) => {
   }
 });
 
+router.get("/session/active", isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    // First check for waiting session created by this user
+    const waitingSession = await storage.findWaitingSpeedDateSession(userId);
+    if (waitingSession) {
+      return res.json(waitingSession);
+    }
+    // Check recent history for active sessions (matched, warmup, live, feedback)
+    const history = await storage.getUserSpeedDateHistory(userId, 5);
+    const activeSession = history.find(s => 
+      ["waiting", "matched", "warmup", "live", "feedback"].includes(s.status)
+    );
+    if (activeSession) {
+      // Fetch full session with user details
+      const fullSession = await storage.getSpeedDateSession(activeSession.id);
+      return res.json(fullSession);
+    }
+    res.json(null);
+  } catch (error) {
+    console.error("Error fetching active session:", error);
+    res.status(500).json({ message: "Failed to fetch active session" });
+  }
+});
+
 router.get("/session/:id", isAuthenticated, async (req: any, res) => {
   try {
     const session = await storage.getSpeedDateSession(parseInt(req.params.id));

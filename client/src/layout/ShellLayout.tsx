@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart
 } from "lucide-react";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
@@ -23,19 +23,19 @@ import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 const navItems = [
   { href: "/", label: "Home", icon: Sparkles, image: roseImage },
   { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
+  { href: "/speed-dates", label: "Dates", icon: Heart, image: toastImage },
   { href: "/arena", label: "Arena", icon: Swords, image: swordsImage },
   { href: "/weekly-challenges", label: "Weekly", icon: Calendar, image: phoenixImage },
   { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
   { href: "/discover", label: "Discover", icon: Users, image: toastImage },
-  { href: "/power-ups", label: "Power-Ups", icon: Zap, image: giftImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
 ];
 
 const mobileNavItems = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/score", label: "Practice", icon: Mic },
+  { href: "/speed-dates", label: "Dates", icon: Heart },
   { href: "/arena", label: "Arena", icon: Swords },
-  { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/profile", label: "More", icon: User },
 ];
 

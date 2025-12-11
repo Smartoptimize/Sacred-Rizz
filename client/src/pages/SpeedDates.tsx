@@ -1,0 +1,885 @@
+import { useState, useEffect, useCallback } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  Heart, Users, Sparkles, Clock, Flame, MessageCircle,
+  Play, User, Star, Zap, Timer, Coffee, Wine, 
+  MapPin, Calendar, Crown, HeartHandshake, Video, Phone
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Progress } from "@/components/ui/progress";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+import { formatDistanceToNow } from "date-fns";
+import type { User as UserType } from "@shared/schema";
+
+type SessionStatus = "waiting" | "matched" | "warmup" | "live" | "feedback" | "completed" | "cancelled";
+
+interface SpeedDateSession {
+  id: number;
+  sessionCode: string;
+  user1Id: string;
+  user2Id: string | null;
+  status: SessionStatus;
+  sessionType: string;
+  duration: number;
+  extendedDuration: number;
+  compatibilityScore: number | null;
+  currentPromptId: number | null;
+  startedAt: string | null;
+  endedAt: string | null;
+  user1Hearted: boolean;
+  user2Hearted: boolean;
+  mutualMatch: boolean;
+  xpReward: number;
+  apReward: number;
+  createdAt: string;
+  user1?: UserType;
+  user2?: UserType;
+  otherUser?: UserType;
+}
+
+interface SpeedDateStats {
+  userId: string;
+  totalSessions: number;
+  totalConnections: number;
+  totalHeartsSent: number;
+  totalHeartsReceived: number;
+  mutualMatchRate: number;
+  averageSessionDuration: number;
+  longestStreak: number;
+  currentStreak: number;
+  favoriteTimeSlot: string | null;
+  preferredAgeRange: string | null;
+  topInterests: string[] | null;
+}
+
+interface SpeedDateEvent {
+  id: number;
+  name: string;
+  description: string | null;
+  eventType: string;
+  startTime: string;
+  endTime: string;
+  venueName: string | null;
+  venueAddress: string | null;
+  maxParticipants: number;
+  currentParticipants: number;
+  entryFee: number;
+  status: string;
+  theme: string | null;
+  dresscode: string | null;
+  hostId: string | null;
+  host?: UserType;
+}
+
+export default function SpeedDates() {
+  const { user, isAuthenticated } = useAuth();
+  const queryClient = useQueryClient();
+  const [isSearching, setIsSearching] = useState(false);
+  const [sessionMode, setSessionMode] = useState<"practice" | "live">("live");
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const [dateTimer, setDateTimer] = useState<number>(180);
+  const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [hearted, setHearted] = useState(false);
+  const [activeSession, setActiveSession] = useState<SpeedDateSession | null>(null);
+
+  // Poll for active session using dedicated endpoint
+  const { data: mySession } = useQuery<SpeedDateSession | null>({
+    queryKey: ["/api/speed-dates/session/active"],
+    enabled: isAuthenticated,
+    refetchInterval: isSearching || activeSession !== null ? 2000 : false,
+  });
+
+  const { data: stats } = useQuery<SpeedDateStats>({
+    queryKey: ["/api/speed-dates/stats"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: connections = [] } = useQuery<any[]>({
+    queryKey: ["/api/speed-dates/connections"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: history = [] } = useQuery<SpeedDateSession[]>({
+    queryKey: ["/api/speed-dates/history"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: upcomingEvents = [] } = useQuery<SpeedDateEvent[]>({
+    queryKey: ["/api/speed-dates/events"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: prompts = [] } = useQuery<any[]>({
+    queryKey: ["/api/speed-dates/prompts"],
+    enabled: isAuthenticated,
+  });
+
+  const findMatchMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/speed-dates/queue/join", {
+        sessionType: sessionMode,
+      });
+    },
+    onSuccess: (data: any) => {
+      if (data.session) {
+        setActiveSession(data.session);
+      }
+      setIsSearching(data.status === "waiting");
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
+    },
+  });
+
+  const cancelSearchMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/speed-dates/queue/leave");
+    },
+    onSuccess: () => {
+      setIsSearching(false);
+      setActiveSession(null);
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
+    },
+  });
+
+  const heartMutation = useMutation({
+    mutationFn: async (sessionId: number) => {
+      return apiRequest("POST", `/api/speed-dates/session/${sessionId}/heart`, { hearted: true });
+    },
+    onSuccess: () => {
+      setHearted(true);
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
+    },
+  });
+
+  const endSessionMutation = useMutation({
+    mutationFn: async (sessionId: number) => {
+      return apiRequest("POST", `/api/speed-dates/session/${sessionId}/end`);
+    },
+    onSuccess: (data: any) => {
+      if (data) {
+        setActiveSession(data);
+      }
+      setShowFeedback(true);
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
+    },
+  });
+
+  // Timer effect for active dates
+  useEffect(() => {
+    if (mySession?.status === "live" && dateTimer > 0) {
+      const timer = setInterval(() => {
+        setDateTimer(prev => {
+          if (prev <= 1) {
+            clearInterval(timer);
+            if (mySession) {
+              endSessionMutation.mutate(mySession.id);
+            }
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+  }, [mySession?.status, dateTimer]);
+
+  // Countdown effect for matched sessions
+  useEffect(() => {
+    if (mySession?.status === "matched") {
+      setCountdown(5);
+      const timer = setInterval(() => {
+        setCountdown(prev => {
+          if (prev === null || prev <= 1) {
+            clearInterval(timer);
+            return null;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+  }, [mySession?.status]);
+
+  // Reset timer when new session starts
+  useEffect(() => {
+    if (mySession?.status === "live") {
+      setDateTimer((mySession.duration || 180) + (mySession.extendedDuration || 0));
+      setHearted(false);
+      setCurrentPromptIndex(0);
+    }
+  }, [mySession?.id, mySession?.status]);
+
+  // Update searching state based on session
+  useEffect(() => {
+    if (mySession?.status === "waiting") {
+      setIsSearching(true);
+    } else {
+      setIsSearching(false);
+    }
+  }, [mySession?.status]);
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-2xl mx-auto p-6 text-center py-20" data-testid="speed-dates-unauthenticated">
+        <Heart className="h-16 w-16 mx-auto mb-4 text-[#F04D98]" />
+        <h2 className="text-2xl font-display text-white mb-2">Live Speed Dates</h2>
+        <p className="text-gray-400 mb-6">Sign in to meet amazing people in 3-minute video dates</p>
+        <a href="/api/login">
+          <Button className="bg-[#F04D98] hover:bg-[#F04D98]/90" data-testid="button-signin">
+            Sign In to Start Dating
+          </Button>
+        </a>
+      </div>
+    );
+  }
+
+  // Active Date Session View
+  if (mySession?.status === "live") {
+    const otherUser = mySession.user1Id === user?.id ? mySession.user2 : mySession.user1;
+    const currentPrompt = prompts[currentPromptIndex];
+    
+    return (
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] z-50" data-testid="speed-date-active">
+        {/* Romantic ambient lighting */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div
+            className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl"
+            style={{ background: 'radial-gradient(circle, rgba(240,77,152,0.15) 0%, transparent 70%)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
+          <motion.div
+            className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full blur-3xl"
+            style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%)' }}
+            animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.6, 0.4] }}
+            transition={{ duration: 5, repeat: Infinity }}
+          />
+        </div>
+
+        {/* Timer Bar */}
+        <div className="absolute top-0 left-0 right-0 p-4 z-20">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-gray-400 text-sm">Time Remaining</span>
+              <span className={`text-2xl font-mono font-bold ${dateTimer <= 30 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
+                {formatTime(dateTimer)}
+              </span>
+            </div>
+            <Progress 
+              value={(dateTimer / ((mySession.duration || 180) + (mySession.extendedDuration || 0))) * 100} 
+              className="h-2 bg-gray-800"
+            />
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 pt-24 pb-32">
+          {/* Partner Info */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="text-center mb-8"
+          >
+            <div className="relative inline-block">
+              <Avatar className="h-32 w-32 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30">
+                <AvatarImage src={otherUser?.profileImageUrl || undefined} />
+                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-3xl">
+                  {otherUser?.firstName?.[0] || otherUser?.username?.[0] || '?'}
+                </AvatarFallback>
+              </Avatar>
+              <motion.div
+                className="absolute -bottom-2 -right-2 bg-green-500 rounded-full p-2"
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <Video className="h-4 w-4 text-white" />
+              </motion.div>
+            </div>
+            <h2 className="text-2xl font-display text-white mt-4">
+              {otherUser?.firstName || otherUser?.username || 'Your Date'}
+            </h2>
+            <div className="flex items-center justify-center gap-2 mt-2">
+              <span className="text-gray-400 text-sm">Level {otherUser?.level || 1}</span>
+              {mySession.compatibilityScore && (
+                <span className="text-[#F04D98] text-sm flex items-center gap-1">
+                  <Sparkles className="h-3 w-3" />
+                  {mySession.compatibilityScore}% Match
+                </span>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Conversation Prompt */}
+          <motion.div
+            key={currentPromptIndex}
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="glass-card p-6 max-w-xl w-full text-center mb-8"
+          >
+            <div className="text-[#F04D98] text-sm mb-2 flex items-center justify-center gap-2">
+              <MessageCircle className="h-4 w-4" />
+              Conversation Starter
+            </div>
+            <p className="text-white text-lg">
+              {currentPrompt?.text || "What's something that made you smile today?"}
+            </p>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mt-4 text-gray-400 hover:text-white"
+              onClick={() => setCurrentPromptIndex(prev => (prev + 1) % Math.max(prompts.length, 1))}
+              data-testid="button-next-prompt"
+            >
+              Next Topic →
+            </Button>
+          </motion.div>
+
+          {/* Floating Hearts */}
+          <AnimatePresence>
+            {[...Array(5)].map((_, i) => (
+              <motion.div
+                key={`heart-${i}`}
+                className="absolute text-[#F04D98]/20"
+                initial={{ x: Math.random() * 100 - 50, y: 100, opacity: 0 }}
+                animate={{ 
+                  y: -200, 
+                  opacity: [0, 0.5, 0],
+                  x: Math.random() * 200 - 100 
+                }}
+                transition={{ 
+                  duration: 3 + Math.random() * 2, 
+                  repeat: Infinity, 
+                  delay: i * 0.8 
+                }}
+                style={{ left: `${20 + i * 15}%`, bottom: '20%' }}
+              >
+                <Heart className="h-6 w-6" fill="currentColor" />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Actions */}
+        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0B0714] to-transparent z-20">
+          <div className="max-w-xl mx-auto flex items-center justify-between gap-4">
+            <Button
+              variant="outline"
+              className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
+              onClick={() => mySession && endSessionMutation.mutate(mySession.id)}
+              data-testid="button-end-date"
+            >
+              End Date
+            </Button>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => mySession && heartMutation.mutate(mySession.id)}
+              disabled={hearted}
+              className={`p-4 rounded-full transition-all ${
+                hearted 
+                  ? 'bg-[#F04D98] text-white shadow-lg shadow-[#F04D98]/50' 
+                  : 'bg-gray-800 text-gray-400 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
+              }`}
+              data-testid="button-heart"
+            >
+              <Heart className={`h-8 w-8 ${hearted ? 'fill-current' : ''}`} />
+            </motion.button>
+            <Button
+              className="flex-1 bg-purple-600 hover:bg-purple-700"
+              data-testid="button-extend"
+            >
+              <Zap className="h-4 w-4 mr-2" />
+              Extend +2 min
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Matched Countdown View
+  if (mySession?.status === "matched" && countdown !== null) {
+    const otherUser = mySession.user1Id === user?.id ? mySession.user2 : mySession.user1;
+    
+    return (
+      <div className="fixed inset-0 bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center z-50" data-testid="speed-date-countdown">
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="text-center"
+        >
+          <motion.div
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ duration: 0.5, repeat: Infinity }}
+            className="text-8xl font-bold text-[#F04D98] mb-8"
+          >
+            {countdown}
+          </motion.div>
+          <div className="flex items-center gap-4 justify-center mb-6">
+            <Avatar className="h-16 w-16 border-2 border-[#F04D98]">
+              <AvatarImage src={user?.profileImageUrl || undefined} />
+              <AvatarFallback className="bg-[#F04D98] text-white">
+                {user?.firstName?.[0] || 'Y'}
+              </AvatarFallback>
+            </Avatar>
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            >
+              <HeartHandshake className="h-8 w-8 text-[#F04D98]" />
+            </motion.div>
+            <Avatar className="h-16 w-16 border-2 border-purple-500">
+              <AvatarImage src={otherUser?.profileImageUrl || undefined} />
+              <AvatarFallback className="bg-purple-600 text-white">
+                {otherUser?.firstName?.[0] || '?'}
+              </AvatarFallback>
+            </Avatar>
+          </div>
+          <p className="text-gray-400">
+            Connecting you with <span className="text-white font-semibold">{otherUser?.firstName || 'your date'}</span>
+          </p>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // Feedback View
+  if (mySession?.status === "feedback" || showFeedback) {
+    const otherUser = mySession?.user1Id === user?.id ? mySession?.user2 : mySession?.user1;
+    const isMutualMatch = mySession?.mutualMatch;
+    
+    return (
+      <div className="max-w-2xl mx-auto p-6 py-12" data-testid="speed-date-feedback">
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="text-center"
+        >
+          {isMutualMatch ? (
+            <>
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1, rotate: [0, 10, -10, 0] }}
+                transition={{ duration: 0.5 }}
+                className="text-6xl mb-4"
+              >
+                💕
+              </motion.div>
+              <h2 className="text-3xl font-display text-white mb-2">It's a Match!</h2>
+              <p className="text-gray-400 mb-8">You both hearted each other! Start a conversation now.</p>
+              <div className="flex items-center gap-4 justify-center mb-8">
+                <Avatar className="h-20 w-20 border-4 border-[#F04D98]">
+                  <AvatarImage src={user?.profileImageUrl || undefined} />
+                  <AvatarFallback className="bg-[#F04D98] text-white">
+                    {user?.firstName?.[0] || 'Y'}
+                  </AvatarFallback>
+                </Avatar>
+                <Heart className="h-10 w-10 text-[#F04D98] fill-current" />
+                <Avatar className="h-20 w-20 border-4 border-purple-500">
+                  <AvatarImage src={otherUser?.profileImageUrl || undefined} />
+                  <AvatarFallback className="bg-purple-600 text-white">
+                    {otherUser?.firstName?.[0] || '?'}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+              <div className="flex gap-4 justify-center">
+                <Button className="bg-[#F04D98] hover:bg-[#F04D98]/90" data-testid="button-message-match">
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Send Message
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-gray-600"
+                  onClick={() => {
+                    setShowFeedback(false);
+                    setActiveSession(null);
+                  }}
+                  data-testid="button-find-another"
+                >
+                  Find Another Date
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 className="text-2xl font-display text-white mb-4">Date Complete!</h2>
+              <p className="text-gray-400 mb-8">
+                Thanks for being open. Keep practicing and you'll find your match!
+              </p>
+              <div className="glass-card p-6 mb-8">
+                <h3 className="text-white font-semibold mb-4">How was your date?</h3>
+                <div className="flex justify-center gap-4">
+                  {['😐', '🙂', '😊', '😍', '🤩'].map((emoji, i) => (
+                    <motion.button
+                      key={emoji}
+                      whileHover={{ scale: 1.2 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="text-3xl p-2 hover:bg-white/10 rounded-xl transition-colors"
+                      data-testid={`button-rating-${i + 1}`}
+                    >
+                      {emoji}
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+              <Button 
+                className="bg-[#F04D98] hover:bg-[#F04D98]/90"
+                onClick={() => {
+                  setShowFeedback(false);
+                  setActiveSession(null);
+                  queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
+                  queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
+                }}
+                data-testid="button-continue"
+              >
+                Continue
+              </Button>
+            </>
+          )}
+        </motion.div>
+      </div>
+    );
+  }
+
+  // Main Lobby View
+  return (
+    <div className="max-w-6xl mx-auto p-4 sm:p-6 pb-24" data-testid="speed-dates-lobby">
+      {/* Hero Banner */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden mb-6 h-48 sm:h-56 rounded-3xl"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F04D98]/30 via-purple-600/20 to-[#F04D98]/30" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 60%)' }}
+          animate={{ opacity: [0.4, 0.8, 0.4], scale: [1, 1.1, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        
+        {/* Floating hearts */}
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute text-[#F04D98]"
+              initial={{ y: 200, opacity: 0 }}
+              animate={{ 
+                y: -100, 
+                opacity: [0, 0.6, 0],
+                x: Math.sin(i) * 30 
+              }}
+              transition={{ 
+                duration: 4 + i * 0.5, 
+                repeat: Infinity, 
+                delay: i * 0.4 
+              }}
+              style={{ left: `${10 + i * 8}%` }}
+            >
+              <Heart className="h-4 w-4" fill="currentColor" />
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="relative z-10 h-full flex items-center justify-between p-6 sm:p-8">
+          <div>
+            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white text-glow-strong mb-2">
+              💕 Speed Dates
+            </h1>
+            <p className="text-gray-300 text-lg">
+              3-minute video dates with amazing people
+            </p>
+          </div>
+          <div className="hidden sm:flex items-center gap-4">
+            <div className="glass-card p-4 text-center">
+              <div className="text-3xl font-bold text-[#F04D98]">{stats?.totalConnections || 0}</div>
+              <div className="text-gray-400 text-sm">Connections</div>
+            </div>
+            <div className="glass-card p-4 text-center">
+              <div className="text-3xl font-bold text-purple-400">{stats?.mutualMatchRate || 0}%</div>
+              <div className="text-gray-400 text-sm">Match Rate</div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+
+      <div className="grid lg:grid-cols-3 gap-6">
+        {/* Main Action Area */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Mode Selector */}
+          <div className="glass-card p-6">
+            <h2 className="text-xl font-display text-white mb-4">Choose Your Mode</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setSessionMode("live")}
+                className={`p-6 rounded-2xl border-2 transition-all ${
+                  sessionMode === "live" 
+                    ? 'border-[#F04D98] bg-[#F04D98]/10' 
+                    : 'border-gray-700 hover:border-gray-600'
+                }`}
+                data-testid="button-mode-live"
+              >
+                <Users className={`h-8 w-8 mx-auto mb-3 ${sessionMode === "live" ? 'text-[#F04D98]' : 'text-gray-400'}`} />
+                <div className={`font-semibold ${sessionMode === "live" ? 'text-white' : 'text-gray-300'}`}>
+                  Live Dates
+                </div>
+                <div className="text-gray-400 text-sm mt-1">Meet real people</div>
+              </motion.button>
+              
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setSessionMode("practice")}
+                className={`p-6 rounded-2xl border-2 transition-all ${
+                  sessionMode === "practice" 
+                    ? 'border-purple-500 bg-purple-500/10' 
+                    : 'border-gray-700 hover:border-gray-600'
+                }`}
+                data-testid="button-mode-practice"
+              >
+                <Sparkles className={`h-8 w-8 mx-auto mb-3 ${sessionMode === "practice" ? 'text-purple-400' : 'text-gray-400'}`} />
+                <div className={`font-semibold ${sessionMode === "practice" ? 'text-white' : 'text-gray-300'}`}>
+                  Practice Mode
+                </div>
+                <div className="text-gray-400 text-sm mt-1">Train with Saphira</div>
+              </motion.button>
+            </div>
+          </div>
+
+          {/* Find Match Button */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="glass-card p-8 text-center"
+          >
+            {isSearching ? (
+              <div className="space-y-6">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                >
+                  <Heart className="h-16 w-16 mx-auto text-[#F04D98]" />
+                </motion.div>
+                <div>
+                  <h3 className="text-xl font-display text-white mb-2">Finding Your Match...</h3>
+                  <p className="text-gray-400">Looking for someone special</p>
+                </div>
+                <div className="flex justify-center gap-2">
+                  {[...Array(3)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      className="w-2 h-2 bg-[#F04D98] rounded-full"
+                      animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.2 }}
+                    />
+                  ))}
+                </div>
+                <Button
+                  variant="outline"
+                  className="border-gray-600"
+                  onClick={() => cancelSearchMutation.mutate()}
+                  data-testid="button-cancel-search"
+                >
+                  Cancel Search
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-2xl font-display text-white mb-2">Ready for Love?</h3>
+                  <p className="text-gray-400">
+                    {sessionMode === "live" 
+                      ? "Get matched with someone for a 3-minute video date"
+                      : "Practice your charm with Saphira AI"
+                    }
+                  </p>
+                </div>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button
+                    size="lg"
+                    className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#F04D98]/90 hover:to-purple-600/90 text-lg px-12 py-6 h-auto"
+                    onClick={() => findMatchMutation.mutate()}
+                    disabled={findMatchMutation.isPending}
+                    data-testid="button-find-match"
+                  >
+                    <Heart className="h-5 w-5 mr-2" />
+                    {sessionMode === "live" ? "Find My Date" : "Start Practice"}
+                  </Button>
+                </motion.div>
+                <p className="text-gray-500 text-sm">
+                  <Clock className="h-4 w-4 inline mr-1" />
+                  Average wait: 30 seconds
+                </p>
+              </div>
+            )}
+          </motion.div>
+
+          {/* Recent Connections */}
+          {connections.length > 0 && (
+            <div className="glass-card p-6">
+              <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
+                <HeartHandshake className="h-5 w-5 text-[#F04D98]" />
+                Recent Connections
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {connections.slice(0, 6).map((conn: any) => (
+                  <motion.div
+                    key={conn.id}
+                    whileHover={{ scale: 1.02 }}
+                    className="bg-white/5 rounded-xl p-4 text-center cursor-pointer"
+                    data-testid={`connection-${conn.id}`}
+                  >
+                    <Avatar className="h-12 w-12 mx-auto mb-2 border-2 border-[#F04D98]">
+                      <AvatarImage src={conn.otherUser?.profileImageUrl} />
+                      <AvatarFallback className="bg-[#F04D98]/20 text-[#F04D98]">
+                        {conn.otherUser?.firstName?.[0] || '?'}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="text-white text-sm font-medium truncate">
+                      {conn.otherUser?.firstName || 'Anonymous'}
+                    </div>
+                    <div className="text-gray-500 text-xs">
+                      {formatDistanceToNow(new Date(conn.createdAt), { addSuffix: true })}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Sidebar */}
+        <div className="space-y-6">
+          {/* Stats Card */}
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
+              <Star className="h-5 w-5 text-amber-400" />
+              Your Stats
+            </h3>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-400">Total Dates</span>
+                <span className="text-white font-semibold">{stats?.totalSessions || 0}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-400">Connections</span>
+                <span className="text-[#F04D98] font-semibold">{stats?.totalConnections || 0}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-400">Hearts Given</span>
+                <span className="text-pink-400 font-semibold">{stats?.totalHeartsSent || 0}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-400">Hearts Received</span>
+                <span className="text-purple-400 font-semibold">{stats?.totalHeartsReceived || 0}</span>
+              </div>
+              <div className="pt-2 border-t border-gray-700">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-400">Current Streak</span>
+                  <span className="text-amber-400 font-semibold flex items-center gap-1">
+                    <Flame className="h-4 w-4" />
+                    {stats?.currentStreak || 0}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Upcoming Events */}
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-purple-400" />
+              Upcoming Events
+            </h3>
+            {upcomingEvents.length > 0 ? (
+              <div className="space-y-3">
+                {upcomingEvents.slice(0, 3).map(event => (
+                  <motion.div
+                    key={event.id}
+                    whileHover={{ scale: 1.02 }}
+                    className="bg-white/5 rounded-xl p-4 cursor-pointer"
+                    data-testid={`event-${event.id}`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`p-2 rounded-lg ${event.eventType === 'in_person' ? 'bg-amber-500/20 text-amber-400' : 'bg-purple-500/20 text-purple-400'}`}>
+                        {event.eventType === 'in_person' ? <MapPin className="h-4 w-4" /> : <Video className="h-4 w-4" />}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-white font-medium text-sm truncate">{event.name}</div>
+                        <div className="text-gray-500 text-xs mt-1">
+                          {new Date(event.startTime).toLocaleDateString()}
+                        </div>
+                        <div className="text-gray-400 text-xs mt-1">
+                          {event.currentParticipants}/{event.maxParticipants} attending
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-gray-500 text-sm text-center py-4">
+                No upcoming events
+              </p>
+            )}
+          </div>
+
+          {/* Date History */}
+          <div className="glass-card p-6">
+            <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
+              <Clock className="h-5 w-5 text-gray-400" />
+              Recent Dates
+            </h3>
+            {history.length > 0 ? (
+              <div className="space-y-3">
+                {history.slice(0, 5).map(session => (
+                  <div
+                    key={session.id}
+                    className="flex items-center gap-3 py-2 border-b border-gray-700/50 last:border-0"
+                    data-testid={`history-${session.id}`}
+                  >
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={session.otherUser?.profileImageUrl || undefined} />
+                      <AvatarFallback className="bg-gray-700 text-gray-300 text-xs">
+                        {session.otherUser?.firstName?.[0] || '?'}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-gray-300 text-sm truncate">
+                        {session.otherUser?.firstName || 'Anonymous'}
+                      </div>
+                      <div className="text-gray-500 text-xs">
+                        {formatDistanceToNow(new Date(session.createdAt), { addSuffix: true })}
+                      </div>
+                    </div>
+                    {session.mutualMatch && (
+                      <Heart className="h-4 w-4 text-[#F04D98] fill-current" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-gray-500 text-sm text-center py-4">
+                No dates yet. Start swiping!
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

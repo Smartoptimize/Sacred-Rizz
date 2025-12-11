@@ -28,6 +28,7 @@ import WeeklyChallenges from "./pages/WeeklyChallenges";
 import PowerUps from "./pages/PowerUps";
 import Moments from "./pages/Moments";
 import Mentorship from "./pages/Mentorship";
+import SpeedDates from "./pages/SpeedDates";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -64,6 +65,7 @@ function AuthenticatedRoutes() {
         <Route path="/power-ups" component={PowerUps} />
         <Route path="/moments" component={Moments} />
         <Route path="/mentorship" component={Mentorship} />
+        <Route path="/speed-dates" component={SpeedDates} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
