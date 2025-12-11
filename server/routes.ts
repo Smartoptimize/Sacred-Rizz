@@ -734,7 +734,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
-  // Get user's full personality profile
+  // Get user's full personality profile (authenticated user)
   app.get("/api/personality/profile", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -756,6 +756,44 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
     } catch (error) {
       console.error("Error fetching personality profile:", error);
+      res.status(500).json({ message: "Failed to fetch personality profile" });
+    }
+  });
+
+  // Get public personality profile for any user (for profile viewing)
+  app.get("/api/personality/profile/:userId", async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const [astroProfile, humanDesign, personalityDimensions, user] = await Promise.all([
+        storage.getUserAstroProfile(userId),
+        storage.getUserHumanDesign(userId),
+        storage.getUserPersonalityDimensions(userId),
+        storage.getUser(userId),
+      ]);
+      
+      // Return public-safe personality data (no birth data for privacy)
+      res.json({
+        astroProfile: astroProfile ? {
+          sunSign: astroProfile.sunSign,
+          moonSign: astroProfile.moonSign,
+          risingSign: astroProfile.risingSign,
+          dominantElement: astroProfile.dominantElement,
+        } : null,
+        humanDesign: humanDesign ? {
+          type: humanDesign.type,
+          strategy: humanDesign.strategy,
+          authority: humanDesign.authority,
+          profile: humanDesign.profile,
+        } : null,
+        personalityDimensions: personalityDimensions?.map((d: any) => ({
+          framework: d.framework,
+          primaryType: d.primaryType,
+          quizCompleted: d.quizCompleted,
+        })) || [],
+        zodiacSign: (user as any)?.zodiacSign,
+      });
+    } catch (error) {
+      console.error("Error fetching public personality profile:", error);
       res.status(500).json({ message: "Failed to fetch personality profile" });
     }
   });

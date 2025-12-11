@@ -16,6 +16,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
+import { Link } from "wouter";
 
 import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
 import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
@@ -30,6 +31,35 @@ type ProfileData = {
   followerCount: number;
   followingCount: number;
 };
+
+type PersonalityProfile = {
+  birthData: { birthDate?: string; birthTime?: string; birthCity?: string } | null;
+  astroProfile: { sunSign?: string; moonSign?: string; risingSign?: string; dominantElement?: string } | null;
+  humanDesign: { type?: string; strategy?: string; authority?: string; profile?: string } | null;
+  personalityDimensions: Array<{
+    framework: string;
+    primaryType: string;
+    scores: Record<string, number> | null;
+    quizCompleted: boolean;
+  }>;
+  user: { zodiacSign?: string } | null;
+};
+
+function CosmicBadge({ label, value, color = "pink" }: { label: string; value: string; color?: string }) {
+  const colors: Record<string, string> = {
+    pink: "from-[#F04D98]/20 to-purple-600/20 border-[#F04D98]/30 text-[#F04D98]",
+    purple: "from-purple-600/20 to-indigo-600/20 border-purple-500/30 text-purple-400",
+    amber: "from-amber-600/20 to-yellow-600/20 border-amber-500/30 text-amber-400",
+    blue: "from-blue-600/20 to-cyan-600/20 border-blue-500/30 text-blue-400",
+    green: "from-emerald-600/20 to-green-600/20 border-emerald-500/30 text-emerald-400",
+  };
+  return (
+    <div className={`bg-gradient-to-br ${colors[color]} border rounded-xl p-3 text-center`}>
+      <p className="text-xs text-gray-400 mb-1">{label}</p>
+      <p className="font-semibold">{value}</p>
+    </div>
+  );
+}
 
 function SocialLinks({ user }: { user: UserType }) {
   const hasSocials = (user as any).twitterHandle || (user as any).instagramHandle || 
@@ -207,6 +237,16 @@ export default function Profile() {
       return data.isFollowing;
     },
     enabled: isAuthenticated && !isOwnProfile && !!profileUserId,
+  });
+
+  const { data: personalityProfile } = useQuery<PersonalityProfile>({
+    queryKey: ["/api/personality/profile", profileUserId],
+    queryFn: async () => {
+      const res = await fetch(`/api/personality/profile/${profileUserId}`, { credentials: "include" });
+      if (!res.ok) return null;
+      return res.json();
+    },
+    enabled: !!profileUserId,
   });
 
   const updateMutation = useMutation({
@@ -408,9 +448,10 @@ export default function Profile() {
       </motion.div>
 
       <Tabs defaultValue="scores" className="w-full">
-        <TabsList className="bg-white/5 border border-white/10">
+        <TabsList className="bg-white/5 border border-white/10 flex-wrap h-auto gap-1">
           <TabsTrigger value="scores" data-testid="tab-scores">Recent Scores</TabsTrigger>
           <TabsTrigger value="achievements" data-testid="tab-achievements">Achievements</TabsTrigger>
+          <TabsTrigger value="cosmic" data-testid="tab-cosmic">Cosmic Identity</TabsTrigger>
         </TabsList>
 
         <TabsContent value="scores" className="mt-6">
@@ -480,6 +521,126 @@ export default function Profile() {
             </div>
           )}
         </TabsContent>
+
+        <TabsContent value="cosmic" className="mt-6">
+          {personalityProfile ? (
+              <div className="space-y-6">
+                {personalityProfile.astroProfile && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-white/5 border border-white/10 rounded-xl p-4"
+                  >
+                    <h3 className="font-semibold mb-4 flex items-center gap-2">
+                      <Star className="w-5 h-5 text-amber-400" />
+                      Astrology
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {personalityProfile.astroProfile.sunSign && (
+                        <CosmicBadge label="Sun Sign" value={personalityProfile.astroProfile.sunSign} color="amber" />
+                      )}
+                      {personalityProfile.astroProfile.moonSign && (
+                        <CosmicBadge label="Moon Sign" value={personalityProfile.astroProfile.moonSign} color="purple" />
+                      )}
+                      {personalityProfile.astroProfile.risingSign && (
+                        <CosmicBadge label="Rising Sign" value={personalityProfile.astroProfile.risingSign} color="pink" />
+                      )}
+                      {personalityProfile.astroProfile.dominantElement && (
+                        <CosmicBadge label="Element" value={personalityProfile.astroProfile.dominantElement} color="blue" />
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+
+                {personalityProfile.humanDesign && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 }}
+                    className="bg-white/5 border border-white/10 rounded-xl p-4"
+                  >
+                    <h3 className="font-semibold mb-4 flex items-center gap-2">
+                      <Zap className="w-5 h-5 text-purple-400" />
+                      Human Design
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      {personalityProfile.humanDesign.type && (
+                        <CosmicBadge label="Type" value={personalityProfile.humanDesign.type} color="purple" />
+                      )}
+                      {personalityProfile.humanDesign.strategy && (
+                        <CosmicBadge label="Strategy" value={personalityProfile.humanDesign.strategy} color="blue" />
+                      )}
+                      {personalityProfile.humanDesign.authority && (
+                        <CosmicBadge label="Authority" value={personalityProfile.humanDesign.authority} color="green" />
+                      )}
+                      {personalityProfile.humanDesign.profile && (
+                        <CosmicBadge label="Profile" value={personalityProfile.humanDesign.profile} color="amber" />
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+
+                {personalityProfile.personalityDimensions && personalityProfile.personalityDimensions.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="bg-white/5 border border-white/10 rounded-xl p-4"
+                  >
+                    <h3 className="font-semibold mb-4 flex items-center gap-2">
+                      <Target className="w-5 h-5 text-[#F04D98]" />
+                      Personality Types
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {personalityProfile.personalityDimensions.map((dim) => (
+                        <div key={dim.framework} className="bg-gradient-to-br from-[#F04D98]/10 to-purple-600/10 border border-[#F04D98]/20 rounded-xl p-4 text-center">
+                          <p className="text-xs text-gray-400 mb-1 uppercase">{dim.framework}</p>
+                          <p className="font-bold text-lg text-[#F04D98]">{dim.primaryType || "Not Set"}</p>
+                          {dim.quizCompleted && (
+                            <p className="text-xs text-green-400 mt-1">Quiz Completed</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {(!personalityProfile.astroProfile && !personalityProfile.humanDesign && 
+                  (!personalityProfile.personalityDimensions || personalityProfile.personalityDimensions.length === 0)) && (
+                  <div className="text-center py-12">
+                    <Star className="h-12 w-12 mx-auto mb-4 text-[#F04D98] opacity-50" />
+                    <p className="text-gray-400 mb-4">Your cosmic identity awaits discovery!</p>
+                    <Link href="/cosmic-identity">
+                      <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+                        <Star className="w-4 h-4 mr-2" />
+                        Discover Your Cosmic Identity
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+
+                <div className="text-center">
+                  <Link href="/cosmic-identity">
+                    <Button variant="outline" className="border-[#F04D98]/50 text-[#F04D98]">
+                      <Edit2 className="w-4 h-4 mr-2" />
+                      Edit Cosmic Identity
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <Star className="h-12 w-12 mx-auto mb-4 text-[#F04D98] opacity-50" />
+                <p className="text-gray-400 mb-4">Unlock your cosmic identity to find compatible matches!</p>
+                <Link href="/cosmic-identity">
+                  <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+                    <Star className="w-4 h-4 mr-2" />
+                    Discover Your Cosmic Identity
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </TabsContent>
       </Tabs>
     </div>
   );
