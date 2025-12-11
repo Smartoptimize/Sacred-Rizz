@@ -8,12 +8,15 @@ datasource db {
 }
 
 model User {
-  id         Int           @id @default(autoincrement())
-  email      String        @unique
-  createdAt  DateTime      @default(now())
-  scores     RizzScore[]
-  xp         XPProgress?
-  achievements Achievement[]
+  id            Int               @id @default(autoincrement())
+  email         String            @unique
+  createdAt     DateTime          @default(now())
+  scores        RizzScore[]
+  xp            XPProgress?
+  stats         UserGameStats?
+  userAchievements UserAchievement[]
+  unlockedModes String            @default("[]")
+  missions      UserMission[]
 }
 
 model RizzScore {
@@ -34,13 +37,33 @@ model SessionTranscript {
   rizzScore RizzScore @relation(fields: [scoreId], references: [id])
 }
 
-model Achievement {
+model EventLog {
   id        Int      @id @default(autoincrement())
-  userId    Int
-  title     String
+  sessionId Int
+  event     String
+  detail    String
   createdAt DateTime @default(now())
+}
 
-  user User @relation(fields: [userId], references: [id])
+model Achievement {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  title       String
+  description String
+  icon        String
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  achievementId Int
+  createdAt     DateTime @default(now())
+  
+  user          User        @relation(fields: [userId], references: [id])
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  
+  @@unique([userId, achievementId])
 }
 
 model XPProgress {
@@ -50,4 +73,39 @@ model XPProgress {
   level      Int     @default(1)
 
   user User @relation(fields: [userId], references: [id])
+}
+
+model UserGameStats {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  xp        Int      @default(0)
+  level     Int      @default(1)
+  streak    Int      @default(0)
+  lastPlay  DateTime?
+  ap        Int      @default(0)
+  
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Mission {
+  id        Int      @id @default(autoincrement())
+  type      String
+  title     String
+  target    Int
+  rewardXP  Int
+  rewardAP  Int
+  userMissions UserMission[]
+}
+
+model UserMission {
+  id         Int     @id @default(autoincrement())
+  userId     Int
+  missionId  Int
+  progress   Int     @default(0)
+  completed  Boolean @default(false)
+  
+  user       User    @relation(fields: [userId], references: [id])
+  mission    Mission @relation(fields: [missionId], references: [id])
+  
+  @@unique([userId, missionId])
 }
