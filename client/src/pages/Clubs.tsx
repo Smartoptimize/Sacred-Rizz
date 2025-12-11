@@ -111,15 +111,19 @@ export default function Clubs() {
 
       {isLoading ? (
         <div className="flex justify-center py-20">
-          <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+          <motion.div 
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="flex items-center gap-2 text-rose-400"
+          >
             <Users className="h-6 w-6 animate-bounce" />
-            <span>Loading clubs...</span>
-          </div>
+            <span className="italic">Finding your people...</span>
+          </motion.div>
         </div>
       ) : clubs.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <Users className="h-16 w-16 mx-auto mb-4 opacity-20" />
-          <p>No clubs yet. Be the first to create one!</p>
+          <p className="italic">Start something exclusive... create the first circle</p>
         </div>
       ) : (
         <div className="grid md:grid-cols-2 gap-6">

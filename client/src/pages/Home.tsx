@@ -44,11 +44,8 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2">
-          The night awaits,{" "}
-          <span className="bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
-            {user?.username || user?.firstName || "beautiful"}
-          </span>
+        <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
+          The night awaits, {user?.username || user?.firstName || "beautiful"}
         </h1>
         <p className="text-gray-400 italic">Let your voice work its magic...</p>
       </motion.div>

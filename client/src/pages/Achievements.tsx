@@ -71,10 +71,14 @@ export default function Achievements() {
   if (isLoading) {
     return (
       <div className="flex justify-center py-20">
-        <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+        <motion.div 
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex items-center gap-2 text-rose-400"
+        >
           <Trophy className="h-6 w-6 animate-bounce" />
-          <span>Loading achievements...</span>
-        </div>
+          <span className="italic">Unveiling your trophies...</span>
+        </motion.div>
       </div>
     );
   }

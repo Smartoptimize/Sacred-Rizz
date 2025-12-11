@@ -89,7 +89,7 @@ export default function Challenges() {
       </div>
 
       <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
-        <h2 className="text-xl font-semibold text-white mb-4">Challenge Someone</h2>
+        <h2 className="text-xl font-semibold text-white mb-4">Find Your Rival</h2>
         
         <div className="flex gap-3 mb-4">
           <Input

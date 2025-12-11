@@ -75,15 +75,19 @@ export default function Leaderboard() {
 
       {isLoading ? (
         <div className="flex justify-center py-20">
-          <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+          <motion.div 
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="flex items-center gap-2 text-rose-400"
+          >
             <Flame className="h-6 w-6 animate-bounce" />
-            <span>Loading legends...</span>
-          </div>
+            <span className="italic">Revealing who captivates...</span>
+          </motion.div>
         </div>
       ) : users.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <Trophy className="h-16 w-16 mx-auto mb-4 opacity-20" />
-          <p>No scores yet for this period. Be the first!</p>
+          <p className="italic">The stage awaits someone magnetic...</p>
         </div>
       ) : (
         <AnimatePresence mode="wait">

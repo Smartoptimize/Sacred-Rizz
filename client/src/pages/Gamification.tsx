@@ -74,10 +74,14 @@ export default function Gamification() {
   if (isLoading) {
     return (
       <div className="flex justify-center py-20">
-        <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+        <motion.div 
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex items-center gap-2 text-rose-400"
+        >
           <Sparkles className="h-6 w-6 animate-bounce" />
-          <span>Loading your stats...</span>
-        </div>
+          <span className="italic">Preparing your temptations...</span>
+        </motion.div>
       </div>
     );
   }
@@ -85,7 +89,8 @@ export default function Gamification() {
   if (!gameStatus) {
     return (
       <div className="text-center py-20 text-gray-400">
-        <p>Unable to load game status</p>
+        <Sparkles className="h-16 w-16 mx-auto mb-4 opacity-20" />
+        <p className="italic">Something irresistible is brewing... try again</p>
       </div>
     );
   }

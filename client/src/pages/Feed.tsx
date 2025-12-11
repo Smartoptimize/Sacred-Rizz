@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Activity, Heart, MessageCircle, Flame, Zap, Users, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -90,15 +90,19 @@ export default function Feed() {
 
       {isLoading ? (
         <div className="flex justify-center py-20">
-          <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+          <motion.div 
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="flex items-center gap-2 text-rose-400"
+          >
             <Activity className="h-6 w-6 animate-spin" />
-            <span>Loading activity...</span>
-          </div>
+            <span className="italic">Sensing the energy...</span>
+          </motion.div>
         </div>
       ) : activities.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <Activity className="h-16 w-16 mx-auto mb-4 opacity-20" />
-          <p>No activity yet. Start scoring to see updates!</p>
+          <p className="italic">The room is quiet... be the first to make waves</p>
         </div>
       ) : (
         <div className="space-y-4">
