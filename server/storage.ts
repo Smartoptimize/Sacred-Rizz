@@ -39,6 +39,10 @@ import {
   userEventRsvps,
   eventAttendeeMatches,
   notifications,
+  rizzDuels,
+  duelRounds,
+  duelSpectators,
+  duelVotes,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -1332,7 +1336,7 @@ export class DatabaseStorage implements IStorage {
         .where(and(
           eq(dmMessages.threadId, thread.id),
           sql`${dmMessages.senderId} != ${userId}`,
-          eq(dmMessages.read, false)
+          eq(dmMessages.isRead, false)
         ));
       
       results.push({
@@ -1401,7 +1405,7 @@ export class DatabaseStorage implements IStorage {
 
   async markDmMessagesRead(threadId: number, userId: string): Promise<void> {
     await db.update(dmMessages)
-      .set({ read: true })
+      .set({ isRead: true })
       .where(and(
         eq(dmMessages.threadId, threadId),
         sql`${dmMessages.senderId} != ${userId}`
@@ -1441,6 +1445,257 @@ export class DatabaseStorage implements IStorage {
     await db.update(notifications)
       .set({ isRead: true })
       .where(eq(notifications.userId, userId));
+  }
+
+  // ============================================
+  // RIZZ BATTLES / DUEL METHODS
+  // ============================================
+
+  async getActiveDuels(): Promise<any[]> {
+    const duels = await db.select()
+      .from(rizzDuels)
+      .where(or(
+        eq(rizzDuels.status, "active"),
+        eq(rizzDuels.status, "matched"),
+        eq(rizzDuels.status, "countdown")
+      ))
+      .orderBy(desc(rizzDuels.createdAt))
+      .limit(20);
+    
+    const results: any[] = [];
+    for (const duel of duels) {
+      const player1 = await this.getUser(duel.player1Id);
+      const player2 = duel.player2Id ? await this.getUser(duel.player2Id) : null;
+      results.push({ ...duel, player1, player2 });
+    }
+    return results;
+  }
+
+  async getUserDuels(userId: string): Promise<any[]> {
+    const duels = await db.select()
+      .from(rizzDuels)
+      .where(or(
+        eq(rizzDuels.player1Id, userId),
+        eq(rizzDuels.player2Id, userId)
+      ))
+      .orderBy(desc(rizzDuels.createdAt))
+      .limit(20);
+    
+    const results: any[] = [];
+    for (const duel of duels) {
+      const player1 = await this.getUser(duel.player1Id);
+      const player2 = duel.player2Id ? await this.getUser(duel.player2Id) : null;
+      results.push({ ...duel, player1, player2 });
+    }
+    return results;
+  }
+
+  async getDuelStats(userId: string): Promise<{ totalDuels: number; wins: number; losses: number; winRate: number; currentStreak: number }> {
+    const allDuels = await db.select()
+      .from(rizzDuels)
+      .where(and(
+        eq(rizzDuels.status, "completed"),
+        or(eq(rizzDuels.player1Id, userId), eq(rizzDuels.player2Id, userId))
+      ));
+    
+    const wins = allDuels.filter(d => d.winnerId === userId).length;
+    const losses = allDuels.length - wins;
+    const winRate = allDuels.length > 0 ? Math.round((wins / allDuels.length) * 100) : 0;
+    
+    return {
+      totalDuels: allDuels.length,
+      wins,
+      losses,
+      winRate,
+      currentStreak: 0,
+    };
+  }
+
+  async getDuelLeaderboard(): Promise<any[]> {
+    const duels = await db.select()
+      .from(rizzDuels)
+      .where(eq(rizzDuels.status, "completed"));
+    
+    const winCounts: Record<string, number> = {};
+    for (const duel of duels) {
+      if (duel.winnerId) {
+        winCounts[duel.winnerId] = (winCounts[duel.winnerId] || 0) + 1;
+      }
+    }
+    
+    const sortedUsers = Object.entries(winCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 10);
+    
+    const results: any[] = [];
+    for (const [usrId, wins] of sortedUsers) {
+      const usr = await this.getUser(usrId);
+      if (usr) {
+        results.push({ ...usr, duelWins: wins });
+      }
+    }
+    return results;
+  }
+
+  async findWaitingDuel(matchType: string, stakes: number, excludeUserId: string): Promise<any | null> {
+    const waiting = await db.select()
+      .from(rizzDuels)
+      .where(and(
+        eq(rizzDuels.status, "waiting"),
+        eq(rizzDuels.matchType, matchType),
+        eq(rizzDuels.stakes, stakes),
+        sql`${rizzDuels.player1Id} != ${excludeUserId}`
+      ))
+      .orderBy(rizzDuels.createdAt)
+      .limit(1);
+    
+    return waiting.length > 0 ? waiting[0] : null;
+  }
+
+  async createDuel(data: { player1Id: string; matchType: string; stakes: number }): Promise<any> {
+    const [duel] = await db.insert(rizzDuels)
+      .values({
+        player1Id: data.player1Id,
+        matchType: data.matchType,
+        stakes: data.stakes,
+        status: "waiting",
+      })
+      .returning();
+    return duel;
+  }
+
+  async matchDuel(duelId: number, player2Id: string): Promise<any> {
+    const [duel] = await db.update(rizzDuels)
+      .set({
+        player2Id,
+        status: "matched",
+      })
+      .where(eq(rizzDuels.id, duelId))
+      .returning();
+    return duel;
+  }
+
+  async cancelDuelSearch(userId: string): Promise<void> {
+    await db.update(rizzDuels)
+      .set({ status: "cancelled" })
+      .where(and(
+        eq(rizzDuels.player1Id, userId),
+        eq(rizzDuels.status, "waiting")
+      ));
+  }
+
+  async setDuelReady(duelId: number, userId: string): Promise<any> {
+    const [existing] = await db.select().from(rizzDuels).where(eq(rizzDuels.id, duelId));
+    if (!existing) throw new Error("Duel not found");
+    
+    const updates: any = {};
+    if (existing.player1Id === userId) {
+      updates.player1Ready = true;
+    } else if (existing.player2Id === userId) {
+      updates.player2Ready = true;
+    }
+    
+    const [duel] = await db.update(rizzDuels)
+      .set(updates)
+      .where(eq(rizzDuels.id, duelId))
+      .returning();
+    return duel;
+  }
+
+  async startDuel(duelId: number): Promise<any> {
+    const [duel] = await db.update(rizzDuels)
+      .set({
+        status: "active",
+        currentRound: 1,
+        matchStartedAt: new Date(),
+      })
+      .where(eq(rizzDuels.id, duelId))
+      .returning();
+    
+    await db.insert(duelRounds).values({
+      duelId,
+      roundNumber: 1,
+      prompt: "Introduce yourself to someone you find attractive at a coffee shop.",
+      status: "active",
+      startedAt: new Date(),
+    });
+    
+    return duel;
+  }
+
+  async submitDuelResponse(duelId: number, usrId: string, response: string, roundNumber: number): Promise<any> {
+    const [duel] = await db.select().from(rizzDuels).where(eq(rizzDuels.id, duelId));
+    if (!duel) throw new Error("Duel not found");
+    
+    const [round] = await db.select()
+      .from(duelRounds)
+      .where(and(eq(duelRounds.duelId, duelId), eq(duelRounds.roundNumber, roundNumber)));
+    
+    if (!round) throw new Error("Round not found");
+    
+    const updates: any = {};
+    if (duel.player1Id === usrId) {
+      updates.player1Response = response;
+    } else if (duel.player2Id === usrId) {
+      updates.player2Response = response;
+    }
+    
+    const [updatedRound] = await db.update(duelRounds)
+      .set(updates)
+      .where(eq(duelRounds.id, round.id))
+      .returning();
+    
+    return updatedRound;
+  }
+
+  async scoreDuelRound(roundId: number, player1Score: number, player2Score: number): Promise<void> {
+    const [round] = await db.select().from(duelRounds).where(eq(duelRounds.id, roundId));
+    if (!round) return;
+    
+    const [duel] = await db.select().from(rizzDuels).where(eq(rizzDuels.id, round.duelId));
+    const winnerId = player1Score > player2Score ? duel?.player1Id : player1Score < player2Score ? duel?.player2Id : null;
+    
+    await db.update(duelRounds)
+      .set({
+        player1Score,
+        player2Score,
+        winnerId,
+        status: "completed",
+        completedAt: new Date(),
+      })
+      .where(eq(duelRounds.id, roundId));
+  }
+
+  async addSpectator(duelId: number, userId: string): Promise<void> {
+    await db.insert(duelSpectators).values({ duelId, userId });
+    
+    const count = await db.select({ count: sql`count(*)` })
+      .from(duelSpectators)
+      .where(eq(duelSpectators.duelId, duelId));
+    
+    await db.update(rizzDuels)
+      .set({ spectatorCount: Number(count[0]?.count || 0) })
+      .where(eq(rizzDuels.id, duelId));
+  }
+
+  async voteDuel(duelId: number, voterId: string, votedForId: string, roundNumber?: number): Promise<void> {
+    await db.insert(duelVotes).values({
+      duelId,
+      voterId,
+      votedForId,
+      roundNumber,
+    });
+    
+    const [duel] = await db.select().from(rizzDuels).where(eq(rizzDuels.id, duelId));
+    if (!duel) return;
+    
+    const votes = await db.select().from(duelVotes).where(eq(duelVotes.duelId, duelId));
+    const p1Votes = votes.filter(v => v.votedForId === duel.player1Id).length;
+    const p2Votes = votes.filter(v => v.votedForId === duel.player2Id).length;
+    
+    await db.update(rizzDuels)
+      .set({ votesPlayer1: p1Votes, votesPlayer2: p2Votes })
+      .where(eq(rizzDuels.id, duelId));
   }
 }
 

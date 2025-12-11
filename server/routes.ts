@@ -2577,6 +2577,184 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // ============================================
+  // RIZZ BATTLES ARENA ROUTES
+  // ============================================
+
+  // Get active duels (for spectating)
+  app.get("/api/duels/active", async (req, res) => {
+    try {
+      const duels = await storage.getActiveDuels();
+      res.json(duels);
+    } catch (error) {
+      console.error("Error fetching active duels:", error);
+      res.status(500).json({ message: "Failed to fetch active duels" });
+    }
+  });
+
+  // Get user's duels
+  app.get("/api/duels/my", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const duels = await storage.getUserDuels(userId);
+      res.json(duels);
+    } catch (error) {
+      console.error("Error fetching user duels:", error);
+      res.status(500).json({ message: "Failed to fetch duels" });
+    }
+  });
+
+  // Get duel stats
+  app.get("/api/duels/stats", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const stats = await storage.getDuelStats(userId);
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching duel stats:", error);
+      res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // Get duel leaderboard
+  app.get("/api/duels/leaderboard", async (req, res) => {
+    try {
+      const leaderboard = await storage.getDuelLeaderboard();
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching duel leaderboard:", error);
+      res.status(500).json({ message: "Failed to fetch leaderboard" });
+    }
+  });
+
+  // Find match / enter queue
+  app.post("/api/duels/find-match", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { matchType, stakes } = req.body;
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      if ((user.ap || 0) < stakes) {
+        return res.status(400).json({ message: "Not enough AP" });
+      }
+
+      // Check for existing waiting duel
+      const existingWaiting = await storage.findWaitingDuel(matchType, stakes, userId);
+      
+      if (existingWaiting) {
+        // Match found! Update the duel
+        const duel = await storage.matchDuel(existingWaiting.id, userId);
+        broadcast({ type: "duel_matched", data: { duelId: duel.id } });
+        res.json(duel);
+      } else {
+        // Create new waiting duel
+        const duel = await storage.createDuel({
+          player1Id: userId,
+          matchType: matchType || "ranked",
+          stakes: stakes || 50,
+        });
+        res.json(duel);
+      }
+    } catch (error) {
+      console.error("Error finding match:", error);
+      res.status(500).json({ message: "Failed to find match" });
+    }
+  });
+
+  // Cancel matchmaking search
+  app.post("/api/duels/cancel-search", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.cancelDuelSearch(userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error cancelling search:", error);
+      res.status(500).json({ message: "Failed to cancel search" });
+    }
+  });
+
+  // Ready up for duel
+  app.post("/api/duels/:duelId/ready", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const duelId = parseInt(req.params.duelId);
+
+      const duel = await storage.setDuelReady(duelId, userId);
+      
+      // If both players are ready, start the duel
+      if (duel.player1Ready && duel.player2Ready) {
+        const startedDuel = await storage.startDuel(duelId);
+        broadcast({ type: "duel_started", data: { duelId } });
+        res.json(startedDuel);
+      } else {
+        res.json(duel);
+      }
+    } catch (error) {
+      console.error("Error setting ready:", error);
+      res.status(500).json({ message: "Failed to set ready" });
+    }
+  });
+
+  // Submit duel response
+  app.post("/api/duels/:duelId/submit", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const duelId = parseInt(req.params.duelId);
+      const { response, roundNumber } = req.body;
+
+      const round = await storage.submitDuelResponse(duelId, userId, response, roundNumber);
+      
+      // Check if both players have submitted
+      if (round.player1Response && round.player2Response) {
+        // Score the round (simplified for now)
+        const player1Score = Math.floor(Math.random() * 40) + 60;
+        const player2Score = Math.floor(Math.random() * 40) + 60;
+        
+        await storage.scoreDuelRound(round.id, player1Score, player2Score);
+        broadcast({ type: "round_completed", data: { duelId, roundNumber } });
+      }
+      
+      res.json(round);
+    } catch (error) {
+      console.error("Error submitting response:", error);
+      res.status(500).json({ message: "Failed to submit response" });
+    }
+  });
+
+  // Spectate a duel
+  app.post("/api/duels/:duelId/spectate", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const duelId = parseInt(req.params.duelId);
+      
+      await storage.addSpectator(duelId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error joining as spectator:", error);
+      res.status(500).json({ message: "Failed to join as spectator" });
+    }
+  });
+
+  // Vote for a player (as spectator)
+  app.post("/api/duels/:duelId/vote", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const duelId = parseInt(req.params.duelId);
+      const { votedForId, roundNumber } = req.body;
+      
+      await storage.voteDuel(duelId, userId, votedForId, roundNumber);
+      broadcast({ type: "duel_vote", data: { duelId, votedForId } });
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error voting:", error);
+      res.status(500).json({ message: "Failed to vote" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 

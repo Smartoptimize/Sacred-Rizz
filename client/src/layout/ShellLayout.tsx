@@ -23,18 +23,18 @@ import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 const navItems = [
   { href: "/", label: "Home", icon: Sparkles, image: roseImage },
   { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
+  { href: "/arena", label: "Arena", icon: Swords, image: swordsImage },
   { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
   { href: "/discover", label: "Discover", icon: Users, image: toastImage },
   { href: "/gamification", label: "Rewards", icon: Zap, image: giftImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
   { href: "/clubs", label: "Clubs", icon: Users, image: toastImage },
-  { href: "/challenges", label: "Duels", icon: Swords, image: swordsImage },
 ];
 
 const mobileNavItems = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/score", label: "Practice", icon: Mic },
-  { href: "/cosmic-events", label: "Events", icon: Calendar },
+  { href: "/arena", label: "Arena", icon: Swords },
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/profile", label: "More", icon: User },
 ];

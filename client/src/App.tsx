@@ -23,6 +23,7 @@ import CosmicIdentity from "./pages/CosmicIdentity";
 import CosmicEvents from "./pages/CosmicEvents";
 import Discover from "./pages/Discover";
 import Messages from "./pages/Messages";
+import Arena from "./pages/Arena";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -54,6 +55,7 @@ function AuthenticatedRoutes() {
         <Route path="/cosmic-events" component={CosmicEvents} />
         <Route path="/discover" component={Discover} />
         <Route path="/messages" component={Messages} />
+        <Route path="/arena" component={Arena} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
