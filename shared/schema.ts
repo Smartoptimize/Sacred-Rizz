@@ -397,6 +397,34 @@ export const seasonalEvents = pgTable("seasonal_events", {
   isActive: boolean("is_active").default(true),
 });
 
+// User Settings - Preferences and configuration
+export const userSettings = pgTable("user_settings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  soundEnabled: boolean("sound_enabled").default(true),
+  musicEnabled: boolean("music_enabled").default(true),
+  vibrationEnabled: boolean("vibration_enabled").default(true),
+  notificationsEnabled: boolean("notifications_enabled").default(true),
+  emailNotifications: boolean("email_notifications").default(true),
+  challengeNotifications: boolean("challenge_notifications").default(true),
+  profilePublic: boolean("profile_public").default(true),
+  scoresPublic: boolean("scores_public").default(true),
+  showOnLeaderboard: boolean("show_on_leaderboard").default(true),
+  allowChallenges: boolean("allow_challenges").default(true),
+  allowFollowers: boolean("allow_followers").default(true),
+  glowIntensity: varchar("glow_intensity").default("medium"),
+  theme: varchar("theme").default("dark"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const userSettingsRelations = relations(userSettings, ({ one }) => ({
+  user: one(users, {
+    fields: [userSettings.userId],
+    references: [users.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: true, createdAt: true });
@@ -412,6 +440,7 @@ export const insertMuseSchema = createInsertSchema(muses).omit({ id: true });
 export const insertQuestSchema = createInsertSchema(quests).omit({ id: true });
 export const insertPowerUpSchema = createInsertSchema(powerUps).omit({ id: true });
 export const insertTitleSchema = createInsertSchema(titles).omit({ id: true });
+export const insertUserSettingsSchema = createInsertSchema(userSettings).omit({ id: true, createdAt: true, updatedAt: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -442,3 +471,5 @@ export type UserTitle = typeof userTitles.$inferSelect;
 export type DailyReward = typeof dailyRewards.$inferSelect;
 export type ComboStreak = typeof comboStreaks.$inferSelect;
 export type SeasonalEvent = typeof seasonalEvents.$inferSelect;
+export type UserSettings = typeof userSettings.$inferSelect;
+export type InsertUserSettings = z.infer<typeof insertUserSettingsSchema>;

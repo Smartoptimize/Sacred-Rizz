@@ -11,6 +11,7 @@ import {
   reactions,
   comments,
   muses,
+  userSettings,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -29,6 +30,7 @@ import {
   type Comment,
   type InsertComment,
   type Muse,
+  type UserSettings,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -81,6 +83,9 @@ export interface IStorage {
   
   getMuses(): Promise<Muse[]>;
   getMuse(code: string): Promise<Muse | undefined>;
+  
+  getUserSettings(userId: string): Promise<UserSettings | undefined>;
+  upsertUserSettings(userId: string, data: Partial<UserSettings>): Promise<UserSettings>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -433,6 +438,25 @@ export class DatabaseStorage implements IStorage {
       .from(muses)
       .where(eq(muses.code, code));
     return muse;
+  }
+
+  async getUserSettings(userId: string): Promise<UserSettings | undefined> {
+    const [settings] = await db.select()
+      .from(userSettings)
+      .where(eq(userSettings.userId, userId));
+    return settings;
+  }
+
+  async upsertUserSettings(userId: string, data: Partial<UserSettings>): Promise<UserSettings> {
+    const [settings] = await db
+      .insert(userSettings)
+      .values({ userId, ...data })
+      .onConflictDoUpdate({
+        target: userSettings.userId,
+        set: { ...data, updatedAt: new Date() },
+      })
+      .returning();
+    return settings;
   }
 }
 

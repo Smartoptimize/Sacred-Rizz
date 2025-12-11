@@ -5,19 +5,27 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings
 } from "lucide-react";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
 
+import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
+import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
+import giftImage from "@assets/generated_images/satin_ribbon_gift_unwrapping.png";
+import phoenixImage from "@assets/generated_images/golden_phoenix_rising_flames.png";
+import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
+import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
+import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
+
 const navItems = [
-  { href: "/", label: "Home", icon: Sparkles },
-  { href: "/score", label: "Practice", icon: Mic },
-  { href: "/gamification", label: "Rewards", icon: Zap },
-  { href: "/leaderboard", label: "Ranks", icon: Trophy },
-  { href: "/achievements", label: "Badges", icon: Award },
-  { href: "/clubs", label: "Clubs", icon: Users },
-  { href: "/challenges", label: "Duels", icon: Swords },
+  { href: "/", label: "Home", icon: Sparkles, image: roseImage },
+  { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
+  { href: "/gamification", label: "Rewards", icon: Zap, image: giftImage },
+  { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
+  { href: "/achievements", label: "Badges", icon: Award, image: phoenixImage },
+  { href: "/clubs", label: "Clubs", icon: Users, image: toastImage },
+  { href: "/challenges", label: "Duels", icon: Swords, image: swordsImage },
 ];
 
 const mobileNavItems = [
@@ -71,14 +79,38 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   key={item.href} 
                   href={item.href}
                   data-testid={`nav-${item.label.toLowerCase()}`}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-                    isActive 
-                      ? "bg-[#F04D98]/20 text-[#F04D98]" 
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
-                  }`}
                 >
-                  <Icon className="h-4 w-4" />
-                  <span className="text-sm font-medium">{item.label}</span>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`relative overflow-hidden px-3 py-2 rounded-xl transition-all ${
+                      isActive ? "ring-1 ring-[#F04D98]/50" : ""
+                    }`}
+                  >
+                    <img 
+                      src={item.image} 
+                      alt="" 
+                      className="absolute inset-0 w-full h-full object-cover opacity-40"
+                    />
+                    <div className={`absolute inset-0 ${
+                      isActive 
+                        ? "bg-gradient-to-r from-[#F04D98]/40 to-purple-600/40" 
+                        : "bg-[#0B0714]/70"
+                    }`} />
+                    {isActive && (
+                      <motion.div
+                        className="absolute inset-0 bg-[#F04D98]/20"
+                        animate={{ opacity: [0.2, 0.4, 0.2] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                      />
+                    )}
+                    <div className="relative z-10 flex items-center gap-2">
+                      <Icon className={`h-4 w-4 ${isActive ? "text-[#F04D98]" : "text-gray-300"}`} />
+                      <span className={`text-sm font-medium ${isActive ? "text-white" : "text-gray-300"}`}>
+                        {item.label}
+                      </span>
+                    </div>
+                  </motion.div>
                 </Link>
               );
             })}
@@ -87,6 +119,10 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
+                <Link href="/settings" data-testid="nav-settings" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
+                  <Settings className="h-4 w-4" />
+                </Link>
+                
                 <Link href="/premium" data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
                   <Crown className="h-4 w-4" />
                   <span className="text-sm hidden sm:inline">Premium</span>

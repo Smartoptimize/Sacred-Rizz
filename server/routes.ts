@@ -675,6 +675,46 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // User Settings routes
+  app.get("/api/settings", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const settings = await storage.getUserSettings(userId);
+      if (!settings) {
+        return res.json({
+          soundEnabled: true,
+          musicEnabled: true,
+          vibrationEnabled: true,
+          notificationsEnabled: true,
+          emailNotifications: true,
+          challengeNotifications: true,
+          profilePublic: true,
+          scoresPublic: true,
+          showOnLeaderboard: true,
+          allowChallenges: true,
+          allowFollowers: true,
+          glowIntensity: "medium",
+          theme: "dark",
+        });
+      }
+      res.json(settings);
+    } catch (error) {
+      console.error("Error fetching settings:", error);
+      res.status(500).json({ message: "Failed to fetch settings" });
+    }
+  });
+
+  app.put("/api/settings", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const settings = await storage.upsertUserSettings(userId, req.body);
+      res.json(settings);
+    } catch (error) {
+      console.error("Error updating settings:", error);
+      res.status(500).json({ message: "Failed to update settings" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 
