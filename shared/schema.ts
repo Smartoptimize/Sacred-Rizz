@@ -67,6 +67,8 @@ export const users = pgTable("users", {
   tiktokHandle: varchar("tiktok_handle"),
   linkedinUrl: varchar("linkedin_url"),
   youtubeUrl: varchar("youtube_url"),
+  personaNickname: varchar("persona_nickname"),
+  profileComplete: boolean("profile_complete").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -822,6 +824,91 @@ export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: t
 export const insertAchievementSchema = createInsertSchema(achievements).omit({ id: true });
 export const insertFollowSchema = createInsertSchema(follows).omit({ id: true, createdAt: true });
 export const insertChallengeSchema = createInsertSchema(challenges).omit({ id: true, createdAt: true });
+// ===== PERSONALITY & COMPATIBILITY SYSTEM =====
+
+// User Birth Data - for astrological calculations
+export const userBirthData = pgTable("user_birth_data", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  birthDate: timestamp("birth_date"),
+  birthTime: varchar("birth_time"),
+  birthCity: varchar("birth_city"),
+  birthCountry: varchar("birth_country"),
+  birthLat: varchar("birth_lat"),
+  birthLng: varchar("birth_lng"),
+  timezone: varchar("timezone"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// User Astrology Profile - computed from birth data
+export const userAstroProfiles = pgTable("user_astro_profiles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  sunSign: varchar("sun_sign"),
+  moonSign: varchar("moon_sign"),
+  risingSign: varchar("rising_sign"),
+  venusSign: varchar("venus_sign"),
+  marsSign: varchar("mars_sign"),
+  mercurySign: varchar("mercury_sign"),
+  dominantElement: varchar("dominant_element"),
+  dominantModality: varchar("dominant_modality"),
+  astroArchetype: varchar("astro_archetype"),
+  fullChart: jsonb("full_chart"),
+  lastCalculatedAt: timestamp("last_calculated_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User Human Design - computed from birth data
+export const userHumanDesign = pgTable("user_human_design", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  type: varchar("type"),
+  strategy: varchar("strategy"),
+  authority: varchar("authority"),
+  profile: varchar("profile"),
+  definition: varchar("definition"),
+  notSelfTheme: varchar("not_self_theme"),
+  signature: varchar("signature"),
+  incarnationCross: varchar("incarnation_cross"),
+  channels: jsonb("channels"),
+  lastCalculatedAt: timestamp("last_calculated_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User Personality Dimensions - MBTI, Enneagram, Love Languages
+export const userPersonalityDimensions = pgTable("user_personality_dimensions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  framework: varchar("framework").notNull(),
+  primaryType: varchar("primary_type"),
+  secondaryType: varchar("secondary_type"),
+  scores: jsonb("scores"),
+  quizCompleted: boolean("quiz_completed").default(false),
+  lastUpdatedAt: timestamp("last_updated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Compatibility Scores - cached pairwise calculations
+export const userCompatibilityScores = pgTable("user_compatibility_scores", {
+  id: serial("id").primaryKey(),
+  userAId: varchar("user_a_id").notNull().references(() => users.id),
+  userBId: varchar("user_b_id").notNull().references(() => users.id),
+  overallScore: integer("overall_score"),
+  astroScore: integer("astro_score"),
+  humanDesignScore: integer("human_design_score"),
+  personalityScore: integer("personality_score"),
+  breakdown: jsonb("breakdown"),
+  lastCalculatedAt: timestamp("last_calculated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertUserBirthDataSchema = createInsertSchema(userBirthData).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertUserAstroProfileSchema = createInsertSchema(userAstroProfiles).omit({ id: true, createdAt: true });
+export const insertUserHumanDesignSchema = createInsertSchema(userHumanDesign).omit({ id: true, createdAt: true });
+export const insertUserPersonalityDimensionSchema = createInsertSchema(userPersonalityDimensions).omit({ id: true, createdAt: true });
+export const insertUserCompatibilityScoreSchema = createInsertSchema(userCompatibilityScores).omit({ id: true, createdAt: true });
+
 export const insertClubSchema = createInsertSchema(clubs).omit({ id: true, createdAt: true });
 export const insertClubMemberSchema = createInsertSchema(clubMembers).omit({ id: true, joinedAt: true });
 export const insertActivitySchema = createInsertSchema(activities).omit({ id: true, createdAt: true });
@@ -894,3 +981,13 @@ export type CoachPlaybook = typeof coachPlaybooks.$inferSelect;
 export type InsertCoachPlaybook = z.infer<typeof insertCoachPlaybookSchema>;
 export type CoachAnalytics = typeof coachAnalytics.$inferSelect;
 export type InsertCoachAnalytics = z.infer<typeof insertCoachAnalyticsSchema>;
+export type UserBirthData = typeof userBirthData.$inferSelect;
+export type InsertUserBirthData = z.infer<typeof insertUserBirthDataSchema>;
+export type UserAstroProfile = typeof userAstroProfiles.$inferSelect;
+export type InsertUserAstroProfile = z.infer<typeof insertUserAstroProfileSchema>;
+export type UserHumanDesign = typeof userHumanDesign.$inferSelect;
+export type InsertUserHumanDesign = z.infer<typeof insertUserHumanDesignSchema>;
+export type UserPersonalityDimension = typeof userPersonalityDimensions.$inferSelect;
+export type InsertUserPersonalityDimension = z.infer<typeof insertUserPersonalityDimensionSchema>;
+export type UserCompatibilityScore = typeof userCompatibilityScores.$inferSelect;
+export type InsertUserCompatibilityScore = z.infer<typeof insertUserCompatibilityScoreSchema>;
