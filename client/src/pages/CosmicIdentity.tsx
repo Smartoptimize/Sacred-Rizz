@@ -3,51 +3,44 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star, Moon, Sun, Sparkles, Heart, Brain, Zap, Users,
-  Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw
+  Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw, Play
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import QuizWizard from "@/components/QuizWizard";
 
 import cosmicImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
-
-const MBTI_TYPES = [
-  "INTJ", "INTP", "ENTJ", "ENTP",
-  "INFJ", "INFP", "ENFJ", "ENFP",
-  "ISTJ", "ISFJ", "ESTJ", "ESFJ",
-  "ISTP", "ISFP", "ESTP", "ESFP"
-];
-
-const ENNEAGRAM_TYPES = [
-  { type: "1", name: "The Reformer" },
-  { type: "2", name: "The Helper" },
-  { type: "3", name: "The Achiever" },
-  { type: "4", name: "The Individualist" },
-  { type: "5", name: "The Investigator" },
-  { type: "6", name: "The Loyalist" },
-  { type: "7", name: "The Enthusiast" },
-  { type: "8", name: "The Challenger" },
-  { type: "9", name: "The Peacemaker" },
-];
-
-const LOVE_LANGUAGES = [
-  { type: "words", name: "Words of Affirmation" },
-  { type: "acts", name: "Acts of Service" },
-  { type: "gifts", name: "Receiving Gifts" },
-  { type: "time", name: "Quality Time" },
-  { type: "touch", name: "Physical Touch" },
-];
 
 const ZODIAC_EMOJI: Record<string, string> = {
   Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋",
   Leo: "♌", Virgo: "♍", Libra: "♎", Scorpio: "♏",
   Sagittarius: "♐", Capricorn: "♑", Aquarius: "♒", Pisces: "♓",
+};
+
+const ENNEAGRAM_NAMES: Record<string, string> = {
+  "1": "The Reformer",
+  "2": "The Helper",
+  "3": "The Achiever",
+  "4": "The Individualist",
+  "5": "The Investigator",
+  "6": "The Loyalist",
+  "7": "The Enthusiast",
+  "8": "The Challenger",
+  "9": "The Peacemaker",
+};
+
+const LOVE_LANGUAGE_NAMES: Record<string, string> = {
+  words: "Words of Affirmation",
+  acts: "Acts of Service",
+  gifts: "Receiving Gifts",
+  time: "Quality Time",
+  touch: "Physical Touch",
 };
 
 function ProfileCard({ title, icon: Icon, children, completed }: {
@@ -74,7 +67,7 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
           {completed && (
             <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
               <Check className="w-3 h-3 mr-1" />
-              Complete
+              Verified
             </Badge>
           )}
         </div>
@@ -93,9 +86,7 @@ export default function CosmicIdentity() {
   const [birthCity, setBirthCity] = useState("");
   const [birthCountry, setBirthCountry] = useState("");
   
-  const [mbtiType, setMbtiType] = useState("");
-  const [enneagramType, setEnneagramType] = useState("");
-  const [loveLanguage, setLoveLanguage] = useState("");
+  const [activeQuiz, setActiveQuiz] = useState<"mbti" | "enneagram" | "love_languages" | null>(null);
 
   const { data: profile, isLoading } = useQuery({
     queryKey: ["/api/personality/profile"],
@@ -139,18 +130,29 @@ export default function CosmicIdentity() {
   });
 
   const saveDimensionMutation = useMutation({
-    mutationFn: async ({ framework, primaryType }: { framework: string; primaryType: string }) => {
+    mutationFn: async ({ framework, primaryType, scores }: { framework: string; primaryType: string; scores: Record<string, number> }) => {
       return apiRequest("POST", "/api/personality/dimension", {
         framework,
         primaryType,
+        scores,
         quizCompleted: true,
       });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
-      toast({ title: "Saved!", description: "Personality dimension updated" });
+      toast({ title: "Assessment complete!", description: "Your results have been saved" });
     },
   });
+
+  const handleQuizComplete = (result: { primaryType: string; scores: Record<string, number> }) => {
+    if (activeQuiz) {
+      saveDimensionMutation.mutate({
+        framework: activeQuiz,
+        primaryType: result.primaryType,
+        scores: result.scores,
+      });
+    }
+  };
 
   if (isLoading) {
     return (
@@ -168,6 +170,16 @@ export default function CosmicIdentity() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 pb-24">
+      <AnimatePresence>
+        {activeQuiz && (
+          <QuizWizard
+            framework={activeQuiz}
+            onComplete={handleQuizComplete}
+            onClose={() => setActiveQuiz(null)}
+          />
+        )}
+      </AnimatePresence>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -183,7 +195,7 @@ export default function CosmicIdentity() {
             </h1>
           </div>
           <p className="text-gray-400 max-w-lg">
-            Discover your unique cosmic blueprint. Complete your profile to unlock personalized matches 
+            Discover your unique cosmic blueprint. Complete assessments to unlock personalized matches 
             and compatibility insights based on astrology, Human Design, and personality frameworks.
           </p>
           
@@ -396,80 +408,135 @@ export default function CosmicIdentity() {
         </TabsContent>
 
         <TabsContent value="personality" className="space-y-6">
-          <ProfileCard title="MBTI Type" icon={Brain} completed={!!mbti?.primaryType}>
-            <p className="text-gray-400 text-sm mb-4">
-              The Myers-Briggs Type Indicator helps understand how you perceive the world and make decisions.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {MBTI_TYPES.map((type) => (
+          <ProfileCard title="MBTI Type" icon={Brain} completed={mbti?.quizCompleted}>
+            {mbti?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
+                  <div className="text-gray-400 text-sm">Verified through assessment</div>
+                </div>
                 <Button
-                  key={type}
-                  variant={mbti?.primaryType === type || mbtiType === type ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => {
-                    setMbtiType(type);
-                    saveDimensionMutation.mutate({ framework: "mbti", primaryType: type });
-                  }}
-                  className={mbti?.primaryType === type || mbtiType === type 
-                    ? "bg-[#F04D98] hover:bg-[#d4427f]" 
-                    : "border-white/20 hover:bg-white/10"}
-                  data-testid={`button-mbti-${type}`}
+                  variant="outline"
+                  onClick={() => setActiveQuiz("mbti")}
+                  className="w-full border-white/20 hover:bg-white/10"
+                  data-testid="button-retake-mbti"
                 >
-                  {type}
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Retake Assessment
                 </Button>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">
+                  Discover your personality type through a 20-question assessment. This test measures 
+                  how you perceive the world and make decisions.
+                </p>
+                <div className="bg-white/5 rounded-xl p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-white font-medium">20 Questions</div>
+                      <div className="text-gray-400 text-sm">Takes about 5 minutes</div>
+                    </div>
+                    <Button
+                      onClick={() => setActiveQuiz("mbti")}
+                      className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                      data-testid="button-take-mbti"
+                    >
+                      <Play className="w-4 h-4 mr-2" />
+                      Take Test
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
           </ProfileCard>
 
-          <ProfileCard title="Enneagram Type" icon={Heart} completed={!!enneagram?.primaryType}>
-            <p className="text-gray-400 text-sm mb-4">
-              The Enneagram describes nine personality types and their core motivations.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {ENNEAGRAM_TYPES.map((e) => (
+          <ProfileCard title="Enneagram Type" icon={Heart} completed={enneagram?.quizCompleted}>
+            {enneagram?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl font-bold text-white mb-2">Type {enneagram.primaryType}</div>
+                  <div className="text-[#F04D98]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
+                  <div className="text-gray-400 text-sm mt-2">Verified through assessment</div>
+                </div>
                 <Button
-                  key={e.type}
-                  variant={enneagram?.primaryType === e.type || enneagramType === e.type ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => {
-                    setEnneagramType(e.type);
-                    saveDimensionMutation.mutate({ framework: "enneagram", primaryType: e.type });
-                  }}
-                  className={enneagram?.primaryType === e.type || enneagramType === e.type
-                    ? "bg-[#F04D98] hover:bg-[#d4427f] justify-start"
-                    : "border-white/20 hover:bg-white/10 justify-start"}
-                  data-testid={`button-enneagram-${e.type}`}
+                  variant="outline"
+                  onClick={() => setActiveQuiz("enneagram")}
+                  className="w-full border-white/20 hover:bg-white/10"
+                  data-testid="button-retake-enneagram"
                 >
-                  <span className="font-bold mr-2">Type {e.type}</span>
-                  <span className="text-xs opacity-70">{e.name}</span>
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Retake Assessment
                 </Button>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">
+                  Uncover your core motivations through a 27-question assessment. The Enneagram 
+                  describes nine personality types and their worldviews.
+                </p>
+                <div className="bg-white/5 rounded-xl p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-white font-medium">27 Questions</div>
+                      <div className="text-gray-400 text-sm">Takes about 7 minutes</div>
+                    </div>
+                    <Button
+                      onClick={() => setActiveQuiz("enneagram")}
+                      className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                      data-testid="button-take-enneagram"
+                    >
+                      <Play className="w-4 h-4 mr-2" />
+                      Take Test
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
           </ProfileCard>
 
-          <ProfileCard title="Love Language" icon={Heart} completed={!!loveLang?.primaryType}>
-            <p className="text-gray-400 text-sm mb-4">
-              Understanding your primary love language helps with relationship compatibility.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {LOVE_LANGUAGES.map((lang) => (
+          <ProfileCard title="Love Language" icon={Heart} completed={loveLang?.quizCompleted}>
+            {loveLang?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl mb-2">💕</div>
+                  <div className="text-2xl font-bold text-white mb-1">{LOVE_LANGUAGE_NAMES[loveLang.primaryType]}</div>
+                  <div className="text-gray-400 text-sm">Verified through assessment</div>
+                </div>
                 <Button
-                  key={lang.type}
-                  variant={loveLang?.primaryType === lang.type || loveLanguage === lang.type ? "default" : "outline"}
-                  onClick={() => {
-                    setLoveLanguage(lang.type);
-                    saveDimensionMutation.mutate({ framework: "love_languages", primaryType: lang.type });
-                  }}
-                  className={loveLang?.primaryType === lang.type || loveLanguage === lang.type
-                    ? "bg-[#F04D98] hover:bg-[#d4427f] justify-start"
-                    : "border-white/20 hover:bg-white/10 justify-start"}
-                  data-testid={`button-love-${lang.type}`}
+                  variant="outline"
+                  onClick={() => setActiveQuiz("love_languages")}
+                  className="w-full border-white/20 hover:bg-white/10"
+                  data-testid="button-retake-love"
                 >
-                  <Heart className="w-4 h-4 mr-2" />
-                  {lang.name}
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Retake Assessment
                 </Button>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">
+                  Discover how you give and receive love through 30 paired questions. Understanding 
+                  love languages helps with relationship compatibility.
+                </p>
+                <div className="bg-white/5 rounded-xl p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="text-white font-medium">30 Questions</div>
+                      <div className="text-gray-400 text-sm">Takes about 8 minutes</div>
+                    </div>
+                    <Button
+                      onClick={() => setActiveQuiz("love_languages")}
+                      className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                      data-testid="button-take-love"
+                    >
+                      <Play className="w-4 h-4 mr-2" />
+                      Take Test
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
           </ProfileCard>
         </TabsContent>
       </Tabs>
