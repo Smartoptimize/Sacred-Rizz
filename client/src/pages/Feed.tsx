@@ -60,8 +60,8 @@ export default function Feed() {
     <div className="max-w-2xl mx-auto p-6">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <Activity className="h-8 w-8 text-[#F04D98]" />
-          <h1 className="text-3xl font-bold text-white">Activity Feed</h1>
+          <Activity className="h-8 w-8 text-amber-400" />
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">The Pulse</h1>
         </div>
 
         {isAuthenticated && (

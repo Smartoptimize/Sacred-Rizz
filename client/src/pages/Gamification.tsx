@@ -99,11 +99,11 @@ export default function Gamification() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-          <Sparkles className="h-8 w-8 text-[#F04D98]" />
-          Gamification Hub
+        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3 bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
+          <Sparkles className="h-8 w-8 text-amber-400" />
+          Tonight's Temptations
         </h1>
-        <p className="text-gray-400">Track your progress, claim rewards, and unlock power-ups</p>
+        <p className="text-gray-400 italic">Indulge in your rewards... you've earned them</p>
       </motion.div>
 
       {/* God Mode Banner */}
@@ -116,8 +116,8 @@ export default function Gamification() {
           <div className="flex items-center gap-3">
             <div className="text-3xl animate-pulse">⚡👑⚡</div>
             <div>
-              <h3 className="font-bold text-yellow-400">GOD MODE ACTIVE</h3>
-              <p className="text-sm text-yellow-300/70">2x XP & AP on everything!</p>
+              <h3 className="font-bold text-yellow-400">DIVINE PRESENCE ACTIVATED</h3>
+              <p className="text-sm text-yellow-300/70 italic">Your aura is irresistible. 2x everything.</p>
             </div>
           </div>
           <div className="text-right text-sm text-yellow-300/70">

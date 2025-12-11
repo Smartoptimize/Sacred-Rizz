@@ -86,11 +86,11 @@ export default function Achievements() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-          <Trophy className="h-8 w-8 text-yellow-400" />
-          Achievements
+        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3 bg-gradient-to-r from-white via-rose-200 to-amber-300 bg-clip-text text-transparent">
+          <Trophy className="h-8 w-8 text-amber-400" />
+          Sacred Badges
         </h1>
-        <p className="text-gray-400">Unlock badges as you master your rizz</p>
+        <p className="text-gray-400 italic">Trophies of seduction... earned through mastery</p>
       </motion.div>
 
       <motion.div

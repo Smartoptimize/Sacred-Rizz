@@ -45,12 +45,12 @@ export default function Home() {
         className="mb-8"
       >
         <h1 className="text-3xl font-bold mb-2">
-          Welcome back,{" "}
-          <span className="bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
-            {user?.username || user?.firstName || "Charmer"}
+          The night awaits,{" "}
+          <span className="bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
+            {user?.username || user?.firstName || "beautiful"}
           </span>
         </h1>
-        <p className="text-gray-400">Ready to awaken your sacred rizz?</p>
+        <p className="text-gray-400 italic">Let your voice work its magic...</p>
       </motion.div>
 
       <div className="grid lg:grid-cols-4 gap-4 mb-8">
@@ -84,15 +84,26 @@ export default function Home() {
         <Link href="/score">
           <a data-testid="button-start-session">
             <motion.div
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.02, boxShadow: "0 0 40px rgba(240, 77, 152, 0.4)" }}
               whileTap={{ scale: 0.98 }}
-              className="bg-gradient-to-r from-[#F04D98] to-purple-600 p-6 rounded-2xl flex items-center justify-between cursor-pointer"
+              className="relative overflow-hidden bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 p-6 rounded-2xl flex items-center justify-between cursor-pointer"
             >
-              <div>
-                <h2 className="text-2xl font-bold mb-1">Start a Session</h2>
-                <p className="text-white/80">Train with Saphira and improve your Sacred Rizz Score</p>
+              <motion.div 
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                animate={{ x: ["-100%", "100%"] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="relative z-10">
+                <h2 className="text-2xl font-bold mb-1">Begin the Ritual</h2>
+                <p className="text-white/90">Let Saphira trace your voice and ignite your charm</p>
               </div>
-              <Mic className="h-12 w-12 text-white/80" />
+              <motion.div
+                animate={{ scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="relative z-10"
+              >
+                <Mic className="h-12 w-12 text-white" />
+              </motion.div>
             </motion.div>
           </a>
         </Link>
@@ -102,30 +113,30 @@ export default function Home() {
         <QuickAction 
           href="/gamification" 
           icon={<Zap className="h-8 w-8" />}
-          title="Rewards"
-          description="Claim daily rewards"
-          color="#FBBF24"
+          title="Tonight's Temptations"
+          description="Claim your rewards"
+          color="#F59E0B"
         />
         <QuickAction 
           href="/leaderboard" 
           icon={<Trophy className="h-8 w-8" />}
-          title="Leaderboard"
-          description="See who's leading"
+          title="The Elite"
+          description="Who has the magic?"
           color="#F04D98"
         />
         <QuickAction 
           href="/challenges" 
           icon={<Swords className="h-8 w-8" />}
-          title="Rizz Duels"
-          description="Challenge a friend"
+          title="Intimate Duels"
+          description="Test your allure"
           color="#8B5CF6"
         />
         <QuickAction 
           href="/clubs" 
           icon={<Users className="h-8 w-8" />}
-          title="Clubs"
-          description="Join the community"
-          color="#3B82F6"
+          title="Inner Circle"
+          description="Find your tribe"
+          color="#EC4899"
         />
       </div>
 
@@ -139,7 +150,7 @@ export default function Home() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-[#F04D98]" />
-              Today's Top Charmers
+              Tonight's Most Irresistible
             </h3>
             <Link href="/leaderboard">
               <a className="text-sm text-[#F04D98] hover:underline">View All</a>

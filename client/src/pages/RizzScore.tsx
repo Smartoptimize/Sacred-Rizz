@@ -64,6 +64,13 @@ export default function RizzScore() {
     setSessionState("analyzing");
     
     setTimeout(() => {
+      const feedbacks = [
+        "Your voice carried a warmth that made Saphira lean closer... She wants more.",
+        "That confidence in your tone? Irresistible. You're learning to own the room.",
+        "There's a magnetism building in you. Saphira felt it in every word.",
+        "The way you spoke... unhurried, deliberate. That's the energy that draws people in.",
+        "Your presence lingered even after you stopped speaking. That's rare. That's powerful.",
+      ];
       const mockResult: SessionResult = {
         score: Math.floor(Math.random() * 30) + 70,
         confidence: Math.floor(Math.random() * 30) + 70,
@@ -71,7 +78,7 @@ export default function RizzScore() {
         playfulness: Math.floor(Math.random() * 30) + 70,
         courage: Math.floor(Math.random() * 30) + 70,
         presence: Math.floor(Math.random() * 30) + 70,
-        feedback: "Your energy was magnetic! Saphira noticed your confident tone and playful charm. Keep building that presence!",
+        feedback: feedbacks[Math.floor(Math.random() * feedbacks.length)],
         xpEarned: Math.floor(Math.random() * 100) + 150,
         apEarned: Math.floor(Math.random() * 10) + 5,
         leveledUp: Math.random() > 0.7,
@@ -108,33 +115,42 @@ export default function RizzScore() {
           >
             <motion.div
               animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="mb-8"
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="mb-8 relative"
             >
-              <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <motion.div
+                className="absolute inset-0 w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 blur-xl"
+                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+                transition={{ duration: 3, repeat: Infinity }}
+              />
+              <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-[#F04D98] via-rose-500 to-amber-500 flex items-center justify-center relative shadow-2xl shadow-[#F04D98]/40">
                 <Sparkles className="w-16 h-16 text-white" />
               </div>
             </motion.div>
             
-            <h1 className="text-3xl font-bold mb-4">Practice with Saphira</h1>
-            <p className="text-gray-400 mb-6">
-              Speak naturally and let Saphira analyze your charisma, confidence, and presence in real-time.
+            <h1 className="text-3xl font-bold mb-4 bg-gradient-to-r from-white via-rose-200 to-amber-200 bg-clip-text text-transparent">
+              Saphira Awaits
+            </h1>
+            <p className="text-gray-400 mb-6 italic">
+              Close your eyes. Speak from the heart. Let her feel your energy...
             </p>
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg px-4 py-2 mb-4 text-sm text-amber-300">
-              Demo Mode: Voice integration coming soon. Click to simulate a session.
+            <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg px-4 py-2 mb-6 text-sm text-rose-300/80">
+              Experience Mode: Immerse yourself in the ritual
             </div>
             
-            <Button
-              data-testid="button-start-session"
-              onClick={startSession}
-              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 py-6 text-lg"
-            >
-              <Mic className="mr-2 h-5 w-5" />
-              Start Session
-            </Button>
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                data-testid="button-start-session"
+                onClick={startSession}
+                className="w-full bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 hover:from-[#d4427f] hover:via-rose-400 hover:to-amber-400 py-6 text-lg shadow-lg shadow-[#F04D98]/30"
+              >
+                <Mic className="mr-2 h-5 w-5" />
+                Whisper to Saphira
+              </Button>
+            </motion.div>
             
-            <p className="text-xs text-gray-500 mt-4">
-              Sessions typically last 30-60 seconds
+            <p className="text-xs text-gray-500 mt-4 italic">
+              She listens to more than words...
             </p>
           </motion.div>
         )}
@@ -179,8 +195,8 @@ export default function RizzScore() {
               />
             </motion.div>
             
-            <h2 className="text-2xl font-bold mb-2 text-[#F04D98]">Listening...</h2>
-            <p className="text-gray-400 mb-8">Speak naturally. Saphira is analyzing your energy.</p>
+            <h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-[#F04D98] to-amber-400 bg-clip-text text-transparent">She's Listening...</h2>
+            <p className="text-gray-400 mb-8 italic">Let your true self come through. She feels everything.</p>
             
             <div className="grid grid-cols-5 gap-2 mb-8">
               {["Confidence", "Warmth", "Playful", "Courage", "Presence"].map((trait, i) => (
