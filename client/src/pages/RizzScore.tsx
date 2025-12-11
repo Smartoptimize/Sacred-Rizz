@@ -117,9 +117,12 @@ export default function RizzScore() {
             </motion.div>
             
             <h1 className="text-3xl font-bold mb-4">Practice with Saphira</h1>
-            <p className="text-gray-400 mb-8">
+            <p className="text-gray-400 mb-6">
               Speak naturally and let Saphira analyze your charisma, confidence, and presence in real-time.
             </p>
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg px-4 py-2 mb-4 text-sm text-amber-300">
+              Demo Mode: Voice integration coming soon. Click to simulate a session.
+            </div>
             
             <Button
               data-testid="button-start-session"

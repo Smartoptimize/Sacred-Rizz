@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award
 } from "lucide-react";
 
 const navItems = [
@@ -12,7 +12,7 @@ const navItems = [
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/gamification", label: "Rewards", icon: Zap },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
-  { href: "/achievements", label: "Badges", icon: Trophy },
+  { href: "/achievements", label: "Badges", icon: Award },
   { href: "/clubs", label: "Clubs", icon: Users },
   { href: "/challenges", label: "Duels", icon: Swords },
 ];
