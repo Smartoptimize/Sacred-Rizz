@@ -919,6 +919,135 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Referral System routes
+  const REFERRAL_XP_REWARD = 250;
+  const REFERRAL_AP_REWARD = 50;
+
+  app.get("/api/referral/code", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      let referralCode = user.referralCode;
+      if (!referralCode) {
+        referralCode = await storage.generateReferralCode(userId);
+      }
+      
+      const referrals = await storage.getReferrals(userId);
+      
+      res.json({
+        referralCode,
+        referralCount: user.referralCount || 0,
+        referralXpEarned: user.referralXpEarned || 0,
+        referralApEarned: user.referralApEarned || 0,
+        referrals: referrals.map(r => ({
+          id: r.id,
+          status: r.status,
+          xpReward: r.xpReward,
+          apReward: r.apReward,
+          createdAt: r.createdAt,
+        })),
+        rewardPerReferral: { xp: REFERRAL_XP_REWARD, ap: REFERRAL_AP_REWARD },
+      });
+    } catch (error) {
+      console.error("Error fetching referral code:", error);
+      res.status(500).json({ message: "Failed to fetch referral code" });
+    }
+  });
+
+  app.post("/api/referral/apply", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { code } = req.body;
+      
+      if (!code) {
+        return res.status(400).json({ message: "Referral code required" });
+      }
+      
+      const currentUser = await storage.getUser(userId);
+      if (!currentUser) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      if (currentUser.referredBy) {
+        return res.status(400).json({ message: "You've already used a referral code" });
+      }
+      
+      const referrer = await storage.getUserByReferralCode(code);
+      if (!referrer) {
+        return res.status(404).json({ message: "Invalid referral code" });
+      }
+      
+      if (referrer.id === userId) {
+        return res.status(400).json({ message: "You can't use your own referral code" });
+      }
+      
+      // Create the referral record
+      await storage.createReferral({
+        referrerId: referrer.id,
+        referredId: userId,
+        status: "completed",
+        xpReward: REFERRAL_XP_REWARD,
+        apReward: REFERRAL_AP_REWARD,
+      });
+      
+      // Update the referred user
+      await storage.updateUser(userId, {
+        referredBy: referrer.id,
+        xp: (currentUser.xp || 0) + 100, // Bonus XP for using a code
+        ap: (currentUser.ap || 0) + 25,  // Bonus AP for using a code
+      });
+      
+      // Reward the referrer
+      await storage.updateUser(referrer.id, {
+        referralCount: (referrer.referralCount || 0) + 1,
+        referralXpEarned: (referrer.referralXpEarned || 0) + REFERRAL_XP_REWARD,
+        referralApEarned: (referrer.referralApEarned || 0) + REFERRAL_AP_REWARD,
+        xp: (referrer.xp || 0) + REFERRAL_XP_REWARD,
+        ap: (referrer.ap || 0) + REFERRAL_AP_REWARD,
+      });
+      
+      res.json({ 
+        success: true, 
+        message: "Referral code applied! You received 100 XP and 25 AP bonus.",
+        bonusXp: 100,
+        bonusAp: 25,
+      });
+    } catch (error) {
+      console.error("Error applying referral:", error);
+      res.status(500).json({ message: "Failed to apply referral code" });
+    }
+  });
+
+  app.get("/api/referral/stats", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      const referrals = await storage.getReferrals(userId);
+      
+      res.json({
+        totalReferrals: user.referralCount || 0,
+        pendingReferrals: referrals.filter(r => r.status === "pending").length,
+        completedReferrals: referrals.filter(r => r.status === "completed").length,
+        totalXpEarned: user.referralXpEarned || 0,
+        totalApEarned: user.referralApEarned || 0,
+        rewardPerReferral: { xp: REFERRAL_XP_REWARD, ap: REFERRAL_AP_REWARD },
+      });
+    } catch (error) {
+      console.error("Error fetching referral stats:", error);
+      res.status(500).json({ message: "Failed to fetch referral stats" });
+    }
+  });
+
   // User Settings routes
   app.get("/api/settings", isAuthenticated, async (req: any, res) => {
     try {

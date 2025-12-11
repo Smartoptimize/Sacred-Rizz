@@ -16,6 +16,7 @@ import {
   textMessages,
   dateEvaluations,
   dateEvalMessages,
+  referrals,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -43,6 +44,8 @@ import {
   type InsertDateEvaluation,
   type DateEvalMessage,
   type InsertDateEvalMessage,
+  type Referral,
+  type InsertReferral,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -110,6 +113,11 @@ export interface IStorage {
   getDateEvaluation(id: number): Promise<DateEvaluation | undefined>;
   getDateEvalMessages(evaluationId: number): Promise<DateEvalMessage[]>;
   createDateEvalMessage(data: InsertDateEvalMessage): Promise<DateEvalMessage>;
+  
+  getReferrals(userId: string): Promise<Referral[]>;
+  createReferral(data: InsertReferral): Promise<Referral>;
+  getUserByReferralCode(code: string): Promise<User | undefined>;
+  generateReferralCode(userId: string): Promise<string>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -543,6 +551,33 @@ export class DatabaseStorage implements IStorage {
   async createDateEvalMessage(data: InsertDateEvalMessage): Promise<DateEvalMessage> {
     const [message] = await db.insert(dateEvalMessages).values(data).returning();
     return message;
+  }
+
+  async getReferrals(userId: string): Promise<Referral[]> {
+    return db.select()
+      .from(referrals)
+      .where(eq(referrals.referrerId, userId))
+      .orderBy(desc(referrals.createdAt));
+  }
+
+  async createReferral(data: InsertReferral): Promise<Referral> {
+    const [referral] = await db.insert(referrals).values(data).returning();
+    return referral;
+  }
+
+  async getUserByReferralCode(code: string): Promise<User | undefined> {
+    const [user] = await db.select()
+      .from(users)
+      .where(eq(users.referralCode, code));
+    return user;
+  }
+
+  async generateReferralCode(userId: string): Promise<string> {
+    const code = `SR${userId.slice(-4).toUpperCase()}${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    await db.update(users)
+      .set({ referralCode: code })
+      .where(eq(users.id, userId));
+    return code;
   }
 }
 

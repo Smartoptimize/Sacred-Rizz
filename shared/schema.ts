@@ -57,6 +57,11 @@ export const users = pgTable("users", {
   highestCombo: integer("highest_combo").default(0),
   isOnline: boolean("is_online").default(false),
   lastActive: timestamp("last_active").defaultNow(),
+  referralCode: varchar("referral_code").unique(),
+  referredBy: varchar("referred_by").references(() => users.id),
+  referralCount: integer("referral_count").default(0),
+  referralXpEarned: integer("referral_xp_earned").default(0),
+  referralApEarned: integer("referral_ap_earned").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -484,8 +489,34 @@ export const dateEvalMessages = pgTable("date_eval_messages", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Referrals - Track referral relationships
+export const referrals = pgTable("referrals", {
+  id: serial("id").primaryKey(),
+  referrerId: varchar("referrer_id").notNull().references(() => users.id),
+  referredId: varchar("referred_id").notNull().references(() => users.id),
+  status: varchar("status").default("pending"),
+  xpReward: integer("xp_reward").default(0),
+  apReward: integer("ap_reward").default(0),
+  claimedAt: timestamp("claimed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const referralsRelations = relations(referrals, ({ one }) => ({
+  referrer: one(users, {
+    fields: [referrals.referrerId],
+    references: [users.id],
+    relationName: "referrals_given",
+  }),
+  referred: one(users, {
+    fields: [referrals.referredId],
+    references: [users.id],
+    relationName: "referrals_received",
+  }),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertReferralSchema = createInsertSchema(referrals).omit({ id: true, createdAt: true });
 export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: true, createdAt: true });
 export const insertAchievementSchema = createInsertSchema(achievements).omit({ id: true });
 export const insertFollowSchema = createInsertSchema(follows).omit({ id: true, createdAt: true });
@@ -544,3 +575,5 @@ export type DateEvaluation = typeof dateEvaluations.$inferSelect;
 export type InsertDateEvaluation = z.infer<typeof insertDateEvaluationSchema>;
 export type DateEvalMessage = typeof dateEvalMessages.$inferSelect;
 export type InsertDateEvalMessage = z.infer<typeof insertDateEvalMessageSchema>;
+export type Referral = typeof referrals.$inferSelect;
+export type InsertReferral = z.infer<typeof insertReferralSchema>;
