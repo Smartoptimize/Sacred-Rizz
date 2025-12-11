@@ -1,0 +1,404 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import {
+  Zap, Flame, Star, Trophy, Gift, Crown, Sparkles, Target,
+  Shield, Clock, TrendingUp, Award, Sword, ChevronRight
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
+
+interface GameStatus {
+  level: number;
+  xp: number;
+  xpToNextLevel: number;
+  totalXp: number;
+  ap: number;
+  streak: number;
+  longestStreak: number;
+  currentCombo: number;
+  highestCombo: number;
+  totalSessions: number;
+  highestScore: number;
+  perfectScores: number;
+  prestigeLevel: number;
+  godModeActive: boolean;
+  godModeExpires: string | null;
+  dailyBonusAvailable: boolean;
+  dailyBonusDay: number;
+  activePowerUps: any[];
+  quests: any[];
+}
+
+export default function Gamification() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [showGodModeModal, setShowGodModeModal] = useState(false);
+
+  const { data: gameStatus, isLoading } = useQuery<GameStatus>({
+    queryKey: ["/api/game/status"],
+    queryFn: async () => {
+      const res = await fetch("/api/game/status", { credentials: "include" });
+      if (!res.ok) throw new Error("Failed to fetch");
+      return res.json();
+    },
+  });
+
+  const claimDailyMutation = useMutation({
+    mutationFn: () => apiRequest("POST", "/api/game/daily-reward"),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/game/status"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
+
+  const activateGodModeMutation = useMutation({
+    mutationFn: (hours: number) => apiRequest("POST", "/api/game/god-mode", { durationHours: hours }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/game/status"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setShowGodModeModal(false);
+    },
+  });
+
+  const claimQuestMutation = useMutation({
+    mutationFn: (questId: number) => apiRequest("POST", `/api/game/quests/${questId}/claim`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/game/status"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-20">
+        <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
+          <Sparkles className="h-6 w-6 animate-bounce" />
+          <span>Loading your stats...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!gameStatus) {
+    return (
+      <div className="text-center py-20 text-gray-400">
+        <p>Unable to load game status</p>
+      </div>
+    );
+  }
+
+  const xpProgress = (gameStatus.xp / gameStatus.xpToNextLevel) * 100;
+
+  return (
+    <div className="p-6 max-w-6xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-8"
+      >
+        <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
+          <Sparkles className="h-8 w-8 text-[#F04D98]" />
+          Gamification Hub
+        </h1>
+        <p className="text-gray-400">Track your progress, claim rewards, and unlock power-ups</p>
+      </motion.div>
+
+      {/* God Mode Banner */}
+      {gameStatus.godModeActive && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mb-6 bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 border border-yellow-500/50 rounded-2xl p-4 flex items-center justify-between"
+        >
+          <div className="flex items-center gap-3">
+            <div className="text-3xl animate-pulse">⚡👑⚡</div>
+            <div>
+              <h3 className="font-bold text-yellow-400">GOD MODE ACTIVE</h3>
+              <p className="text-sm text-yellow-300/70">2x XP & AP on everything!</p>
+            </div>
+          </div>
+          <div className="text-right text-sm text-yellow-300/70">
+            Expires: {gameStatus.godModeExpires ? new Date(gameStatus.godModeExpires).toLocaleString() : "Never"}
+          </div>
+        </motion.div>
+      )}
+
+      {/* Main Stats Grid */}
+      <div className="grid md:grid-cols-4 gap-4 mb-8">
+        {/* Level & XP Card */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="md:col-span-2 bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 border border-white/10 rounded-2xl p-6"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-16 h-16 rounded-full bg-[#F04D98] flex items-center justify-center text-2xl font-bold">
+                {gameStatus.level}
+              </div>
+              <div>
+                <p className="text-sm text-gray-400">Level</p>
+                <p className="text-2xl font-bold">{gameStatus.level}</p>
+                {gameStatus.prestigeLevel > 0 && (
+                  <p className="text-xs text-yellow-400">Prestige {gameStatus.prestigeLevel}</p>
+                )}
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-400">Total XP</p>
+              <p className="text-xl font-bold text-[#F04D98]">{gameStatus.totalXp.toLocaleString()}</p>
+            </div>
+          </div>
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-gray-400">Progress to Level {gameStatus.level + 1}</span>
+              <span className="text-[#F04D98]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
+            </div>
+            <Progress value={xpProgress} className="h-3 bg-white/10" />
+          </div>
+        </motion.div>
+
+        {/* AP Card */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <Star className="h-6 w-6 text-yellow-400" />
+            <span className="text-gray-400">Attraction Points</span>
+          </div>
+          <p className="text-3xl font-bold text-yellow-400">{gameStatus.ap.toLocaleString()}</p>
+          <p className="text-xs text-gray-500 mt-1">Spend on power-ups & God Mode</p>
+        </motion.div>
+
+        {/* Streak Card */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <Flame className="h-6 w-6 text-orange-400" />
+            <span className="text-gray-400">Streak</span>
+          </div>
+          <p className="text-3xl font-bold text-orange-400">{gameStatus.streak} days</p>
+          <p className="text-xs text-gray-500 mt-1">Best: {gameStatus.longestStreak} days</p>
+        </motion.div>
+      </div>
+
+      {/* Daily Reward & Combo */}
+      <div className="grid md:grid-cols-2 gap-6 mb-8">
+        {/* Daily Reward */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.3 }}
+          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-semibold flex items-center gap-2">
+              <Gift className="h-5 w-5 text-[#F04D98]" />
+              Daily Reward
+            </h3>
+            <span className="text-sm text-gray-400">Day {gameStatus.dailyBonusDay + 1} of 7</span>
+          </div>
+          
+          <div className="flex justify-between mb-4">
+            {[1, 2, 3, 4, 5, 6, 7].map((day) => (
+              <div
+                key={day}
+                className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
+                  day <= gameStatus.dailyBonusDay
+                    ? "bg-[#F04D98] text-white"
+                    : day === gameStatus.dailyBonusDay + 1 && gameStatus.dailyBonusAvailable
+                    ? "bg-yellow-500 text-black animate-pulse"
+                    : "bg-white/10 text-gray-400"
+                }`}
+              >
+                {day === 7 ? "🎁" : day}
+              </div>
+            ))}
+          </div>
+          
+          <Button
+            data-testid="button-claim-daily"
+            onClick={() => claimDailyMutation.mutate()}
+            disabled={!gameStatus.dailyBonusAvailable || claimDailyMutation.isPending}
+            className={`w-full ${gameStatus.dailyBonusAvailable ? "bg-[#F04D98]" : "bg-gray-600"}`}
+          >
+            {claimDailyMutation.isPending ? "Claiming..." : gameStatus.dailyBonusAvailable ? "Claim Reward!" : "Already Claimed Today"}
+          </Button>
+        </motion.div>
+
+        {/* Combo Tracker */}
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.4 }}
+          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+        >
+          <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
+            <TrendingUp className="h-5 w-5 text-purple-400" />
+            Combo Multiplier
+          </h3>
+          
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <p className="text-4xl font-bold text-purple-400">{gameStatus.currentCombo}x</p>
+              <p className="text-sm text-gray-400">Current Combo</p>
+            </div>
+            <div className="text-right">
+              <p className="text-2xl font-bold text-gray-400">{gameStatus.highestCombo}x</p>
+              <p className="text-sm text-gray-400">Best Combo</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-5 gap-2">
+            {[1, 3, 5, 10, 25].map((threshold) => (
+              <div
+                key={threshold}
+                className={`text-center p-2 rounded ${
+                  gameStatus.currentCombo >= threshold ? "bg-purple-500/30" : "bg-white/5"
+                }`}
+              >
+                <p className="text-sm font-bold">{threshold}x</p>
+                <p className="text-xs text-gray-400">
+                  {threshold === 1 ? "1.0x" : threshold === 3 ? "1.25x" : threshold === 5 ? "1.5x" : threshold === 10 ? "2x" : "3x"}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Quests Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8"
+      >
+        <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
+          <Target className="h-5 w-5 text-green-400" />
+          Daily Quests
+        </h3>
+        
+        <div className="space-y-3">
+          {gameStatus.quests.filter(q => q.type === "daily").map((quest) => (
+            <div
+              key={quest.id}
+              data-testid={`quest-${quest.id}`}
+              className="flex items-center justify-between p-4 bg-white/5 rounded-xl"
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-2xl">{quest.icon}</div>
+                <div>
+                  <p className="font-medium">{quest.title}</p>
+                  <p className="text-sm text-gray-400">{quest.description}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <p className="text-sm text-[#F04D98]">+{quest.xpReward} XP</p>
+                  <p className="text-xs text-yellow-400">+{quest.apReward} AP</p>
+                </div>
+                {quest.completed && !quest.claimed ? (
+                  <Button
+                    size="sm"
+                    onClick={() => claimQuestMutation.mutate(quest.id)}
+                    className="bg-green-500"
+                  >
+                    Claim
+                  </Button>
+                ) : quest.claimed ? (
+                  <span className="text-green-400 text-sm">Claimed!</span>
+                ) : (
+                  <span className="text-gray-400 text-sm">{quest.progress}/{quest.requirement}</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* God Mode Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+        className="bg-gradient-to-br from-amber-900/30 to-yellow-900/30 border border-yellow-500/30 rounded-2xl p-6"
+      >
+        <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
+          <Crown className="h-5 w-5 text-yellow-400" />
+          God Mode
+        </h3>
+        
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="bg-black/30 rounded-xl p-4 text-center">
+            <p className="text-4xl mb-2">⚡</p>
+            <p className="font-bold">2x XP</p>
+            <p className="text-xs text-gray-400">Double all experience</p>
+          </div>
+          <div className="bg-black/30 rounded-xl p-4 text-center">
+            <p className="text-4xl mb-2">💎</p>
+            <p className="font-bold">2x AP</p>
+            <p className="text-xs text-gray-400">Double all points</p>
+          </div>
+          <div className="bg-black/30 rounded-xl p-4 text-center">
+            <p className="text-4xl mb-2">👑</p>
+            <p className="font-bold">Exclusive</p>
+            <p className="text-xs text-gray-400">God Mode badge</p>
+          </div>
+        </div>
+        
+        <div className="mt-4 flex gap-4">
+          <Button
+            data-testid="button-god-mode-24h"
+            onClick={() => activateGodModeMutation.mutate(24)}
+            disabled={gameStatus.godModeActive || gameStatus.ap < 500}
+            className="flex-1 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500"
+          >
+            24 Hours - 500 AP
+          </Button>
+          <Button
+            data-testid="button-god-mode-week"
+            onClick={() => activateGodModeMutation.mutate(168)}
+            disabled={gameStatus.godModeActive || gameStatus.ap < 2500}
+            className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400"
+          >
+            7 Days - 2500 AP
+          </Button>
+        </div>
+      </motion.div>
+
+      {/* Stats Summary */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7 }}
+        className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"
+      >
+        <StatCard icon={<Trophy className="h-5 w-5 text-yellow-400" />} label="Highest Score" value={gameStatus.highestScore} />
+        <StatCard icon={<Award className="h-5 w-5 text-purple-400" />} label="Perfect Scores" value={gameStatus.perfectScores} />
+        <StatCard icon={<Target className="h-5 w-5 text-green-400" />} label="Total Sessions" value={gameStatus.totalSessions} />
+        <StatCard icon={<Star className="h-5 w-5 text-[#F04D98]" />} label="Prestige Level" value={gameStatus.prestigeLevel} />
+      </motion.div>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
+  return (
+    <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
+      <div className="flex justify-center mb-2">{icon}</div>
+      <p className="text-2xl font-bold">{value}</p>
+      <p className="text-xs text-gray-400">{label}</p>
+    </div>
+  );
+}

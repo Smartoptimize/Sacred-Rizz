@@ -3,6 +3,20 @@ import type { Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import {
+  claimDailyReward,
+  processSessionCompletion,
+  activateGodMode,
+  prestige,
+  getUserQuests,
+  claimQuestReward,
+  activatePowerUp,
+  getActivePowerUps,
+  getGamificationStatus,
+  seedQuests,
+  seedPowerUps,
+} from "./engine/gameEngine";
+import { seedAchievements } from "./engine/achievementEngine";
 
 const connectedClients = new Map<string, WebSocket>();
 
@@ -465,6 +479,190 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // ============================================
+  // GAMIFICATION ROUTES
+  // ============================================
+
+  // Seed initial game data
+  app.post("/api/game/seed", isAuthenticated, async (req: any, res) => {
+    try {
+      await seedAchievements();
+      await seedQuests();
+      await seedPowerUps();
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error seeding game data:", error);
+      res.status(500).json({ message: "Failed to seed game data" });
+    }
+  });
+
+  // Get full gamification status
+  app.get("/api/game/status", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const status = await getGamificationStatus(userId);
+      res.json(status);
+    } catch (error) {
+      console.error("Error fetching game status:", error);
+      res.status(500).json({ message: "Failed to fetch game status" });
+    }
+  });
+
+  // Claim daily reward
+  app.post("/api/game/daily-reward", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const result = await claimDailyReward(userId);
+      
+      if (result.success && result.reward) {
+        broadcast({ type: "daily_reward_claimed", data: { userId, reward: result.reward } });
+      }
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Error claiming daily reward:", error);
+      res.status(500).json({ message: "Failed to claim daily reward" });
+    }
+  });
+
+  // Complete session with full gamification processing
+  app.post("/api/game/complete-session", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { score, confidence, warmth, playfulness, courage, presence } = req.body;
+      
+      // Create the score record
+      const scoreRecord = await storage.createScore({
+        userId,
+        score,
+        confidence,
+        warmth,
+        playfulness,
+        courage,
+        presence,
+        isPublic: true,
+      });
+      
+      // Process gamification rewards
+      const rewards = await processSessionCompletion(userId, {
+        score,
+        confidence,
+        warmth,
+        playfulness,
+        courage,
+        presence,
+      });
+      
+      // Create activity
+      await storage.createActivity({
+        userId,
+        type: "score",
+        targetId: scoreRecord.id,
+        targetType: "score",
+        metadata: { score, rewards },
+      });
+      
+      // Broadcast if leveled up or got achievements
+      if (rewards.leveledUp) {
+        broadcast({ type: "level_up", data: { userId, level: rewards.newLevel } });
+      }
+      
+      if (rewards.achievements.length > 0) {
+        broadcast({ type: "achievements_unlocked", data: { userId, achievements: rewards.achievements } });
+      }
+      
+      res.json({ score: scoreRecord, rewards });
+    } catch (error) {
+      console.error("Error completing session:", error);
+      res.status(500).json({ message: "Failed to complete session" });
+    }
+  });
+
+  // Get user quests
+  app.get("/api/game/quests", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const quests = await getUserQuests(userId);
+      res.json(quests);
+    } catch (error) {
+      console.error("Error fetching quests:", error);
+      res.status(500).json({ message: "Failed to fetch quests" });
+    }
+  });
+
+  // Claim quest reward
+  app.post("/api/game/quests/:questId/claim", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const questId = parseInt(req.params.questId);
+      const result = await claimQuestReward(userId, questId);
+      res.json(result);
+    } catch (error) {
+      console.error("Error claiming quest reward:", error);
+      res.status(500).json({ message: "Failed to claim quest reward" });
+    }
+  });
+
+  // Get active power-ups
+  app.get("/api/game/power-ups/active", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const powerUps = await getActivePowerUps(userId);
+      res.json(powerUps);
+    } catch (error) {
+      console.error("Error fetching power-ups:", error);
+      res.status(500).json({ message: "Failed to fetch power-ups" });
+    }
+  });
+
+  // Activate a power-up
+  app.post("/api/game/power-ups/:code/activate", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { code } = req.params;
+      const success = await activatePowerUp(userId, code);
+      res.json({ success });
+    } catch (error) {
+      console.error("Error activating power-up:", error);
+      res.status(500).json({ message: "Failed to activate power-up" });
+    }
+  });
+
+  // Activate God Mode
+  app.post("/api/game/god-mode", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { durationHours = 24 } = req.body;
+      const success = await activateGodMode(userId, durationHours);
+      
+      if (success) {
+        broadcast({ type: "god_mode_activated", data: { userId } });
+      }
+      
+      res.json({ success });
+    } catch (error) {
+      console.error("Error activating God Mode:", error);
+      res.status(500).json({ message: "Failed to activate God Mode" });
+    }
+  });
+
+  // Prestige (reset to level 1 for bonus)
+  app.post("/api/game/prestige", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const result = await prestige(userId);
+      
+      if (result.success) {
+        broadcast({ type: "prestige", data: { userId, prestigeLevel: result.prestigeLevel } });
+      }
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Error prestiging:", error);
+      res.status(500).json({ message: "Failed to prestige" });
+    }
+  });
+
   // Online presence
   app.post("/api/presence", isAuthenticated, async (req: any, res) => {
     try {
@@ -489,10 +687,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         
         if (data.type === "auth" && data.userId) {
           userId = data.userId;
-          connectedClients.set(userId, ws);
+          connectedClients.set(userId as string, ws);
           
-          await storage.updateUser(userId, { isOnline: true });
-          broadcast({ type: "user_online", data: { userId } }, userId);
+          await storage.updateUser(userId as string, { isOnline: true });
+          broadcast({ type: "user_online", data: { userId } }, userId as string);
         }
       } catch (error) {
         console.error("WebSocket message error:", error);

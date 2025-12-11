@@ -14,6 +14,7 @@ import Leaderboard from "./pages/Leaderboard";
 import Feed from "./pages/Feed";
 import Clubs from "./pages/Clubs";
 import Challenges from "./pages/Challenges";
+import Gamification from "./pages/Gamification";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -35,6 +36,7 @@ function AuthenticatedRoutes() {
         <Route path="/feed" component={Feed} />
         <Route path="/clubs" component={Clubs} />
         <Route path="/challenges" component={Challenges} />
+        <Route path="/gamification" component={Gamification} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
