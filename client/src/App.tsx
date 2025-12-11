@@ -29,6 +29,9 @@ import PowerUps from "./pages/PowerUps";
 import Moments from "./pages/Moments";
 import Mentorship from "./pages/Mentorship";
 import SpeedDates from "./pages/SpeedDates";
+import TarotReading from "./pages/TarotReading";
+import Divination from "./pages/Divination";
+import Spiritual from "./pages/Spiritual";
 import NotFound from "./pages/not-found";
 import MicPermissionModal from "./components/MicPermissionModal";
 
@@ -66,6 +69,9 @@ function AuthenticatedRoutes() {
         <Route path="/moments" component={Moments} />
         <Route path="/mentorship" component={Mentorship} />
         <Route path="/speed-dates" component={SpeedDates} />
+        <Route path="/tarot" component={TarotReading} />
+        <Route path="/divination" component={Divination} />
+        <Route path="/spiritual" component={Spiritual} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>

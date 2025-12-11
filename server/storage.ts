@@ -64,6 +64,28 @@ import {
   speedDateSpectators,
   speedDateBoosts,
   speedDateStats,
+  tarotReadings,
+  dailyCards,
+  palmReadings,
+  iChingReadings,
+  loveCardReadings,
+  astrocartographyReports,
+  alternateHoroscopes,
+  dailyCosmicGuidance,
+  biorhythmReadings,
+  luckIndicators,
+  crystals,
+  userCrystals,
+  affirmations,
+  userAffirmations,
+  rituals,
+  userRituals,
+  archetypes,
+  userArchetypes,
+  moonEvents,
+  retrogrades,
+  cosmicAchievements,
+  userCosmicAchievements,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -155,6 +177,50 @@ import {
   type InsertAura,
   type UserAura,
   type InsertUserAura,
+  type TarotReading,
+  type InsertTarotReading,
+  type DailyCard,
+  type InsertDailyCard,
+  type PalmReading,
+  type InsertPalmReading,
+  type IChingReading,
+  type InsertIChingReading,
+  type LoveCardReading,
+  type InsertLoveCardReading,
+  type AstrocartographyReport,
+  type InsertAstrocartographyReport,
+  type AlternateHoroscope,
+  type InsertAlternateHoroscope,
+  type DailyCosmicGuidance,
+  type InsertDailyCosmicGuidance,
+  type BiorhythmReading,
+  type InsertBiorhythmReading,
+  type LuckIndicator,
+  type InsertLuckIndicator,
+  type Crystal,
+  type InsertCrystal,
+  type UserCrystal,
+  type InsertUserCrystal,
+  type Affirmation,
+  type InsertAffirmation,
+  type UserAffirmation,
+  type InsertUserAffirmation,
+  type Ritual,
+  type InsertRitual,
+  type UserRitual,
+  type InsertUserRitual,
+  type Archetype,
+  type InsertArchetype,
+  type UserArchetype,
+  type InsertUserArchetype,
+  type MoonEvent,
+  type InsertMoonEvent,
+  type Retrograde,
+  type InsertRetrograde,
+  type CosmicAchievement,
+  type InsertCosmicAchievement,
+  type UserCosmicAchievement,
+  type InsertUserCosmicAchievement,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -2367,6 +2433,547 @@ export class DatabaseStorage implements IStorage {
       results.push({ ...conn, user1, user2 });
     }
     return results;
+  }
+
+  // ==========================================
+  // COSMIC & DIVINATION METHODS
+  // ==========================================
+
+  // Tarot Readings
+  async createTarotReading(data: InsertTarotReading): Promise<TarotReading> {
+    const [reading] = await db.insert(tarotReadings).values(data).returning();
+    return reading;
+  }
+
+  async getTarotReadings(userId: string, limit: number = 20): Promise<TarotReading[]> {
+    return db.select()
+      .from(tarotReadings)
+      .where(eq(tarotReadings.userId, userId))
+      .orderBy(desc(tarotReadings.createdAt))
+      .limit(limit);
+  }
+
+  async getTarotReading(id: number): Promise<TarotReading | undefined> {
+    const [reading] = await db.select().from(tarotReadings).where(eq(tarotReadings.id, id));
+    return reading;
+  }
+
+  async saveTarotReading(id: number): Promise<TarotReading | undefined> {
+    const [reading] = await db.update(tarotReadings)
+      .set({ isSaved: true })
+      .where(eq(tarotReadings.id, id))
+      .returning();
+    return reading;
+  }
+
+  // Daily Card of the Day
+  async createDailyCard(data: InsertDailyCard): Promise<DailyCard> {
+    const [card] = await db.insert(dailyCards).values(data).returning();
+    return card;
+  }
+
+  async getTodaysDailyCard(userId: string): Promise<DailyCard | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [card] = await db.select()
+      .from(dailyCards)
+      .where(and(
+        eq(dailyCards.userId, userId),
+        gte(dailyCards.drawnAt, today),
+        sql`${dailyCards.drawnAt} < ${tomorrow}`
+      ));
+    return card;
+  }
+
+  async getDailyCardHistory(userId: string, limit: number = 30): Promise<DailyCard[]> {
+    return db.select()
+      .from(dailyCards)
+      .where(eq(dailyCards.userId, userId))
+      .orderBy(desc(dailyCards.drawnAt))
+      .limit(limit);
+  }
+
+  // Palm Readings
+  async createPalmReading(data: InsertPalmReading): Promise<PalmReading> {
+    const [reading] = await db.insert(palmReadings).values(data).returning();
+    return reading;
+  }
+
+  async getPalmReadings(userId: string): Promise<PalmReading[]> {
+    return db.select()
+      .from(palmReadings)
+      .where(eq(palmReadings.userId, userId))
+      .orderBy(desc(palmReadings.createdAt));
+  }
+
+  async getPalmReading(id: number): Promise<PalmReading | undefined> {
+    const [reading] = await db.select().from(palmReadings).where(eq(palmReadings.id, id));
+    return reading;
+  }
+
+  // I Ching Readings
+  async createIChingReading(data: InsertIChingReading): Promise<IChingReading> {
+    const [reading] = await db.insert(iChingReadings).values(data).returning();
+    return reading;
+  }
+
+  async getIChingReadings(userId: string, limit: number = 20): Promise<IChingReading[]> {
+    return db.select()
+      .from(iChingReadings)
+      .where(eq(iChingReadings.userId, userId))
+      .orderBy(desc(iChingReadings.createdAt))
+      .limit(limit);
+  }
+
+  async getIChingReading(id: number): Promise<IChingReading | undefined> {
+    const [reading] = await db.select().from(iChingReadings).where(eq(iChingReadings.id, id));
+    return reading;
+  }
+
+  // Love Card Readings
+  async createLoveCardReading(data: InsertLoveCardReading): Promise<LoveCardReading> {
+    const [reading] = await db.insert(loveCardReadings).values(data).returning();
+    return reading;
+  }
+
+  async getLoveCardReadings(userId: string, limit: number = 20): Promise<LoveCardReading[]> {
+    return db.select()
+      .from(loveCardReadings)
+      .where(eq(loveCardReadings.userId, userId))
+      .orderBy(desc(loveCardReadings.createdAt))
+      .limit(limit);
+  }
+
+  async getLoveCardReading(id: number): Promise<LoveCardReading | undefined> {
+    const [reading] = await db.select().from(loveCardReadings).where(eq(loveCardReadings.id, id));
+    return reading;
+  }
+
+  // Astrocartography Reports
+  async createAstrocartographyReport(data: InsertAstrocartographyReport): Promise<AstrocartographyReport> {
+    const [report] = await db.insert(astrocartographyReports).values(data).returning();
+    return report;
+  }
+
+  async getAstrocartographyReport(userId: string): Promise<AstrocartographyReport | undefined> {
+    const [report] = await db.select()
+      .from(astrocartographyReports)
+      .where(eq(astrocartographyReports.userId, userId))
+      .orderBy(desc(astrocartographyReports.generatedAt))
+      .limit(1);
+    return report;
+  }
+
+  // Alternate Horoscopes (Multi-tradition)
+  async upsertAlternateHoroscope(userId: string, tradition: string, data: Partial<InsertAlternateHoroscope>): Promise<AlternateHoroscope> {
+    const existing = await db.select()
+      .from(alternateHoroscopes)
+      .where(and(
+        eq(alternateHoroscopes.userId, userId),
+        eq(alternateHoroscopes.tradition, tradition)
+      ));
+
+    if (existing.length > 0) {
+      const [updated] = await db.update(alternateHoroscopes)
+        .set({ ...data, calculatedAt: new Date() })
+        .where(eq(alternateHoroscopes.id, existing[0].id))
+        .returning();
+      return updated;
+    }
+
+    const [created] = await db.insert(alternateHoroscopes)
+      .values({ userId, tradition, sign: data.sign || '', ...data })
+      .returning();
+    return created;
+  }
+
+  async getAlternateHoroscopes(userId: string): Promise<AlternateHoroscope[]> {
+    return db.select()
+      .from(alternateHoroscopes)
+      .where(eq(alternateHoroscopes.userId, userId));
+  }
+
+  async getAlternateHoroscope(userId: string, tradition: string): Promise<AlternateHoroscope | undefined> {
+    const [horoscope] = await db.select()
+      .from(alternateHoroscopes)
+      .where(and(
+        eq(alternateHoroscopes.userId, userId),
+        eq(alternateHoroscopes.tradition, tradition)
+      ));
+    return horoscope;
+  }
+
+  // Daily Cosmic Guidance
+  async createDailyCosmicGuidance(data: InsertDailyCosmicGuidance): Promise<DailyCosmicGuidance> {
+    const [guidance] = await db.insert(dailyCosmicGuidance).values(data).returning();
+    return guidance;
+  }
+
+  async getTodaysDailyCosmicGuidance(userId: string): Promise<DailyCosmicGuidance | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [guidance] = await db.select()
+      .from(dailyCosmicGuidance)
+      .where(and(
+        eq(dailyCosmicGuidance.userId, userId),
+        gte(dailyCosmicGuidance.date, today),
+        sql`${dailyCosmicGuidance.date} < ${tomorrow}`
+      ));
+    return guidance;
+  }
+
+  async markDailyCosmicGuidanceViewed(id: number): Promise<void> {
+    await db.update(dailyCosmicGuidance)
+      .set({ viewed: true })
+      .where(eq(dailyCosmicGuidance.id, id));
+  }
+
+  // Biorhythm Readings
+  async createBiorhythmReading(data: InsertBiorhythmReading): Promise<BiorhythmReading> {
+    const [reading] = await db.insert(biorhythmReadings).values(data).returning();
+    return reading;
+  }
+
+  async getTodaysBiorhythm(userId: string): Promise<BiorhythmReading | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [reading] = await db.select()
+      .from(biorhythmReadings)
+      .where(and(
+        eq(biorhythmReadings.userId, userId),
+        gte(biorhythmReadings.date, today),
+        sql`${biorhythmReadings.date} < ${tomorrow}`
+      ));
+    return reading;
+  }
+
+  async getBiorhythmHistory(userId: string, days: number = 30): Promise<BiorhythmReading[]> {
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - days);
+    
+    return db.select()
+      .from(biorhythmReadings)
+      .where(and(
+        eq(biorhythmReadings.userId, userId),
+        gte(biorhythmReadings.date, startDate)
+      ))
+      .orderBy(biorhythmReadings.date);
+  }
+
+  // Luck Indicators
+  async createLuckIndicator(data: InsertLuckIndicator): Promise<LuckIndicator> {
+    const [indicator] = await db.insert(luckIndicators).values(data).returning();
+    return indicator;
+  }
+
+  async getTodaysLuckIndicator(userId: string): Promise<LuckIndicator | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [indicator] = await db.select()
+      .from(luckIndicators)
+      .where(and(
+        eq(luckIndicators.userId, userId),
+        gte(luckIndicators.date, today),
+        sql`${luckIndicators.date} < ${tomorrow}`
+      ));
+    return indicator;
+  }
+
+  // Crystals
+  async getCrystals(): Promise<Crystal[]> {
+    return db.select().from(crystals);
+  }
+
+  async getCrystal(id: number): Promise<Crystal | undefined> {
+    const [crystal] = await db.select().from(crystals).where(eq(crystals.id, id));
+    return crystal;
+  }
+
+  async createCrystal(data: InsertCrystal): Promise<Crystal> {
+    const [crystal] = await db.insert(crystals).values(data).returning();
+    return crystal;
+  }
+
+  async getUserCrystals(userId: string): Promise<(UserCrystal & { crystal: Crystal })[]> {
+    const result = await db.select()
+      .from(userCrystals)
+      .innerJoin(crystals, eq(userCrystals.crystalId, crystals.id))
+      .where(eq(userCrystals.userId, userId));
+    
+    return result.map(r => ({ ...r.user_crystals, crystal: r.crystals }));
+  }
+
+  async addUserCrystal(data: InsertUserCrystal): Promise<UserCrystal> {
+    const [userCrystal] = await db.insert(userCrystals).values(data).returning();
+    return userCrystal;
+  }
+
+  async removeUserCrystal(userId: string, crystalId: number): Promise<void> {
+    await db.delete(userCrystals)
+      .where(and(
+        eq(userCrystals.userId, userId),
+        eq(userCrystals.crystalId, crystalId)
+      ));
+  }
+
+  // Affirmations
+  async getAffirmations(category?: string): Promise<Affirmation[]> {
+    if (category) {
+      return db.select().from(affirmations).where(eq(affirmations.category, category));
+    }
+    return db.select().from(affirmations);
+  }
+
+  async getAffirmation(id: number): Promise<Affirmation | undefined> {
+    const [affirmation] = await db.select().from(affirmations).where(eq(affirmations.id, id));
+    return affirmation;
+  }
+
+  async createAffirmation(data: InsertAffirmation): Promise<Affirmation> {
+    const [affirmation] = await db.insert(affirmations).values(data).returning();
+    return affirmation;
+  }
+
+  async getUserAffirmations(userId: string): Promise<(UserAffirmation & { affirmation: Affirmation })[]> {
+    const result = await db.select()
+      .from(userAffirmations)
+      .innerJoin(affirmations, eq(userAffirmations.affirmationId, affirmations.id))
+      .where(eq(userAffirmations.userId, userId));
+    
+    return result.map(r => ({ ...r.user_affirmations, affirmation: r.affirmations }));
+  }
+
+  async saveUserAffirmation(data: InsertUserAffirmation): Promise<UserAffirmation> {
+    const [userAffirmation] = await db.insert(userAffirmations).values(data).returning();
+    return userAffirmation;
+  }
+
+  async useUserAffirmation(userId: string, affirmationId: number): Promise<void> {
+    await db.update(userAffirmations)
+      .set({ 
+        timesUsed: sql`${userAffirmations.timesUsed} + 1`,
+        lastUsedAt: new Date()
+      })
+      .where(and(
+        eq(userAffirmations.userId, userId),
+        eq(userAffirmations.affirmationId, affirmationId)
+      ));
+  }
+
+  async removeUserAffirmation(userId: string, affirmationId: number): Promise<void> {
+    await db.delete(userAffirmations)
+      .where(and(
+        eq(userAffirmations.userId, userId),
+        eq(userAffirmations.affirmationId, affirmationId)
+      ));
+  }
+
+  // Rituals
+  async getRituals(category?: string): Promise<Ritual[]> {
+    if (category) {
+      return db.select().from(rituals).where(eq(rituals.category, category));
+    }
+    return db.select().from(rituals);
+  }
+
+  async getRitual(id: number): Promise<Ritual | undefined> {
+    const [ritual] = await db.select().from(rituals).where(eq(rituals.id, id));
+    return ritual;
+  }
+
+  async createRitual(data: InsertRitual): Promise<Ritual> {
+    const [ritual] = await db.insert(rituals).values(data).returning();
+    return ritual;
+  }
+
+  async getUserRituals(userId: string): Promise<(UserRitual & { ritual: Ritual })[]> {
+    const result = await db.select()
+      .from(userRituals)
+      .innerJoin(rituals, eq(userRituals.ritualId, rituals.id))
+      .where(eq(userRituals.userId, userId))
+      .orderBy(desc(userRituals.completedAt));
+    
+    return result.map(r => ({ ...r.user_rituals, ritual: r.rituals }));
+  }
+
+  async completeRitual(data: InsertUserRitual): Promise<UserRitual> {
+    const [userRitual] = await db.insert(userRituals).values(data).returning();
+    return userRitual;
+  }
+
+  // Archetypes
+  async getArchetypes(): Promise<Archetype[]> {
+    return db.select().from(archetypes);
+  }
+
+  async getArchetype(id: number): Promise<Archetype | undefined> {
+    const [archetype] = await db.select().from(archetypes).where(eq(archetypes.id, id));
+    return archetype;
+  }
+
+  async createArchetype(data: InsertArchetype): Promise<Archetype> {
+    const [archetype] = await db.insert(archetypes).values(data).returning();
+    return archetype;
+  }
+
+  async getUserArchetypes(userId: string): Promise<(UserArchetype & { archetype: Archetype })[]> {
+    const result = await db.select()
+      .from(userArchetypes)
+      .innerJoin(archetypes, eq(userArchetypes.archetypeId, archetypes.id))
+      .where(eq(userArchetypes.userId, userId));
+    
+    return result.map(r => ({ ...r.user_archetypes, archetype: r.archetypes }));
+  }
+
+  async addUserArchetype(data: InsertUserArchetype): Promise<UserArchetype> {
+    const [userArchetype] = await db.insert(userArchetypes).values(data).returning();
+    return userArchetype;
+  }
+
+  async updateUserArchetype(userId: string, archetypeId: number, data: Partial<InsertUserArchetype>): Promise<UserArchetype | undefined> {
+    const [updated] = await db.update(userArchetypes)
+      .set(data)
+      .where(and(
+        eq(userArchetypes.userId, userId),
+        eq(userArchetypes.archetypeId, archetypeId)
+      ))
+      .returning();
+    return updated;
+  }
+
+  // Moon Events
+  async getMoonEvents(limit: number = 30): Promise<MoonEvent[]> {
+    return db.select()
+      .from(moonEvents)
+      .orderBy(moonEvents.date)
+      .limit(limit);
+  }
+
+  async getUpcomingMoonEvents(days: number = 30): Promise<MoonEvent[]> {
+    const now = new Date();
+    const future = new Date();
+    future.setDate(future.getDate() + days);
+    
+    return db.select()
+      .from(moonEvents)
+      .where(and(
+        gte(moonEvents.date, now),
+        sql`${moonEvents.date} <= ${future}`
+      ))
+      .orderBy(moonEvents.date);
+  }
+
+  async createMoonEvent(data: InsertMoonEvent): Promise<MoonEvent> {
+    const [event] = await db.insert(moonEvents).values(data).returning();
+    return event;
+  }
+
+  // Retrogrades
+  async getRetrogrades(): Promise<Retrograde[]> {
+    return db.select().from(retrogrades).orderBy(retrogrades.startDate);
+  }
+
+  async getActiveRetrogrades(): Promise<Retrograde[]> {
+    const now = new Date();
+    return db.select()
+      .from(retrogrades)
+      .where(and(
+        sql`${retrogrades.startDate} <= ${now}`,
+        sql`${retrogrades.endDate} >= ${now}`
+      ));
+  }
+
+  async createRetrograde(data: InsertRetrograde): Promise<Retrograde> {
+    const [retrograde] = await db.insert(retrogrades).values(data).returning();
+    return retrograde;
+  }
+
+  // Cosmic Achievements
+  async getCosmicAchievements(category?: string): Promise<CosmicAchievement[]> {
+    if (category) {
+      return db.select().from(cosmicAchievements).where(eq(cosmicAchievements.category, category));
+    }
+    return db.select().from(cosmicAchievements);
+  }
+
+  async getUserCosmicAchievements(userId: string): Promise<(UserCosmicAchievement & { achievement: CosmicAchievement })[]> {
+    const result = await db.select()
+      .from(userCosmicAchievements)
+      .innerJoin(cosmicAchievements, eq(userCosmicAchievements.achievementId, cosmicAchievements.id))
+      .where(eq(userCosmicAchievements.userId, userId));
+    
+    return result.map(r => ({ ...r.user_cosmic_achievements, achievement: r.cosmic_achievements }));
+  }
+
+  async updateCosmicAchievementProgress(userId: string, achievementCode: string, progress: number): Promise<void> {
+    const [achievement] = await db.select()
+      .from(cosmicAchievements)
+      .where(eq(cosmicAchievements.code, achievementCode));
+    
+    if (!achievement) return;
+
+    const existing = await db.select()
+      .from(userCosmicAchievements)
+      .where(and(
+        eq(userCosmicAchievements.userId, userId),
+        eq(userCosmicAchievements.achievementId, achievement.id)
+      ));
+
+    if (existing.length > 0) {
+      const newProgress = (existing[0].progress || 0) + progress;
+      const isUnlocked = newProgress >= (achievement.threshold || 1);
+      
+      await db.update(userCosmicAchievements)
+        .set({ 
+          progress: newProgress,
+          unlockedAt: isUnlocked && !existing[0].unlockedAt ? new Date() : existing[0].unlockedAt
+        })
+        .where(eq(userCosmicAchievements.id, existing[0].id));
+      
+      if (isUnlocked && !existing[0].unlockedAt) {
+        await db.update(users)
+          .set({ 
+            xp: sql`${users.xp} + ${achievement.xpReward || 0}`,
+            ap: sql`${users.ap} + ${achievement.apReward || 0}`
+          })
+          .where(eq(users.id, userId));
+      }
+    } else {
+      const isUnlocked = progress >= (achievement.threshold || 1);
+      await db.insert(userCosmicAchievements)
+        .values({
+          userId,
+          achievementId: achievement.id,
+          progress,
+          unlockedAt: isUnlocked ? new Date() : null
+        });
+      
+      if (isUnlocked) {
+        await db.update(users)
+          .set({ 
+            xp: sql`${users.xp} + ${achievement.xpReward || 0}`,
+            ap: sql`${users.ap} + ${achievement.apReward || 0}`
+          })
+          .where(eq(users.id, userId));
+      }
+    }
+  }
+
+  async createCosmicAchievement(data: InsertCosmicAchievement): Promise<CosmicAchievement> {
+    const [achievement] = await db.insert(cosmicAchievements).values(data).returning();
+    return achievement;
   }
 }
 

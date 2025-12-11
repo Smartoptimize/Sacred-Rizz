@@ -1768,6 +1768,413 @@ export const speedDateStatsRelations = relations(speedDateStats, ({ one }) => ({
   user: one(users, { fields: [speedDateStats.userId], references: [users.id] }),
 }));
 
+// ==========================================
+// COSMIC & DIVINATION SYSTEM TABLES
+// ==========================================
+
+// Tarot Readings - Card readings with history
+export const tarotReadings = pgTable("tarot_readings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  spreadType: varchar("spread_type").notNull(), // single, three_card, celtic_cross, love, yes_no
+  question: text("question"),
+  cards: jsonb("cards").notNull(), // Array of card objects with position, name, reversed, meaning
+  interpretation: text("interpretation"), // AI-generated interpretation
+  sentiment: varchar("sentiment"), // positive, neutral, negative, mixed
+  energyTheme: varchar("energy_theme"), // love, career, spiritual, health, etc
+  xpEarned: integer("xp_earned").default(0),
+  apEarned: integer("ap_earned").default(0),
+  isSaved: boolean("is_saved").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const tarotReadingsRelations = relations(tarotReadings, ({ one }) => ({
+  user: one(users, { fields: [tarotReadings.userId], references: [users.id] }),
+}));
+
+// Daily Card of the Day
+export const dailyCards = pgTable("daily_cards", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  cardName: varchar("card_name").notNull(),
+  cardImage: varchar("card_image"),
+  isReversed: boolean("is_reversed").default(false),
+  meaning: text("meaning"),
+  loveFocus: text("love_focus"),
+  affirmation: text("affirmation"),
+  luckyNumber: integer("lucky_number"),
+  luckyColor: varchar("lucky_color"),
+  xpEarned: integer("xp_earned").default(10),
+  drawnAt: timestamp("drawn_at").defaultNow(),
+});
+
+export const dailyCardsRelations = relations(dailyCards, ({ one }) => ({
+  user: one(users, { fields: [dailyCards.userId], references: [users.id] }),
+}));
+
+// Palm Reading Reports
+export const palmReadings = pgTable("palm_readings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  imageUrl: text("image_url"),
+  handType: varchar("hand_type"), // left, right
+  palmShape: varchar("palm_shape"), // earth, air, water, fire
+  heartLine: jsonb("heart_line"), // { length, curvature, branches, interpretation }
+  headLine: jsonb("head_line"),
+  lifeLine: jsonb("life_line"),
+  fateLine: jsonb("fate_line"),
+  sunLine: jsonb("sun_line"),
+  marriageLine: jsonb("marriage_line"),
+  overallInterpretation: text("overall_interpretation"),
+  loveInsights: text("love_insights"),
+  compatibilityNotes: text("compatibility_notes"),
+  xpEarned: integer("xp_earned").default(50),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const palmReadingsRelations = relations(palmReadings, ({ one }) => ({
+  user: one(users, { fields: [palmReadings.userId], references: [users.id] }),
+}));
+
+// I Ching Readings
+export const iChingReadings = pgTable("i_ching_readings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  question: text("question"),
+  hexagramNumber: integer("hexagram_number").notNull(), // 1-64
+  hexagramName: varchar("hexagram_name").notNull(),
+  hexagramChinese: varchar("hexagram_chinese"),
+  trigrams: jsonb("trigrams"), // { upper: {}, lower: {} }
+  changingLines: integer("changing_lines").array(),
+  futureHexagram: integer("future_hexagram"),
+  judgment: text("judgment"),
+  image: text("image"),
+  interpretation: text("interpretation"),
+  loveAdvice: text("love_advice"),
+  actionSteps: text("action_steps"),
+  xpEarned: integer("xp_earned").default(30),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const iChingReadingsRelations = relations(iChingReadings, ({ one }) => ({
+  user: one(users, { fields: [iChingReadings.userId], references: [users.id] }),
+}));
+
+// Love Cards System
+export const loveCardReadings = pgTable("love_card_readings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  readingType: varchar("reading_type").notNull(), // single, compatibility, future_love, current_relationship
+  targetUserId: varchar("target_user_id").references(() => users.id),
+  cards: jsonb("cards").notNull(), // Array of love-themed cards
+  loveEnergy: integer("love_energy").default(50), // 0-100 scale
+  romanticOutlook: varchar("romantic_outlook"), // promising, challenging, transformative, stable
+  keyTheme: varchar("key_theme"),
+  interpretation: text("interpretation"),
+  actionAdvice: text("action_advice"),
+  xpEarned: integer("xp_earned").default(25),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const loveCardReadingsRelations = relations(loveCardReadings, ({ one }) => ({
+  user: one(users, { fields: [loveCardReadings.userId], references: [users.id] }),
+  targetUser: one(users, { fields: [loveCardReadings.targetUserId], references: [users.id] }),
+}));
+
+// Astrocartography Reports
+export const astrocartographyReports = pgTable("astrocartography_reports", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  powerLocations: jsonb("power_locations"), // Array of { city, country, lat, lng, planetaryLine, energy, description }
+  loveLines: jsonb("love_lines"), // Venus/Moon lines for romance
+  careerLines: jsonb("career_lines"), // Sun/Jupiter/Saturn lines
+  challengeLines: jsonb("challenge_lines"), // Mars/Pluto lines
+  currentLocationAnalysis: text("current_location_analysis"),
+  recommendedLocations: jsonb("recommended_locations"), // For love/dating
+  travelAdvice: text("travel_advice"),
+  relocationInsights: text("relocation_insights"),
+  xpEarned: integer("xp_earned").default(75),
+  generatedAt: timestamp("generated_at").defaultNow(),
+});
+
+export const astrocartographyReportsRelations = relations(astrocartographyReports, ({ one }) => ({
+  user: one(users, { fields: [astrocartographyReports.userId], references: [users.id] }),
+}));
+
+// Multi-Tradition Horoscopes
+export const alternateHoroscopes = pgTable("alternate_horoscopes", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  tradition: varchar("tradition").notNull(), // western, indian_lunar, indian_solar, mayan, chinese, druid
+  sign: varchar("sign").notNull(), // The sign in that tradition
+  signSymbol: varchar("sign_symbol"),
+  element: varchar("element"),
+  rulingPlanet: varchar("ruling_planet"),
+  compatibleSigns: text("compatible_signs").array(),
+  characteristics: text("characteristics"),
+  loveStyle: text("love_style"),
+  strengths: text("strengths"),
+  challenges: text("challenges"),
+  luckyNumbers: integer("lucky_numbers").array(),
+  luckyColors: text("lucky_colors").array(),
+  calculatedAt: timestamp("calculated_at").defaultNow(),
+});
+
+export const alternateHoroscopesRelations = relations(alternateHoroscopes, ({ one }) => ({
+  user: one(users, { fields: [alternateHoroscopes.userId], references: [users.id] }),
+}));
+
+// Daily Cosmic Guidance
+export const dailyCosmicGuidance = pgTable("daily_cosmic_guidance", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  date: timestamp("date").notNull(),
+  overallEnergy: integer("overall_energy").default(50), // 0-100
+  loveEnergy: integer("love_energy").default(50),
+  socialEnergy: integer("social_energy").default(50),
+  confidenceEnergy: integer("confidence_energy").default(50),
+  moonPhase: varchar("moon_phase"),
+  moonSign: varchar("moon_sign"),
+  planetaryTransits: jsonb("planetary_transits"),
+  dosToday: text("dos_today").array(), // Things to do
+  dontsToday: text("donts_today").array(), // Things to avoid
+  datingTip: text("dating_tip"),
+  conversationStarter: text("conversation_starter"),
+  affirmation: text("affirmation"),
+  luckyHours: varchar("lucky_hours").array(), // Best times for love/socializing
+  colorToWear: varchar("color_to_wear"),
+  crystalRecommendation: varchar("crystal_recommendation"),
+  viewed: boolean("viewed").default(false),
+  xpEarned: integer("xp_earned").default(5),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const dailyCosmicGuidanceRelations = relations(dailyCosmicGuidance, ({ one }) => ({
+  user: one(users, { fields: [dailyCosmicGuidance.userId], references: [users.id] }),
+}));
+
+// Biorhythm Tracking
+export const biorhythmReadings = pgTable("biorhythm_readings", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  date: timestamp("date").notNull(),
+  physical: integer("physical").default(0), // -100 to 100
+  emotional: integer("emotional").default(0),
+  intellectual: integer("intellectual").default(0),
+  intuitive: integer("intuitive").default(0),
+  spiritual: integer("spiritual").default(0),
+  passion: integer("passion").default(0), // Love/romantic cycle
+  overallScore: integer("overall_score").default(0),
+  datingAdvice: text("dating_advice"),
+  criticalDays: boolean("critical_days").default(false), // When cycles cross zero
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const biorhythmReadingsRelations = relations(biorhythmReadings, ({ one }) => ({
+  user: one(users, { fields: [biorhythmReadings.userId], references: [users.id] }),
+}));
+
+// Luck Indicators
+export const luckIndicators = pgTable("luck_indicators", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  date: timestamp("date").notNull(),
+  overallLuck: integer("overall_luck").default(50), // 0-100
+  loveLuck: integer("love_luck").default(50),
+  socialLuck: integer("social_luck").default(50),
+  adventureLuck: integer("adventure_luck").default(50),
+  luckyNumber: integer("lucky_number"),
+  luckyColor: varchar("lucky_color"),
+  luckyDirection: varchar("lucky_direction"),
+  avoidNumber: integer("avoid_number"),
+  avoidColor: varchar("avoid_color"),
+  bestTimeForLove: varchar("best_time_for_love"),
+  luckBooster: text("luck_booster"), // Tip to increase luck
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const luckIndicatorsRelations = relations(luckIndicators, ({ one }) => ({
+  user: one(users, { fields: [luckIndicators.userId], references: [users.id] }),
+}));
+
+// Crystals Library
+export const crystals = pgTable("crystals", {
+  id: serial("id").primaryKey(),
+  name: varchar("name").notNull().unique(),
+  color: varchar("color"),
+  chakra: varchar("chakra"),
+  element: varchar("element"),
+  zodiacSigns: text("zodiac_signs").array(),
+  properties: text("properties"),
+  loveProperties: text("love_properties"),
+  howToUse: text("how_to_use"),
+  cleansing: text("cleansing"),
+  affirmation: text("affirmation"),
+  imageUrl: text("image_url"),
+});
+
+// User Crystal Collection
+export const userCrystals = pgTable("user_crystals", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  crystalId: integer("crystal_id").notNull().references(() => crystals.id),
+  isRecommended: boolean("is_recommended").default(false),
+  dateAdded: timestamp("date_added").defaultNow(),
+  notes: text("notes"),
+});
+
+export const userCrystalsRelations = relations(userCrystals, ({ one }) => ({
+  user: one(users, { fields: [userCrystals.userId], references: [users.id] }),
+  crystal: one(crystals, { fields: [userCrystals.crystalId], references: [crystals.id] }),
+}));
+
+// Affirmations Library
+export const affirmations = pgTable("affirmations", {
+  id: serial("id").primaryKey(),
+  category: varchar("category").notNull(), // love, confidence, self_worth, attraction, healing, abundance
+  text: text("text").notNull(),
+  author: varchar("author"),
+  zodiacRelevance: text("zodiac_relevance").array(),
+  energyType: varchar("energy_type"), // calming, empowering, healing, manifesting
+  bestTimeToUse: varchar("best_time_to_use"), // morning, evening, before_date, etc
+});
+
+// User Saved Affirmations
+export const userAffirmations = pgTable("user_affirmations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  affirmationId: integer("affirmation_id").notNull().references(() => affirmations.id),
+  timesUsed: integer("times_used").default(0),
+  lastUsedAt: timestamp("last_used_at"),
+  savedAt: timestamp("saved_at").defaultNow(),
+});
+
+export const userAffirmationsRelations = relations(userAffirmations, ({ one }) => ({
+  user: one(users, { fields: [userAffirmations.userId], references: [users.id] }),
+  affirmation: one(affirmations, { fields: [userAffirmations.affirmationId], references: [affirmations.id] }),
+}));
+
+// Rituals Library
+export const rituals = pgTable("rituals", {
+  id: serial("id").primaryKey(),
+  name: varchar("name").notNull(),
+  category: varchar("category").notNull(), // love_attraction, self_love, letting_go, new_moon, full_moon, manifestation
+  moonPhase: varchar("moon_phase"), // new, waxing, full, waning, any
+  duration: integer("duration"), // minutes
+  difficulty: varchar("difficulty").default("beginner"), // beginner, intermediate, advanced
+  ingredients: text("ingredients").array(),
+  steps: jsonb("steps"), // Array of step objects
+  intention: text("intention"),
+  affirmation: text("affirmation"),
+  bestDays: text("best_days").array(), // Friday for Venus energy, etc
+  zodiacBest: text("zodiac_best").array(),
+  xpReward: integer("xp_reward").default(25),
+});
+
+// User Completed Rituals
+export const userRituals = pgTable("user_rituals", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  ritualId: integer("ritual_id").notNull().references(() => rituals.id),
+  completedAt: timestamp("completed_at").defaultNow(),
+  notes: text("notes"),
+  rating: integer("rating"), // 1-5
+  xpEarned: integer("xp_earned").default(0),
+});
+
+export const userRitualsRelations = relations(userRituals, ({ one }) => ({
+  user: one(users, { fields: [userRituals.userId], references: [users.id] }),
+  ritual: one(rituals, { fields: [userRituals.ritualId], references: [rituals.id] }),
+}));
+
+// Archetypes System
+export const archetypes = pgTable("archetypes", {
+  id: serial("id").primaryKey(),
+  name: varchar("name").notNull().unique(),
+  category: varchar("category").notNull(), // lover, seducer, romantic, mystic, hero, sage, etc
+  symbol: varchar("symbol"),
+  description: text("description"),
+  lightQualities: text("light_qualities").array(),
+  shadowQualities: text("shadow_qualities").array(),
+  loveStyle: text("love_style"),
+  attractionPattern: text("attraction_pattern"),
+  growthPath: text("growth_path"),
+  complementaryArchetypes: text("complementary_archetypes").array(),
+  challengingArchetypes: text("challenging_archetypes").array(),
+  famousExamples: text("famous_examples").array(),
+  affirmation: text("affirmation"),
+});
+
+// User Archetypes
+export const userArchetypes = pgTable("user_archetypes", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  archetypeId: integer("archetype_id").notNull().references(() => archetypes.id),
+  isPrimary: boolean("is_primary").default(false),
+  strength: integer("strength").default(50), // 0-100
+  discoveredAt: timestamp("discovered_at").defaultNow(),
+});
+
+export const userArchetypesRelations = relations(userArchetypes, ({ one }) => ({
+  user: one(users, { fields: [userArchetypes.userId], references: [users.id] }),
+  archetype: one(archetypes, { fields: [userArchetypes.archetypeId], references: [archetypes.id] }),
+}));
+
+// Moon Events & Tracking
+export const moonEvents = pgTable("moon_events", {
+  id: serial("id").primaryKey(),
+  eventType: varchar("event_type").notNull(), // new_moon, full_moon, eclipse, supermoon
+  moonSign: varchar("moon_sign"),
+  date: timestamp("date").notNull(),
+  description: text("description"),
+  loveEnergy: text("love_energy"),
+  ritualSuggestion: text("ritual_suggestion"),
+  affectsZodiac: text("affects_zodiac").array(),
+  intensity: integer("intensity").default(50), // 0-100
+});
+
+// Retrograde Tracking
+export const retrogrades = pgTable("retrogrades", {
+  id: serial("id").primaryKey(),
+  planet: varchar("planet").notNull(), // mercury, venus, mars, etc
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  zodiacSign: varchar("zodiac_sign"),
+  affectsAreas: text("affects_areas").array(), // communication, love, action, etc
+  dosAdvice: text("dos_advice").array(),
+  dontsAdvice: text("donts_advice").array(),
+  loveImpact: text("love_impact"),
+  datingAdvice: text("dating_advice"),
+});
+
+// Cosmic Achievements (Divination-specific)
+export const cosmicAchievements = pgTable("cosmic_achievements", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  category: varchar("category").notNull(), // tarot, astrology, rituals, crystals, etc
+  icon: varchar("icon").default("✨"),
+  requirement: varchar("requirement"),
+  threshold: integer("threshold").default(1),
+  xpReward: integer("xp_reward").default(50),
+  apReward: integer("ap_reward").default(10),
+});
+
+// User Cosmic Achievements
+export const userCosmicAchievements = pgTable("user_cosmic_achievements", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  achievementId: integer("achievement_id").notNull().references(() => cosmicAchievements.id),
+  progress: integer("progress").default(0),
+  unlockedAt: timestamp("unlocked_at"),
+});
+
+export const userCosmicAchievementsRelations = relations(userCosmicAchievements, ({ one }) => ({
+  user: one(users, { fields: [userCosmicAchievements.userId], references: [users.id] }),
+  achievement: one(cosmicAchievements, { fields: [userCosmicAchievements.achievementId], references: [cosmicAchievements.id] }),
+}));
+
 // Speed Dating Insert Schemas
 export const insertSpeedDatePreferencesSchema = createInsertSchema(speedDatePreferences).omit({ id: true, updatedAt: true });
 export const insertSpeedDateSessionSchema = createInsertSchema(speedDateSessions).omit({ id: true, createdAt: true });
@@ -1809,6 +2216,30 @@ export const insertMentorProfileSchema = createInsertSchema(mentorProfiles).omit
 export const insertMentorshipSchema = createInsertSchema(mentorships).omit({ id: true, createdAt: true });
 export const insertMentorSessionSchema = createInsertSchema(mentorSessions).omit({ id: true, createdAt: true });
 export const insertMentorReviewSchema = createInsertSchema(mentorReviews).omit({ id: true, createdAt: true });
+
+// Cosmic & Divination schemas
+export const insertTarotReadingSchema = createInsertSchema(tarotReadings).omit({ id: true, createdAt: true });
+export const insertDailyCardSchema = createInsertSchema(dailyCards).omit({ id: true, drawnAt: true });
+export const insertPalmReadingSchema = createInsertSchema(palmReadings).omit({ id: true, createdAt: true });
+export const insertIChingReadingSchema = createInsertSchema(iChingReadings).omit({ id: true, createdAt: true });
+export const insertLoveCardReadingSchema = createInsertSchema(loveCardReadings).omit({ id: true, createdAt: true });
+export const insertAstrocartographyReportSchema = createInsertSchema(astrocartographyReports).omit({ id: true, generatedAt: true });
+export const insertAlternateHoroscopeSchema = createInsertSchema(alternateHoroscopes).omit({ id: true, calculatedAt: true });
+export const insertDailyCosmicGuidanceSchema = createInsertSchema(dailyCosmicGuidance).omit({ id: true, createdAt: true });
+export const insertBiorhythmReadingSchema = createInsertSchema(biorhythmReadings).omit({ id: true, createdAt: true });
+export const insertLuckIndicatorSchema = createInsertSchema(luckIndicators).omit({ id: true, createdAt: true });
+export const insertCrystalSchema = createInsertSchema(crystals).omit({ id: true });
+export const insertUserCrystalSchema = createInsertSchema(userCrystals).omit({ id: true, dateAdded: true });
+export const insertAffirmationSchema = createInsertSchema(affirmations).omit({ id: true });
+export const insertUserAffirmationSchema = createInsertSchema(userAffirmations).omit({ id: true, savedAt: true });
+export const insertRitualSchema = createInsertSchema(rituals).omit({ id: true });
+export const insertUserRitualSchema = createInsertSchema(userRituals).omit({ id: true, completedAt: true });
+export const insertArchetypeSchema = createInsertSchema(archetypes).omit({ id: true });
+export const insertUserArchetypeSchema = createInsertSchema(userArchetypes).omit({ id: true, discoveredAt: true });
+export const insertMoonEventSchema = createInsertSchema(moonEvents).omit({ id: true });
+export const insertRetrogradeSchema = createInsertSchema(retrogrades).omit({ id: true });
+export const insertCosmicAchievementSchema = createInsertSchema(cosmicAchievements).omit({ id: true });
+export const insertUserCosmicAchievementSchema = createInsertSchema(userCosmicAchievements).omit({ id: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -1959,3 +2390,49 @@ export type SpeedDateBoost = typeof speedDateBoosts.$inferSelect;
 export type InsertSpeedDateBoost = z.infer<typeof insertSpeedDateBoostSchema>;
 export type SpeedDateStats = typeof speedDateStats.$inferSelect;
 export type InsertSpeedDateStats = z.infer<typeof insertSpeedDateStatsSchema>;
+
+// Cosmic & Divination Types
+export type TarotReading = typeof tarotReadings.$inferSelect;
+export type InsertTarotReading = z.infer<typeof insertTarotReadingSchema>;
+export type DailyCard = typeof dailyCards.$inferSelect;
+export type InsertDailyCard = z.infer<typeof insertDailyCardSchema>;
+export type PalmReading = typeof palmReadings.$inferSelect;
+export type InsertPalmReading = z.infer<typeof insertPalmReadingSchema>;
+export type IChingReading = typeof iChingReadings.$inferSelect;
+export type InsertIChingReading = z.infer<typeof insertIChingReadingSchema>;
+export type LoveCardReading = typeof loveCardReadings.$inferSelect;
+export type InsertLoveCardReading = z.infer<typeof insertLoveCardReadingSchema>;
+export type AstrocartographyReport = typeof astrocartographyReports.$inferSelect;
+export type InsertAstrocartographyReport = z.infer<typeof insertAstrocartographyReportSchema>;
+export type AlternateHoroscope = typeof alternateHoroscopes.$inferSelect;
+export type InsertAlternateHoroscope = z.infer<typeof insertAlternateHoroscopeSchema>;
+export type DailyCosmicGuidance = typeof dailyCosmicGuidance.$inferSelect;
+export type InsertDailyCosmicGuidance = z.infer<typeof insertDailyCosmicGuidanceSchema>;
+export type BiorhythmReading = typeof biorhythmReadings.$inferSelect;
+export type InsertBiorhythmReading = z.infer<typeof insertBiorhythmReadingSchema>;
+export type LuckIndicator = typeof luckIndicators.$inferSelect;
+export type InsertLuckIndicator = z.infer<typeof insertLuckIndicatorSchema>;
+export type Crystal = typeof crystals.$inferSelect;
+export type InsertCrystal = z.infer<typeof insertCrystalSchema>;
+export type UserCrystal = typeof userCrystals.$inferSelect;
+export type InsertUserCrystal = z.infer<typeof insertUserCrystalSchema>;
+export type Affirmation = typeof affirmations.$inferSelect;
+export type InsertAffirmation = z.infer<typeof insertAffirmationSchema>;
+export type UserAffirmation = typeof userAffirmations.$inferSelect;
+export type InsertUserAffirmation = z.infer<typeof insertUserAffirmationSchema>;
+export type Ritual = typeof rituals.$inferSelect;
+export type InsertRitual = z.infer<typeof insertRitualSchema>;
+export type UserRitual = typeof userRituals.$inferSelect;
+export type InsertUserRitual = z.infer<typeof insertUserRitualSchema>;
+export type Archetype = typeof archetypes.$inferSelect;
+export type InsertArchetype = z.infer<typeof insertArchetypeSchema>;
+export type UserArchetype = typeof userArchetypes.$inferSelect;
+export type InsertUserArchetype = z.infer<typeof insertUserArchetypeSchema>;
+export type MoonEvent = typeof moonEvents.$inferSelect;
+export type InsertMoonEvent = z.infer<typeof insertMoonEventSchema>;
+export type Retrograde = typeof retrogrades.$inferSelect;
+export type InsertRetrograde = z.infer<typeof insertRetrogradeSchema>;
+export type CosmicAchievement = typeof cosmicAchievements.$inferSelect;
+export type InsertCosmicAchievement = z.infer<typeof insertCosmicAchievementSchema>;
+export type UserCosmicAchievement = typeof userCosmicAchievements.$inferSelect;
+export type InsertUserCosmicAchievement = z.infer<typeof insertUserCosmicAchievementSchema>;

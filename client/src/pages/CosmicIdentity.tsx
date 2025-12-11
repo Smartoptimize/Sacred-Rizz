@@ -3,7 +3,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star, Moon, Sun, Sparkles, Heart, Brain, Zap, Users,
-  Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw, Play
+  Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw, Play,
+  Compass, TrendingUp, Activity, Clover
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,9 +12,18 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import QuizWizard from "@/components/QuizWizard";
+
+const HOROSCOPE_TRADITIONS = [
+  { id: "western", name: "Western", emoji: "♈" },
+  { id: "chinese", name: "Chinese", emoji: "🐉" },
+  { id: "mayan", name: "Mayan", emoji: "🌀" },
+  { id: "druid", name: "Celtic", emoji: "🌳" },
+  { id: "indian_lunar", name: "Vedic", emoji: "🕉️" },
+];
 
 import cosmicImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
 
@@ -87,6 +97,7 @@ export default function CosmicIdentity() {
   const [birthCountry, setBirthCountry] = useState("");
   
   const [activeQuiz, setActiveQuiz] = useState<"mbti" | "enneagram" | "love_languages" | null>(null);
+  const [selectedTradition, setSelectedTradition] = useState("western");
 
   const { data: profile, isLoading } = useQuery({
     queryKey: ["/api/personality/profile"],
@@ -94,6 +105,76 @@ export default function CosmicIdentity() {
       const res = await fetch("/api/personality/profile", { credentials: "include" });
       if (!res.ok) throw new Error("Failed to fetch profile");
       return res.json();
+    },
+  });
+
+  const { data: horoscope } = useQuery({
+    queryKey: ["/api/cosmic/horoscopes/today", selectedTradition],
+    queryFn: async () => {
+      const res = await fetch(`/api/cosmic/horoscopes/today?tradition=${selectedTradition}`, { credentials: "include" });
+      if (!res.ok) return null;
+      return res.json();
+    },
+  });
+
+  const { data: dailyGuidance } = useQuery({
+    queryKey: ["/api/cosmic/daily-guidance"],
+    queryFn: async () => {
+      const res = await fetch("/api/cosmic/daily-guidance", { credentials: "include" });
+      if (!res.ok) return null;
+      return res.json();
+    },
+  });
+
+  const { data: biorhythm } = useQuery({
+    queryKey: ["/api/cosmic/biorhythm"],
+    queryFn: async () => {
+      const res = await fetch("/api/cosmic/biorhythm", { credentials: "include" });
+      if (!res.ok) return null;
+      return res.json();
+    },
+  });
+
+  const { data: luck } = useQuery({
+    queryKey: ["/api/cosmic/luck"],
+    queryFn: async () => {
+      const res = await fetch("/api/cosmic/luck", { credentials: "include" });
+      if (!res.ok) return null;
+      return res.json();
+    },
+  });
+
+  const generateGuidanceMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/cosmic/daily-guidance");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/cosmic/daily-guidance"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({ title: "Guidance generated!", description: "+15 XP for daily cosmic guidance" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to generate guidance", variant: "destructive" });
+    },
+  });
+
+  const generateBiorhythmMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/cosmic/biorhythm");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/cosmic/biorhythm"] });
+      toast({ title: "Biorhythm calculated!", description: "Your energy cycles revealed" });
+    },
+  });
+
+  const generateLuckMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/cosmic/luck");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/cosmic/luck"] });
+      toast({ title: "Luck indicators revealed!", description: "See your lucky elements for today" });
     },
   });
 
@@ -211,18 +292,22 @@ export default function CosmicIdentity() {
       </motion.div>
 
       <Tabs defaultValue="birth" className="space-y-6">
-        <TabsList className="grid grid-cols-3 bg-white/5 border border-white/10">
+        <TabsList className="grid grid-cols-4 bg-white/5 border border-white/10">
           <TabsTrigger value="birth" data-testid="tab-birth">
             <Calendar className="w-4 h-4 mr-2" />
-            Birth Data
+            Birth
           </TabsTrigger>
           <TabsTrigger value="astro" data-testid="tab-astro">
             <Star className="w-4 h-4 mr-2" />
-            Astrology
+            Astro
           </TabsTrigger>
           <TabsTrigger value="personality" data-testid="tab-personality">
             <Brain className="w-4 h-4 mr-2" />
             Personality
+          </TabsTrigger>
+          <TabsTrigger value="guidance" data-testid="tab-guidance">
+            <Compass className="w-4 h-4 mr-2" />
+            Guidance
           </TabsTrigger>
         </TabsList>
 
@@ -538,6 +623,216 @@ export default function CosmicIdentity() {
               </div>
             )}
           </ProfileCard>
+        </TabsContent>
+
+        <TabsContent value="guidance" className="space-y-6">
+          <div className="flex gap-2 overflow-x-auto pb-2">
+            {HOROSCOPE_TRADITIONS.map((tradition) => (
+              <button
+                key={tradition.id}
+                onClick={() => setSelectedTradition(tradition.id)}
+                className={`px-4 py-2 rounded-full whitespace-nowrap transition-all flex items-center gap-2 ${
+                  selectedTradition === tradition.id
+                    ? "bg-[#F04D98] text-white"
+                    : "bg-white/5 text-gray-400 hover:bg-white/10"
+                }`}
+                data-testid={`tradition-${tradition.id}`}
+              >
+                <span>{tradition.emoji}</span>
+                <span>{tradition.name}</span>
+              </button>
+            ))}
+          </div>
+
+          {horoscope ? (
+            <ProfileCard title={`${HOROSCOPE_TRADITIONS.find(t => t.id === selectedTradition)?.name || "Daily"} Horoscope`} icon={Star}>
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-purple-900/30 to-[#F04D98]/20 rounded-xl p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="text-3xl">{horoscope.signEmoji || "✨"}</div>
+                    <div>
+                      <div className="font-semibold text-white">{horoscope.sign}</div>
+                      <div className="text-sm text-gray-400">{horoscope.tradition}</div>
+                    </div>
+                  </div>
+                  <p className="text-gray-300">{horoscope.dailyMessage}</p>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400 mb-1">Love Style</div>
+                    <p className="text-white text-sm">{horoscope.loveStyle}</p>
+                  </div>
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400 mb-1">Compatible Signs</div>
+                    <p className="text-white text-sm">{horoscope.compatibleSigns?.join(", ") || "—"}</p>
+                  </div>
+                </div>
+              </div>
+            </ProfileCard>
+          ) : (
+            <Card className="bg-white/5 border-white/10">
+              <CardContent className="text-center py-8">
+                <Star className="w-12 h-12 mx-auto mb-3 text-gray-500" />
+                <p className="text-gray-400">Complete your birth data to unlock horoscopes</p>
+              </CardContent>
+            </Card>
+          )}
+
+          <ProfileCard title="Daily Cosmic Guidance" icon={Sun}>
+            {dailyGuidance ? (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-xl p-3 text-center">
+                    <div className="text-2xl mb-1">✨</div>
+                    <div className="text-xs text-gray-400">Overall</div>
+                    <div className="font-semibold text-white">{dailyGuidance.overallEnergy}%</div>
+                  </div>
+                  <div className="bg-gradient-to-br from-[#F04D98]/20 to-pink-500/20 rounded-xl p-3 text-center">
+                    <div className="text-2xl mb-1">💕</div>
+                    <div className="text-xs text-gray-400">Love</div>
+                    <div className="font-semibold text-white">{dailyGuidance.loveEnergy}%</div>
+                  </div>
+                  <div className="bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl p-3 text-center">
+                    <div className="text-2xl mb-1">👥</div>
+                    <div className="text-xs text-gray-400">Social</div>
+                    <div className="font-semibold text-white">{dailyGuidance.socialEnergy}%</div>
+                  </div>
+                  <div className="bg-gradient-to-br from-purple-500/20 to-violet-500/20 rounded-xl p-3 text-center">
+                    <div className="text-2xl mb-1">💪</div>
+                    <div className="text-xs text-gray-400">Confidence</div>
+                    <div className="font-semibold text-white">{dailyGuidance.confidenceEnergy}%</div>
+                  </div>
+                </div>
+                
+                <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Heart className="w-4 h-4 text-[#F04D98]" />
+                    <span className="font-medium text-white">Dating Tip</span>
+                  </div>
+                  <p className="text-gray-300 text-sm">{dailyGuidance.datingTip}</p>
+                </div>
+
+                <div className="bg-white/5 rounded-xl p-4">
+                  <div className="text-sm text-gray-400 mb-2">Conversation Starter</div>
+                  <p className="text-white italic">"{dailyGuidance.conversationStarter}"</p>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-6">
+                <Button
+                  onClick={() => generateGuidanceMutation.mutate()}
+                  disabled={generateGuidanceMutation.isPending}
+                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  data-testid="button-generate-guidance"
+                >
+                  {generateGuidanceMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <Sun className="w-4 h-4 mr-2" />
+                  )}
+                  Generate Today's Guidance (+15 XP)
+                </Button>
+              </div>
+            )}
+          </ProfileCard>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <ProfileCard title="Biorhythm" icon={Activity}>
+              {biorhythm ? (
+                <div className="space-y-3">
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-gray-400">Physical</span>
+                      <span className="text-white">{biorhythm.physical}%</span>
+                    </div>
+                    <Progress value={biorhythm.physical} className="h-2" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-gray-400">Emotional</span>
+                      <span className="text-white">{biorhythm.emotional}%</span>
+                    </div>
+                    <Progress value={biorhythm.emotional} className="h-2" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-gray-400">Intellectual</span>
+                      <span className="text-white">{biorhythm.intellectual}%</span>
+                    </div>
+                    <Progress value={biorhythm.intellectual} className="h-2" />
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-sm mb-1">
+                      <span className="text-gray-400">Passion</span>
+                      <span className="text-[#F04D98]">{biorhythm.passion}%</span>
+                    </div>
+                    <Progress value={biorhythm.passion} className="h-2 bg-[#F04D98]/20" />
+                  </div>
+                  <p className="text-xs text-gray-400 mt-2">{biorhythm.datingAdvice}</p>
+                </div>
+              ) : (
+                <Button
+                  onClick={() => generateBiorhythmMutation.mutate()}
+                  disabled={generateBiorhythmMutation.isPending}
+                  variant="outline"
+                  className="w-full border-white/20"
+                  data-testid="button-generate-biorhythm"
+                >
+                  {generateBiorhythmMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <Activity className="w-4 h-4 mr-2" />
+                  )}
+                  Calculate Biorhythm
+                </Button>
+              )}
+            </ProfileCard>
+
+            <ProfileCard title="Lucky Elements" icon={Clover}>
+              {luck ? (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-2 text-sm">
+                    <div className="bg-white/5 rounded-lg p-2">
+                      <div className="text-gray-400">Number</div>
+                      <div className="text-white font-bold text-lg">{luck.luckyNumber}</div>
+                    </div>
+                    <div className="bg-white/5 rounded-lg p-2">
+                      <div className="text-gray-400">Color</div>
+                      <div className="text-white">{luck.luckyColor}</div>
+                    </div>
+                    <div className="bg-white/5 rounded-lg p-2">
+                      <div className="text-gray-400">Direction</div>
+                      <div className="text-white">{luck.luckyDirection}</div>
+                    </div>
+                    <div className="bg-white/5 rounded-lg p-2">
+                      <div className="text-gray-400">Best Time</div>
+                      <div className="text-white">{luck.bestTimeForLove}</div>
+                    </div>
+                  </div>
+                  <div className="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-lg p-3">
+                    <div className="text-xs text-gray-400 mb-1">Luck Booster</div>
+                    <p className="text-white text-sm">{luck.luckBooster}</p>
+                  </div>
+                </div>
+              ) : (
+                <Button
+                  onClick={() => generateLuckMutation.mutate()}
+                  disabled={generateLuckMutation.isPending}
+                  variant="outline"
+                  className="w-full border-white/20"
+                  data-testid="button-generate-luck"
+                >
+                  {generateLuckMutation.isPending ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <Clover className="w-4 h-4 mr-2" />
+                  )}
+                  Reveal Lucky Elements
+                </Button>
+              )}
+            </ProfileCard>
+          </div>
         </TabsContent>
       </Tabs>
 

@@ -3239,6 +3239,800 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // ==========================================
+  // DIVINATION API ROUTES
+  // ==========================================
+
+  // Tarot - Daily Card
+  app.get("/api/divination/tarot/daily", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      let dailyCard = await storage.getTodaysDailyCard(userId);
+      
+      if (!dailyCard) {
+        const cards = [
+          "The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor",
+          "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit",
+          "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance",
+          "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"
+        ];
+        const cardName = cards[Math.floor(Math.random() * cards.length)];
+        const isReversed = Math.random() > 0.7;
+        
+        dailyCard = await storage.createDailyCard({
+          userId,
+          cardName,
+          isReversed,
+          meaning: `Today, ${cardName}${isReversed ? ' reversed' : ''} guides your romantic energy. Focus on ${isReversed ? 'releasing what blocks you' : 'embracing new possibilities'} in matters of the heart.`,
+          loveFocus: `In love, this card suggests ${isReversed ? 'reflection and inner work before pursuing connections' : 'openness to new romantic opportunities'}.`,
+        });
+        
+        await storage.updateCosmicAchievementProgress(userId, "daily_cards_drawn", 1);
+      }
+      
+      res.json(dailyCard);
+    } catch (error) {
+      console.error("Error getting daily tarot card:", error);
+      res.status(500).json({ message: "Failed to get daily card" });
+    }
+  });
+
+  app.get("/api/divination/tarot/daily/history", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const history = await storage.getDailyCardHistory(userId, 30);
+      res.json(history);
+    } catch (error) {
+      console.error("Error getting daily card history:", error);
+      res.status(500).json({ message: "Failed to get history" });
+    }
+  });
+
+  // Tarot - Full Readings
+  app.post("/api/divination/tarot/reading", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { spreadType, question } = req.body;
+      
+      const majorArcana = [
+        "The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor",
+        "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit",
+        "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance",
+        "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World"
+      ];
+      
+      const cardCount = spreadType === "single" ? 1 : spreadType === "three_card" ? 3 : 10;
+      const selectedCards: string[] = [];
+      const shuffled = [...majorArcana].sort(() => Math.random() - 0.5);
+      for (let i = 0; i < cardCount; i++) {
+        const isReversed = Math.random() > 0.7;
+        selectedCards.push(`${shuffled[i]}${isReversed ? " (Reversed)" : ""}`);
+      }
+      
+      const reading = await storage.createTarotReading({
+        userId,
+        spreadType,
+        question,
+        cards: selectedCards,
+        interpretation: `Your reading reveals a journey through ${selectedCards.join(", ")}. These cards speak to your romantic path and inner growth. Focus on authentic connection and emotional openness.`,
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "tarot_readings", 1);
+      
+      res.json(reading);
+    } catch (error) {
+      console.error("Error creating tarot reading:", error);
+      res.status(500).json({ message: "Failed to create reading" });
+    }
+  });
+
+  app.get("/api/divination/tarot/readings", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const readings = await storage.getTarotReadings(userId, 20);
+      res.json(readings);
+    } catch (error) {
+      console.error("Error fetching tarot readings:", error);
+      res.status(500).json({ message: "Failed to fetch readings" });
+    }
+  });
+
+  app.get("/api/divination/tarot/readings/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const reading = await storage.getTarotReading(parseInt(req.params.id));
+      if (!reading) return res.status(404).json({ message: "Reading not found" });
+      res.json(reading);
+    } catch (error) {
+      console.error("Error fetching tarot reading:", error);
+      res.status(500).json({ message: "Failed to fetch reading" });
+    }
+  });
+
+  app.post("/api/divination/tarot/readings/:id/save", isAuthenticated, async (req: any, res) => {
+    try {
+      const reading = await storage.saveTarotReading(parseInt(req.params.id));
+      res.json(reading);
+    } catch (error) {
+      console.error("Error saving tarot reading:", error);
+      res.status(500).json({ message: "Failed to save reading" });
+    }
+  });
+
+  // Palm Reading
+  app.post("/api/divination/palm", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { imageUrl, handType } = req.body;
+      
+      const reading = await storage.createPalmReading({
+        userId,
+        imageUrl,
+        handType: handType || "right",
+        heartLine: { interpretation: "Your heart line reveals deep emotional capacity and a yearning for meaningful connection." },
+        headLine: { interpretation: "The head line shows intuitive intelligence in matters of love." },
+        lifeLine: { interpretation: "Your life line indicates passion and vitality in relationships." },
+        fateLine: { interpretation: "Destiny calls you toward transformative romantic experiences." },
+        overallInterpretation: "Your palm reveals a soul ready for deep, meaningful love connections.",
+        loveInsights: "You are naturally drawn to passionate and intuitive partners.",
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "palm_readings", 1);
+      
+      res.json(reading);
+    } catch (error) {
+      console.error("Error creating palm reading:", error);
+      res.status(500).json({ message: "Failed to create palm reading" });
+    }
+  });
+
+  app.get("/api/divination/palm", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const readings = await storage.getPalmReadings(userId);
+      res.json(readings);
+    } catch (error) {
+      console.error("Error fetching palm readings:", error);
+      res.status(500).json({ message: "Failed to fetch readings" });
+    }
+  });
+
+  // I Ching
+  app.post("/api/divination/iching", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { question } = req.body;
+      
+      const hexagrams = [
+        { number: 1, name: "Qian (The Creative)", meaning: "Pure yang energy, creative power" },
+        { number: 2, name: "Kun (The Receptive)", meaning: "Pure yin energy, receptive power" },
+        { number: 31, name: "Xian (Influence/Wooing)", meaning: "Mutual attraction and courtship" },
+        { number: 32, name: "Heng (Duration)", meaning: "Enduring love and commitment" },
+        { number: 44, name: "Gou (Coming to Meet)", meaning: "Unexpected romantic encounters" },
+        { number: 54, name: "Gui Mei (The Marrying Maiden)", meaning: "Romantic relationships and unions" },
+      ];
+      
+      const primary = hexagrams[Math.floor(Math.random() * hexagrams.length)];
+      const secondary = hexagrams[Math.floor(Math.random() * hexagrams.length)];
+      const changingLines = [Math.floor(Math.random() * 6) + 1];
+      
+      const reading = await storage.createIChingReading({
+        userId,
+        question,
+        hexagramNumber: primary.number,
+        hexagramName: primary.name,
+        futureHexagram: secondary.number,
+        changingLines,
+        interpretation: `${primary.name} transforming into ${secondary.name}. ${primary.meaning}. Moving lines suggest dynamic change in your romantic situation.`,
+        loveAdvice: "The I Ching counsels patience and authenticity in your approach to love.",
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "iching_readings", 1);
+      
+      res.json(reading);
+    } catch (error) {
+      console.error("Error creating I Ching reading:", error);
+      res.status(500).json({ message: "Failed to create reading" });
+    }
+  });
+
+  app.get("/api/divination/iching", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const readings = await storage.getIChingReadings(userId, 20);
+      res.json(readings);
+    } catch (error) {
+      console.error("Error fetching I Ching readings:", error);
+      res.status(500).json({ message: "Failed to fetch readings" });
+    }
+  });
+
+  // Love Cards (Playing Card Oracle)
+  app.post("/api/divination/love-cards", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { spreadType, question } = req.body;
+      
+      const suits = ["Hearts", "Diamonds", "Clubs", "Spades"];
+      const values = ["Ace", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King"];
+      
+      const cardCount = spreadType === "single" ? 1 : spreadType === "three_card" ? 3 : 5;
+      const selectedCards: string[] = [];
+      for (let i = 0; i < cardCount; i++) {
+        const suit = suits[Math.floor(Math.random() * suits.length)];
+        const value = values[Math.floor(Math.random() * values.length)];
+        selectedCards.push(`${value} of ${suit}`);
+      }
+      
+      const reading = await storage.createLoveCardReading({
+        userId,
+        readingType: spreadType || "single",
+        cards: selectedCards,
+        interpretation: `The cards ${selectedCards.join(", ")} reveal insights about your romantic journey.`,
+        actionAdvice: "Trust the wisdom of the cards and follow your heart.",
+        keyTheme: question || "Love and Romance",
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "love_card_readings", 1);
+      
+      res.json(reading);
+    } catch (error) {
+      console.error("Error creating love card reading:", error);
+      res.status(500).json({ message: "Failed to create reading" });
+    }
+  });
+
+  app.get("/api/divination/love-cards", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const readings = await storage.getLoveCardReadings(userId, 20);
+      res.json(readings);
+    } catch (error) {
+      console.error("Error fetching love card readings:", error);
+      res.status(500).json({ message: "Failed to fetch readings" });
+    }
+  });
+
+  // ==========================================
+  // COSMIC GUIDANCE API ROUTES
+  // ==========================================
+
+  // Multi-tradition Horoscopes
+  app.get("/api/cosmic/horoscopes", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const horoscopes = await storage.getAlternateHoroscopes(userId);
+      res.json(horoscopes);
+    } catch (error) {
+      console.error("Error fetching horoscopes:", error);
+      res.status(500).json({ message: "Failed to fetch horoscopes" });
+    }
+  });
+
+  app.get("/api/cosmic/horoscopes/:tradition", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const tradition = req.params.tradition;
+      const horoscope = await storage.getAlternateHoroscope(userId, tradition);
+      res.json(horoscope || null);
+    } catch (error) {
+      console.error("Error fetching horoscope:", error);
+      res.status(500).json({ message: "Failed to fetch horoscope" });
+    }
+  });
+
+  app.post("/api/cosmic/horoscopes/:tradition/calculate", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const tradition = req.params.tradition;
+      const { birthDate, birthTime, birthPlace } = req.body;
+      
+      const traditions: Record<string, { signs: string[], element?: string }> = {
+        western: { signs: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"] },
+        chinese: { signs: ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"], element: "Fire" },
+        vedic: { signs: ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrishchika", "Dhanu", "Makara", "Kumbha", "Meena"] },
+        mayan: { signs: ["Imix", "Ik", "Akbal", "Kan", "Chicchan", "Cimi", "Manik", "Lamat", "Muluc", "Oc", "Chuen", "Eb"] },
+        celtic: { signs: ["Birch", "Rowan", "Ash", "Alder", "Willow", "Hawthorn", "Oak", "Holly", "Hazel", "Vine", "Ivy", "Reed"] },
+      };
+      
+      const traditionData = traditions[tradition] || traditions.western;
+      const sign = traditionData.signs[Math.floor(Math.random() * traditionData.signs.length)];
+      
+      const horoscope = await storage.upsertAlternateHoroscope(userId, tradition, {
+        sign,
+        element: traditionData.element || ["Fire", "Earth", "Air", "Water"][Math.floor(Math.random() * 4)],
+        rulingPlanet: ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"][Math.floor(Math.random() * 7)],
+        loveStyle: `As a ${sign} in the ${tradition} tradition, you bring unique romantic energy. Today's cosmic alignment favors authentic connection.`,
+        compatibleSigns: traditionData.signs.slice(0, 3),
+        characteristics: `The ${sign} embodies the essence of ${tradition} wisdom.`,
+      });
+      
+      res.json(horoscope);
+    } catch (error) {
+      console.error("Error calculating horoscope:", error);
+      res.status(500).json({ message: "Failed to calculate horoscope" });
+    }
+  });
+
+  // Daily Cosmic Guidance
+  app.get("/api/cosmic/daily-guidance", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      let guidance = await storage.getTodaysDailyCosmicGuidance(userId);
+      
+      if (!guidance) {
+        const themes = ["Connection", "Self-Love", "Adventure", "Patience", "Passion", "Trust"];
+        const affirmations = [
+          "I attract love effortlessly",
+          "My heart is open to connection",
+          "I am worthy of deep love",
+          "I radiate magnetic energy",
+          "Love flows to me naturally"
+        ];
+        
+        guidance = await storage.createDailyCosmicGuidance({
+          userId,
+          date: new Date(),
+          overallEnergy: Math.floor(Math.random() * 40) + 60,
+          loveEnergy: Math.floor(Math.random() * 40) + 60,
+          socialEnergy: Math.floor(Math.random() * 40) + 60,
+          confidenceEnergy: Math.floor(Math.random() * 40) + 60,
+          datingTip: "The cosmos align to support your romantic journey today. Trust the energy guiding you toward meaningful connections.",
+          affirmation: affirmations[Math.floor(Math.random() * affirmations.length)],
+          colorToWear: ["Rose Gold", "Deep Purple", "Celestial Blue"][Math.floor(Math.random() * 3)],
+          conversationStarter: "Focus on authentic self-expression in your interactions today.",
+        });
+        
+        await storage.updateCosmicAchievementProgress(userId, "cosmic_guidance_days", 1);
+      }
+      
+      res.json(guidance);
+    } catch (error) {
+      console.error("Error getting daily guidance:", error);
+      res.status(500).json({ message: "Failed to get guidance" });
+    }
+  });
+
+  app.post("/api/cosmic/daily-guidance/:id/view", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.markDailyCosmicGuidanceViewed(parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking guidance viewed:", error);
+      res.status(500).json({ message: "Failed to mark viewed" });
+    }
+  });
+
+  // Biorhythms
+  app.get("/api/cosmic/biorhythm", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      let biorhythm = await storage.getTodaysBiorhythm(userId);
+      
+      if (!biorhythm) {
+        const physical = Math.round(Math.sin(Date.now() / 86400000 * 2 * Math.PI / 23) * 100);
+        const emotional = Math.round(Math.sin(Date.now() / 86400000 * 2 * Math.PI / 28) * 100);
+        const intellectual = Math.round(Math.sin(Date.now() / 86400000 * 2 * Math.PI / 33) * 100);
+        const intuitive = Math.round(Math.sin(Date.now() / 86400000 * 2 * Math.PI / 38) * 100);
+        const romantic = Math.round((emotional + intuitive) / 2);
+        
+        biorhythm = await storage.createBiorhythmReading({
+          userId,
+          date: new Date(),
+          physical,
+          emotional,
+          intellectual,
+          intuitive,
+          passion: romantic,
+          overallScore: Math.round((physical + emotional + intellectual + intuitive) / 4),
+          datingAdvice: romantic > 50 
+            ? "Your romantic energy peaks today - perfect for meaningful connections!"
+            : "Focus on self-care today to recharge your romantic energy.",
+        });
+      }
+      
+      res.json(biorhythm);
+    } catch (error) {
+      console.error("Error getting biorhythm:", error);
+      res.status(500).json({ message: "Failed to get biorhythm" });
+    }
+  });
+
+  app.get("/api/cosmic/biorhythm/history", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const history = await storage.getBiorhythmHistory(userId, 30);
+      res.json(history);
+    } catch (error) {
+      console.error("Error getting biorhythm history:", error);
+      res.status(500).json({ message: "Failed to get history" });
+    }
+  });
+
+  // Luck Indicators
+  app.get("/api/cosmic/luck", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      let luck = await storage.getTodaysLuckIndicator(userId);
+      
+      if (!luck) {
+        luck = await storage.createLuckIndicator({
+          userId,
+          date: new Date(),
+          overallLuck: Math.floor(Math.random() * 40) + 60,
+          loveLuck: Math.floor(Math.random() * 40) + 60,
+          socialLuck: Math.floor(Math.random() * 40) + 60,
+          adventureLuck: Math.floor(Math.random() * 40) + 60,
+          luckyNumber: Math.floor(Math.random() * 99) + 1,
+          luckyColor: ["Rose", "Gold", "Purple", "Blue"][Math.floor(Math.random() * 4)],
+          luckyDirection: ["East", "Southeast", "South", "Southwest"][Math.floor(Math.random() * 4)],
+          bestTimeForLove: "10:00 AM - 3:00 PM",
+          luckBooster: "Coffee dates, deep conversations, and outdoor walks will enhance your luck today.",
+        });
+      }
+      
+      res.json(luck);
+    } catch (error) {
+      console.error("Error getting luck indicator:", error);
+      res.status(500).json({ message: "Failed to get luck" });
+    }
+  });
+
+  // Moon Events
+  app.get("/api/cosmic/moon-events", async (req, res) => {
+    try {
+      const events = await storage.getUpcomingMoonEvents(30);
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching moon events:", error);
+      res.status(500).json({ message: "Failed to fetch events" });
+    }
+  });
+
+  // Retrogrades
+  app.get("/api/cosmic/retrogrades", async (req, res) => {
+    try {
+      const retrogrades = await storage.getRetrogrades();
+      res.json(retrogrades);
+    } catch (error) {
+      console.error("Error fetching retrogrades:", error);
+      res.status(500).json({ message: "Failed to fetch retrogrades" });
+    }
+  });
+
+  app.get("/api/cosmic/retrogrades/active", async (req, res) => {
+    try {
+      const retrogrades = await storage.getActiveRetrogrades();
+      res.json(retrogrades);
+    } catch (error) {
+      console.error("Error fetching active retrogrades:", error);
+      res.status(500).json({ message: "Failed to fetch retrogrades" });
+    }
+  });
+
+  // Astrocartography
+  app.get("/api/cosmic/astrocartography", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const report = await storage.getAstrocartographyReport(userId);
+      res.json(report || null);
+    } catch (error) {
+      console.error("Error fetching astrocartography:", error);
+      res.status(500).json({ message: "Failed to fetch report" });
+    }
+  });
+
+  app.post("/api/cosmic/astrocartography", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { birthDate, birthTime, birthPlace } = req.body;
+      
+      const report = await storage.createAstrocartographyReport({
+        userId,
+        loveLines: [
+          { city: "Paris", country: "France", planetaryLine: "Venus", energy: "Romance" },
+          { city: "Rio de Janeiro", country: "Brazil", planetaryLine: "Venus", energy: "Passion" },
+          { city: "Bali", country: "Indonesia", planetaryLine: "Moon", energy: "Spiritual Love" },
+        ],
+        careerLines: [
+          { city: "New York", country: "USA", planetaryLine: "Sun", energy: "Success" },
+          { city: "Tokyo", country: "Japan", planetaryLine: "Mars", energy: "Drive" },
+        ],
+        powerLocations: [
+          { city: "Paris", country: "France", planetaryLine: "Venus", description: "Best for romance" },
+          { city: "Barcelona", country: "Spain", planetaryLine: "Jupiter", description: "Expansion and joy" },
+        ],
+        recommendedLocations: [
+          { city: "Paris", reason: "Venus line - ideal for love" },
+          { city: "Venice", reason: "Neptune line - magical romance" },
+        ],
+        currentLocationAnalysis: "Your current location offers balanced energy for both career and love pursuits.",
+        travelAdvice: "Consider visiting cities along your Venus line for enhanced romantic opportunities.",
+      });
+      
+      res.json(report);
+    } catch (error) {
+      console.error("Error creating astrocartography report:", error);
+      res.status(500).json({ message: "Failed to create report" });
+    }
+  });
+
+  // ==========================================
+  // SPIRITUAL API ROUTES
+  // ==========================================
+
+  // Crystals
+  app.get("/api/spiritual/crystals", async (req, res) => {
+    try {
+      const crystals = await storage.getCrystals();
+      res.json(crystals);
+    } catch (error) {
+      console.error("Error fetching crystals:", error);
+      res.status(500).json({ message: "Failed to fetch crystals" });
+    }
+  });
+
+  app.get("/api/spiritual/crystals/:id", async (req, res) => {
+    try {
+      const crystal = await storage.getCrystal(parseInt(req.params.id));
+      if (!crystal) return res.status(404).json({ message: "Crystal not found" });
+      res.json(crystal);
+    } catch (error) {
+      console.error("Error fetching crystal:", error);
+      res.status(500).json({ message: "Failed to fetch crystal" });
+    }
+  });
+
+  app.get("/api/spiritual/my-crystals", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const crystals = await storage.getUserCrystals(userId);
+      res.json(crystals);
+    } catch (error) {
+      console.error("Error fetching user crystals:", error);
+      res.status(500).json({ message: "Failed to fetch crystals" });
+    }
+  });
+
+  app.post("/api/spiritual/crystals/:id/add", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const crystalId = parseInt(req.params.id);
+      const { notes } = req.body;
+      
+      const userCrystal = await storage.addUserCrystal({
+        userId,
+        crystalId,
+        notes,
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "crystals_collected", 1);
+      
+      res.json(userCrystal);
+    } catch (error) {
+      console.error("Error adding crystal:", error);
+      res.status(500).json({ message: "Failed to add crystal" });
+    }
+  });
+
+  app.delete("/api/spiritual/crystals/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.removeUserCrystal(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing crystal:", error);
+      res.status(500).json({ message: "Failed to remove crystal" });
+    }
+  });
+
+  // Affirmations
+  app.get("/api/spiritual/affirmations", async (req, res) => {
+    try {
+      const category = req.query.category as string | undefined;
+      const affirmations = await storage.getAffirmations(category);
+      res.json(affirmations);
+    } catch (error) {
+      console.error("Error fetching affirmations:", error);
+      res.status(500).json({ message: "Failed to fetch affirmations" });
+    }
+  });
+
+  app.get("/api/spiritual/my-affirmations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const affirmations = await storage.getUserAffirmations(userId);
+      res.json(affirmations);
+    } catch (error) {
+      console.error("Error fetching user affirmations:", error);
+      res.status(500).json({ message: "Failed to fetch affirmations" });
+    }
+  });
+
+  app.post("/api/spiritual/affirmations/:id/save", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const affirmationId = parseInt(req.params.id);
+      
+      const saved = await storage.saveUserAffirmation({
+        userId,
+        affirmationId,
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "affirmations_saved", 1);
+      
+      res.json(saved);
+    } catch (error) {
+      console.error("Error saving affirmation:", error);
+      res.status(500).json({ message: "Failed to save affirmation" });
+    }
+  });
+
+  app.post("/api/spiritual/affirmations/:id/use", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.useUserAffirmation(userId, parseInt(req.params.id));
+      
+      await storage.updateCosmicAchievementProgress(userId, "affirmations_used", 1);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error using affirmation:", error);
+      res.status(500).json({ message: "Failed to use affirmation" });
+    }
+  });
+
+  app.delete("/api/spiritual/affirmations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.removeUserAffirmation(userId, parseInt(req.params.id));
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing affirmation:", error);
+      res.status(500).json({ message: "Failed to remove affirmation" });
+    }
+  });
+
+  // Rituals
+  app.get("/api/spiritual/rituals", async (req, res) => {
+    try {
+      const category = req.query.category as string | undefined;
+      const rituals = await storage.getRituals(category);
+      res.json(rituals);
+    } catch (error) {
+      console.error("Error fetching rituals:", error);
+      res.status(500).json({ message: "Failed to fetch rituals" });
+    }
+  });
+
+  app.get("/api/spiritual/rituals/:id", async (req, res) => {
+    try {
+      const ritual = await storage.getRitual(parseInt(req.params.id));
+      if (!ritual) return res.status(404).json({ message: "Ritual not found" });
+      res.json(ritual);
+    } catch (error) {
+      console.error("Error fetching ritual:", error);
+      res.status(500).json({ message: "Failed to fetch ritual" });
+    }
+  });
+
+  app.get("/api/spiritual/my-rituals", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const rituals = await storage.getUserRituals(userId);
+      res.json(rituals);
+    } catch (error) {
+      console.error("Error fetching user rituals:", error);
+      res.status(500).json({ message: "Failed to fetch rituals" });
+    }
+  });
+
+  app.post("/api/spiritual/rituals/:id/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const ritualId = parseInt(req.params.id);
+      const { notes, moonPhase } = req.body;
+      
+      const completed = await storage.completeRitual({
+        userId,
+        ritualId,
+        notes,
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "rituals_completed", 1);
+      
+      const user = await storage.getUser(userId);
+      if (user) {
+        await storage.updateUser(userId, {
+          xp: (user.xp || 0) + 25,
+          ap: (user.ap || 0) + 5,
+        });
+      }
+      
+      res.json({ ...completed, xpEarned: 25, apEarned: 5 });
+    } catch (error) {
+      console.error("Error completing ritual:", error);
+      res.status(500).json({ message: "Failed to complete ritual" });
+    }
+  });
+
+  // Archetypes
+  app.get("/api/spiritual/archetypes", async (req, res) => {
+    try {
+      const archetypes = await storage.getArchetypes();
+      res.json(archetypes);
+    } catch (error) {
+      console.error("Error fetching archetypes:", error);
+      res.status(500).json({ message: "Failed to fetch archetypes" });
+    }
+  });
+
+  app.get("/api/spiritual/archetypes/:id", async (req, res) => {
+    try {
+      const archetype = await storage.getArchetype(parseInt(req.params.id));
+      if (!archetype) return res.status(404).json({ message: "Archetype not found" });
+      res.json(archetype);
+    } catch (error) {
+      console.error("Error fetching archetype:", error);
+      res.status(500).json({ message: "Failed to fetch archetype" });
+    }
+  });
+
+  app.get("/api/spiritual/my-archetypes", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const archetypes = await storage.getUserArchetypes(userId);
+      res.json(archetypes);
+    } catch (error) {
+      console.error("Error fetching user archetypes:", error);
+      res.status(500).json({ message: "Failed to fetch archetypes" });
+    }
+  });
+
+  app.post("/api/spiritual/archetypes/:id/discover", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const archetypeId = parseInt(req.params.id);
+      const { isPrimary } = req.body;
+      
+      const userArchetype = await storage.addUserArchetype({
+        userId,
+        archetypeId,
+        isPrimary: isPrimary || false,
+        strength: Math.floor(Math.random() * 30) + 70,
+      });
+      
+      await storage.updateCosmicAchievementProgress(userId, "archetypes_discovered", 1);
+      
+      res.json(userArchetype);
+    } catch (error) {
+      console.error("Error discovering archetype:", error);
+      res.status(500).json({ message: "Failed to discover archetype" });
+    }
+  });
+
+  // Cosmic Achievements
+  app.get("/api/cosmic/achievements", async (req, res) => {
+    try {
+      const category = req.query.category as string | undefined;
+      const achievements = await storage.getCosmicAchievements(category);
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching cosmic achievements:", error);
+      res.status(500).json({ message: "Failed to fetch achievements" });
+    }
+  });
+
+  app.get("/api/cosmic/my-achievements", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const achievements = await storage.getUserCosmicAchievements(userId);
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching user cosmic achievements:", error);
+      res.status(500).json({ message: "Failed to fetch achievements" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 
