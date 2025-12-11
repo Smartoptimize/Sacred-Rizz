@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar
 } from "lucide-react";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
@@ -24,6 +24,7 @@ const navItems = [
   { href: "/gamification", label: "Rewards", icon: Zap, image: giftImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
   { href: "/achievements", label: "Badges", icon: Award, image: phoenixImage },
+  { href: "/cosmic-events", label: "Events", icon: Calendar, image: toastImage },
   { href: "/clubs", label: "Clubs", icon: Users, image: toastImage },
   { href: "/challenges", label: "Duels", icon: Swords, image: swordsImage },
 ];
