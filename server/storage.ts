@@ -30,6 +30,10 @@ import {
   userHumanDesign,
   userPersonalityDimensions,
   userCompatibilityScores,
+  cosmicEvents,
+  userEventPreferences,
+  userEventRsvps,
+  eventAttendeeMatches,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -85,6 +89,14 @@ import {
   type InsertUserPersonalityDimension,
   type UserCompatibilityScore,
   type InsertUserCompatibilityScore,
+  type CosmicEvent,
+  type InsertCosmicEvent,
+  type UserEventPreferences,
+  type InsertUserEventPreferences,
+  type UserEventRsvp,
+  type InsertUserEventRsvp,
+  type EventAttendeeMatch,
+  type InsertEventAttendeeMatch,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -211,6 +223,25 @@ export interface IStorage {
   upsertCompatibilityScore(data: InsertUserCompatibilityScore): Promise<UserCompatibilityScore>;
   getTopCompatibleUsers(userId: string, limit?: number): Promise<(UserCompatibilityScore & { user: User })[]>;
   getUsersWithCompleteProfiles(excludeUserId: string, limit?: number): Promise<User[]>;
+  
+  // Cosmic Events Methods
+  getEvents(city?: string, category?: string, limit?: number): Promise<CosmicEvent[]>;
+  getEvent(id: number): Promise<CosmicEvent | undefined>;
+  getEventByExternalId(externalId: string): Promise<CosmicEvent | undefined>;
+  createEvent(data: InsertCosmicEvent): Promise<CosmicEvent>;
+  
+  getUserEventPreferences(userId: string): Promise<UserEventPreferences | undefined>;
+  upsertUserEventPreferences(userId: string, data: Partial<InsertUserEventPreferences>): Promise<UserEventPreferences>;
+  
+  getUserEventRsvps(userId: string): Promise<(UserEventRsvp & { event: CosmicEvent })[]>;
+  getEventRsvps(eventId: number): Promise<(UserEventRsvp & { user: User })[]>;
+  createEventRsvp(data: InsertUserEventRsvp): Promise<UserEventRsvp>;
+  deleteEventRsvp(userId: string, eventId: number): Promise<void>;
+  hasUserRsvped(userId: string, eventId: number): Promise<boolean>;
+  
+  getEventAttendeeMatches(eventId: number, userId: string): Promise<(EventAttendeeMatch & { user: User })[]>;
+  createEventAttendeeMatch(data: InsertEventAttendeeMatch): Promise<EventAttendeeMatch>;
+  getVisibleAttendeesForEvent(eventId: number, forUserId: string): Promise<User[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -995,6 +1026,145 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(users.profileComplete, true), sql`${users.id} != ${excludeUserId}`))
       .orderBy(desc(users.lastActive))
       .limit(limit);
+  }
+
+  // ===== COSMIC EVENTS METHODS =====
+  
+  async getEvents(city?: string, category?: string, limit: number = 50): Promise<CosmicEvent[]> {
+    let query = db.select().from(cosmicEvents);
+    
+    const conditions = [];
+    if (city) conditions.push(eq(cosmicEvents.city, city));
+    if (category) conditions.push(eq(cosmicEvents.category, category));
+    
+    if (conditions.length > 0) {
+      return db.select().from(cosmicEvents)
+        .where(and(...conditions))
+        .orderBy(cosmicEvents.startDate)
+        .limit(limit);
+    }
+    
+    return db.select().from(cosmicEvents)
+      .orderBy(cosmicEvents.startDate)
+      .limit(limit);
+  }
+
+  async getEvent(id: number): Promise<CosmicEvent | undefined> {
+    const [event] = await db.select().from(cosmicEvents).where(eq(cosmicEvents.id, id));
+    return event;
+  }
+
+  async getEventByExternalId(externalId: string): Promise<CosmicEvent | undefined> {
+    const [event] = await db.select().from(cosmicEvents).where(eq(cosmicEvents.externalId, externalId));
+    return event;
+  }
+
+  async createEvent(data: InsertCosmicEvent): Promise<CosmicEvent> {
+    const [event] = await db.insert(cosmicEvents).values(data).returning();
+    return event;
+  }
+
+  async getUserEventPreferences(userId: string): Promise<UserEventPreferences | undefined> {
+    const [prefs] = await db.select().from(userEventPreferences).where(eq(userEventPreferences.userId, userId));
+    return prefs;
+  }
+
+  async upsertUserEventPreferences(userId: string, data: Partial<InsertUserEventPreferences>): Promise<UserEventPreferences> {
+    const [result] = await db
+      .insert(userEventPreferences)
+      .values({ ...data, userId })
+      .onConflictDoUpdate({
+        target: userEventPreferences.userId,
+        set: { ...data, updatedAt: new Date() },
+      })
+      .returning();
+    return result;
+  }
+
+  async getUserEventRsvps(userId: string): Promise<(UserEventRsvp & { event: CosmicEvent })[]> {
+    const rsvps = await db.select().from(userEventRsvps).where(eq(userEventRsvps.userId, userId));
+    const results: (UserEventRsvp & { event: CosmicEvent })[] = [];
+    
+    for (const rsvp of rsvps) {
+      const event = await this.getEvent(rsvp.eventId);
+      if (event) {
+        results.push({ ...rsvp, event });
+      }
+    }
+    return results;
+  }
+
+  async getEventRsvps(eventId: number): Promise<(UserEventRsvp & { user: User })[]> {
+    const rsvps = await db.select().from(userEventRsvps).where(eq(userEventRsvps.eventId, eventId));
+    const results: (UserEventRsvp & { user: User })[] = [];
+    
+    for (const rsvp of rsvps) {
+      const user = await this.getUser(rsvp.userId);
+      if (user) {
+        results.push({ ...rsvp, user });
+      }
+    }
+    return results;
+  }
+
+  async createEventRsvp(data: InsertUserEventRsvp): Promise<UserEventRsvp> {
+    const [rsvp] = await db.insert(userEventRsvps).values(data).returning();
+    return rsvp;
+  }
+
+  async deleteEventRsvp(userId: string, eventId: number): Promise<void> {
+    await db.delete(userEventRsvps)
+      .where(and(eq(userEventRsvps.userId, userId), eq(userEventRsvps.eventId, eventId)));
+  }
+
+  async hasUserRsvped(userId: string, eventId: number): Promise<boolean> {
+    const [rsvp] = await db.select()
+      .from(userEventRsvps)
+      .where(and(eq(userEventRsvps.userId, userId), eq(userEventRsvps.eventId, eventId)));
+    return !!rsvp;
+  }
+
+  async getEventAttendeeMatches(eventId: number, userId: string): Promise<(EventAttendeeMatch & { user: User })[]> {
+    const matches = await db.select()
+      .from(eventAttendeeMatches)
+      .where(
+        and(
+          eq(eventAttendeeMatches.eventId, eventId),
+          or(eq(eventAttendeeMatches.userAId, userId), eq(eventAttendeeMatches.userBId, userId)),
+          eq(eventAttendeeMatches.bothVisible, true)
+        )
+      )
+      .orderBy(desc(eventAttendeeMatches.compatibilityScore));
+    
+    const results: (EventAttendeeMatch & { user: User })[] = [];
+    for (const match of matches) {
+      const otherUserId = match.userAId === userId ? match.userBId : match.userAId;
+      const user = await this.getUser(otherUserId);
+      if (user) {
+        results.push({ ...match, user });
+      }
+    }
+    return results;
+  }
+
+  async createEventAttendeeMatch(data: InsertEventAttendeeMatch): Promise<EventAttendeeMatch> {
+    const [match] = await db.insert(eventAttendeeMatches).values(data).returning();
+    return match;
+  }
+
+  async getVisibleAttendeesForEvent(eventId: number, forUserId: string): Promise<User[]> {
+    const rsvps = await this.getEventRsvps(eventId);
+    const visibleUsers: User[] = [];
+    
+    for (const rsvp of rsvps) {
+      if (rsvp.userId === forUserId) continue;
+      
+      const prefs = await this.getUserEventPreferences(rsvp.userId);
+      if (prefs?.shareEventInterest) {
+        visibleUsers.push(rsvp.user);
+      }
+    }
+    return visibleUsers;
   }
 }
 
