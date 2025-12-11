@@ -17,6 +17,14 @@ import {
   dateEvaluations,
   dateEvalMessages,
   referrals,
+  coaches,
+  coachClients,
+  coachPackages,
+  coachSessions,
+  clientMilestones,
+  clientAssignments,
+  coachPlaybooks,
+  coachAnalytics,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -46,6 +54,22 @@ import {
   type InsertDateEvalMessage,
   type Referral,
   type InsertReferral,
+  type Coach,
+  type InsertCoach,
+  type CoachClient,
+  type InsertCoachClient,
+  type CoachPackage,
+  type InsertCoachPackage,
+  type CoachSession,
+  type InsertCoachSession,
+  type ClientMilestone,
+  type InsertClientMilestone,
+  type ClientAssignment,
+  type InsertClientAssignment,
+  type CoachPlaybook,
+  type InsertCoachPlaybook,
+  type CoachAnalytics,
+  type InsertCoachAnalytics,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -118,6 +142,42 @@ export interface IStorage {
   createReferral(data: InsertReferral): Promise<Referral>;
   getUserByReferralCode(code: string): Promise<User | undefined>;
   generateReferralCode(userId: string): Promise<string>;
+  
+  // Coach Portal Methods
+  getCoachByUserId(userId: string): Promise<Coach | undefined>;
+  getCoach(id: number): Promise<Coach | undefined>;
+  createCoach(data: InsertCoach): Promise<Coach>;
+  updateCoach(id: number, data: Partial<Coach>): Promise<Coach | undefined>;
+  
+  getCoachClients(coachId: number): Promise<(CoachClient & { clientUser: User | null })[]>;
+  getCoachClient(id: number): Promise<CoachClient | undefined>;
+  createCoachClient(data: InsertCoachClient): Promise<CoachClient>;
+  updateCoachClient(id: number, data: Partial<CoachClient>): Promise<CoachClient | undefined>;
+  getCoachClientByToken(token: string): Promise<CoachClient | undefined>;
+  
+  getCoachPackages(coachId: number): Promise<CoachPackage[]>;
+  createCoachPackage(data: InsertCoachPackage): Promise<CoachPackage>;
+  updateCoachPackage(id: number, data: Partial<CoachPackage>): Promise<CoachPackage | undefined>;
+  
+  getCoachSessions(coachId: number): Promise<CoachSession[]>;
+  getClientSessions(clientId: number): Promise<CoachSession[]>;
+  createCoachSession(data: InsertCoachSession): Promise<CoachSession>;
+  updateCoachSession(id: number, data: Partial<CoachSession>): Promise<CoachSession | undefined>;
+  
+  getClientMilestones(clientId: number): Promise<ClientMilestone[]>;
+  createClientMilestone(data: InsertClientMilestone): Promise<ClientMilestone>;
+  updateClientMilestone(id: number, data: Partial<ClientMilestone>): Promise<ClientMilestone | undefined>;
+  
+  getClientAssignments(clientId: number): Promise<ClientAssignment[]>;
+  createClientAssignment(data: InsertClientAssignment): Promise<ClientAssignment>;
+  updateClientAssignment(id: number, data: Partial<ClientAssignment>): Promise<ClientAssignment | undefined>;
+  
+  getCoachPlaybooks(coachId: number): Promise<CoachPlaybook[]>;
+  createCoachPlaybook(data: InsertCoachPlaybook): Promise<CoachPlaybook>;
+  updateCoachPlaybook(id: number, data: Partial<CoachPlaybook>): Promise<CoachPlaybook | undefined>;
+  
+  getCoachAnalytics(coachId: number): Promise<CoachAnalytics[]>;
+  createCoachAnalytics(data: InsertCoachAnalytics): Promise<CoachAnalytics>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -578,6 +638,199 @@ export class DatabaseStorage implements IStorage {
       .set({ referralCode: code })
       .where(eq(users.id, userId));
     return code;
+  }
+
+  // ==========================================
+  // COACH PORTAL METHODS
+  // ==========================================
+
+  async getCoachByUserId(userId: string): Promise<Coach | undefined> {
+    const [coach] = await db.select()
+      .from(coaches)
+      .where(eq(coaches.userId, userId));
+    return coach;
+  }
+
+  async getCoach(id: number): Promise<Coach | undefined> {
+    const [coach] = await db.select()
+      .from(coaches)
+      .where(eq(coaches.id, id));
+    return coach;
+  }
+
+  async createCoach(data: InsertCoach): Promise<Coach> {
+    const [coach] = await db.insert(coaches).values(data).returning();
+    return coach;
+  }
+
+  async updateCoach(id: number, data: Partial<Coach>): Promise<Coach | undefined> {
+    const [coach] = await db.update(coaches)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(coaches.id, id))
+      .returning();
+    return coach;
+  }
+
+  async getCoachClients(coachId: number): Promise<(CoachClient & { clientUser: User | null })[]> {
+    const results = await db.select({
+      client: coachClients,
+      user: users,
+    })
+      .from(coachClients)
+      .leftJoin(users, eq(coachClients.clientUserId, users.id))
+      .where(eq(coachClients.coachId, coachId))
+      .orderBy(desc(coachClients.createdAt));
+    
+    return results.map(r => ({
+      ...r.client,
+      clientUser: r.user,
+    }));
+  }
+
+  async getCoachClient(id: number): Promise<CoachClient | undefined> {
+    const [client] = await db.select()
+      .from(coachClients)
+      .where(eq(coachClients.id, id));
+    return client;
+  }
+
+  async createCoachClient(data: InsertCoachClient): Promise<CoachClient> {
+    const [client] = await db.insert(coachClients).values(data).returning();
+    return client;
+  }
+
+  async updateCoachClient(id: number, data: Partial<CoachClient>): Promise<CoachClient | undefined> {
+    const [client] = await db.update(coachClients)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(coachClients.id, id))
+      .returning();
+    return client;
+  }
+
+  async getCoachClientByToken(token: string): Promise<CoachClient | undefined> {
+    const [client] = await db.select()
+      .from(coachClients)
+      .where(eq(coachClients.inviteToken, token));
+    return client;
+  }
+
+  async getCoachPackages(coachId: number): Promise<CoachPackage[]> {
+    return db.select()
+      .from(coachPackages)
+      .where(eq(coachPackages.coachId, coachId))
+      .orderBy(coachPackages.price);
+  }
+
+  async createCoachPackage(data: InsertCoachPackage): Promise<CoachPackage> {
+    const [pkg] = await db.insert(coachPackages).values(data).returning();
+    return pkg;
+  }
+
+  async updateCoachPackage(id: number, data: Partial<CoachPackage>): Promise<CoachPackage | undefined> {
+    const [pkg] = await db.update(coachPackages)
+      .set(data)
+      .where(eq(coachPackages.id, id))
+      .returning();
+    return pkg;
+  }
+
+  async getCoachSessions(coachId: number): Promise<CoachSession[]> {
+    return db.select()
+      .from(coachSessions)
+      .where(eq(coachSessions.coachId, coachId))
+      .orderBy(desc(coachSessions.scheduledAt));
+  }
+
+  async getClientSessions(clientId: number): Promise<CoachSession[]> {
+    return db.select()
+      .from(coachSessions)
+      .where(eq(coachSessions.clientId, clientId))
+      .orderBy(desc(coachSessions.scheduledAt));
+  }
+
+  async createCoachSession(data: InsertCoachSession): Promise<CoachSession> {
+    const [session] = await db.insert(coachSessions).values(data).returning();
+    return session;
+  }
+
+  async updateCoachSession(id: number, data: Partial<CoachSession>): Promise<CoachSession | undefined> {
+    const [session] = await db.update(coachSessions)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(coachSessions.id, id))
+      .returning();
+    return session;
+  }
+
+  async getClientMilestones(clientId: number): Promise<ClientMilestone[]> {
+    return db.select()
+      .from(clientMilestones)
+      .where(eq(clientMilestones.clientId, clientId))
+      .orderBy(clientMilestones.dueDate);
+  }
+
+  async createClientMilestone(data: InsertClientMilestone): Promise<ClientMilestone> {
+    const [milestone] = await db.insert(clientMilestones).values(data).returning();
+    return milestone;
+  }
+
+  async updateClientMilestone(id: number, data: Partial<ClientMilestone>): Promise<ClientMilestone | undefined> {
+    const [milestone] = await db.update(clientMilestones)
+      .set(data)
+      .where(eq(clientMilestones.id, id))
+      .returning();
+    return milestone;
+  }
+
+  async getClientAssignments(clientId: number): Promise<ClientAssignment[]> {
+    return db.select()
+      .from(clientAssignments)
+      .where(eq(clientAssignments.clientId, clientId))
+      .orderBy(clientAssignments.dueDate);
+  }
+
+  async createClientAssignment(data: InsertClientAssignment): Promise<ClientAssignment> {
+    const [assignment] = await db.insert(clientAssignments).values(data).returning();
+    return assignment;
+  }
+
+  async updateClientAssignment(id: number, data: Partial<ClientAssignment>): Promise<ClientAssignment | undefined> {
+    const [assignment] = await db.update(clientAssignments)
+      .set(data)
+      .where(eq(clientAssignments.id, id))
+      .returning();
+    return assignment;
+  }
+
+  async getCoachPlaybooks(coachId: number): Promise<CoachPlaybook[]> {
+    return db.select()
+      .from(coachPlaybooks)
+      .where(eq(coachPlaybooks.coachId, coachId))
+      .orderBy(desc(coachPlaybooks.usageCount));
+  }
+
+  async createCoachPlaybook(data: InsertCoachPlaybook): Promise<CoachPlaybook> {
+    const [playbook] = await db.insert(coachPlaybooks).values(data).returning();
+    return playbook;
+  }
+
+  async updateCoachPlaybook(id: number, data: Partial<CoachPlaybook>): Promise<CoachPlaybook | undefined> {
+    const [playbook] = await db.update(coachPlaybooks)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(coachPlaybooks.id, id))
+      .returning();
+    return playbook;
+  }
+
+  async getCoachAnalytics(coachId: number): Promise<CoachAnalytics[]> {
+    return db.select()
+      .from(coachAnalytics)
+      .where(eq(coachAnalytics.coachId, coachId))
+      .orderBy(desc(coachAnalytics.periodStart));
+  }
+
+  async createCoachAnalytics(data: InsertCoachAnalytics): Promise<CoachAnalytics> {
+    const [analytics] = await db.insert(coachAnalytics).values(data).returning();
+    return analytics;
   }
 }
 
