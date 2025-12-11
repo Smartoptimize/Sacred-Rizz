@@ -192,8 +192,8 @@ export default function Home() {
           className="relative overflow-hidden glow-border"
           style={{ borderRadius: '24px' }}
         >
-          <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+          <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/90 via-[#0B0714]/75 to-[#0B0714]/60" />
           <motion.div
             className="absolute inset-0"
             style={{ background: 'radial-gradient(circle at 80% 20%, rgba(240, 77, 152, 0.2) 0%, transparent 50%)' }}
@@ -248,8 +248,8 @@ export default function Home() {
           className="relative overflow-hidden glow-border"
           style={{ borderRadius: '24px' }}
         >
-          <img src={toastImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-bl from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+          <img src={toastImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-bl from-[#0B0714]/90 via-[#0B0714]/75 to-[#0B0714]/60" />
           <motion.div
             className="absolute inset-0"
             style={{ background: 'radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 50%)' }}
