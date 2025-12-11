@@ -25,6 +25,11 @@ import {
   clientAssignments,
   coachPlaybooks,
   coachAnalytics,
+  userBirthData,
+  userAstroProfiles,
+  userHumanDesign,
+  userPersonalityDimensions,
+  userCompatibilityScores,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -70,6 +75,16 @@ import {
   type InsertCoachPlaybook,
   type CoachAnalytics,
   type InsertCoachAnalytics,
+  type UserBirthData,
+  type InsertUserBirthData,
+  type UserAstroProfile,
+  type InsertUserAstroProfile,
+  type UserHumanDesign,
+  type InsertUserHumanDesign,
+  type UserPersonalityDimension,
+  type InsertUserPersonalityDimension,
+  type UserCompatibilityScore,
+  type InsertUserCompatibilityScore,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -178,6 +193,24 @@ export interface IStorage {
   
   getCoachAnalytics(coachId: number): Promise<CoachAnalytics[]>;
   createCoachAnalytics(data: InsertCoachAnalytics): Promise<CoachAnalytics>;
+  
+  // Personality & Compatibility Methods
+  getUserBirthData(userId: string): Promise<UserBirthData | undefined>;
+  upsertUserBirthData(userId: string, data: Partial<InsertUserBirthData>): Promise<UserBirthData>;
+  
+  getUserAstroProfile(userId: string): Promise<UserAstroProfile | undefined>;
+  upsertUserAstroProfile(userId: string, data: Partial<InsertUserAstroProfile>): Promise<UserAstroProfile>;
+  
+  getUserHumanDesign(userId: string): Promise<UserHumanDesign | undefined>;
+  upsertUserHumanDesign(userId: string, data: Partial<InsertUserHumanDesign>): Promise<UserHumanDesign>;
+  
+  getUserPersonalityDimensions(userId: string): Promise<UserPersonalityDimension[]>;
+  upsertUserPersonalityDimension(userId: string, framework: string, data: Partial<InsertUserPersonalityDimension>): Promise<UserPersonalityDimension>;
+  
+  getCompatibilityScore(userAId: string, userBId: string): Promise<UserCompatibilityScore | undefined>;
+  upsertCompatibilityScore(data: InsertUserCompatibilityScore): Promise<UserCompatibilityScore>;
+  getTopCompatibleUsers(userId: string, limit?: number): Promise<(UserCompatibilityScore & { user: User })[]>;
+  getUsersWithCompleteProfiles(excludeUserId: string, limit?: number): Promise<User[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -831,6 +864,137 @@ export class DatabaseStorage implements IStorage {
   async createCoachAnalytics(data: InsertCoachAnalytics): Promise<CoachAnalytics> {
     const [analytics] = await db.insert(coachAnalytics).values(data).returning();
     return analytics;
+  }
+
+  // ===== PERSONALITY & COMPATIBILITY METHODS =====
+  
+  async getUserBirthData(userId: string): Promise<UserBirthData | undefined> {
+    const [data] = await db.select().from(userBirthData).where(eq(userBirthData.userId, userId));
+    return data;
+  }
+
+  async upsertUserBirthData(userId: string, data: Partial<InsertUserBirthData>): Promise<UserBirthData> {
+    const [result] = await db
+      .insert(userBirthData)
+      .values({ ...data, userId })
+      .onConflictDoUpdate({
+        target: userBirthData.userId,
+        set: { ...data, updatedAt: new Date() },
+      })
+      .returning();
+    return result;
+  }
+
+  async getUserAstroProfile(userId: string): Promise<UserAstroProfile | undefined> {
+    const [profile] = await db.select().from(userAstroProfiles).where(eq(userAstroProfiles.userId, userId));
+    return profile;
+  }
+
+  async upsertUserAstroProfile(userId: string, data: Partial<InsertUserAstroProfile>): Promise<UserAstroProfile> {
+    const [result] = await db
+      .insert(userAstroProfiles)
+      .values({ ...data, userId, lastCalculatedAt: new Date() })
+      .onConflictDoUpdate({
+        target: userAstroProfiles.userId,
+        set: { ...data, lastCalculatedAt: new Date() },
+      })
+      .returning();
+    return result;
+  }
+
+  async getUserHumanDesign(userId: string): Promise<UserHumanDesign | undefined> {
+    const [design] = await db.select().from(userHumanDesign).where(eq(userHumanDesign.userId, userId));
+    return design;
+  }
+
+  async upsertUserHumanDesign(userId: string, data: Partial<InsertUserHumanDesign>): Promise<UserHumanDesign> {
+    const [result] = await db
+      .insert(userHumanDesign)
+      .values({ ...data, userId, lastCalculatedAt: new Date() })
+      .onConflictDoUpdate({
+        target: userHumanDesign.userId,
+        set: { ...data, lastCalculatedAt: new Date() },
+      })
+      .returning();
+    return result;
+  }
+
+  async getUserPersonalityDimensions(userId: string): Promise<UserPersonalityDimension[]> {
+    return db.select().from(userPersonalityDimensions).where(eq(userPersonalityDimensions.userId, userId));
+  }
+
+  async upsertUserPersonalityDimension(userId: string, framework: string, data: Partial<InsertUserPersonalityDimension>): Promise<UserPersonalityDimension> {
+    const existing = await db.select()
+      .from(userPersonalityDimensions)
+      .where(and(eq(userPersonalityDimensions.userId, userId), eq(userPersonalityDimensions.framework, framework)));
+    
+    if (existing.length > 0) {
+      const [result] = await db.update(userPersonalityDimensions)
+        .set({ ...data, lastUpdatedAt: new Date() })
+        .where(and(eq(userPersonalityDimensions.userId, userId), eq(userPersonalityDimensions.framework, framework)))
+        .returning();
+      return result;
+    } else {
+      const [result] = await db.insert(userPersonalityDimensions)
+        .values({ ...data, userId, framework })
+        .returning();
+      return result;
+    }
+  }
+
+  async getCompatibilityScore(userAId: string, userBId: string): Promise<UserCompatibilityScore | undefined> {
+    const [score] = await db.select()
+      .from(userCompatibilityScores)
+      .where(
+        or(
+          and(eq(userCompatibilityScores.userAId, userAId), eq(userCompatibilityScores.userBId, userBId)),
+          and(eq(userCompatibilityScores.userAId, userBId), eq(userCompatibilityScores.userBId, userAId))
+        )
+      );
+    return score;
+  }
+
+  async upsertCompatibilityScore(data: InsertUserCompatibilityScore): Promise<UserCompatibilityScore> {
+    const existing = await this.getCompatibilityScore(data.userAId, data.userBId);
+    
+    if (existing) {
+      const [result] = await db.update(userCompatibilityScores)
+        .set({ ...data, lastCalculatedAt: new Date() })
+        .where(eq(userCompatibilityScores.id, existing.id))
+        .returning();
+      return result;
+    } else {
+      const [result] = await db.insert(userCompatibilityScores)
+        .values(data)
+        .returning();
+      return result;
+    }
+  }
+
+  async getTopCompatibleUsers(userId: string, limit: number = 10): Promise<(UserCompatibilityScore & { user: User })[]> {
+    const scores = await db.select()
+      .from(userCompatibilityScores)
+      .where(or(eq(userCompatibilityScores.userAId, userId), eq(userCompatibilityScores.userBId, userId)))
+      .orderBy(desc(userCompatibilityScores.overallScore))
+      .limit(limit);
+    
+    const results: (UserCompatibilityScore & { user: User })[] = [];
+    for (const score of scores) {
+      const otherUserId = score.userAId === userId ? score.userBId : score.userAId;
+      const user = await this.getUser(otherUserId);
+      if (user) {
+        results.push({ ...score, user });
+      }
+    }
+    return results;
+  }
+
+  async getUsersWithCompleteProfiles(excludeUserId: string, limit: number = 50): Promise<User[]> {
+    return db.select()
+      .from(users)
+      .where(and(eq(users.profileComplete, true), sql`${users.id} != ${excludeUserId}`))
+      .orderBy(desc(users.lastActive))
+      .limit(limit);
   }
 }
 
