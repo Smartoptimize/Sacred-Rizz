@@ -33,10 +33,9 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
       
       <nav className="sticky top-0 z-50 px-6 py-3 bg-[#110B1A]/80 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <Link href="/">
-            <motion.a 
-              className="flex items-center gap-2 transition-opacity" 
-              data-testid="link-home"
+          <Link href="/" data-testid="link-home">
+            <motion.div 
+              className="flex items-center gap-2 transition-opacity cursor-pointer" 
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -52,7 +51,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <span className="text-xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
                 Sacred Rizz
               </span>
-            </motion.a>
+            </motion.div>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
@@ -60,18 +59,18 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               const Icon = item.icon;
               const isActive = location === item.href;
               return (
-                <Link key={item.href} href={item.href}>
-                  <a
-                    data-testid={`nav-${item.label.toLowerCase()}`}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
-                      isActive 
-                        ? "bg-[#F04D98]/20 text-[#F04D98]" 
-                        : "text-gray-400 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span className="text-sm font-medium">{item.label}</span>
-                  </a>
+                <Link 
+                  key={item.href} 
+                  href={item.href}
+                  data-testid={`nav-${item.label.toLowerCase()}`}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${
+                    isActive 
+                      ? "bg-[#F04D98]/20 text-[#F04D98]" 
+                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span className="text-sm font-medium">{item.label}</span>
                 </Link>
               );
             })}
@@ -80,26 +79,22 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Link href="/premium">
-                  <a data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
-                    <Crown className="h-4 w-4" />
-                    <span className="text-sm hidden sm:inline">Premium</span>
-                  </a>
+                <Link href="/premium" data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
+                  <Crown className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Premium</span>
                 </Link>
                 
-                <Link href="/profile">
-                  <a data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                    <Avatar className="h-8 w-8 border border-[#F04D98]/50">
-                      <AvatarImage src={user?.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-[#F04D98] text-white text-sm">
-                        {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="hidden sm:block text-left">
-                      <p className="text-sm font-medium">{user?.username || user?.firstName || "Charmer"}</p>
-                      <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
-                    </div>
-                  </a>
+                <Link href="/profile" data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                  <Avatar className="h-8 w-8 border border-[#F04D98]/50">
+                    <AvatarImage src={user?.profileImageUrl || undefined} />
+                    <AvatarFallback className="bg-[#F04D98] text-white text-sm">
+                      {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="hidden sm:block text-left">
+                    <p className="text-sm font-medium">{user?.username || user?.firstName || "Charmer"}</p>
+                    <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
+                  </div>
                 </Link>
                 
                 <a href="/api/logout">

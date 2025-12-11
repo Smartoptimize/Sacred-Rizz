@@ -10,6 +10,11 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import type { User, Activity as ActivityType, RizzScore } from "@shared/schema";
 
+import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
+import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
+import champagneImage from "@assets/generated_images/champagne_glass_elegant_fingers.png";
+import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
+
 export default function Home() {
   const { user } = useAuth();
 
@@ -78,62 +83,66 @@ export default function Home() {
       </div>
 
       <div className="mb-8">
-        <Link href="/score">
-          <a data-testid="button-start-session">
-            <motion.div
-              whileHover={{ scale: 1.02, boxShadow: "0 0 40px rgba(240, 77, 152, 0.4)" }}
-              whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 p-6 rounded-2xl flex items-center justify-between cursor-pointer"
-            >
-              <motion.div 
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-                animate={{ x: ["-100%", "100%"] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <div className="relative z-10">
-                <h2 className="text-2xl font-bold mb-1">Begin the Ritual</h2>
-                <p className="text-white/90">Let Saphira trace your voice and ignite your charm</p>
+        <Link href="/score" data-testid="button-start-session">
+          <motion.div
+            whileHover={{ scale: 1.02, boxShadow: "0 0 60px rgba(240, 77, 152, 0.5)" }}
+            whileTap={{ scale: 0.98 }}
+            className="relative overflow-hidden rounded-3xl cursor-pointer h-48"
+            style={{ borderRadius: '28px' }}
+          >
+            <img 
+              src={lipsImage} 
+              alt="" 
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+            <motion.div 
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F04D98]/20 to-transparent"
+              animate={{ x: ["-100%", "100%"] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div className="relative z-10 h-full flex items-center justify-between p-8">
+              <div>
+                <h2 className="text-3xl font-display font-bold mb-2 text-white text-shadow-glow">Begin the Ritual</h2>
+                <p className="text-white/80 text-lg italic-whisper">Let Saphira trace your voice and ignite your charm...</p>
               </div>
               <motion.div
-                animate={{ scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="relative z-10"
+                animate={{ scale: [1, 1.15, 1], opacity: [0.8, 1, 0.8] }}
+                transition={{ duration: 2.5, repeat: Infinity }}
+                className="w-20 h-20 rounded-full bg-[#F04D98]/30 backdrop-blur-sm flex items-center justify-center border border-[#F04D98]/50"
+                style={{ boxShadow: '0 0 40px rgba(240, 77, 152, 0.4)' }}
               >
-                <Mic className="h-12 w-12 text-white" />
+                <Mic className="h-10 w-10 text-white" />
               </motion.div>
-            </motion.div>
-          </a>
+            </div>
+          </motion.div>
         </Link>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <QuickAction 
-          href="/gamification" 
-          icon={<Zap className="h-8 w-8" />}
-          title="Tonight's Temptations"
-          description="Claim your rewards"
-          color="#F59E0B"
+      <div className="grid md:grid-cols-2 gap-4 mb-8">
+        <FeatureCard 
+          href="/score" 
+          title="Voice Training"
+          description="Saphira analyzes your confidence, warmth, playfulness, courage and presence in real-time."
+          image={lipsImage}
         />
-        <QuickAction 
+        <FeatureCard 
           href="/leaderboard" 
-          icon={<Trophy className="h-8 w-8" />}
-          title="The Elite"
-          description="Who has the magic?"
-          color="#F04D98"
+          title="Global Leaderboards"
+          description="Compete daily and weekly. Climb the ranks. Prove you have the highest Sacred Rizz."
+          image={handsImage}
         />
-        <QuickAction 
+        <FeatureCard 
           href="/challenges" 
-          icon={<Swords className="h-8 w-8" />}
           title="Intimate Duels"
-          description="Test your allure"
-          color="#8B5CF6"
+          description="Challenge others. Test your allure against worthy rivals in voice battles."
+          image={champagneImage}
         />
-        <QuickAction 
+        <FeatureCard 
           href="/clubs" 
-          icon={<Users className="h-8 w-8" />}
           title="Inner Circle"
-          description="Find your tribe"
-          color="#EC4899"
+          description="Join exclusive clubs. Find your tribe. Practice together, rise together."
+          image={roseImage}
         />
       </div>
 
@@ -149,9 +158,7 @@ export default function Home() {
               <TrendingUp className="h-5 w-5 text-[#F04D98] animate-candlelight" />
               Tonight's Most Irresistible
             </h3>
-            <Link href="/leaderboard">
-              <a className="text-sm text-[#F04D98] hover:underline">View All</a>
-            </Link>
+            <Link href="/leaderboard" className="text-sm text-[#F04D98] hover:underline">View All</Link>
           </div>
           
           {leaderboard.length === 0 ? (
@@ -190,9 +197,7 @@ export default function Home() {
               <Activity className="h-5 w-5 text-purple-400 animate-candlelight" />
               Recent Activity
             </h3>
-            <Link href="/feed">
-              <a className="text-sm text-[#F04D98] hover:underline">View All</a>
-            </Link>
+            <Link href="/feed" className="text-sm text-[#F04D98] hover:underline">View All</Link>
           </div>
 
           {feed.length === 0 ? (
@@ -246,25 +251,32 @@ function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode; labe
   );
 }
 
-function QuickAction({ href, icon, title, description, color }: { href: string; icon: React.ReactNode; title: string; description: string; color: string }) {
+function FeatureCard({ href, title, description, image }: { href: string; title: string; description: string; image: string }) {
   return (
-    <Link href={href}>
-      <a data-testid={`quick-action-${title.toLowerCase().replace(/\s/g, "-")}`}>
+    <Link href={href} data-testid={`feature-${title.toLowerCase().replace(/\s/g, "-")}`}>
+      <motion.div
+        whileHover={{ scale: 1.02, boxShadow: "0 0 50px rgba(240, 77, 152, 0.25)" }}
+        whileTap={{ scale: 0.98 }}
+        className="relative overflow-hidden cursor-pointer h-56"
+        style={{ borderRadius: '28px' }}
+      >
+        <img 
+          src={image} 
+          alt="" 
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/50 to-transparent" />
         <motion.div
-          whileHover={{ scale: 1.02, boxShadow: `0 0 40px ${color}30` }}
-          whileTap={{ scale: 0.98 }}
-          className="card-seductive bg-candlelight p-5 cursor-pointer hover-caress"
-        >
-          <div 
-            className="w-12 h-12 rounded-xl flex items-center justify-center mb-3 glow-merlot"
-            style={{ backgroundColor: `${color}20`, color }}
-          >
-            {icon}
-          </div>
-          <h3 className="font-display font-semibold mb-1">{title}</h3>
-          <p className="text-sm text-gray-400 italic-whisper">{description}</p>
-        </motion.div>
-      </a>
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+          <h3 className="text-xl font-display font-semibold mb-2 text-white text-shadow-glow">{title}</h3>
+          <p className="text-sm text-white/70 italic-whisper leading-relaxed">{description}</p>
+        </div>
+      </motion.div>
     </Link>
   );
 }
