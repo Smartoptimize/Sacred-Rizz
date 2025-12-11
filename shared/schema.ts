@@ -425,6 +425,65 @@ export const userSettingsRelations = relations(userSettings, ({ one }) => ({
   }),
 }));
 
+// Text Conversations - Premium feature for text message coaching
+export const textConversations = pgTable("text_conversations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  contactName: varchar("contact_name"),
+  conversationGoal: text("conversation_goal"),
+  currentStatus: varchar("current_status").default("active"),
+  successfulDate: boolean("successful_date").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Text Messages - Individual messages in a conversation
+export const textMessages = pgTable("text_messages", {
+  id: serial("id").primaryKey(),
+  conversationId: integer("conversation_id").notNull().references(() => textConversations.id),
+  sender: varchar("sender").notNull(),
+  content: text("content").notNull(),
+  screenshotUrl: text("screenshot_url"),
+  sentimentScore: integer("sentiment_score"),
+  sentimentAnalysis: jsonb("sentiment_analysis"),
+  suggestedReply: text("suggested_reply"),
+  replyReasoning: text("reply_reasoning"),
+  conversationLadderStep: integer("conversation_ladder_step"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Date Evaluations - Premium feature for analyzing dates
+export const dateEvaluations = pgTable("date_evaluations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  dateWith: varchar("date_with"),
+  dateLocation: varchar("date_location"),
+  dateType: varchar("date_type"),
+  overallRating: integer("overall_rating"),
+  successRating: integer("success_rating"),
+  connectionRating: integer("connection_rating"),
+  conversationRating: integer("conversation_rating"),
+  chemistryRating: integer("chemistry_rating"),
+  whatWentWell: text("what_went_well"),
+  whatCouldImprove: text("what_could_improve"),
+  redFlags: text("red_flags"),
+  greenFlags: text("green_flags"),
+  saphiraAnalysis: text("saphira_analysis"),
+  saphiraAdvice: text("saphira_advice"),
+  followUpSuggested: boolean("follow_up_suggested"),
+  lessonsLearned: text("lessons_learned"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Date Evaluation Messages - Chat with Saphira about the date
+export const dateEvalMessages = pgTable("date_eval_messages", {
+  id: serial("id").primaryKey(),
+  evaluationId: integer("evaluation_id").notNull().references(() => dateEvaluations.id),
+  role: varchar("role").notNull(),
+  content: text("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: true, createdAt: true });
@@ -441,6 +500,10 @@ export const insertQuestSchema = createInsertSchema(quests).omit({ id: true });
 export const insertPowerUpSchema = createInsertSchema(powerUps).omit({ id: true });
 export const insertTitleSchema = createInsertSchema(titles).omit({ id: true });
 export const insertUserSettingsSchema = createInsertSchema(userSettings).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertTextConversationSchema = createInsertSchema(textConversations).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertTextMessageSchema = createInsertSchema(textMessages).omit({ id: true, createdAt: true });
+export const insertDateEvaluationSchema = createInsertSchema(dateEvaluations).omit({ id: true, createdAt: true });
+export const insertDateEvalMessageSchema = createInsertSchema(dateEvalMessages).omit({ id: true, createdAt: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -473,3 +536,11 @@ export type ComboStreak = typeof comboStreaks.$inferSelect;
 export type SeasonalEvent = typeof seasonalEvents.$inferSelect;
 export type UserSettings = typeof userSettings.$inferSelect;
 export type InsertUserSettings = z.infer<typeof insertUserSettingsSchema>;
+export type TextConversation = typeof textConversations.$inferSelect;
+export type InsertTextConversation = z.infer<typeof insertTextConversationSchema>;
+export type TextMessage = typeof textMessages.$inferSelect;
+export type InsertTextMessage = z.infer<typeof insertTextMessageSchema>;
+export type DateEvaluation = typeof dateEvaluations.$inferSelect;
+export type InsertDateEvaluation = z.infer<typeof insertDateEvaluationSchema>;
+export type DateEvalMessage = typeof dateEvalMessages.$inferSelect;
+export type InsertDateEvalMessage = z.infer<typeof insertDateEvalMessageSchema>;

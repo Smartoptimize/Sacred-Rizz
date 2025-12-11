@@ -12,6 +12,10 @@ import {
   comments,
   muses,
   userSettings,
+  textConversations,
+  textMessages,
+  dateEvaluations,
+  dateEvalMessages,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -31,6 +35,14 @@ import {
   type InsertComment,
   type Muse,
   type UserSettings,
+  type TextConversation,
+  type InsertTextConversation,
+  type TextMessage,
+  type InsertTextMessage,
+  type DateEvaluation,
+  type InsertDateEvaluation,
+  type DateEvalMessage,
+  type InsertDateEvalMessage,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -86,6 +98,18 @@ export interface IStorage {
   
   getUserSettings(userId: string): Promise<UserSettings | undefined>;
   upsertUserSettings(userId: string, data: Partial<UserSettings>): Promise<UserSettings>;
+  
+  getTextConversations(userId: string): Promise<TextConversation[]>;
+  createTextConversation(data: InsertTextConversation): Promise<TextConversation>;
+  getTextConversation(id: number): Promise<TextConversation | undefined>;
+  getTextMessages(conversationId: number): Promise<TextMessage[]>;
+  createTextMessage(data: InsertTextMessage): Promise<TextMessage>;
+  
+  getDateEvaluations(userId: string): Promise<DateEvaluation[]>;
+  createDateEvaluation(data: InsertDateEvaluation): Promise<DateEvaluation>;
+  getDateEvaluation(id: number): Promise<DateEvaluation | undefined>;
+  getDateEvalMessages(evaluationId: number): Promise<DateEvalMessage[]>;
+  createDateEvalMessage(data: InsertDateEvalMessage): Promise<DateEvalMessage>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -457,6 +481,68 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return settings;
+  }
+
+  async getTextConversations(userId: string): Promise<TextConversation[]> {
+    return db.select()
+      .from(textConversations)
+      .where(eq(textConversations.userId, userId))
+      .orderBy(desc(textConversations.updatedAt));
+  }
+
+  async createTextConversation(data: InsertTextConversation): Promise<TextConversation> {
+    const [conversation] = await db.insert(textConversations).values(data).returning();
+    return conversation;
+  }
+
+  async getTextConversation(id: number): Promise<TextConversation | undefined> {
+    const [conversation] = await db.select()
+      .from(textConversations)
+      .where(eq(textConversations.id, id));
+    return conversation;
+  }
+
+  async getTextMessages(conversationId: number): Promise<TextMessage[]> {
+    return db.select()
+      .from(textMessages)
+      .where(eq(textMessages.conversationId, conversationId))
+      .orderBy(textMessages.createdAt);
+  }
+
+  async createTextMessage(data: InsertTextMessage): Promise<TextMessage> {
+    const [message] = await db.insert(textMessages).values(data).returning();
+    return message;
+  }
+
+  async getDateEvaluations(userId: string): Promise<DateEvaluation[]> {
+    return db.select()
+      .from(dateEvaluations)
+      .where(eq(dateEvaluations.userId, userId))
+      .orderBy(desc(dateEvaluations.createdAt));
+  }
+
+  async createDateEvaluation(data: InsertDateEvaluation): Promise<DateEvaluation> {
+    const [evaluation] = await db.insert(dateEvaluations).values(data).returning();
+    return evaluation;
+  }
+
+  async getDateEvaluation(id: number): Promise<DateEvaluation | undefined> {
+    const [evaluation] = await db.select()
+      .from(dateEvaluations)
+      .where(eq(dateEvaluations.id, id));
+    return evaluation;
+  }
+
+  async getDateEvalMessages(evaluationId: number): Promise<DateEvalMessage[]> {
+    return db.select()
+      .from(dateEvalMessages)
+      .where(eq(dateEvalMessages.evaluationId, evaluationId))
+      .orderBy(dateEvalMessages.createdAt);
+  }
+
+  async createDateEvalMessage(data: InsertDateEvalMessage): Promise<DateEvalMessage> {
+    const [message] = await db.insert(dateEvalMessages).values(data).returning();
+    return message;
   }
 }
 

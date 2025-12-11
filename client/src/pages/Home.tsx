@@ -168,84 +168,114 @@ export default function Home() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
-          className="card-seductive bg-silk p-6"
+          className="relative overflow-hidden glow-border"
+          style={{ borderRadius: '24px' }}
         >
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-display font-semibold flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-[#F04D98] animate-candlelight" />
-              Tonight's Most Irresistible
-            </h3>
-            <Link href="/leaderboard" className="text-sm text-[#F04D98] hover:underline">View All</Link>
-          </div>
-          
-          {leaderboard.length === 0 ? (
-            <p className="text-gray-400 text-center py-8">No scores today yet. Be the first!</p>
-          ) : (
-            <div className="space-y-3">
-              {leaderboard.slice(0, 5).map((u, i) => (
-                <div 
-                  key={u.id} 
-                  data-testid={`leaderboard-row-${i}`}
-                  className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors"
-                >
-                  <span className="w-6 text-center font-bold text-gray-400">{i + 1}</span>
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={u.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-[#F04D98] text-white text-sm">
-                      {(u.firstName?.[0] || "?").toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="flex-1 font-medium">{u.username || u.firstName || "Anonymous"}</span>
-                  <span className="text-[#F04D98] font-bold">{u.highestScore}</span>
-                </div>
-              ))}
+          <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+          <motion.div
+            className="absolute inset-0"
+            style={{ background: 'radial-gradient(circle at 80% 20%, rgba(240, 77, 152, 0.2) 0%, transparent 50%)' }}
+            animate={{ opacity: [0.3, 0.7, 0.3] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
+          <div className="relative z-10 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-display font-semibold flex items-center gap-2 text-glow">
+                <TrendingUp className="h-5 w-5 text-[#F04D98] animate-candlelight" />
+                Tonight's Most Irresistible
+              </h3>
+              <Link href="/leaderboard" className="text-sm text-[#F04D98] hover:underline">View All</Link>
             </div>
-          )}
+            
+            {leaderboard.length === 0 ? (
+              <p className="text-gray-400 text-center py-8 italic-whisper">No scores today yet. Be the first...</p>
+            ) : (
+              <div className="space-y-3">
+                {leaderboard.slice(0, 5).map((u, i) => (
+                  <motion.div 
+                    key={u.id} 
+                    data-testid={`leaderboard-row-${i}`}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all"
+                    whileHover={{ x: 4 }}
+                  >
+                    <span className={`w-7 h-7 flex items-center justify-center rounded-full font-bold text-sm ${
+                      i === 0 ? "bg-gradient-to-r from-yellow-400 to-amber-500 text-black" :
+                      i === 1 ? "bg-gradient-to-r from-gray-300 to-gray-400 text-black" :
+                      i === 2 ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white" :
+                      "bg-white/10 text-gray-400"
+                    }`}>{i + 1}</span>
+                    <Avatar className="h-9 w-9 border border-[#F04D98]/30">
+                      <AvatarImage src={u.profileImageUrl || undefined} />
+                      <AvatarFallback className="bg-[#F04D98] text-white text-sm">
+                        {(u.firstName?.[0] || "?").toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="flex-1 font-medium text-white">{u.username || u.firstName || "Anonymous"}</span>
+                    <span className="text-[#F04D98] font-bold text-lg">{u.highestScore}</span>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </div>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="card-seductive bg-candlelight p-6"
+          className="relative overflow-hidden glow-border"
+          style={{ borderRadius: '24px' }}
         >
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-display font-semibold flex items-center gap-2">
-              <Activity className="h-5 w-5 text-purple-400 animate-candlelight" />
-              Recent Activity
-            </h3>
-            <Link href="/feed" className="text-sm text-[#F04D98] hover:underline">View All</Link>
-          </div>
-
-          {feed.length === 0 ? (
-            <p className="text-gray-400 text-center py-8">No activity yet. Start a session!</p>
-          ) : (
-            <div className="space-y-3">
-              {feed.slice(0, 5).map((activity) => (
-                <div 
-                  key={activity.id}
-                  data-testid={`feed-item-${activity.id}`}
-                  className="flex items-center gap-3 p-2 rounded-lg"
-                >
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={activity.user.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-purple-500 text-white text-sm">
-                      {(activity.user.firstName?.[0] || "?").toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="text-sm">
-                      <strong>{activity.user.username || activity.user.firstName}</strong>
-                      {" "}
-                      {activity.type === "score" && `scored ${(activity.metadata as any)?.score}`}
-                      {activity.type === "follow" && "followed someone"}
-                      {activity.type === "challenge" && "issued a duel"}
-                    </p>
-                  </div>
-                </div>
-              ))}
+          <img src={toastImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />
+          <div className="absolute inset-0 bg-gradient-to-bl from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+          <motion.div
+            className="absolute inset-0"
+            style={{ background: 'radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 50%)' }}
+            animate={{ opacity: [0.3, 0.7, 0.3] }}
+            transition={{ duration: 3.5, repeat: Infinity }}
+          />
+          <div className="relative z-10 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-display font-semibold flex items-center gap-2 text-glow">
+                <Activity className="h-5 w-5 text-purple-400 animate-candlelight" />
+                Recent Activity
+              </h3>
+              <Link href="/feed" className="text-sm text-[#F04D98] hover:underline">View All</Link>
             </div>
-          )}
+
+            {feed.length === 0 ? (
+              <p className="text-gray-400 text-center py-8 italic-whisper">The room is quiet... make the first move</p>
+            ) : (
+              <div className="space-y-3">
+                {feed.slice(0, 5).map((activity) => (
+                  <motion.div 
+                    key={activity.id}
+                    data-testid={`feed-item-${activity.id}`}
+                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all"
+                    whileHover={{ x: 4 }}
+                  >
+                    <Avatar className="h-9 w-9 border border-purple-500/30">
+                      <AvatarImage src={activity.user.profileImageUrl || undefined} />
+                      <AvatarFallback className="bg-purple-500 text-white text-sm">
+                        {(activity.user.firstName?.[0] || "?").toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <p className="text-sm text-white">
+                        <strong className="text-[#F04D98]">{activity.user.username || activity.user.firstName}</strong>
+                        {" "}
+                        {activity.type === "score" && <span>scored <span className="text-yellow-400 font-semibold">{(activity.metadata as any)?.score}</span></span>}
+                        {activity.type === "follow" && <span className="text-purple-300">followed someone</span>}
+                        {activity.type === "challenge" && <span className="text-orange-400">issued a duel</span>}
+                        {activity.type === "club_joined" && <span className="text-blue-300">joined a club</span>}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </div>
         </motion.div>
       </div>
     </div>

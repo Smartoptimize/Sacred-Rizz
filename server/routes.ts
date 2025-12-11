@@ -20,6 +20,32 @@ import { seedAchievements } from "./engine/achievementEngine";
 
 const connectedClients = new Map<string, WebSocket>();
 
+function generateSaphiraResponse(userMessage: string): string {
+  const lowercaseMessage = userMessage.toLowerCase();
+  
+  if (lowercaseMessage.includes("nervous") || lowercaseMessage.includes("anxious")) {
+    return "It's completely natural to feel nervous, especially when you care about making a good impression. Remember, a little nervousness shows you're invested. The key is channeling that energy into curiosity about them rather than worry about yourself. What specific moment made you feel most anxious?";
+  }
+  
+  if (lowercaseMessage.includes("what should i") || lowercaseMessage.includes("next")) {
+    return "Based on what you've shared, I'd suggest waiting 24-48 hours before reaching out. When you do, reference something specific from your date - a joke you shared, a topic they were passionate about. This shows you were truly present and listening. Would you like help crafting that message?";
+  }
+  
+  if (lowercaseMessage.includes("chemistry") || lowercaseMessage.includes("connection")) {
+    return "Chemistry is fascinating - it's that electric feeling when conversation flows effortlessly and time seems to disappear. From what you've described, there seem to be genuine sparks there. Pay attention to how you felt in the silences - comfortable silence is often a sign of deep connection.";
+  }
+  
+  if (lowercaseMessage.includes("red flag") || lowercaseMessage.includes("concern") || lowercaseMessage.includes("worried")) {
+    return "Trust your intuition here. Our gut feelings often pick up on subtle cues our conscious mind misses. What specifically triggered this feeling? Sometimes these concerns are valid warnings; other times they're our own fears projecting. Let's explore what you noticed.";
+  }
+  
+  if (lowercaseMessage.includes("kiss") || lowercaseMessage.includes("physical")) {
+    return "Physical connection is an important part of romantic chemistry. The key is reading their body language - are they leaning in, maintaining eye contact, finding reasons to touch? These are invitations. If you missed the moment, don't worry - create another opportunity in a low-pressure setting.";
+  }
+  
+  return "That's a thoughtful observation. Dating is as much about learning about yourself as it is about connecting with others. Each experience teaches you something valuable about what you want and need. What do you think this date revealed about your own desires and boundaries?";
+}
+
 function broadcast(data: any, excludeUserId?: string) {
   const message = JSON.stringify(data);
   connectedClients.forEach((ws, oderId) => {
@@ -672,6 +698,206 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error updating presence:", error);
       res.status(500).json({ message: "Failed to update presence" });
+    }
+  });
+
+  // Stripe checkout route
+  app.post("/api/stripe/checkout", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { tier } = req.body;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      // For demo purposes, return a mock checkout URL
+      // In production, this would create a real Stripe checkout session
+      const baseUrl = `https://${req.get("host")}`;
+      
+      // Simulate successful subscription for demo
+      await storage.updateUser(userId, { tier: tier });
+      
+      res.json({ 
+        url: `${baseUrl}/premium?success=true`,
+        message: "Demo mode: Subscription activated"
+      });
+    } catch (error) {
+      console.error("Error creating checkout:", error);
+      res.status(500).json({ message: "Failed to create checkout session" });
+    }
+  });
+
+  // Premium Text Conversations routes
+  app.get("/api/premium/text-conversations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
+      const conversations = await storage.getTextConversations(userId);
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching conversations:", error);
+      res.status(500).json({ message: "Failed to fetch conversations" });
+    }
+  });
+
+  app.post("/api/premium/text-conversations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
+      const conversation = await storage.createTextConversation({ userId, ...req.body });
+      res.json(conversation);
+    } catch (error) {
+      console.error("Error creating conversation:", error);
+      res.status(500).json({ message: "Failed to create conversation" });
+    }
+  });
+
+  app.get("/api/premium/text-conversations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const conversationId = parseInt(req.params.id);
+      const conversation = await storage.getTextConversation(conversationId);
+      if (!conversation || conversation.userId !== userId) {
+        return res.status(404).json({ message: "Conversation not found" });
+      }
+      const messages = await storage.getTextMessages(conversationId);
+      res.json({ ...conversation, messages });
+    } catch (error) {
+      console.error("Error fetching conversation:", error);
+      res.status(500).json({ message: "Failed to fetch conversation" });
+    }
+  });
+
+  app.post("/api/premium/text-messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const { conversationId, content, sender } = req.body;
+      
+      // Generate AI analysis for incoming messages
+      let sentimentScore = Math.floor(Math.random() * 40) + 40;
+      let sentimentAnalysis = null;
+      let suggestedReply = null;
+      let replyReasoning = null;
+      
+      if (sender === "them") {
+        sentimentAnalysis = {
+          insight: "They seem interested! The message shows openness and curiosity. This is a good sign.",
+          tone: "Warm and engaging",
+          interest: "Medium-high"
+        };
+        suggestedReply = "That sounds amazing! I'd love to hear more about it over coffee sometime 😊";
+        replyReasoning = "Keep the conversation light but hint at meeting in person. This moves you up the conversation ladder.";
+        sentimentScore = Math.floor(Math.random() * 30) + 60;
+      }
+      
+      const message = await storage.createTextMessage({
+        conversationId,
+        content,
+        sender,
+        sentimentScore,
+        sentimentAnalysis,
+        suggestedReply,
+        replyReasoning,
+        conversationLadderStep: 1,
+      });
+      res.json(message);
+    } catch (error) {
+      console.error("Error creating message:", error);
+      res.status(500).json({ message: "Failed to create message" });
+    }
+  });
+
+  // Premium Date Evaluations routes
+  app.get("/api/premium/date-evaluations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
+      const evaluations = await storage.getDateEvaluations(userId);
+      res.json(evaluations);
+    } catch (error) {
+      console.error("Error fetching evaluations:", error);
+      res.status(500).json({ message: "Failed to fetch evaluations" });
+    }
+  });
+
+  app.post("/api/premium/date-evaluations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
+      
+      const successRating = Math.floor((req.body.overallRating + req.body.connectionRating + req.body.chemistryRating) / 3);
+      const saphiraAnalysis = `Based on your ratings, this date with ${req.body.dateWith} at ${req.body.dateLocation} showed ${successRating > 6 ? "strong potential" : "areas for growth"}. Your conversation rating of ${req.body.conversationRating}/10 suggests ${req.body.conversationRating > 6 ? "good verbal chemistry" : "some room to improve your conversation flow"}.`;
+      const saphiraAdvice = req.body.overallRating > 6 
+        ? "Consider following up within 24-48 hours. Keep the momentum going with a casual message referencing something specific from your date."
+        : "Take time to reflect on what felt off. Focus on being more present and curious in your next interaction.";
+      
+      const evaluation = await storage.createDateEvaluation({
+        userId,
+        ...req.body,
+        successRating,
+        saphiraAnalysis,
+        saphiraAdvice,
+        followUpSuggested: successRating > 5,
+      });
+      res.json(evaluation);
+    } catch (error) {
+      console.error("Error creating evaluation:", error);
+      res.status(500).json({ message: "Failed to create evaluation" });
+    }
+  });
+
+  app.get("/api/premium/date-evaluations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const evaluationId = parseInt(req.params.id);
+      const evaluation = await storage.getDateEvaluation(evaluationId);
+      if (!evaluation || evaluation.userId !== userId) {
+        return res.status(404).json({ message: "Evaluation not found" });
+      }
+      const messages = await storage.getDateEvalMessages(evaluationId);
+      res.json({ ...evaluation, messages });
+    } catch (error) {
+      console.error("Error fetching evaluation:", error);
+      res.status(500).json({ message: "Failed to fetch evaluation" });
+    }
+  });
+
+  app.post("/api/premium/date-evaluations/chat", isAuthenticated, async (req: any, res) => {
+    try {
+      const { evaluationId, content } = req.body;
+      
+      // Save user message
+      await storage.createDateEvalMessage({
+        evaluationId,
+        role: "user",
+        content,
+      });
+      
+      // Generate Saphira's response
+      const saphiraResponse = generateSaphiraResponse(content);
+      const saphiraMessage = await storage.createDateEvalMessage({
+        evaluationId,
+        role: "assistant",
+        content: saphiraResponse,
+      });
+      
+      res.json(saphiraMessage);
+    } catch (error) {
+      console.error("Error in chat:", error);
+      res.status(500).json({ message: "Failed to process chat" });
     }
   });
 
