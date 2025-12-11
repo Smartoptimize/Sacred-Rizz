@@ -228,6 +228,7 @@ export default function Profile() {
           <StatBox icon={<Flame className="h-5 w-5 text-orange-400" />} value={user.streak || 0} label="Streak" />
           <StatBox icon={<Target className="h-5 w-5 text-purple-400" />} value={user.totalSessions || 0} label="Sessions" />
         </div>
+        </div>
       </motion.div>
 
       <Tabs defaultValue="scores" className="w-full">
