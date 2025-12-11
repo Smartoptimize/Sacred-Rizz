@@ -1460,6 +1460,327 @@ export const mentorReviewsRelations = relations(mentorReviews, ({ one }) => ({
   mentorship: one(mentorships, { fields: [mentorReviews.mentorshipId], references: [mentorships.id] }),
 }));
 
+// ========================================================
+// LIVE SPEED DATING SYSTEM
+// ========================================================
+
+// Speed Date Preferences - User's dating preferences
+export const speedDatePreferences = pgTable("speed_date_preferences", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  minAge: integer("min_age").default(18),
+  maxAge: integer("max_age").default(99),
+  genderPreference: varchar("gender_preference").default("any"), // any, male, female, non-binary
+  locationRadius: integer("location_radius").default(100), // miles
+  levelRange: integer("level_range").default(10), // match within +/- levels
+  preferPracticeFirst: boolean("prefer_practice_first").default(true),
+  availableNow: boolean("available_now").default(false),
+  availableSchedule: jsonb("available_schedule"), // { days: [], times: [] }
+  interests: text("interests").array(),
+  dealbreakers: text("dealbreakers").array(),
+  lookingFor: varchar("looking_for").default("connection"), // connection, practice, fun, relationship
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const speedDatePreferencesRelations = relations(speedDatePreferences, ({ one }) => ({
+  user: one(users, { fields: [speedDatePreferences.userId], references: [users.id] }),
+}));
+
+// Speed Date Sessions - Live dating sessions
+export const speedDateSessions = pgTable("speed_date_sessions", {
+  id: serial("id").primaryKey(),
+  sessionCode: varchar("session_code").unique().notNull(),
+  status: varchar("status").default("waiting"), // waiting, matched, warmup, live, feedback, completed, cancelled
+  sessionType: varchar("session_type").default("live"), // live, practice (with AI), event
+  eventId: integer("event_id"), // For event-based speed dates
+  
+  // Participants
+  user1Id: varchar("user1_id").notNull().references(() => users.id),
+  user2Id: varchar("user2_id").references(() => users.id), // null for practice mode
+  
+  // Session settings
+  duration: integer("duration").default(300), // seconds (5 minutes default)
+  extendedDuration: integer("extended_duration").default(0), // bonus time from power-ups
+  roundNumber: integer("round_number").default(1),
+  promptsUsed: text("prompts_used").array(),
+  currentPrompt: text("current_prompt"),
+  
+  // Scores and ratings
+  user1Score: integer("user1_score"),
+  user2Score: integer("user2_score"),
+  compatibilityScore: integer("compatibility_score"),
+  
+  // Connection status
+  user1Hearted: boolean("user1_hearted").default(false),
+  user2Hearted: boolean("user2_hearted").default(false),
+  mutualMatch: boolean("mutual_match").default(false),
+  
+  // AI coaching data
+  coachingTipsGiven: integer("coaching_tips_given").default(0),
+  user1CoachingNotes: jsonb("user1_coaching_notes"),
+  user2CoachingNotes: jsonb("user2_coaching_notes"),
+  
+  // Voice/video data
+  transcriptUrl: text("transcript_url"),
+  recordingUrl: text("recording_url"),
+  voiceMetrics: jsonb("voice_metrics"),
+  
+  // Rewards
+  xpEarned: integer("xp_earned").default(0),
+  apEarned: integer("ap_earned").default(0),
+  
+  // Timestamps
+  matchedAt: timestamp("matched_at"),
+  startedAt: timestamp("started_at"),
+  endedAt: timestamp("ended_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const speedDateSessionsRelations = relations(speedDateSessions, ({ one, many }) => ({
+  user1: one(users, { fields: [speedDateSessions.user1Id], references: [users.id], relationName: "speedDateUser1" }),
+  user2: one(users, { fields: [speedDateSessions.user2Id], references: [users.id], relationName: "speedDateUser2" }),
+  feedback: many(speedDateFeedback),
+  spectators: many(speedDateSpectators),
+}));
+
+// Speed Date Feedback - Post-date ratings
+export const speedDateFeedback = pgTable("speed_date_feedback", {
+  id: serial("id").primaryKey(),
+  sessionId: integer("session_id").notNull().references(() => speedDateSessions.id),
+  fromUserId: varchar("from_user_id").notNull().references(() => users.id),
+  toUserId: varchar("to_user_id").references(() => users.id), // null for practice mode
+  
+  // Ratings (1-100)
+  overallRating: integer("overall_rating"),
+  confidenceRating: integer("confidence_rating"),
+  warmthRating: integer("warmth_rating"),
+  humorRating: integer("humor_rating"),
+  listeningRating: integer("listening_rating"),
+  chemistryRating: integer("chemistry_rating"),
+  
+  // Connection intent
+  wouldDateAgain: boolean("would_date_again").default(false),
+  hearted: boolean("hearted").default(false), // Express interest in connecting
+  
+  // Qualitative feedback
+  bestMoment: text("best_moment"),
+  improvementSuggestion: text("improvement_suggestion"),
+  privateNotes: text("private_notes"),
+  publicComment: text("public_comment"),
+  
+  // AI-generated insights
+  aiInsights: jsonb("ai_insights"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const speedDateFeedbackRelations = relations(speedDateFeedback, ({ one }) => ({
+  session: one(speedDateSessions, { fields: [speedDateFeedback.sessionId], references: [speedDateSessions.id] }),
+  fromUser: one(users, { fields: [speedDateFeedback.fromUserId], references: [users.id], relationName: "feedbackGiver" }),
+  toUser: one(users, { fields: [speedDateFeedback.toUserId], references: [users.id], relationName: "feedbackReceiver" }),
+}));
+
+// Speed Date Connections - Mutual matches
+export const speedDateConnections = pgTable("speed_date_connections", {
+  id: serial("id").primaryKey(),
+  sessionId: integer("session_id").references(() => speedDateSessions.id),
+  user1Id: varchar("user1_id").notNull().references(() => users.id),
+  user2Id: varchar("user2_id").notNull().references(() => users.id),
+  
+  status: varchar("status").default("connected"), // connected, chatting, dating, ended
+  connectionStrength: integer("connection_strength").default(50), // 0-100
+  totalDates: integer("total_dates").default(1),
+  lastDateAt: timestamp("last_date_at"),
+  
+  // Communication unlocks
+  chatUnlocked: boolean("chat_unlocked").default(true),
+  videoUnlocked: boolean("video_unlocked").default(false),
+  contactShared: boolean("contact_shared").default(false),
+  
+  // Success story
+  isSuccessStory: boolean("is_success_story").default(false),
+  successStoryText: text("success_story_text"),
+  successStoryApproved: boolean("success_story_approved").default(false),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const speedDateConnectionsRelations = relations(speedDateConnections, ({ one }) => ({
+  session: one(speedDateSessions, { fields: [speedDateConnections.sessionId], references: [speedDateSessions.id] }),
+  user1: one(users, { fields: [speedDateConnections.user1Id], references: [users.id], relationName: "connectionUser1" }),
+  user2: one(users, { fields: [speedDateConnections.user2Id], references: [users.id], relationName: "connectionUser2" }),
+}));
+
+// Speed Date Prompts - Conversation starters
+export const speedDatePrompts = pgTable("speed_date_prompts", {
+  id: serial("id").primaryKey(),
+  category: varchar("category").default("icebreaker"), // icebreaker, deep, playful, challenge, spicy
+  prompt: text("prompt").notNull(),
+  followUp: text("follow_up"),
+  difficulty: varchar("difficulty").default("easy"), // easy, medium, bold
+  isPremium: boolean("is_premium").default(false),
+  usageCount: integer("usage_count").default(0),
+  successRate: integer("success_rate").default(50), // how often leads to mutual match
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Speed Date Events - In-person and virtual events
+export const speedDateEvents = pgTable("speed_date_events", {
+  id: serial("id").primaryKey(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  eventType: varchar("event_type").default("virtual"), // virtual, in-person, hybrid
+  theme: varchar("theme"), // cosmic_night, singles_mixer, bold_connections
+  
+  // Location (for in-person)
+  venueName: varchar("venue_name"),
+  venueAddress: text("venue_address"),
+  city: varchar("city"),
+  country: varchar("country"),
+  latitude: varchar("latitude"),
+  longitude: varchar("longitude"),
+  
+  // Timing
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time").notNull(),
+  timezone: varchar("timezone").default("UTC"),
+  
+  // Capacity
+  maxParticipants: integer("max_participants").default(50),
+  currentParticipants: integer("current_participants").default(0),
+  minParticipants: integer("min_participants").default(6),
+  
+  // Pricing
+  isFree: boolean("is_free").default(true),
+  ticketPriceAp: integer("ticket_price_ap").default(0),
+  ticketPriceUsd: integer("ticket_price_usd").default(0), // cents
+  
+  // Settings
+  roundDuration: integer("round_duration").default(300), // 5 min per date
+  totalRounds: integer("total_rounds").default(6),
+  matchingAlgorithm: varchar("matching_algorithm").default("compatibility"), // compatibility, random, level-based
+  
+  // Status
+  status: varchar("status").default("upcoming"), // upcoming, open, in_progress, completed, cancelled
+  hostId: varchar("host_id").references(() => users.id),
+  
+  // Assets
+  coverImageUrl: text("cover_image_url"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const speedDateEventsRelations = relations(speedDateEvents, ({ one, many }) => ({
+  host: one(users, { fields: [speedDateEvents.hostId], references: [users.id] }),
+  registrations: many(speedDateEventRegistrations),
+  matches: many(speedDateEventMatches),
+}));
+
+// Speed Date Event Registrations
+export const speedDateEventRegistrations = pgTable("speed_date_event_registrations", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id").notNull().references(() => speedDateEvents.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  status: varchar("status").default("registered"), // registered, confirmed, checked_in, no_show, cancelled
+  ticketType: varchar("ticket_type").default("standard"), // standard, vip, early_bird
+  paidAmount: integer("paid_amount").default(0),
+  checkInCode: varchar("check_in_code"),
+  checkedInAt: timestamp("checked_in_at"),
+  registeredAt: timestamp("registered_at").defaultNow(),
+});
+
+export const speedDateEventRegistrationsRelations = relations(speedDateEventRegistrations, ({ one }) => ({
+  event: one(speedDateEvents, { fields: [speedDateEventRegistrations.eventId], references: [speedDateEvents.id] }),
+  user: one(users, { fields: [speedDateEventRegistrations.userId], references: [users.id] }),
+}));
+
+// Speed Date Event Matches - Pairs during events
+export const speedDateEventMatches = pgTable("speed_date_event_matches", {
+  id: serial("id").primaryKey(),
+  eventId: integer("event_id").notNull().references(() => speedDateEvents.id),
+  sessionId: integer("session_id").references(() => speedDateSessions.id),
+  user1Id: varchar("user1_id").notNull().references(() => users.id),
+  user2Id: varchar("user2_id").notNull().references(() => users.id),
+  roundNumber: integer("round_number").notNull(),
+  tableNumber: integer("table_number"), // For in-person events
+  status: varchar("status").default("scheduled"), // scheduled, in_progress, completed
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const speedDateEventMatchesRelations = relations(speedDateEventMatches, ({ one }) => ({
+  event: one(speedDateEvents, { fields: [speedDateEventMatches.eventId], references: [speedDateEvents.id] }),
+  session: one(speedDateSessions, { fields: [speedDateEventMatches.sessionId], references: [speedDateSessions.id] }),
+  user1: one(users, { fields: [speedDateEventMatches.user1Id], references: [users.id] }),
+  user2: one(users, { fields: [speedDateEventMatches.user2Id], references: [users.id] }),
+}));
+
+// Speed Date Spectators - Users watching dates
+export const speedDateSpectators = pgTable("speed_date_spectators", {
+  id: serial("id").primaryKey(),
+  sessionId: integer("session_id").notNull().references(() => speedDateSessions.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  joinedAt: timestamp("joined_at").defaultNow(),
+  leftAt: timestamp("left_at"),
+  tipsSent: integer("tips_sent").default(0),
+});
+
+export const speedDateSpectatorsRelations = relations(speedDateSpectators, ({ one }) => ({
+  session: one(speedDateSessions, { fields: [speedDateSpectators.sessionId], references: [speedDateSessions.id] }),
+  user: one(users, { fields: [speedDateSpectators.userId], references: [users.id] }),
+}));
+
+// Speed Date Boosts - Power-ups for dating
+export const speedDateBoosts = pgTable("speed_date_boosts", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  boostType: varchar("boost_type").notNull(), // priority_match, extend_time, premium_prompts, spotlight, super_heart
+  quantity: integer("quantity").default(1),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const speedDateBoostsRelations = relations(speedDateBoosts, ({ one }) => ({
+  user: one(users, { fields: [speedDateBoosts.userId], references: [users.id] }),
+}));
+
+// Speed Date Stats - User dating statistics
+export const speedDateStats = pgTable("speed_date_stats", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  totalDates: integer("total_dates").default(0),
+  totalConnections: integer("total_connections").default(0),
+  totalHeartsSent: integer("total_hearts_sent").default(0),
+  totalHeartsReceived: integer("total_hearts_received").default(0),
+  mutualMatchRate: integer("mutual_match_rate").default(0), // percentage
+  avgRatingReceived: integer("avg_rating_received").default(0),
+  avgRatingGiven: integer("avg_rating_given").default(0),
+  longestConnection: integer("longest_connection").default(0), // days
+  practiceSessionsCompleted: integer("practice_sessions_completed").default(0),
+  eventsAttended: integer("events_attended").default(0),
+  currentStreak: integer("current_streak").default(0), // consecutive days with dates
+  bestStreak: integer("best_streak").default(0),
+  lastDateAt: timestamp("last_date_at"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const speedDateStatsRelations = relations(speedDateStats, ({ one }) => ({
+  user: one(users, { fields: [speedDateStats.userId], references: [users.id] }),
+}));
+
+// Speed Dating Insert Schemas
+export const insertSpeedDatePreferencesSchema = createInsertSchema(speedDatePreferences).omit({ id: true, updatedAt: true });
+export const insertSpeedDateSessionSchema = createInsertSchema(speedDateSessions).omit({ id: true, createdAt: true });
+export const insertSpeedDateFeedbackSchema = createInsertSchema(speedDateFeedback).omit({ id: true, createdAt: true });
+export const insertSpeedDateConnectionSchema = createInsertSchema(speedDateConnections).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertSpeedDatePromptSchema = createInsertSchema(speedDatePrompts).omit({ id: true, createdAt: true });
+export const insertSpeedDateEventSchema = createInsertSchema(speedDateEvents).omit({ id: true, createdAt: true });
+export const insertSpeedDateEventRegistrationSchema = createInsertSchema(speedDateEventRegistrations).omit({ id: true, registeredAt: true });
+export const insertSpeedDateEventMatchSchema = createInsertSchema(speedDateEventMatches).omit({ id: true, createdAt: true });
+export const insertSpeedDateSpectatorSchema = createInsertSchema(speedDateSpectators).omit({ id: true, joinedAt: true });
+export const insertSpeedDateBoostSchema = createInsertSchema(speedDateBoosts).omit({ id: true, createdAt: true });
+export const insertSpeedDateStatsSchema = createInsertSchema(speedDateStats).omit({ id: true, updatedAt: true });
+
 // Insert schemas for community tables
 export const insertNotificationSchema = createInsertSchema(notifications).omit({ id: true, createdAt: true });
 export const insertDmThreadSchema = createInsertSchema(dmThreads).omit({ id: true, createdAt: true });
@@ -1614,3 +1935,27 @@ export type MentorSession = typeof mentorSessions.$inferSelect;
 export type InsertMentorSession = z.infer<typeof insertMentorSessionSchema>;
 export type MentorReview = typeof mentorReviews.$inferSelect;
 export type InsertMentorReview = z.infer<typeof insertMentorReviewSchema>;
+
+// Live Speed Dating Types
+export type SpeedDatePreferences = typeof speedDatePreferences.$inferSelect;
+export type InsertSpeedDatePreferences = z.infer<typeof insertSpeedDatePreferencesSchema>;
+export type SpeedDateSession = typeof speedDateSessions.$inferSelect;
+export type InsertSpeedDateSession = z.infer<typeof insertSpeedDateSessionSchema>;
+export type SpeedDateFeedback = typeof speedDateFeedback.$inferSelect;
+export type InsertSpeedDateFeedback = z.infer<typeof insertSpeedDateFeedbackSchema>;
+export type SpeedDateConnection = typeof speedDateConnections.$inferSelect;
+export type InsertSpeedDateConnection = z.infer<typeof insertSpeedDateConnectionSchema>;
+export type SpeedDatePrompt = typeof speedDatePrompts.$inferSelect;
+export type InsertSpeedDatePrompt = z.infer<typeof insertSpeedDatePromptSchema>;
+export type SpeedDateEvent = typeof speedDateEvents.$inferSelect;
+export type InsertSpeedDateEvent = z.infer<typeof insertSpeedDateEventSchema>;
+export type SpeedDateEventRegistration = typeof speedDateEventRegistrations.$inferSelect;
+export type InsertSpeedDateEventRegistration = z.infer<typeof insertSpeedDateEventRegistrationSchema>;
+export type SpeedDateEventMatch = typeof speedDateEventMatches.$inferSelect;
+export type InsertSpeedDateEventMatch = z.infer<typeof insertSpeedDateEventMatchSchema>;
+export type SpeedDateSpectator = typeof speedDateSpectators.$inferSelect;
+export type InsertSpeedDateSpectator = z.infer<typeof insertSpeedDateSpectatorSchema>;
+export type SpeedDateBoost = typeof speedDateBoosts.$inferSelect;
+export type InsertSpeedDateBoost = z.infer<typeof insertSpeedDateBoostSchema>;
+export type SpeedDateStats = typeof speedDateStats.$inferSelect;
+export type InsertSpeedDateStats = z.infer<typeof insertSpeedDateStatsSchema>;

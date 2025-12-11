@@ -53,6 +53,17 @@ import {
   userInventory,
   auras,
   userAuras,
+  speedDatePreferences,
+  speedDateSessions,
+  speedDateFeedback,
+  speedDateConnections,
+  speedDatePrompts,
+  speedDateEvents,
+  speedDateEventRegistrations,
+  speedDateEventMatches,
+  speedDateSpectators,
+  speedDateBoosts,
+  speedDateStats,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -2043,6 +2054,319 @@ export class DatabaseStorage implements IStorage {
     await db.update(users)
       .set({ equippedAura: null })
       .where(eq(users.id, userId));
+  }
+
+  // ============================================
+  // LIVE SPEED DATING METHODS
+  // ============================================
+
+  async getSpeedDatePreferences(userId: string): Promise<any | null> {
+    const [prefs] = await db.select().from(speedDatePreferences).where(eq(speedDatePreferences.userId, userId));
+    return prefs || null;
+  }
+
+  async upsertSpeedDatePreferences(userId: string, data: any): Promise<any> {
+    const existing = await this.getSpeedDatePreferences(userId);
+    if (existing) {
+      const [updated] = await db.update(speedDatePreferences)
+        .set({ ...data, updatedAt: new Date() })
+        .where(eq(speedDatePreferences.userId, userId))
+        .returning();
+      return updated;
+    }
+    const [created] = await db.insert(speedDatePreferences)
+      .values({ userId, ...data })
+      .returning();
+    return created;
+  }
+
+  async getSpeedDateStats(userId: string): Promise<any | null> {
+    const [stats] = await db.select().from(speedDateStats).where(eq(speedDateStats.userId, userId));
+    return stats || null;
+  }
+
+  async findWaitingSpeedDateSession(userId: string): Promise<any | null> {
+    const [session] = await db.select()
+      .from(speedDateSessions)
+      .where(and(
+        eq(speedDateSessions.user1Id, userId),
+        eq(speedDateSessions.status, "waiting")
+      ));
+    return session || null;
+  }
+
+  async findMatchableSpeedDateSession(excludeUserId: string): Promise<any | null> {
+    const [session] = await db.select()
+      .from(speedDateSessions)
+      .where(and(
+        eq(speedDateSessions.status, "waiting"),
+        eq(speedDateSessions.sessionType, "live"),
+        sql`${speedDateSessions.user1Id} != ${excludeUserId}`
+      ))
+      .orderBy(speedDateSessions.createdAt)
+      .limit(1);
+    return session || null;
+  }
+
+  async createSpeedDateSession(data: any): Promise<any> {
+    const [session] = await db.insert(speedDateSessions)
+      .values(data)
+      .returning();
+    return session;
+  }
+
+  async matchSpeedDateSession(sessionId: number, user2Id: string): Promise<any> {
+    const [session] = await db.update(speedDateSessions)
+      .set({ user2Id, status: "matched", matchedAt: new Date() })
+      .where(eq(speedDateSessions.id, sessionId))
+      .returning();
+    return session;
+  }
+
+  async cancelSpeedDateSession(userId: string): Promise<void> {
+    await db.update(speedDateSessions)
+      .set({ status: "cancelled" })
+      .where(and(
+        eq(speedDateSessions.user1Id, userId),
+        eq(speedDateSessions.status, "waiting")
+      ));
+  }
+
+  async getSpeedDateSession(sessionId: number): Promise<any | null> {
+    const [session] = await db.select().from(speedDateSessions).where(eq(speedDateSessions.id, sessionId));
+    if (!session) return null;
+    const user1 = await this.getUser(session.user1Id);
+    const user2 = session.user2Id ? await this.getUser(session.user2Id) : null;
+    return { ...session, user1, user2 };
+  }
+
+  async startSpeedDateSession(sessionId: number): Promise<any> {
+    const [session] = await db.update(speedDateSessions)
+      .set({ status: "live", startedAt: new Date() })
+      .where(eq(speedDateSessions.id, sessionId))
+      .returning();
+    return session;
+  }
+
+  async endSpeedDateSession(sessionId: number): Promise<any> {
+    const [session] = await db.update(speedDateSessions)
+      .set({ status: "feedback", endedAt: new Date() })
+      .where(eq(speedDateSessions.id, sessionId))
+      .returning();
+    return session;
+  }
+
+  async heartSpeedDateSession(sessionId: number, userId: string, hearted: boolean): Promise<any> {
+    const [session] = await db.select().from(speedDateSessions).where(eq(speedDateSessions.id, sessionId));
+    if (!session) throw new Error("Session not found");
+
+    const updates: any = {};
+    if (session.user1Id === userId) {
+      updates.user1Hearted = hearted;
+    } else if (session.user2Id === userId) {
+      updates.user2Hearted = hearted;
+    }
+
+    const [updated] = await db.update(speedDateSessions)
+      .set(updates)
+      .where(eq(speedDateSessions.id, sessionId))
+      .returning();
+
+    if (updated.user1Hearted && updated.user2Hearted && !updated.mutualMatch) {
+      await db.update(speedDateSessions)
+        .set({ mutualMatch: true })
+        .where(eq(speedDateSessions.id, sessionId));
+
+      await db.insert(speedDateConnections).values({
+        sessionId,
+        user1Id: updated.user1Id,
+        user2Id: updated.user2Id!,
+        status: "connected",
+      });
+    }
+
+    return updated;
+  }
+
+  async createSpeedDateFeedback(data: any): Promise<any> {
+    const [feedback] = await db.insert(speedDateFeedback).values(data).returning();
+    return feedback;
+  }
+
+  async getSpeedDatePrompts(category?: string, limit: number = 5): Promise<any[]> {
+    if (category) {
+      return db.select().from(speedDatePrompts)
+        .where(eq(speedDatePrompts.category, category))
+        .limit(limit);
+    }
+    return db.select().from(speedDatePrompts).limit(limit);
+  }
+
+  async getRandomSpeedDatePrompt(category?: string, excludeIds: number[] = []): Promise<any | null> {
+    let query = db.select().from(speedDatePrompts);
+    if (category) {
+      query = query.where(eq(speedDatePrompts.category, category)) as any;
+    }
+    const prompts = await query;
+    const filtered = prompts.filter(p => !excludeIds.includes(p.id));
+    if (filtered.length === 0) return null;
+    return filtered[Math.floor(Math.random() * filtered.length)];
+  }
+
+  async getUserSpeedDateConnections(userId: string): Promise<any[]> {
+    const connections = await db.select()
+      .from(speedDateConnections)
+      .where(or(
+        eq(speedDateConnections.user1Id, userId),
+        eq(speedDateConnections.user2Id, userId)
+      ))
+      .orderBy(desc(speedDateConnections.createdAt));
+
+    const results: any[] = [];
+    for (const conn of connections) {
+      const otherUserId = conn.user1Id === userId ? conn.user2Id : conn.user1Id;
+      const otherUser = await this.getUser(otherUserId);
+      results.push({ ...conn, otherUser });
+    }
+    return results;
+  }
+
+  async getUserSpeedDateHistory(userId: string, limit: number = 20): Promise<any[]> {
+    const sessions = await db.select()
+      .from(speedDateSessions)
+      .where(or(
+        eq(speedDateSessions.user1Id, userId),
+        eq(speedDateSessions.user2Id, userId)
+      ))
+      .orderBy(desc(speedDateSessions.createdAt))
+      .limit(limit);
+
+    const results: any[] = [];
+    for (const session of sessions) {
+      const otherUserId = session.user1Id === userId ? session.user2Id : session.user1Id;
+      const otherUser = otherUserId ? await this.getUser(otherUserId) : null;
+      results.push({ ...session, otherUser });
+    }
+    return results;
+  }
+
+  async getSpeedDateEvents(status: string = "upcoming"): Promise<any[]> {
+    return db.select()
+      .from(speedDateEvents)
+      .where(eq(speedDateEvents.status, status))
+      .orderBy(speedDateEvents.startTime);
+  }
+
+  async getSpeedDateEvent(eventId: number): Promise<any | null> {
+    const [event] = await db.select().from(speedDateEvents).where(eq(speedDateEvents.id, eventId));
+    if (!event) return null;
+    const host = event.hostId ? await this.getUser(event.hostId) : null;
+    return { ...event, host };
+  }
+
+  async registerForSpeedDateEvent(eventId: number, userId: string, data: any): Promise<any> {
+    const checkInCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+    const [reg] = await db.insert(speedDateEventRegistrations)
+      .values({ eventId, userId, checkInCode, ...data })
+      .returning();
+    
+    await db.update(speedDateEvents)
+      .set({ currentParticipants: sql`${speedDateEvents.currentParticipants} + 1` })
+      .where(eq(speedDateEvents.id, eventId));
+    
+    return reg;
+  }
+
+  async checkInToSpeedDateEvent(eventId: number, userId: string, code: string): Promise<any> {
+    const [reg] = await db.select()
+      .from(speedDateEventRegistrations)
+      .where(and(
+        eq(speedDateEventRegistrations.eventId, eventId),
+        eq(speedDateEventRegistrations.userId, userId)
+      ));
+
+    if (!reg) throw new Error("Registration not found");
+    if (reg.checkInCode !== code) throw new Error("Invalid check-in code");
+
+    const [updated] = await db.update(speedDateEventRegistrations)
+      .set({ status: "checked_in", checkedInAt: new Date() })
+      .where(eq(speedDateEventRegistrations.id, reg.id))
+      .returning();
+
+    return updated;
+  }
+
+  async getUserSpeedDateBoosts(userId: string): Promise<any[]> {
+    return db.select()
+      .from(speedDateBoosts)
+      .where(and(
+        eq(speedDateBoosts.userId, userId),
+        or(
+          sql`${speedDateBoosts.expiresAt} IS NULL`,
+          sql`${speedDateBoosts.expiresAt} > NOW()`
+        )
+      ));
+  }
+
+  async useSpeedDateBoost(userId: string, boostType: string, sessionId?: number): Promise<any> {
+    const [boost] = await db.select()
+      .from(speedDateBoosts)
+      .where(and(
+        eq(speedDateBoosts.userId, userId),
+        eq(speedDateBoosts.boostType, boostType),
+        sql`${speedDateBoosts.quantity} > 0`
+      ));
+
+    if (!boost) throw new Error("No boost available");
+
+    if (boost.quantity > 1) {
+      await db.update(speedDateBoosts)
+        .set({ quantity: sql`${speedDateBoosts.quantity} - 1` })
+        .where(eq(speedDateBoosts.id, boost.id));
+    } else {
+      await db.delete(speedDateBoosts).where(eq(speedDateBoosts.id, boost.id));
+    }
+
+    if (boostType === "extend_time" && sessionId) {
+      await db.update(speedDateSessions)
+        .set({ extendedDuration: sql`${speedDateSessions.extendedDuration} + 120` })
+        .where(eq(speedDateSessions.id, sessionId));
+    }
+
+    return { success: true, boostType };
+  }
+
+  async getSpeedDateLeaderboard(): Promise<any[]> {
+    const stats = await db.select()
+      .from(speedDateStats)
+      .orderBy(desc(speedDateStats.totalConnections))
+      .limit(20);
+
+    const results: any[] = [];
+    for (const stat of stats) {
+      const user = await this.getUser(stat.userId);
+      if (user) results.push({ ...stat, user });
+    }
+    return results;
+  }
+
+  async getSpeedDateSuccessStories(): Promise<any[]> {
+    const connections = await db.select()
+      .from(speedDateConnections)
+      .where(and(
+        eq(speedDateConnections.isSuccessStory, true),
+        eq(speedDateConnections.successStoryApproved, true)
+      ))
+      .orderBy(desc(speedDateConnections.createdAt))
+      .limit(10);
+
+    const results: any[] = [];
+    for (const conn of connections) {
+      const user1 = await this.getUser(conn.user1Id);
+      const user2 = await this.getUser(conn.user2Id);
+      results.push({ ...conn, user1, user2 });
+    }
+    return results;
   }
 }
 

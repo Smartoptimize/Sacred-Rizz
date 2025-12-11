@@ -57,8 +57,13 @@ function broadcast(data: any, excludeUserId?: string) {
   });
 }
 
+import speedDatesRouter from "./routes/speedDates";
+
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   await setupAuth(app);
+
+  // Speed Dating Routes
+  app.use("/api/speed-dates", speedDatesRouter);
 
   // Vapi token endpoint for voice AI
   app.get("/api/vapi/token", (req, res) => {
