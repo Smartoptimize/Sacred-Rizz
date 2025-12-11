@@ -1088,6 +1088,566 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // ==========================================
+  // COACH PORTAL ROUTES
+  // ==========================================
+
+  // Get or create coach profile for current user
+  app.get("/api/coach/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      res.json(coach || null);
+    } catch (error) {
+      console.error("Error fetching coach profile:", error);
+      res.status(500).json({ message: "Failed to fetch coach profile" });
+    }
+  });
+
+  app.post("/api/coach/register", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const existingCoach = await storage.getCoachByUserId(userId);
+      if (existingCoach) {
+        return res.status(400).json({ message: "Already registered as a coach" });
+      }
+      
+      const coach = await storage.createCoach({
+        userId,
+        businessName: req.body.businessName,
+        tagline: req.body.tagline,
+        specialty: req.body.specialty,
+        yearsExperience: req.body.yearsExperience || 0,
+        certifications: req.body.certifications,
+        websiteUrl: req.body.websiteUrl,
+        linkedinUrl: req.body.linkedinUrl,
+        instagramUrl: req.body.instagramUrl,
+      });
+      
+      // Update user to mark as coach
+      await storage.updateUser(userId, { isCoach: true } as any);
+      
+      res.json(coach);
+    } catch (error) {
+      console.error("Error registering coach:", error);
+      res.status(500).json({ message: "Failed to register as coach" });
+    }
+  });
+
+  app.patch("/api/coach/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const updated = await storage.updateCoach(coach.id, req.body);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating coach profile:", error);
+      res.status(500).json({ message: "Failed to update coach profile" });
+    }
+  });
+
+  // Coach dashboard stats
+  app.get("/api/coach/dashboard", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const [clients, sessions, packages] = await Promise.all([
+        storage.getCoachClients(coach.id),
+        storage.getCoachSessions(coach.id),
+        storage.getCoachPackages(coach.id),
+      ]);
+      
+      const activeClients = clients.filter(c => c.status === "active").length;
+      const pendingInvites = clients.filter(c => c.status === "invited").length;
+      const upcomingSessions = sessions.filter(s => 
+        s.status === "scheduled" && s.scheduledAt && new Date(s.scheduledAt) > new Date()
+      ).length;
+      const completedSessions = sessions.filter(s => s.status === "completed").length;
+      
+      // Calculate average client improvement
+      const avgImprovement = clients.reduce((acc, c) => acc + (c.scoreImprovement || 0), 0) / (activeClients || 1);
+      
+      res.json({
+        coach,
+        stats: {
+          totalClients: clients.length,
+          activeClients,
+          pendingInvites,
+          upcomingSessions,
+          completedSessions,
+          avgImprovement: Math.round(avgImprovement),
+          totalSessionsCompleted: completedSessions,
+        },
+        recentClients: clients.slice(0, 5),
+        upcomingSessionsList: sessions
+          .filter(s => s.status === "scheduled" && s.scheduledAt && new Date(s.scheduledAt) > new Date())
+          .slice(0, 5),
+        packages,
+      });
+    } catch (error) {
+      console.error("Error fetching coach dashboard:", error);
+      res.status(500).json({ message: "Failed to fetch dashboard" });
+    }
+  });
+
+  // Client management
+  app.get("/api/coach/clients", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const clients = await storage.getCoachClients(coach.id);
+      res.json(clients);
+    } catch (error) {
+      console.error("Error fetching clients:", error);
+      res.status(500).json({ message: "Failed to fetch clients" });
+    }
+  });
+
+  app.post("/api/coach/clients/invite", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      // Generate invite token
+      const inviteToken = `CI${Date.now().toString(36)}${Math.random().toString(36).substring(2, 8)}`.toUpperCase();
+      
+      const client = await storage.createCoachClient({
+        coachId: coach.id,
+        inviteEmail: req.body.email,
+        inviteToken,
+        nickname: req.body.nickname,
+        goals: req.body.goals,
+        status: "invited",
+        stage: "prospect",
+      });
+      
+      // Update coach stats
+      await storage.updateCoach(coach.id, {
+        totalClients: (coach.totalClients || 0) + 1,
+      });
+      
+      res.json({
+        client,
+        inviteLink: `${req.protocol}://${req.get('host')}/coach/join/${inviteToken}`,
+      });
+    } catch (error) {
+      console.error("Error inviting client:", error);
+      res.status(500).json({ message: "Failed to invite client" });
+    }
+  });
+
+  app.get("/api/coach/clients/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const client = await storage.getCoachClient(parseInt(req.params.id));
+      if (!client || client.coachId !== coach.id) {
+        return res.status(404).json({ message: "Client not found" });
+      }
+      
+      const [sessions, milestones, assignments] = await Promise.all([
+        storage.getClientSessions(client.id),
+        storage.getClientMilestones(client.id),
+        storage.getClientAssignments(client.id),
+      ]);
+      
+      res.json({
+        client,
+        sessions,
+        milestones,
+        assignments,
+      });
+    } catch (error) {
+      console.error("Error fetching client:", error);
+      res.status(500).json({ message: "Failed to fetch client" });
+    }
+  });
+
+  app.patch("/api/coach/clients/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const client = await storage.getCoachClient(parseInt(req.params.id));
+      if (!client || client.coachId !== coach.id) {
+        return res.status(404).json({ message: "Client not found" });
+      }
+      
+      const updated = await storage.updateCoachClient(client.id, req.body);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating client:", error);
+      res.status(500).json({ message: "Failed to update client" });
+    }
+  });
+
+  // Client joining via invite link
+  app.post("/api/coach/join/:token", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const client = await storage.getCoachClientByToken(req.params.token);
+      
+      if (!client) {
+        return res.status(404).json({ message: "Invalid invite link" });
+      }
+      
+      if (client.status !== "invited") {
+        return res.status(400).json({ message: "This invite has already been used" });
+      }
+      
+      // Get user's current rizz score as starting score
+      const user = await storage.getUser(userId);
+      const scores = await storage.getScoresByUser(userId, 1);
+      const startingScore = scores.length > 0 ? scores[0].score : 0;
+      
+      const updated = await storage.updateCoachClient(client.id, {
+        clientUserId: userId,
+        status: "active",
+        stage: "onboarding",
+        startingScore,
+        currentScore: startingScore,
+        joinedAt: new Date(),
+      });
+      
+      // Update coach active clients count
+      const coach = await storage.getCoach(client.coachId);
+      if (coach) {
+        await storage.updateCoach(coach.id, {
+          activeClients: (coach.activeClients || 0) + 1,
+        });
+      }
+      
+      res.json({
+        message: "Successfully joined as a client!",
+        client: updated,
+        coach,
+      });
+    } catch (error) {
+      console.error("Error joining as client:", error);
+      res.status(500).json({ message: "Failed to join as client" });
+    }
+  });
+
+  // Session management
+  app.get("/api/coach/sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const sessions = await storage.getCoachSessions(coach.id);
+      res.json(sessions);
+    } catch (error) {
+      console.error("Error fetching sessions:", error);
+      res.status(500).json({ message: "Failed to fetch sessions" });
+    }
+  });
+
+  app.post("/api/coach/sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const session = await storage.createCoachSession({
+        coachId: coach.id,
+        clientId: req.body.clientId,
+        title: req.body.title,
+        description: req.body.description,
+        sessionType: req.body.sessionType || "voice",
+        scheduledAt: req.body.scheduledAt ? new Date(req.body.scheduledAt) : undefined,
+        saphiraScenario: req.body.saphiraScenario,
+        saphiraPrompt: req.body.saphiraPrompt,
+      });
+      
+      // Update client's next session
+      await storage.updateCoachClient(req.body.clientId, {
+        nextSessionAt: session.scheduledAt,
+      });
+      
+      res.json(session);
+    } catch (error) {
+      console.error("Error creating session:", error);
+      res.status(500).json({ message: "Failed to create session" });
+    }
+  });
+
+  app.patch("/api/coach/sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const session = await storage.updateCoachSession(parseInt(req.params.id), req.body);
+      
+      // If session completed, update client stats
+      if (req.body.status === "completed" && session) {
+        const client = await storage.getCoachClient(session.clientId);
+        if (client) {
+          await storage.updateCoachClient(client.id, {
+            sessionsCompleted: (client.sessionsCompleted || 0) + 1,
+            lastSessionAt: new Date(),
+            currentScore: req.body.overallScore || client.currentScore,
+            scoreImprovement: (req.body.overallScore || client.currentScore || 0) - (client.startingScore || 0),
+          });
+        }
+        
+        // Update coach stats
+        await storage.updateCoach(coach.id, {
+          totalSessions: (coach.totalSessions || 0) + 1,
+        });
+      }
+      
+      res.json(session);
+    } catch (error) {
+      console.error("Error updating session:", error);
+      res.status(500).json({ message: "Failed to update session" });
+    }
+  });
+
+  // Milestones
+  app.post("/api/coach/clients/:clientId/milestones", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const milestone = await storage.createClientMilestone({
+        clientId: parseInt(req.params.clientId),
+        coachId: coach.id,
+        title: req.body.title,
+        description: req.body.description,
+        category: req.body.category,
+        targetValue: req.body.targetValue,
+        xpReward: req.body.xpReward || 100,
+        apReward: req.body.apReward || 25,
+        dueDate: req.body.dueDate ? new Date(req.body.dueDate) : undefined,
+      });
+      
+      res.json(milestone);
+    } catch (error) {
+      console.error("Error creating milestone:", error);
+      res.status(500).json({ message: "Failed to create milestone" });
+    }
+  });
+
+  app.patch("/api/coach/milestones/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const milestone = await storage.updateClientMilestone(parseInt(req.params.id), req.body);
+      
+      // If completed, award XP/AP to client
+      if (req.body.isCompleted && milestone) {
+        const client = await storage.getCoachClient(milestone.clientId);
+        if (client && client.clientUserId) {
+          const user = await storage.getUser(client.clientUserId);
+          if (user) {
+            await storage.updateUser(client.clientUserId, {
+              xp: (user.xp || 0) + (milestone.xpReward || 0),
+              ap: (user.ap || 0) + (milestone.apReward || 0),
+            });
+          }
+        }
+      }
+      
+      res.json(milestone);
+    } catch (error) {
+      console.error("Error updating milestone:", error);
+      res.status(500).json({ message: "Failed to update milestone" });
+    }
+  });
+
+  // Assignments
+  app.post("/api/coach/clients/:clientId/assignments", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const assignment = await storage.createClientAssignment({
+        clientId: parseInt(req.params.clientId),
+        coachId: coach.id,
+        title: req.body.title,
+        description: req.body.description,
+        instructions: req.body.instructions,
+        assignmentType: req.body.assignmentType || "practice",
+        saphiraMission: req.body.saphiraMission,
+        targetScore: req.body.targetScore,
+        xpReward: req.body.xpReward || 50,
+        apReward: req.body.apReward || 10,
+        dueDate: req.body.dueDate ? new Date(req.body.dueDate) : undefined,
+      });
+      
+      res.json(assignment);
+    } catch (error) {
+      console.error("Error creating assignment:", error);
+      res.status(500).json({ message: "Failed to create assignment" });
+    }
+  });
+
+  app.patch("/api/coach/assignments/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const assignment = await storage.updateClientAssignment(parseInt(req.params.id), req.body);
+      
+      // If completed, award XP/AP and update client stats
+      if (req.body.status === "completed" && assignment) {
+        const client = await storage.getCoachClient(assignment.clientId);
+        if (client) {
+          await storage.updateCoachClient(client.id, {
+            assignmentsCompleted: (client.assignmentsCompleted || 0) + 1,
+          });
+          
+          if (client.clientUserId) {
+            const user = await storage.getUser(client.clientUserId);
+            if (user) {
+              await storage.updateUser(client.clientUserId, {
+                xp: (user.xp || 0) + (assignment.xpReward || 0),
+                ap: (user.ap || 0) + (assignment.apReward || 0),
+              });
+            }
+          }
+        }
+      }
+      
+      res.json(assignment);
+    } catch (error) {
+      console.error("Error updating assignment:", error);
+      res.status(500).json({ message: "Failed to update assignment" });
+    }
+  });
+
+  // Playbooks
+  app.get("/api/coach/playbooks", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const playbooks = await storage.getCoachPlaybooks(coach.id);
+      res.json(playbooks);
+    } catch (error) {
+      console.error("Error fetching playbooks:", error);
+      res.status(500).json({ message: "Failed to fetch playbooks" });
+    }
+  });
+
+  app.post("/api/coach/playbooks", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const playbook = await storage.createCoachPlaybook({
+        coachId: coach.id,
+        name: req.body.name,
+        description: req.body.description,
+        category: req.body.category,
+        saphiraPrompt: req.body.saphiraPrompt,
+        scenario: req.body.scenario,
+        difficulty: req.body.difficulty,
+        estimatedDuration: req.body.estimatedDuration,
+        targetSkills: req.body.targetSkills,
+        successCriteria: req.body.successCriteria,
+        isPublic: req.body.isPublic || false,
+      });
+      
+      res.json(playbook);
+    } catch (error) {
+      console.error("Error creating playbook:", error);
+      res.status(500).json({ message: "Failed to create playbook" });
+    }
+  });
+
+  app.patch("/api/coach/playbooks/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const playbook = await storage.updateCoachPlaybook(parseInt(req.params.id), req.body);
+      res.json(playbook);
+    } catch (error) {
+      console.error("Error updating playbook:", error);
+      res.status(500).json({ message: "Failed to update playbook" });
+    }
+  });
+
+  // Coach packages
+  app.get("/api/coach/packages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const packages = await storage.getCoachPackages(coach.id);
+      res.json(packages);
+    } catch (error) {
+      console.error("Error fetching packages:", error);
+      res.status(500).json({ message: "Failed to fetch packages" });
+    }
+  });
+
+  app.post("/api/coach/packages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const coach = await storage.getCoachByUserId(userId);
+      if (!coach) {
+        return res.status(404).json({ message: "Coach profile not found" });
+      }
+      
+      const pkg = await storage.createCoachPackage({
+        coachId: coach.id,
+        name: req.body.name,
+        description: req.body.description,
+        price: req.body.price,
+        duration: req.body.duration,
+        sessionsPerMonth: req.body.sessionsPerMonth,
+        saphiraMinutes: req.body.saphiraMinutes,
+        includesTextMuse: req.body.includesTextMuse,
+        includesDateEval: req.body.includesDateEval,
+        features: req.body.features,
+      });
+      
+      res.json(pkg);
+    } catch (error) {
+      console.error("Error creating package:", error);
+      res.status(500).json({ message: "Failed to create package" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 
