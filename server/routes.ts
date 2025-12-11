@@ -1787,6 +1787,169 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // ========== COSMIC EVENTS ROUTES ==========
+  
+  // Search events
+  app.get("/api/events/search", isAuthenticated, async (req: any, res) => {
+    try {
+      const { city, category, limit } = req.query;
+      const { searchAndCacheEvents } = await import("./engine/eventService");
+      
+      const events = await searchAndCacheEvents({
+        city: city as string,
+        category: category as string,
+      });
+      
+      res.json(events.slice(0, parseInt(limit as string) || 20));
+    } catch (error) {
+      console.error("Error searching events:", error);
+      res.status(500).json({ message: "Failed to search events" });
+    }
+  });
+
+  // Get recommended events for user
+  app.get("/api/events/recommendations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { city } = req.query;
+      const { getRecommendedEventsForUser } = await import("./engine/eventService");
+      
+      const recommendations = await getRecommendedEventsForUser(userId, city as string);
+      
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error fetching recommendations:", error);
+      res.status(500).json({ message: "Failed to fetch recommendations" });
+    }
+  });
+
+  // Get single event details
+  app.get("/api/events/:eventId", isAuthenticated, async (req: any, res) => {
+    try {
+      const eventId = parseInt(req.params.eventId);
+      const event = await storage.getEvent(eventId);
+      
+      if (!event) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      res.json(event);
+    } catch (error) {
+      console.error("Error fetching event:", error);
+      res.status(500).json({ message: "Failed to fetch event" });
+    }
+  });
+
+  // RSVP to event
+  app.post("/api/events/:eventId/rsvp", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const eventId = parseInt(req.params.eventId);
+      const { status, notifyMatches } = req.body;
+      
+      const existing = await storage.hasUserRsvped(userId, eventId);
+      if (existing) {
+        return res.status(400).json({ message: "Already RSVP'd to this event" });
+      }
+      
+      const rsvp = await storage.createEventRsvp({
+        userId,
+        eventId,
+        status: status || "interested",
+        notifyMatches: notifyMatches !== false,
+      });
+      
+      res.json(rsvp);
+    } catch (error) {
+      console.error("Error creating RSVP:", error);
+      res.status(500).json({ message: "Failed to RSVP" });
+    }
+  });
+
+  // Remove RSVP from event
+  app.delete("/api/events/:eventId/rsvp", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const eventId = parseInt(req.params.eventId);
+      
+      await storage.deleteEventRsvp(userId, eventId);
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing RSVP:", error);
+      res.status(500).json({ message: "Failed to remove RSVP" });
+    }
+  });
+
+  // Get user's RSVPs
+  app.get("/api/events/user/rsvps", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const rsvps = await storage.getUserEventRsvps(userId);
+      
+      res.json(rsvps);
+    } catch (error) {
+      console.error("Error fetching user RSVPs:", error);
+      res.status(500).json({ message: "Failed to fetch RSVPs" });
+    }
+  });
+
+  // Get compatible attendees for an event
+  app.get("/api/events/:eventId/compatibility", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const eventId = parseInt(req.params.eventId);
+      const { findCompatibleAttendeesForEvent } = await import("./engine/eventCompatibilityEngine");
+      
+      const compatibleAttendees = await findCompatibleAttendeesForEvent(eventId, userId);
+      
+      res.json(compatibleAttendees);
+    } catch (error) {
+      console.error("Error fetching compatible attendees:", error);
+      res.status(500).json({ message: "Failed to fetch compatible attendees" });
+    }
+  });
+
+  // Get user's event preferences
+  app.get("/api/events/preferences", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const prefs = await storage.getUserEventPreferences(userId);
+      
+      res.json(prefs || {
+        shareEventInterest: false,
+        showOnlyToCompatible: true,
+        minCompatibilityScore: 60,
+        preferredRadius: 50,
+      });
+    } catch (error) {
+      console.error("Error fetching event preferences:", error);
+      res.status(500).json({ message: "Failed to fetch preferences" });
+    }
+  });
+
+  // Update user's event preferences
+  app.post("/api/events/preferences", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { shareEventInterest, showOnlyToCompatible, minCompatibilityScore, preferredRadius, preferredCity, preferredCategories } = req.body;
+      
+      const prefs = await storage.upsertUserEventPreferences(userId, {
+        shareEventInterest,
+        showOnlyToCompatible,
+        minCompatibilityScore,
+        preferredRadius,
+        preferredCity,
+        preferredCategories,
+      });
+      
+      res.json(prefs);
+    } catch (error) {
+      console.error("Error updating event preferences:", error);
+      res.status(500).json({ message: "Failed to update preferences" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 
