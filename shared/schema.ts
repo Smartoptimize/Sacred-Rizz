@@ -514,9 +514,305 @@ export const referralsRelations = relations(referrals, ({ one }) => ({
   }),
 }));
 
+// ==========================================
+// DATING COACH PORTAL TABLES
+// ==========================================
+
+// Coach Profiles - Professional dating coaches
+export const coaches = pgTable("coaches", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  businessName: varchar("business_name"),
+  tagline: text("tagline"),
+  specialty: varchar("specialty"),
+  yearsExperience: integer("years_experience").default(0),
+  certifications: text("certifications"),
+  websiteUrl: varchar("website_url"),
+  linkedinUrl: varchar("linkedin_url"),
+  instagramUrl: varchar("instagram_url"),
+  tier: varchar("tier").default("solo"),
+  maxClients: integer("max_clients").default(5),
+  monthlyRate: integer("monthly_rate").default(0),
+  brandColor: varchar("brand_color").default("#F04D98"),
+  logoUrl: varchar("logo_url"),
+  totalClients: integer("total_clients").default(0),
+  activeClients: integer("active_clients").default(0),
+  totalSessions: integer("total_sessions").default(0),
+  avgClientProgress: integer("avg_client_progress").default(0),
+  successRate: integer("success_rate").default(0),
+  rating: integer("rating").default(0),
+  reviewCount: integer("review_count").default(0),
+  isVerified: boolean("is_verified").default(false),
+  isActive: boolean("is_active").default(true),
+  stripeAccountId: varchar("stripe_account_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const coachesRelations = relations(coaches, ({ one, many }) => ({
+  user: one(users, {
+    fields: [coaches.userId],
+    references: [users.id],
+  }),
+  clients: many(coachClients),
+  sessions: many(coachSessions),
+  packages: many(coachPackages),
+  playbooks: many(coachPlaybooks),
+}));
+
+// Coach-Client Relationships
+export const coachClients = pgTable("coach_clients", {
+  id: serial("id").primaryKey(),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  clientUserId: varchar("client_user_id").references(() => users.id),
+  inviteEmail: varchar("invite_email"),
+  inviteToken: varchar("invite_token"),
+  status: varchar("status").default("invited"),
+  stage: varchar("stage").default("prospect"),
+  nickname: varchar("nickname"),
+  goals: text("goals"),
+  romanticArchetype: varchar("romantic_archetype"),
+  attachmentStyle: varchar("attachment_style"),
+  challengeAreas: text("challenge_areas"),
+  strengths: text("strengths"),
+  boundaries: text("boundaries"),
+  idealPartnerProfile: text("ideal_partner_profile"),
+  startingScore: integer("starting_score").default(0),
+  currentScore: integer("current_score").default(0),
+  scoreImprovement: integer("score_improvement").default(0),
+  sessionsCompleted: integer("sessions_completed").default(0),
+  assignmentsCompleted: integer("assignments_completed").default(0),
+  xpEarned: integer("xp_earned").default(0),
+  lastSessionAt: timestamp("last_session_at"),
+  nextSessionAt: timestamp("next_session_at"),
+  notes: text("notes"),
+  packageId: integer("package_id").references(() => coachPackages.id),
+  joinedAt: timestamp("joined_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const coachClientsRelations = relations(coachClients, ({ one, many }) => ({
+  coach: one(coaches, {
+    fields: [coachClients.coachId],
+    references: [coaches.id],
+  }),
+  clientUser: one(users, {
+    fields: [coachClients.clientUserId],
+    references: [users.id],
+  }),
+  package: one(coachPackages, {
+    fields: [coachClients.packageId],
+    references: [coachPackages.id],
+  }),
+  sessions: many(coachSessions),
+  milestones: many(clientMilestones),
+  assignments: many(clientAssignments),
+}));
+
+// Coach Packages/Tiers
+export const coachPackages = pgTable("coach_packages", {
+  id: serial("id").primaryKey(),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  price: integer("price").default(0),
+  duration: varchar("duration").default("monthly"),
+  sessionsPerMonth: integer("sessions_per_month").default(4),
+  saphiraMinutes: integer("saphira_minutes").default(60),
+  includesTextMuse: boolean("includes_text_muse").default(false),
+  includesDateEval: boolean("includes_date_eval").default(false),
+  features: text("features"),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const coachPackagesRelations = relations(coachPackages, ({ one, many }) => ({
+  coach: one(coaches, {
+    fields: [coachPackages.coachId],
+    references: [coaches.id],
+  }),
+  clients: many(coachClients),
+}));
+
+// Coaching Sessions
+export const coachSessions = pgTable("coach_sessions", {
+  id: serial("id").primaryKey(),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  clientId: integer("client_id").notNull().references(() => coachClients.id),
+  title: varchar("title"),
+  description: text("description"),
+  sessionType: varchar("session_type").default("voice"),
+  status: varchar("status").default("scheduled"),
+  scheduledAt: timestamp("scheduled_at"),
+  startedAt: timestamp("started_at"),
+  endedAt: timestamp("ended_at"),
+  duration: integer("duration").default(0),
+  saphiraScenario: varchar("saphira_scenario"),
+  saphiraPrompt: text("saphira_prompt"),
+  rizzScoreId: integer("rizz_score_id").references(() => rizzScores.id),
+  avgConfidence: integer("avg_confidence").default(0),
+  avgWarmth: integer("avg_warmth").default(0),
+  avgPlayfulness: integer("avg_playfulness").default(0),
+  avgCourage: integer("avg_courage").default(0),
+  avgPresence: integer("avg_presence").default(0),
+  overallScore: integer("overall_score").default(0),
+  transcript: text("transcript"),
+  coachNotes: text("coach_notes"),
+  actionItems: text("action_items"),
+  nextSteps: text("next_steps"),
+  clientFeedback: text("client_feedback"),
+  clientRating: integer("client_rating"),
+  meetingUrl: varchar("meeting_url"),
+  recordingUrl: varchar("recording_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const coachSessionsRelations = relations(coachSessions, ({ one }) => ({
+  coach: one(coaches, {
+    fields: [coachSessions.coachId],
+    references: [coaches.id],
+  }),
+  client: one(coachClients, {
+    fields: [coachSessions.clientId],
+    references: [coachClients.id],
+  }),
+  rizzScore: one(rizzScores, {
+    fields: [coachSessions.rizzScoreId],
+    references: [rizzScores.id],
+  }),
+}));
+
+// Client Milestones - Goal tracking
+export const clientMilestones = pgTable("client_milestones", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").notNull().references(() => coachClients.id),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  category: varchar("category").default("confidence"),
+  targetValue: integer("target_value").default(0),
+  currentValue: integer("current_value").default(0),
+  xpReward: integer("xp_reward").default(100),
+  apReward: integer("ap_reward").default(25),
+  isCompleted: boolean("is_completed").default(false),
+  completedAt: timestamp("completed_at"),
+  dueDate: timestamp("due_date"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const clientMilestonesRelations = relations(clientMilestones, ({ one }) => ({
+  client: one(coachClients, {
+    fields: [clientMilestones.clientId],
+    references: [coachClients.id],
+  }),
+  coach: one(coaches, {
+    fields: [clientMilestones.coachId],
+    references: [coaches.id],
+  }),
+}));
+
+// Client Assignments - Homework tasks
+export const clientAssignments = pgTable("client_assignments", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").notNull().references(() => coachClients.id),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  instructions: text("instructions"),
+  assignmentType: varchar("assignment_type").default("practice"),
+  saphiraMission: varchar("saphira_mission"),
+  targetScore: integer("target_score").default(0),
+  achievedScore: integer("achieved_score").default(0),
+  xpReward: integer("xp_reward").default(50),
+  apReward: integer("ap_reward").default(10),
+  status: varchar("status").default("pending"),
+  clientNotes: text("client_notes"),
+  coachFeedback: text("coach_feedback"),
+  dueDate: timestamp("due_date"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const clientAssignmentsRelations = relations(clientAssignments, ({ one }) => ({
+  client: one(coachClients, {
+    fields: [clientAssignments.clientId],
+    references: [coachClients.id],
+  }),
+  coach: one(coaches, {
+    fields: [clientAssignments.coachId],
+    references: [coaches.id],
+  }),
+}));
+
+// Coach Playbooks - AI prompt templates and scenarios
+export const coachPlaybooks = pgTable("coach_playbooks", {
+  id: serial("id").primaryKey(),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  category: varchar("category").default("general"),
+  saphiraPrompt: text("saphira_prompt"),
+  scenario: varchar("scenario"),
+  difficulty: varchar("difficulty").default("beginner"),
+  estimatedDuration: integer("estimated_duration").default(10),
+  targetSkills: text("target_skills"),
+  successCriteria: text("success_criteria"),
+  isPublic: boolean("is_public").default(false),
+  usageCount: integer("usage_count").default(0),
+  avgScore: integer("avg_score").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const coachPlaybooksRelations = relations(coachPlaybooks, ({ one }) => ({
+  coach: one(coaches, {
+    fields: [coachPlaybooks.coachId],
+    references: [coaches.id],
+  }),
+}));
+
+// Coach Analytics Snapshots
+export const coachAnalytics = pgTable("coach_analytics", {
+  id: serial("id").primaryKey(),
+  coachId: integer("coach_id").notNull().references(() => coaches.id),
+  periodType: varchar("period_type").default("weekly"),
+  periodStart: timestamp("period_start").notNull(),
+  periodEnd: timestamp("period_end").notNull(),
+  activeClients: integer("active_clients").default(0),
+  newClients: integer("new_clients").default(0),
+  sessionsCompleted: integer("sessions_completed").default(0),
+  totalSessionMinutes: integer("total_session_minutes").default(0),
+  avgClientScore: integer("avg_client_score").default(0),
+  avgScoreImprovement: integer("avg_score_improvement").default(0),
+  milestonesCompleted: integer("milestones_completed").default(0),
+  assignmentsCompleted: integer("assignments_completed").default(0),
+  clientRetentionRate: integer("client_retention_rate").default(0),
+  revenue: integer("revenue").default(0),
+  topPerformingClient: integer("top_performing_client"),
+  mostUsedPlaybook: integer("most_used_playbook"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const coachAnalyticsRelations = relations(coachAnalytics, ({ one }) => ({
+  coach: one(coaches, {
+    fields: [coachAnalytics.coachId],
+    references: [coaches.id],
+  }),
+}));
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertReferralSchema = createInsertSchema(referrals).omit({ id: true, createdAt: true });
+export const insertCoachSchema = createInsertSchema(coaches).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCoachClientSchema = createInsertSchema(coachClients).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCoachPackageSchema = createInsertSchema(coachPackages).omit({ id: true, createdAt: true });
+export const insertCoachSessionSchema = createInsertSchema(coachSessions).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertClientMilestoneSchema = createInsertSchema(clientMilestones).omit({ id: true, createdAt: true });
+export const insertClientAssignmentSchema = createInsertSchema(clientAssignments).omit({ id: true, createdAt: true });
+export const insertCoachPlaybookSchema = createInsertSchema(coachPlaybooks).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertCoachAnalyticsSchema = createInsertSchema(coachAnalytics).omit({ id: true, createdAt: true });
 export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: true, createdAt: true });
 export const insertAchievementSchema = createInsertSchema(achievements).omit({ id: true });
 export const insertFollowSchema = createInsertSchema(follows).omit({ id: true, createdAt: true });
@@ -577,3 +873,19 @@ export type DateEvalMessage = typeof dateEvalMessages.$inferSelect;
 export type InsertDateEvalMessage = z.infer<typeof insertDateEvalMessageSchema>;
 export type Referral = typeof referrals.$inferSelect;
 export type InsertReferral = z.infer<typeof insertReferralSchema>;
+export type Coach = typeof coaches.$inferSelect;
+export type InsertCoach = z.infer<typeof insertCoachSchema>;
+export type CoachClient = typeof coachClients.$inferSelect;
+export type InsertCoachClient = z.infer<typeof insertCoachClientSchema>;
+export type CoachPackage = typeof coachPackages.$inferSelect;
+export type InsertCoachPackage = z.infer<typeof insertCoachPackageSchema>;
+export type CoachSession = typeof coachSessions.$inferSelect;
+export type InsertCoachSession = z.infer<typeof insertCoachSessionSchema>;
+export type ClientMilestone = typeof clientMilestones.$inferSelect;
+export type InsertClientMilestone = z.infer<typeof insertClientMilestoneSchema>;
+export type ClientAssignment = typeof clientAssignments.$inferSelect;
+export type InsertClientAssignment = z.infer<typeof insertClientAssignmentSchema>;
+export type CoachPlaybook = typeof coachPlaybooks.$inferSelect;
+export type InsertCoachPlaybook = z.infer<typeof insertCoachPlaybookSchema>;
+export type CoachAnalytics = typeof coachAnalytics.$inferSelect;
+export type InsertCoachAnalytics = z.infer<typeof insertCoachAnalyticsSchema>;
