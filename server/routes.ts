@@ -707,6 +707,139 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // ===== PERSONALITY & COMPATIBILITY ROUTES =====
+  
+  // Get user's birth data
+  app.get("/api/personality/birth-data", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const birthData = await storage.getUserBirthData(userId);
+      res.json(birthData || null);
+    } catch (error) {
+      console.error("Error fetching birth data:", error);
+      res.status(500).json({ message: "Failed to fetch birth data" });
+    }
+  });
+
+  // Save user's birth data
+  app.post("/api/personality/birth-data", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const birthData = await storage.upsertUserBirthData(userId, req.body);
+      res.json(birthData);
+    } catch (error) {
+      console.error("Error saving birth data:", error);
+      res.status(500).json({ message: "Failed to save birth data" });
+    }
+  });
+
+  // Get user's full personality profile
+  app.get("/api/personality/profile", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const [birthData, astroProfile, humanDesign, personalityDimensions, user] = await Promise.all([
+        storage.getUserBirthData(userId),
+        storage.getUserAstroProfile(userId),
+        storage.getUserHumanDesign(userId),
+        storage.getUserPersonalityDimensions(userId),
+        storage.getUser(userId),
+      ]);
+      
+      res.json({
+        birthData,
+        astroProfile,
+        humanDesign,
+        personalityDimensions,
+        nickname: user?.personaNickname,
+        profileComplete: user?.profileComplete,
+      });
+    } catch (error) {
+      console.error("Error fetching personality profile:", error);
+      res.status(500).json({ message: "Failed to fetch personality profile" });
+    }
+  });
+
+  // Calculate and save astrology + human design from birth data
+  app.post("/api/personality/calculate", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { calculateAndSaveAstroProfile } = await import("./engine/personalityEngine");
+      const result = await calculateAndSaveAstroProfile(userId);
+      
+      if (!result) {
+        return res.status(400).json({ message: "Birth data required to calculate profile" });
+      }
+      
+      res.json(result);
+    } catch (error) {
+      console.error("Error calculating personality:", error);
+      res.status(500).json({ message: "Failed to calculate personality" });
+    }
+  });
+
+  // Save personality dimension (MBTI, Enneagram, Love Languages)
+  app.post("/api/personality/dimension", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { framework, primaryType, secondaryType, scores, quizCompleted } = req.body;
+      
+      if (!framework) {
+        return res.status(400).json({ message: "Framework is required" });
+      }
+      
+      const dimension = await storage.upsertUserPersonalityDimension(userId, framework, {
+        primaryType,
+        secondaryType,
+        scores,
+        quizCompleted,
+      });
+      
+      res.json(dimension);
+    } catch (error) {
+      console.error("Error saving personality dimension:", error);
+      res.status(500).json({ message: "Failed to save personality dimension" });
+    }
+  });
+
+  // Get compatibility with specific user
+  app.get("/api/compatibility/:userId", isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const targetUserId = req.params.userId;
+      
+      const { calculateCompatibility } = await import("./engine/personalityEngine");
+      const compatibility = await calculateCompatibility(currentUserId, targetUserId);
+      
+      // Cache the result
+      await storage.upsertCompatibilityScore({
+        userAId: currentUserId,
+        userBId: targetUserId,
+        ...compatibility,
+      });
+      
+      res.json(compatibility);
+    } catch (error) {
+      console.error("Error calculating compatibility:", error);
+      res.status(500).json({ message: "Failed to calculate compatibility" });
+    }
+  });
+
+  // Get compatibility suggestions (top matches)
+  app.get("/api/compatibility/suggestions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = parseInt(req.query.limit as string) || 10;
+      
+      const { findCompatibleUsers } = await import("./engine/personalityEngine");
+      const suggestions = await findCompatibleUsers(userId, limit);
+      
+      res.json(suggestions);
+    } catch (error) {
+      console.error("Error fetching compatibility suggestions:", error);
+      res.status(500).json({ message: "Failed to fetch suggestions" });
+    }
+  });
+
   // Stripe checkout route
   app.post("/api/stripe/checkout", isAuthenticated, async (req: any, res) => {
     try {
