@@ -763,6 +763,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.get("/api/premium/text-conversations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
       const conversationId = parseInt(req.params.id);
       const conversation = await storage.getTextConversation(conversationId);
       if (!conversation || conversation.userId !== userId) {
@@ -778,6 +782,11 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post("/api/premium/text-messages", isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
       const { conversationId, content, sender } = req.body;
       
       // Generate AI analysis for incoming messages
@@ -862,6 +871,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.get("/api/premium/date-evaluations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
       const evaluationId = parseInt(req.params.id);
       const evaluation = await storage.getDateEvaluation(evaluationId);
       if (!evaluation || evaluation.userId !== userId) {
@@ -877,6 +890,11 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
 
   app.post("/api/premium/date-evaluations/chat", isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      if (user?.tier !== "premium" && user?.tier !== "yearly" && user?.tier !== "monthly") {
+        return res.status(403).json({ message: "Premium feature" });
+      }
       const { evaluationId, content } = req.body;
       
       // Save user message
