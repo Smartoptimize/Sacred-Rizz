@@ -1,0 +1,79 @@
+# Sacred Rizz
+
+## Overview
+
+Sacred Rizz is a gamified social platform where users train their "rizz" (charisma/charm) by practicing voice conversations with an AI muse named Saphira. The application combines voice-based AI interactions with social gaming elements including leaderboards, achievements, clubs, challenges, and a social feed.
+
+The core experience involves users speaking with Saphira, receiving scores based on confidence, warmth, playfulness, courage, and presence, then competing and socializing with other users through various gamification mechanics.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter (lightweight React router)
+- **State Management**: Zustand for local state, TanStack Query for server state
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **Animations**: Framer Motion
+- **Build Tool**: Vite
+
+The frontend follows a page-based architecture with shared components. Key pages include Home, RizzScore (practice sessions), Leaderboard, Feed, Clubs, Challenges, and Profile. The ShellLayout component provides consistent navigation across authenticated routes.
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript
+- **Database ORM**: Drizzle ORM with PostgreSQL
+- **Authentication**: Replit OpenID Connect (OIDC) with Passport.js
+- **Session Storage**: PostgreSQL-backed sessions via connect-pg-simple
+- **Real-time**: WebSocket support for live updates
+
+The backend uses a modular route structure with separate route files for different features. There's also an "engine" system with specialized modules for game mechanics (XP, achievements, streaks, challenges, scoring).
+
+### Data Storage
+- **Primary Database**: PostgreSQL via Drizzle ORM
+- **Schema Location**: `shared/schema.ts` - contains all table definitions
+- **Key Tables**: users, rizzScores, achievements, userAchievements, follows, challenges, clubs, clubMembers, activities, reactions, comments, muses, sessions
+
+The schema supports a full social gaming platform with user profiles, gamification stats (level, XP, AP, streak), social features (follows, clubs, activities), and the core rizz scoring system.
+
+### Authentication Flow
+Replit OIDC authentication is used. Users authenticate via Replit's OAuth flow, sessions are stored in PostgreSQL, and the `isAuthenticated` middleware protects API routes. User data is upserted on first login.
+
+### AI Integration
+- **Saphira AI**: Uses OpenAI GPT-4o-mini for generating personality-driven responses
+- **Voice Processing**: Designed for Vapi integration (voice AI platform) with hooks for processing user speech
+- **Scoring Engine**: Analyzes utterances for confidence, warmth, playfulness, courage, and presence metrics
+
+### Gamification Systems
+The engine modules in `server/engine/` handle:
+- **XP/Leveling**: Progressive XP requirements per level
+- **Achievements**: Unlockable badges for milestones
+- **Streaks**: Daily engagement tracking
+- **AP (Attraction Points)**: Currency for unlocking features
+- **Challenges**: User vs user "rizz duels"
+
+## External Dependencies
+
+### Third-Party Services
+- **OpenAI API**: Powers Saphira's AI responses (GPT-4o-mini)
+- **Stripe**: Payment processing for premium subscriptions
+- **Vapi**: Voice AI platform for speech-to-text and conversational AI (integration points exist but not fully implemented)
+- **Replit OIDC**: Authentication provider
+
+### Database
+- **PostgreSQL**: Primary data store (requires DATABASE_URL environment variable)
+- **Drizzle ORM**: Database access layer with push-based migrations (`npm run db:push`)
+
+### Key Environment Variables Required
+- `DATABASE_URL`: PostgreSQL connection string
+- `SESSION_SECRET`: Session encryption key
+- `OPENAI_API_KEY`: For Saphira AI responses (optional, has mock fallback)
+- `STRIPE_SECRET`: For payment processing (optional, has mock fallback)
+- `STRIPE_WEBHOOK_SECRET`: For Stripe webhooks
+
+### Frontend Libraries
+- Chart.js: Data visualization for emotion graphs
+- date-fns: Date formatting
+- Radix UI: Accessible component primitives (via shadcn/ui)

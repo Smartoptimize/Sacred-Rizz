@@ -36,12 +36,25 @@ export const users = pgTable("users", {
   title: varchar("title").default("Aspiring Charmer"),
   level: integer("level").default(1),
   xp: integer("xp").default(0),
-  ap: integer("ap").default(0),
+  xpToNextLevel: integer("xp_to_next_level").default(100),
+  totalXp: integer("total_xp").default(0),
+  ap: integer("ap").default(100),
   streak: integer("streak").default(0),
+  longestStreak: integer("longest_streak").default(0),
+  lastPlayedAt: timestamp("last_played_at"),
   totalSessions: integer("total_sessions").default(0),
   highestScore: integer("highest_score").default(0),
   avgScore: integer("avg_score").default(0),
+  perfectScores: integer("perfect_scores").default(0),
   tier: varchar("tier").default("free"),
+  prestigeLevel: integer("prestige_level").default(0),
+  godModeActive: boolean("god_mode_active").default(false),
+  godModeExpires: timestamp("god_mode_expires"),
+  dailyBonusClaimed: boolean("daily_bonus_claimed").default(false),
+  dailyBonusDay: integer("daily_bonus_day").default(0),
+  lastDailyBonusAt: timestamp("last_daily_bonus_at"),
+  currentCombo: integer("current_combo").default(0),
+  highestCombo: integer("highest_combo").default(0),
   isOnline: boolean("is_online").default(false),
   lastActive: timestamp("last_active").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
@@ -281,6 +294,109 @@ export const muses = pgTable("muses", {
   isActive: boolean("is_active").default(true),
 });
 
+// Daily Rewards - Login bonuses
+export const dailyRewards = pgTable("daily_rewards", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  day: integer("day").notNull(),
+  xpReward: integer("xp_reward").default(0),
+  apReward: integer("ap_reward").default(0),
+  bonusType: varchar("bonus_type"),
+  claimedAt: timestamp("claimed_at").defaultNow(),
+});
+
+// Quests - Daily/Weekly challenges
+export const quests = pgTable("quests", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  type: varchar("type").default("daily"),
+  requirement: integer("requirement").default(1),
+  xpReward: integer("xp_reward").default(50),
+  apReward: integer("ap_reward").default(10),
+  icon: varchar("icon").default("⭐"),
+  isActive: boolean("is_active").default(true),
+});
+
+// User Quest Progress
+export const userQuests = pgTable("user_quests", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  questId: integer("quest_id").notNull().references(() => quests.id),
+  progress: integer("progress").default(0),
+  completed: boolean("completed").default(false),
+  claimedAt: timestamp("claimed_at"),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Power-ups and Boosts
+export const powerUps = pgTable("power_ups", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  type: varchar("type").default("xp_boost"),
+  multiplier: integer("multiplier").default(2),
+  duration: integer("duration").default(3600),
+  apCost: integer("ap_cost").default(100),
+  icon: varchar("icon").default("⚡"),
+  tier: varchar("tier").default("free"),
+});
+
+// User Active Power-ups
+export const userPowerUps = pgTable("user_power_ups", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  powerUpId: integer("power_up_id").notNull().references(() => powerUps.id),
+  activatedAt: timestamp("activated_at").defaultNow(),
+  expiresAt: timestamp("expires_at").notNull(),
+});
+
+// Titles - Unlockable titles
+export const titles = pgTable("titles", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  requirement: varchar("requirement"),
+  levelRequired: integer("level_required").default(1),
+  icon: varchar("icon").default("👑"),
+  rarity: varchar("rarity").default("common"),
+});
+
+// User Titles
+export const userTitles = pgTable("user_titles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  titleId: integer("title_id").notNull().references(() => titles.id),
+  unlockedAt: timestamp("unlocked_at").defaultNow(),
+});
+
+// Combo/Streak Multipliers
+export const comboStreaks = pgTable("combo_streaks", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  currentCombo: integer("current_combo").default(0),
+  highestCombo: integer("highest_combo").default(0),
+  lastScoreAt: timestamp("last_score_at"),
+  multiplier: integer("multiplier").default(100),
+});
+
+// Seasonal Events
+export const seasonalEvents = pgTable("seasonal_events", {
+  id: serial("id").primaryKey(),
+  code: varchar("code").unique().notNull(),
+  name: varchar("name").notNull(),
+  description: text("description"),
+  xpMultiplier: integer("xp_multiplier").default(100),
+  apMultiplier: integer("ap_multiplier").default(100),
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  isActive: boolean("is_active").default(true),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true, updatedAt: true });
 export const insertRizzScoreSchema = createInsertSchema(rizzScores).omit({ id: true, createdAt: true });
@@ -293,6 +409,9 @@ export const insertActivitySchema = createInsertSchema(activities).omit({ id: tr
 export const insertReactionSchema = createInsertSchema(reactions).omit({ id: true, createdAt: true });
 export const insertCommentSchema = createInsertSchema(comments).omit({ id: true, createdAt: true });
 export const insertMuseSchema = createInsertSchema(muses).omit({ id: true });
+export const insertQuestSchema = createInsertSchema(quests).omit({ id: true });
+export const insertPowerUpSchema = createInsertSchema(powerUps).omit({ id: true });
+export const insertTitleSchema = createInsertSchema(titles).omit({ id: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -314,3 +433,12 @@ export type InsertReaction = z.infer<typeof insertReactionSchema>;
 export type Comment = typeof comments.$inferSelect;
 export type InsertComment = z.infer<typeof insertCommentSchema>;
 export type Muse = typeof muses.$inferSelect;
+export type Quest = typeof quests.$inferSelect;
+export type UserQuest = typeof userQuests.$inferSelect;
+export type PowerUp = typeof powerUps.$inferSelect;
+export type UserPowerUp = typeof userPowerUps.$inferSelect;
+export type Title = typeof titles.$inferSelect;
+export type UserTitle = typeof userTitles.$inferSelect;
+export type DailyReward = typeof dailyRewards.$inferSelect;
+export type ComboStreak = typeof comboStreaks.$inferSelect;
+export type SeasonalEvent = typeof seasonalEvents.$inferSelect;
