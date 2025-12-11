@@ -77,11 +77,17 @@ export async function claimDailyReward(userId: string): Promise<{
   const xpReward = user.godModeActive ? reward.xp * 2 : reward.xp;
   const apReward = user.godModeActive ? reward.ap * 2 : reward.ap;
   
-  // Update user
+  // Recalculate level with new XP
+  const newTotalXp = (user.totalXp || 0) + xpReward;
+  const levelInfo = getLevelFromTotalXp(newTotalXp);
+  
+  // Update user with proper level recalculation
   await db.update(users)
     .set({
-      xp: sql`${users.xp} + ${xpReward}`,
-      totalXp: sql`${users.totalXp} + ${xpReward}`,
+      xp: levelInfo.xpInLevel,
+      xpToNextLevel: levelInfo.xpToNextLevel,
+      totalXp: newTotalXp,
+      level: levelInfo.level,
       ap: sql`${users.ap} + ${apReward}`,
       dailyBonusClaimed: true,
       dailyBonusDay: day,
@@ -369,16 +375,27 @@ export async function claimQuestReward(userId: string, questId: number): Promise
     .set({ claimedAt: new Date() })
     .where(eq(userQuests.id, userQuest.id));
   
+  // Get current user to recalculate level
+  const [user] = await db.select().from(users).where(eq(users.id, userId));
+  if (!user) return { success: false };
+  
+  // Recalculate level with new XP
+  const xpReward = quest.xpReward || 0;
+  const newTotalXp = (user.totalXp || 0) + xpReward;
+  const levelInfo = getLevelFromTotalXp(newTotalXp);
+  
   await db.update(users)
     .set({
-      xp: sql`${users.xp} + ${quest.xpReward}`,
-      totalXp: sql`${users.totalXp} + ${quest.xpReward}`,
+      xp: levelInfo.xpInLevel,
+      xpToNextLevel: levelInfo.xpToNextLevel,
+      totalXp: newTotalXp,
+      level: levelInfo.level,
       ap: sql`${users.ap} + ${quest.apReward}`,
       updatedAt: new Date(),
     })
     .where(eq(users.id, userId));
   
-  return { success: true, xp: quest.xpReward || 0, ap: quest.apReward || 0 };
+  return { success: true, xp: xpReward, ap: quest.apReward || 0 };
 }
 
 // Power-up system
