@@ -4,15 +4,17 @@ import { useRoute } from "wouter";
 import { motion } from "framer-motion";
 import { 
   User, Trophy, Flame, Zap, Star, Users, Edit2, Check, X,
-  Calendar, Target, TrendingUp
+  Calendar, Target, TrendingUp, Twitter, Instagram, Youtube, Link2, Share2, ExternalLink
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
+import { useToast } from "@/hooks/use-toast";
 import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
 
 import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
@@ -28,6 +30,153 @@ type ProfileData = {
   followerCount: number;
   followingCount: number;
 };
+
+function SocialLinks({ user }: { user: UserType }) {
+  const hasSocials = (user as any).twitterHandle || (user as any).instagramHandle || 
+                     (user as any).tiktokHandle || (user as any).youtubeUrl || (user as any).linkedinUrl;
+  
+  if (!hasSocials) return null;
+  
+  return (
+    <TooltipProvider>
+      <div className="flex gap-2 justify-center md:justify-start">
+        {(user as any).twitterHandle && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={`https://twitter.com/${(user as any).twitterHandle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#1DA1F2]/20 flex items-center justify-center hover:bg-[#1DA1F2]/40 transition-colors"
+                data-testid="link-twitter"
+              >
+                <Twitter className="w-4 h-4 text-[#1DA1F2]" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>@{(user as any).twitterHandle}</TooltipContent>
+          </Tooltip>
+        )}
+        
+        {(user as any).instagramHandle && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={`https://instagram.com/${(user as any).instagramHandle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#F04D98]/20 to-[#FF6B6B]/20 flex items-center justify-center hover:from-[#F04D98]/40 hover:to-[#FF6B6B]/40 transition-colors"
+                data-testid="link-instagram"
+              >
+                <Instagram className="w-4 h-4 text-[#F04D98]" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>@{(user as any).instagramHandle}</TooltipContent>
+          </Tooltip>
+        )}
+        
+        {(user as any).tiktokHandle && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={`https://tiktok.com/@${(user as any).tiktokHandle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                data-testid="link-tiktok"
+              >
+                <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>@{(user as any).tiktokHandle}</TooltipContent>
+          </Tooltip>
+        )}
+        
+        {(user as any).youtubeUrl && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={(user as any).youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#FF0000]/20 flex items-center justify-center hover:bg-[#FF0000]/40 transition-colors"
+                data-testid="link-youtube"
+              >
+                <Youtube className="w-4 h-4 text-[#FF0000]" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>YouTube</TooltipContent>
+          </Tooltip>
+        )}
+        
+        {(user as any).linkedinUrl && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={(user as any).linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg bg-[#0A66C2]/20 flex items-center justify-center hover:bg-[#0A66C2]/40 transition-colors"
+                data-testid="link-linkedin"
+              >
+                <Link2 className="w-4 h-4 text-[#0A66C2]" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>LinkedIn</TooltipContent>
+          </Tooltip>
+        )}
+      </div>
+    </TooltipProvider>
+  );
+}
+
+function ShareButton({ title, text, url }: { title: string; text: string; url: string }) {
+  const { toast } = useToast();
+  
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+      } catch (err) {
+        // User cancelled or error
+      }
+    } else {
+      // Fallback: copy to clipboard
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      toast({ title: "Copied!", description: "Link copied to clipboard" });
+    }
+  };
+  
+  const shareToTwitter = () => {
+    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    window.open(twitterUrl, '_blank', 'width=550,height=420');
+  };
+  
+  return (
+    <div className="flex gap-2">
+      <Button
+        onClick={share}
+        size="sm"
+        variant="outline"
+        className="border-white/20 hover:border-[#F04D98]/50"
+        data-testid="button-share"
+      >
+        <Share2 className="w-4 h-4 mr-1" />
+        Share
+      </Button>
+      <Button
+        onClick={shareToTwitter}
+        size="sm"
+        variant="outline"
+        className="border-[#1DA1F2]/50 text-[#1DA1F2] hover:bg-[#1DA1F2]/20"
+        data-testid="button-share-twitter"
+      >
+        <Twitter className="w-4 h-4" />
+      </Button>
+    </div>
+  );
+}
 
 export default function Profile() {
   const { user: currentUser, isAuthenticated } = useAuth();
@@ -201,7 +350,7 @@ export default function Profile() {
                 <p className="text-[#F04D98] font-medium text-sm sm:text-base mb-1 sm:mb-2">{user.title || "Aspiring Charmer"}</p>
                 <p className="text-gray-400 text-sm mb-3 sm:mb-4 italic-whisper">{user.bio || "A mysterious charmer..."}</p>
 
-                <div className="flex gap-4 justify-center md:justify-start text-xs sm:text-sm">
+                <div className="flex gap-4 justify-center md:justify-start text-xs sm:text-sm mb-3">
                   <span className="text-gray-400">
                     <strong className="text-white">{followerCount}</strong> followers
                   </span>
@@ -209,22 +358,31 @@ export default function Profile() {
                     <strong className="text-white">{followingCount}</strong> following
                   </span>
                 </div>
+                
+                <SocialLinks user={user} />
               </>
             )}
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-2">
             {isOwnProfile ? (
               !isEditing && (
-                <Button 
-                  data-testid="button-edit-profile"
-                  onClick={startEdit}
-                  variant="outline" 
-                  className="border-white/20"
-                >
-                  <Edit2 className="h-4 w-4 mr-2" />
-                  Edit Profile
-                </Button>
+                <>
+                  <Button 
+                    data-testid="button-edit-profile"
+                    onClick={startEdit}
+                    variant="outline" 
+                    className="border-white/20"
+                  >
+                    <Edit2 className="h-4 w-4 mr-2" />
+                    Edit Profile
+                  </Button>
+                  <ShareButton 
+                    title="Check out my Sacred Rizz Profile"
+                    text={`Level ${user.level} charmer with a ${user.highestScore || 0} high score on Sacred Rizz!`}
+                    url={typeof window !== 'undefined' ? `${window.location.origin}/profile/${profileUserId}` : ''}
+                  />
+                </>
               )
             ) : isAuthenticated && (
               <Button

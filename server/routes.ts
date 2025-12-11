@@ -99,8 +99,14 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.patch("/api/profile", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { username, bio } = req.body;
-      const user = await storage.updateUser(userId, { username, bio });
+      const { 
+        username, bio, 
+        twitterHandle, instagramHandle, tiktokHandle, linkedinUrl, youtubeUrl 
+      } = req.body;
+      const user = await storage.updateUser(userId, { 
+        username, bio,
+        twitterHandle, instagramHandle, tiktokHandle, linkedinUrl, youtubeUrl
+      });
       res.json(user);
     } catch (error) {
       console.error("Error updating profile:", error);

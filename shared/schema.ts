@@ -62,6 +62,11 @@ export const users = pgTable("users", {
   referralCount: integer("referral_count").default(0),
   referralXpEarned: integer("referral_xp_earned").default(0),
   referralApEarned: integer("referral_ap_earned").default(0),
+  twitterHandle: varchar("twitter_handle"),
+  instagramHandle: varchar("instagram_handle"),
+  tiktokHandle: varchar("tiktok_handle"),
+  linkedinUrl: varchar("linkedin_url"),
+  youtubeUrl: varchar("youtube_url"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
