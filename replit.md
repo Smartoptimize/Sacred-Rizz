@@ -34,9 +34,31 @@ The backend uses a modular route structure with separate route files for differe
 ### Data Storage
 - **Primary Database**: PostgreSQL via Drizzle ORM
 - **Schema Location**: `shared/schema.ts` - contains all table definitions
-- **Key Tables**: users, rizzScores, achievements, userAchievements, follows, challenges, clubs, clubMembers, activities, reactions, comments, muses, sessions
+- **Key Tables**: users, rizzScores, achievements, userAchievements, follows, challenges, clubs, clubMembers, activities, reactions, comments, muses, sessions, textConversations, textMessages, dateEvaluations, dateEvalMessages, referrals, coaches, coachClients, coachPackages, coachSessions, clientMilestones, clientAssignments, coachPlaybooks, coachAnalytics
 
-The schema supports a full social gaming platform with user profiles, gamification stats (level, XP, AP, streak), social features (follows, clubs, activities), and the core rizz scoring system.
+The schema supports a full social gaming platform with user profiles, gamification stats (level, XP, AP, streak), social features (follows, clubs, activities), the core rizz scoring system, and a comprehensive B2B coach portal.
+
+### Dating Coach Portal (B2B Feature)
+The coach portal enables professional dating coaches to manage their practice through Sacred Rizz:
+
+**Database Tables:**
+- `coaches`: Coach profiles with business info, tier, stats, and verification status
+- `coachClients`: Coach-client relationships with invite tokens, progress tracking, and stages
+- `coachPackages`: Customizable coaching packages with pricing and feature flags
+- `coachSessions`: Session scheduling with Saphira AI integration and score tracking
+- `clientMilestones`: Goal tracking with XP/AP rewards on completion
+- `clientAssignments`: Homework tasks with Saphira mission support
+- `coachPlaybooks`: Reusable AI prompt templates for training scenarios
+- `coachAnalytics`: Periodic snapshots of coaching performance metrics
+
+**Key Features:**
+- Client invitation via unique tokens and links
+- Session orchestration with Saphira AI practice scenarios
+- Milestone and assignment systems tied to gamification rewards
+- Dashboard with KPIs, recent clients, and upcoming sessions
+- Playbook library for standardized training scenarios
+
+**API Routes:** All under `/api/coach/*` with authentication required
 
 ### Authentication Flow
 Replit OIDC authentication is used. Users authenticate via Replit's OAuth flow, sessions are stored in PostgreSQL, and the `isAuthenticated` middleware protects API routes. User data is upserted on first login.
