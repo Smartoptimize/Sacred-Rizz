@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         Int           @id @default(autoincrement())
+  email      String        @unique
+  createdAt  DateTime      @default(now())
+  scores     RizzScore[]
+  xp         XPProgress?
+  achievements Achievement[]
+}
+
+model RizzScore {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  score      Int
+  createdAt  DateTime  @default(now())
+  transcript SessionTranscript?
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model SessionTranscript {
+  id        Int      @id @default(autoincrement())
+  content   String
+  scoreId   Int      @unique
+
+  rizzScore RizzScore @relation(fields: [scoreId], references: [id])
+}
+
+model Achievement {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model XPProgress {
+  id         Int     @id @default(autoincrement())
+  userId     Int     @unique
+  xp         Int     @default(0)
+  level      Int     @default(1)
+
+  user User @relation(fields: [userId], references: [id])
+}

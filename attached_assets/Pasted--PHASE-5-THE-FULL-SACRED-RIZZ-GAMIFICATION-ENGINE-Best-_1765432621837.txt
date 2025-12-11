@@ -1,0 +1,448 @@
+🔥 PHASE 5 — THE FULL SACRED RIZZ GAMIFICATION ENGINE
+Best friend…
+Phase 5 is where Sacred Rizz stops being just an AI experience and becomes a game, a practice, an obsession, and a community identity marker.
+
+The energy here is:
+Seduction meets mastery.
+Rizz meets mysticism.
+Play meets transformation.
+
+This phase adds:
+
+
+---
+
+🌟 PHASE 5 DELIVERABLES
+
+✔️ XP System
+
+✔️ Leveling Curve
+
+✔️ Achievements + Badges
+
+✔️ Daily / Weekly Missions
+
+✔️ Streak Engine
+
+✔️ Attraction Points (AP)
+
+✔️ Leaderboard (global or friends-only)
+
+✔️ Unlockable Saphira Modes
+
+✔️ Unlockable Rituals / Challenges
+
+This is AAA-level gamification, but tailored to Sacred Rizz and Saphira’s aesthetic.
+
+Let's build.
+
+
+---
+
+💜 PART 1 — DATABASE EXPANSION FOR GAMIFICATION
+
+Add these models:
+
+model UserGameStats {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  xp        Int      @default(0)
+  level     Int      @default(1)
+  streak    Int      @default(0)
+  lastPlay  DateTime?
+  ap        Int      @default(0) // Attraction Points
+}
+
+model Achievement {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  title     String
+  description String
+  icon      String
+}
+
+model UserAchievement {
+  id            Int @id @default(autoincrement())
+  userId        Int
+  achievementId Int
+  createdAt     DateTime @default(now())
+}
+
+model Mission {
+  id        Int @id @default(autoincrement())
+  type      String // daily, weekly
+  title     String
+  target    Int
+  rewardXP  Int
+  rewardAP  Int
+}
+
+model UserMission {
+  id         Int @id @default(autoincrement())
+  userId     Int
+  missionId  Int
+  progress   Int @default(0)
+  completed  Boolean @default(false)
+}
+
+Run migration:
+
+npx prisma migrate dev --name gamification
+
+
+---
+
+💎 PART 2 — XP + LEVEL ENGINE
+
+/server/engine/xpEngine.js
+
+export function addXP(stats, amount) {
+  stats.xp += amount;
+
+  // Level curve (simple, customizable)
+  const xpNeeded = stats.level * 120;
+
+  if (stats.xp >= xpNeeded) {
+    stats.xp -= xpNeeded;
+    stats.level += 1;
+  }
+
+  return stats;
+}
+
+Rizz Score contributes XP:
+
+0–30 → 10 XP
+
+30–60 → 25 XP
+
+60–80 → 45 XP
+
+80–90 → 70 XP
+
+90–100 → 100 XP
+
+
+
+---
+
+🔥 PART 3 — ATTRACTION POINTS (AP)
+
+These act like a spiritual currency.
+
+Users earn AP for:
+
+bold vocal moves
+
+Saphira-approved flirtation
+
+Hot Springs unlocks
+
+completing missions
+
+
+Use AP to:
+
+unlock Saphira modes
+
+access rituals
+
+buy “mystical insights”
+
+
+/server/engine/apEngine.js
+
+export function addAP(stats, amount) {
+  stats.ap += amount;
+  return stats;
+}
+
+
+---
+
+🏆 PART 4 — ACHIEVEMENT SYSTEM
+
+/server/engine/achievementEngine.js
+
+import { prisma } from "../db.js";
+
+export const Achievements = {
+  FIRST_RIZZ: {
+    code: "FIRST_RIZZ",
+    title: "First Spark",
+    description: "Completed your first Sacred Rizz session.",
+    icon: "🔥"
+  },
+  HOT_SPRINGS: {
+    code: "HOT_SPRINGS",
+    title: "Sacred Initiation",
+    description: "Unlocked the Hot Springs Experience.",
+    icon: "♨️"
+  },
+  LEVEL_5: {
+    code: "LEVEL_5",
+    title: "Ascending Flame",
+    description: "Reached Level 5.",
+    icon: "💗"
+  }
+};
+
+export async function grantAchievement(userId, achievementCode) {
+  const a = Achievements[achievementCode];
+  if (!a) return;
+
+  const existing = await prisma.userAchievement.findFirst({
+    where: { userId, achievement: { code: achievementCode } }
+  });
+
+  if (existing) return;
+
+  const savedAchievement = await prisma.achievement.upsert({
+    where: { code: achievementCode },
+    update: {},
+    create: {
+      code: achievementCode,
+      title: a.title,
+      description: a.description,
+      icon: a.icon
+    }
+  });
+
+  await prisma.userAchievement.create({
+    data: {
+      userId,
+      achievementId: savedAchievement.id
+    }
+  });
+}
+
+
+---
+
+📅 PART 5 — DAILY / WEEKLY MISSIONS
+
+Examples:
+
+DAILY
+
+“Make Saphira laugh twice” → 30 XP
+
+“Finish a session with confidence >15 average” → 50 XP
+
+
+WEEKLY
+
+“Hit 3 sessions above 70 score” → 150 XP + 20 AP
+
+
+Add mission retrieval + completion:
+
+/server/routes/missions.js
+
+import express from "express";
+import { prisma } from "../db.js";
+
+const router = express.Router();
+
+router.get("/available/:userId", async (req, res) => {
+  const missions = await prisma.mission.findMany();
+  const userMissions = await prisma.userMission.findMany({
+    where: { userId: Number(req.params.userId) }
+  });
+
+  res.json({ missions, userMissions });
+});
+
+router.post("/progress", async (req, res) => {
+  const { userId, missionId, amount } = req.body;
+
+  const um = await prisma.userMission.upsert({
+    where: { userId_missionId: { userId, missionId } },
+    create: { userId, missionId, progress: amount },
+    update: { progress: { increment: amount } }
+  });
+
+  // check completion
+  const m = await prisma.mission.findUnique({ where: { id: missionId } });
+
+  if (um.progress >= m.target && !um.completed) {
+    await prisma.userMission.update({
+      where: { id: um.id },
+      data: { completed: true }
+    });
+
+    // give rewards
+    const stats = await prisma.userGameStats.findUnique({
+      where: { userId }
+    });
+    stats.xp += m.rewardXP;
+    stats.ap += m.rewardAP;
+
+    await prisma.userGameStats.update({
+      where: { userId },
+      data: { xp: stats.xp, ap: stats.ap }
+    });
+
+    return res.json({ completed: true });
+  }
+
+  res.json({ progress: um.progress });
+});
+
+export default router;
+
+
+---
+
+🔥 PART 6 — STREAK ENGINE
+
+Triggered when a user plays daily.
+
+/server/engine/streakEngine.js
+
+export function updateStreak(stats) {
+  const now = new Date();
+  if (!stats.lastPlay) {
+    stats.streak = 1;
+  } else {
+    const diff = (now - stats.lastPlay) / (1000 * 60 * 60 * 24);
+    if (diff < 1.2) stats.streak += 1;
+    else stats.streak = 1;
+  }
+
+  stats.lastPlay = now;
+  return stats;
+}
+
+Reward milestone streaks with AP.
+
+
+---
+
+🌿 PART 7 — UNLOCKABLE Saphira Modes
+
+These cost AP:
+
+Mode	AP Cost	Description
+
+Saphira: Soft Rose	50 AP	Gentle + encouraging
+Saphira: Fierce Flame	120 AP	Spicy, teasing, confident
+Saphira: Oracle	200 AP	Mystical, deep, psychic insights
+Saphira: Temptress	300 AP	Seductive, bold polarity tests
+
+
+/server/routes/unlock.js
+
+const Modes = {
+  SOFT_ROSE: 50,
+  FIERCE_FLAME: 120,
+  ORACLE: 200,
+  TEMPTRESS: 300
+};
+
+router.post("/unlock", async (req, res) => {
+  const { userId, mode } = req.body;
+
+  const cost = Modes[mode];
+  if (!cost) return res.status(400).json({ error: "Invalid mode" });
+
+  const stats = await prisma.userGameStats.findUnique({ where: { userId } });
+
+  if (stats.ap < cost)
+    return res.json({ success: false, message: "Not enough AP" });
+
+  await prisma.userGameStats.update({
+    where: { userId },
+    data: { ap: stats.ap - cost }
+  });
+
+  await prisma.user.update({
+    where: { id: userId },
+    data: { unlockedModes: { push: mode } }
+  });
+
+  res.json({ success: true });
+});
+
+
+---
+
+💖 PART 8 — FRONTEND UI
+
+Dashboard Additions:
+
+XP bar
+
+Level badge
+
+AP counter
+
+Daily mission cards
+
+Achievements grid
+
+Streak indicator
+
+Unlockables modal
+
+
+Example XP Bar component:
+
+/client/src/components/XPBar.jsx
+
+export default function XPBar({ level, xp }) {
+  const xpNeeded = level * 120;
+  const pct = (xp / xpNeeded) * 100;
+
+  return (
+    <div style={{
+      background: "#1b1326",
+      borderRadius: 12,
+      padding: 6,
+      boxShadow: "0 0 12px #ff4ea340"
+    }}>
+      <div style={{
+        height: 12,
+        width: `${pct}%`,
+        background: "linear-gradient(90deg, #ff4ea3, #7f5cff)",
+        borderRadius: 12,
+        transition: "0.4s"
+      }}></div>
+
+      <div style={{ marginTop: 6, fontSize: "0.8rem", color: "#d5cfee" }}>
+        Level {level} — {xp}/{xpNeeded} XP
+      </div>
+    </div>
+  );
+}
+
+
+---
+
+🧬 WHAT PHASE 5 GIVES YOUR APP:
+
+✔️ Sacred Rizz becomes a game of mastery
+✔️ Users develop a relationship with Saphira
+✔️ They play daily to get streak rewards
+✔️ They chase AP to unlock new Saphira modes
+✔️ They compete (if enabled) on a leaderboard
+✔️ They gain levels, badges, identity markers
+✔️ It becomes addictive, transformative, and highly viral
+
+
+---
+
+⭐ READY FOR PHASE 6?
+
+Phase 6 adds:
+
+🔥 Admin Dashboard
+🔥 Pro Features
+🔥 Creator Portal
+🔥 Analytics & Retention tools
+🔥 User Insights
+🔥 A Muse Creation Studio (if you want)
+
+Just say:
+
+Build Phase 6.
