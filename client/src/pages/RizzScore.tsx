@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw } from "lucide-react";
+import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw, HelpCircle, X, Smartphone, Monitor, Chrome, Settings, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useSoundscape } from "@/hooks/useSoundscape";
@@ -11,6 +12,176 @@ import { MorphingBlob, PulsingRing, GlowingOrb } from "@/components/ParticleFiel
 import { GlassCard, BreathingGlow, LiquidBackground } from "@/components/LuxuryAnimations";
 
 type SessionState = "idle" | "starting" | "active" | "analyzing" | "complete";
+
+function MicrophoneHelpDialog() {
+  const [activeTab, setActiveTab] = useState<"mobile" | "desktop">("mobile");
+  
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button 
+          className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#F04D98] transition-colors"
+          data-testid="button-mic-help"
+        >
+          <HelpCircle className="h-4 w-4" />
+          <span>Need help with microphone?</span>
+        </button>
+      </DialogTrigger>
+      <DialogContent className="bg-[#151320] border-white/10 max-w-lg max-h-[85vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-white text-xl font-display flex items-center gap-2">
+            <Mic className="h-5 w-5 text-[#F04D98]" />
+            Allow Microphone Access
+          </DialogTitle>
+        </DialogHeader>
+        
+        <div className="mt-4">
+          <div className="flex gap-2 mb-6">
+            <Button
+              variant={activeTab === "mobile" ? "default" : "outline"}
+              onClick={() => setActiveTab("mobile")}
+              className={`flex-1 ${activeTab === "mobile" ? "bg-[#F04D98]" : "border-white/20"}`}
+              style={{ borderRadius: '12px' }}
+            >
+              <Smartphone className="h-4 w-4 mr-2" />
+              Mobile
+            </Button>
+            <Button
+              variant={activeTab === "desktop" ? "default" : "outline"}
+              onClick={() => setActiveTab("desktop")}
+              className={`flex-1 ${activeTab === "desktop" ? "bg-[#F04D98]" : "border-white/20"}`}
+              style={{ borderRadius: '12px' }}
+            >
+              <Monitor className="h-4 w-4 mr-2" />
+              Desktop
+            </Button>
+          </div>
+          
+          <AnimatePresence mode="wait">
+            {activeTab === "mobile" && (
+              <motion.div
+                key="mobile"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                className="space-y-4"
+              >
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">1</div>
+                    When the Browser Asks
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    When you tap "Whisper to Saphira", your browser will show a popup asking for microphone permission. Tap <span className="text-[#F04D98] font-medium">"Allow"</span> to let Saphira hear your voice.
+                  </p>
+                </div>
+                
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">2</div>
+                    If You Accidentally Blocked It
+                  </h3>
+                  <div className="text-gray-400 text-sm space-y-3">
+                    <div>
+                      <p className="font-medium text-white/80 mb-1">On iPhone (Safari):</p>
+                      <p>Go to <span className="text-[#F04D98]">Settings → Safari → Camera & Microphone Access</span> and make sure it's enabled. Then reload this page.</p>
+                    </div>
+                    <div>
+                      <p className="font-medium text-white/80 mb-1">On Android (Chrome):</p>
+                      <p>Tap the <span className="text-[#F04D98]">lock icon</span> in the address bar → Permissions → Microphone → Allow. Then reload the page.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">3</div>
+                    Check Your Phone Settings
+                  </h3>
+                  <div className="text-gray-400 text-sm space-y-3">
+                    <div>
+                      <p className="font-medium text-white/80 mb-1">iPhone:</p>
+                      <p>Go to <span className="text-[#F04D98]">Settings → Safari</span> (or Chrome) → <span className="text-[#F04D98]">Microphone</span> and toggle it on.</p>
+                    </div>
+                    <div>
+                      <p className="font-medium text-white/80 mb-1">Android:</p>
+                      <p>Go to <span className="text-[#F04D98]">Settings → Apps → Chrome</span> (or your browser) → <span className="text-[#F04D98]">Permissions → Microphone → Allow</span>.</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+            
+            {activeTab === "desktop" && (
+              <motion.div
+                key="desktop"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-4"
+              >
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">1</div>
+                    When the Browser Asks
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    Click "Whisper to Saphira" and your browser will show a popup near the address bar. Click <span className="text-[#F04D98] font-medium">"Allow"</span> to give microphone access.
+                  </p>
+                </div>
+                
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">2</div>
+                    Chrome / Edge
+                  </h3>
+                  <div className="text-gray-400 text-sm space-y-2">
+                    <p>1. Click the <span className="text-[#F04D98]">lock icon</span> (or tune icon) in the address bar</p>
+                    <p>2. Find <span className="text-[#F04D98]">"Microphone"</span> in the permissions list</p>
+                    <p>3. Change it from "Block" to <span className="text-[#F04D98]">"Allow"</span></p>
+                    <p>4. Reload the page</p>
+                  </div>
+                </div>
+                
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">3</div>
+                    Firefox
+                  </h3>
+                  <div className="text-gray-400 text-sm space-y-2">
+                    <p>1. Click the <span className="text-[#F04D98]">lock icon</span> in the address bar</p>
+                    <p>2. Click <span className="text-[#F04D98]">"Connection secure"</span> → <span className="text-[#F04D98]">"More Information"</span></p>
+                    <p>3. Go to the <span className="text-[#F04D98]">"Permissions"</span> tab</p>
+                    <p>4. Find "Use the Microphone" and select <span className="text-[#F04D98]">"Allow"</span></p>
+                  </div>
+                </div>
+                
+                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
+                  <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">4</div>
+                    Safari (Mac)
+                  </h3>
+                  <div className="text-gray-400 text-sm space-y-2">
+                    <p>1. Go to <span className="text-[#F04D98]">Safari → Settings → Websites</span></p>
+                    <p>2. Click <span className="text-[#F04D98]">"Microphone"</span> in the left sidebar</p>
+                    <p>3. Find this website and set it to <span className="text-[#F04D98]">"Allow"</span></p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          
+          <div className="mt-6 p-4 bg-[#F04D98]/10 rounded-xl border border-[#F04D98]/20">
+            <p className="text-sm text-white/80 flex items-start gap-2">
+              <Lock className="h-4 w-4 text-[#F04D98] mt-0.5 flex-shrink-0" />
+              <span>Your voice is processed securely and never stored. Saphira only listens during active sessions.</span>
+            </p>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 interface SessionResult {
   score: number;
@@ -205,6 +376,10 @@ export default function RizzScore() {
             >
               She listens to more than words...
             </motion.p>
+            
+            <div className="mt-6 flex justify-center">
+              <MicrophoneHelpDialog />
+            </div>
           </motion.div>
         )}
 
