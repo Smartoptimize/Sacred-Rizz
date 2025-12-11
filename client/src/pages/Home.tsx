@@ -14,6 +14,13 @@ import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png"
 import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
 import champagneImage from "@assets/generated_images/champagne_glass_elegant_fingers.png";
 import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
+import energyImage from "@assets/generated_images/golden_lightning_velvet_energy.png";
+import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
+import fireImage from "@assets/generated_images/fire_reflected_in_eyes.png";
+import hourglassImage from "@assets/generated_images/golden_hourglass_flowing_sand.png";
+import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
+import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
+import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
 
 export default function Home() {
   const { user } = useAuth();
@@ -56,26 +63,26 @@ export default function Home() {
       </motion.div>
 
       <div className="grid lg:grid-cols-4 gap-4 mb-8">
-        <StatCard 
-          icon={<Zap className="h-6 w-6 text-yellow-400" />}
+        <ImageStatCard 
+          image={energyImage}
           label="XP"
           value={user?.xp?.toLocaleString() || "0"}
           subtext={`Level ${user?.level || 1}`}
         />
-        <StatCard 
-          icon={<Star className="h-6 w-6 text-[#F04D98]" />}
+        <ImageStatCard 
+          image={starsImage}
           label="Best Score"
           value={user?.highestScore?.toString() || "0"}
           subtext="Sacred Rizz"
         />
-        <StatCard 
-          icon={<Flame className="h-6 w-6 text-orange-400" />}
+        <ImageStatCard 
+          image={fireImage}
           label="Streak"
           value={user?.streak?.toString() || "0"}
           subtext="days"
         />
-        <StatCard 
-          icon={<Target className="h-6 w-6 text-purple-400" />}
+        <ImageStatCard 
+          image={hourglassImage}
           label="Sessions"
           value={user?.totalSessions?.toString() || "0"}
           subtext="completed"
@@ -235,18 +242,26 @@ export default function Home() {
   );
 }
 
-function StatCard({ icon, label, value, subtext }: { icon: React.ReactNode; label: string; value: string; subtext: string }) {
+function ImageStatCard({ image, label, value, subtext }: { image: string; label: string; value: string; subtext: string }) {
   return (
     <motion.div 
-      whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(240, 77, 152, 0.15)" }}
-      className="card-seductive bg-silk p-4 hover-caress"
+      whileHover={{ scale: 1.03, boxShadow: "0 0 40px rgba(240, 77, 152, 0.25)" }}
+      className="relative overflow-hidden h-32"
+      style={{ borderRadius: '20px' }}
     >
-      <div className="flex items-center gap-3 mb-2">
-        {icon}
-        <span className="text-gray-400 text-sm font-body">{label}</span>
+      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.1) 0%, transparent 50%)' }}
+        animate={{ opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      <div className="relative z-10 h-full flex flex-col justify-end p-4">
+        <span className="text-gray-300 text-xs font-body uppercase tracking-wider">{label}</span>
+        <p className="text-2xl font-display font-bold text-white text-shadow-glow">{value}</p>
+        <p className="text-xs text-gray-400 italic-whisper">{subtext}</p>
       </div>
-      <p className="text-2xl font-display font-semibold">{value}</p>
-      <p className="text-xs text-gray-500 italic-whisper">{subtext}</p>
     </motion.div>
   );
 }

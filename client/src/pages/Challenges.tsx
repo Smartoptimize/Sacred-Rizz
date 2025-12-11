@@ -10,6 +10,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import type { Challenge, User } from "@shared/schema";
 
+import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
+
 export default function Challenges() {
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
@@ -83,10 +85,27 @@ export default function Challenges() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <div className="flex items-center gap-3 mb-8">
-        <Swords className="h-8 w-8 text-amber-400 animate-candlelight" />
-        <h1 className="text-4xl font-display font-semibold text-gradient-warm text-shadow-glow">Intimate Duels</h1>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden mb-8 h-40"
+        style={{ borderRadius: '28px' }}
+      >
+        <img src={swordsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 h-full flex items-center p-8">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Intimate Duels</h1>
+            <p className="text-white/70 italic-whisper">Cross swords with worthy rivals... winner takes all</p>
+          </div>
+        </div>
+      </motion.div>
 
       <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
         <h2 className="text-xl font-semibold text-white mb-4">Find Your Rival</h2>

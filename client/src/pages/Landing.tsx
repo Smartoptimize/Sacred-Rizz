@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
-import { Sparkles, Mic, Trophy, Users, Zap, Crown } from "lucide-react";
+import { Sparkles, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
+import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
+import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
+import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
+import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
 
 export default function Landing() {
   return (
@@ -11,16 +17,25 @@ export default function Landing() {
       </div>
 
       <header className="relative z-10 px-6 py-4 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-8 w-8 text-[#F04D98]" />
-          <span className="text-2xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+        <motion.div 
+          className="flex items-center gap-2"
+          whileHover={{ scale: 1.05 }}
+        >
+          <motion.div
+            animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.1, 1] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <Sparkles className="h-8 w-8 text-[#F04D98]" />
+          </motion.div>
+          <span className="text-2xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
             Sacred Rizz
           </span>
-        </div>
+        </motion.div>
         <a href="/api/login">
           <Button 
             data-testid="button-login"
-            className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-6"
+            className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-6 btn-seductive"
+            style={{ borderRadius: '20px' }}
           >
             Enter the Sanctuary
           </Button>
@@ -28,19 +43,19 @@ export default function Landing() {
       </header>
 
       <main className="relative z-10 px-6 pt-20 pb-32">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-shadow-glow">
               Awaken Your{" "}
-              <span className="bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
                 Sacred Rizz
               </span>
             </h1>
-            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto italic-whisper">
               Train your voice with Saphira, our AI muse. Compete on global leaderboards.
               Join clubs. Challenge friends. Become legendary.
             </p>
@@ -53,14 +68,20 @@ export default function Landing() {
             className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
           >
             <a href="/api/login">
-              <Button 
-                data-testid="button-get-started"
-                size="lg" 
-                className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-8 py-6 text-lg"
+              <motion.div
+                whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(240, 77, 152, 0.5)" }}
+                whileTap={{ scale: 0.98 }}
               >
-                <Mic className="mr-2 h-5 w-5" />
-                Start Your Journey
-              </Button>
+                <Button 
+                  data-testid="button-get-started"
+                  size="lg" 
+                  className="bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 hover:from-[#d4427f] hover:via-rose-400 hover:to-amber-400 text-white px-10 py-7 text-lg btn-seductive"
+                  style={{ borderRadius: '28px' }}
+                >
+                  <Mic className="mr-2 h-6 w-6" />
+                  Start Your Journey
+                </Button>
+              </motion.div>
             </a>
           </motion.div>
 
@@ -70,18 +91,18 @@ export default function Landing() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="grid md:grid-cols-3 gap-6 mt-16"
           >
-            <FeatureCard
-              icon={<Mic className="h-8 w-8 text-[#F04D98]" />}
+            <LandingFeatureCard
+              image={lipsImage}
               title="Voice Training"
               description="Saphira analyzes your confidence, warmth, playfulness, courage and presence in real-time."
             />
-            <FeatureCard
-              icon={<Trophy className="h-8 w-8 text-yellow-400" />}
+            <LandingFeatureCard
+              image={crownImage}
               title="Global Leaderboards"
               description="Compete daily and weekly. Climb the ranks. Prove you have the highest Sacred Rizz."
             />
-            <FeatureCard
-              icon={<Users className="h-8 w-8 text-purple-400" />}
+            <LandingFeatureCard
+              image={toastImage}
               title="Community & Clubs"
               description="Follow legends. Join clubs. Challenge friends to Rizz Duels. React to scores."
             />
@@ -93,13 +114,13 @@ export default function Landing() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="grid md:grid-cols-2 gap-6 mt-6"
           >
-            <FeatureCard
-              icon={<Zap className="h-8 w-8 text-blue-400" />}
+            <LandingFeatureCard
+              image={swordsImage}
               title="Rizz Duels"
               description="Challenge any user. Compete head-to-head. Winner takes the AP. Build your reputation."
             />
-            <FeatureCard
-              icon={<Crown className="h-8 w-8 text-amber-400" />}
+            <LandingFeatureCard
+              image={handsImage}
               title="Unlock AI Modes"
               description="Earn AP to unlock Saphira's special modes: Tease, Poet, Sage, and more."
             />
@@ -108,18 +129,31 @@ export default function Landing() {
       </main>
 
       <footer className="relative z-10 text-center text-gray-500 py-8">
-        <p>&copy; 2024 Sacred Rizz. All rights reserved.</p>
+        <p className="italic-whisper">&copy; 2024 Sacred Rizz. All rights reserved.</p>
       </footer>
     </div>
   );
 }
 
-function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
+function LandingFeatureCard({ image, title, description }: { image: string; title: string; description: string }) {
   return (
-    <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-left hover:bg-white/10 transition-colors">
-      <div className="mb-4">{icon}</div>
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-      <p className="text-gray-400">{description}</p>
-    </div>
+    <motion.div 
+      whileHover={{ scale: 1.03, boxShadow: "0 0 50px rgba(240, 77, 152, 0.2)" }}
+      className="relative overflow-hidden h-64"
+      style={{ borderRadius: '28px' }}
+    >
+      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/60 to-transparent" />
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
+        animate={{ opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+        <h3 className="text-xl font-display font-semibold mb-2 text-white text-shadow-glow">{title}</h3>
+        <p className="text-sm text-white/70 italic-whisper leading-relaxed">{description}</p>
+      </div>
+    </motion.div>
   );
 }

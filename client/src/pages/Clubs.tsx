@@ -9,6 +9,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import type { Club } from "@shared/schema";
 
+import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
+
 export default function Clubs() {
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
@@ -62,11 +64,29 @@ export default function Clubs() {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <Users className="h-8 w-8 text-amber-400 animate-candlelight" />
-          <h1 className="text-4xl font-display font-semibold text-gradient-warm text-shadow-glow">Inner Circles</h1>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative overflow-hidden mb-8 h-40"
+        style={{ borderRadius: '28px' }}
+      >
+        <img src={toastImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(236, 72, 153, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 h-full flex items-center justify-between p-8">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Inner Circles</h1>
+            <p className="text-white/70 italic-whisper">Find your tribe... rise together in desire</p>
+          </div>
         </div>
+      </motion.div>
+      
+      <div className="flex justify-end mb-6">
 
         {isAuthenticated && (
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

@@ -10,6 +10,10 @@ import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 
+import giftImage from "@assets/generated_images/satin_ribbon_gift_unwrapping.png";
+import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
+import phoenixImage from "@assets/generated_images/golden_phoenix_rising_flames.png";
+
 interface GameStatus {
   level: number;
   xp: number;
@@ -102,13 +106,23 @@ export default function Gamification() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="relative overflow-hidden mb-8 h-44"
+        style={{ borderRadius: '28px' }}
       >
-        <h1 className="text-4xl font-display font-semibold mb-2 flex items-center gap-3 text-gradient-warm text-shadow-glow">
-          <Sparkles className="h-8 w-8 text-amber-400 animate-candlelight" />
-          Tonight's Temptations
-        </h1>
-        <p className="text-gray-400 italic-whisper text-lg">Indulge in your rewards... you've earned them</p>
+        <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 h-full flex items-center p-8">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Tonight's Temptations</h1>
+            <p className="text-white/70 italic-whisper text-lg">Indulge in your rewards... you've earned them</p>
+          </div>
+        </div>
       </motion.div>
 
       {/* God Mode Banner */}

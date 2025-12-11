@@ -4,6 +4,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { Trophy, Lock, Star, Sparkles, Award, Crown, Flame, Target, Zap } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
+import phoenixImage from "@assets/generated_images/golden_phoenix_rising_flames.png";
+import crystalImage from "@assets/generated_images/glowing_purple_crystal_orb.png";
+import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
+
 interface Achievement {
   id: number;
   code: string;
@@ -88,13 +92,23 @@ export default function Achievements() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="relative overflow-hidden mb-8 h-44"
+        style={{ borderRadius: '28px' }}
       >
-        <h1 className="text-4xl font-display font-semibold mb-2 flex items-center gap-3 text-gradient-warm text-shadow-glow">
-          <Trophy className="h-8 w-8 text-amber-400 animate-candlelight" />
-          Sacred Badges
-        </h1>
-        <p className="text-gray-400 italic-whisper text-lg">Trophies of seduction... earned through mastery</p>
+        <img src={phoenixImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
+          animate={{ opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <div className="relative z-10 h-full flex items-center p-8">
+          <div>
+            <h1 className="text-4xl font-display font-bold text-white text-shadow-glow mb-2">Sacred Badges</h1>
+            <p className="text-white/70 italic-whisper text-lg">Trophies of seduction... earned through mastery</p>
+          </div>
+        </div>
       </motion.div>
 
       <motion.div
