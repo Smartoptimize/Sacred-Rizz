@@ -1,11 +1,14 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
+import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
   Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award
 } from "lucide-react";
+import { ParticleField, EmberGlow } from "@/components/ParticleField";
+import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
 
 const navItems = [
   { href: "/", label: "Home", icon: Sparkles },
@@ -22,16 +25,34 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
   const [location] = useLocation();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white">
-      <nav className="sticky top-0 z-50 px-6 py-3 bg-[#110B1A]/90 backdrop-blur-md border-b border-white/10">
+    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white relative overflow-hidden">
+      <AuroraBackground className="opacity-60" />
+      <EmberGlow />
+      <ParticleField count={25} />
+      <CursorGlow />
+      
+      <nav className="sticky top-0 z-50 px-6 py-3 bg-[#110B1A]/80 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <Link href="/">
-            <a className="flex items-center gap-2 hover:opacity-80 transition-opacity" data-testid="link-home">
-              <Sparkles className="h-6 w-6 text-[#F04D98]" />
-              <span className="text-xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+            <motion.a 
+              className="flex items-center gap-2 transition-opacity" 
+              data-testid="link-home"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <motion.div
+                animate={{ 
+                  rotate: [0, 5, -5, 0],
+                  scale: [1, 1.1, 1],
+                }}
+                transition={{ duration: 3, repeat: Infinity }}
+              >
+                <Sparkles className="h-6 w-6 text-[#F04D98]" />
+              </motion.div>
+              <span className="text-xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
                 Sacred Rizz
               </span>
-            </a>
+            </motion.a>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">
@@ -103,8 +124,14 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto">
-        {children}
+      <main className="max-w-7xl mx-auto relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+        >
+          {children}
+        </motion.div>
       </main>
     </div>
   );

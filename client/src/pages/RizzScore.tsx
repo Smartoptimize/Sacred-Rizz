@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useSoundscape } from "@/hooks/useSoundscape";
+import { MorphingBlob, PulsingRing, GlowingOrb } from "@/components/ParticleField";
+import { GlassCard, BreathingGlow, LiquidBackground } from "@/components/LuxuryAnimations";
 
 type SessionState = "idle" | "starting" | "active" | "analyzing" | "complete";
 
@@ -119,7 +121,9 @@ export default function RizzScore() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center p-6">
+    <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center p-6 relative">
+      <LiquidBackground className="opacity-30" />
+      
       <AnimatePresence mode="wait">
         {sessionState === "idle" && (
           <motion.div
@@ -127,47 +131,80 @@ export default function RizzScore() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="text-center max-w-md"
+            className="text-center max-w-md relative z-10"
           >
             <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="mb-8 relative"
+              animate={{ y: [0, -15, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="mb-10 relative"
             >
-              <motion.div
-                className="absolute inset-0 w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 blur-xl"
-                animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 3, repeat: Infinity }}
-              />
-              <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-[#F04D98] via-rose-500 to-amber-500 flex items-center justify-center relative shadow-2xl shadow-[#F04D98]/40">
-                <Sparkles className="w-16 h-16 text-white" />
-              </div>
+              <MorphingBlob className="absolute -inset-16 opacity-40" />
+              <PulsingRing className="absolute -inset-8 mx-auto" size={180} />
+              
+              <BreathingGlow className="rounded-full">
+                <motion.div
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  className="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-[#F04D98] via-rose-500 to-amber-500 flex items-center justify-center relative"
+                  style={{
+                    boxShadow: '0 0 60px rgba(240, 77, 152, 0.5), 0 0 120px rgba(240, 77, 152, 0.3), inset 0 0 30px rgba(255,255,255,0.1)',
+                  }}
+                >
+                  <motion.div
+                    animate={{ scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Sparkles className="w-16 h-16 text-white drop-shadow-lg" />
+                  </motion.div>
+                </motion.div>
+              </BreathingGlow>
             </motion.div>
             
-            <h1 className="text-4xl font-display font-semibold mb-4 text-gradient-warm text-shadow-glow">
+            <motion.h1 
+              className="text-5xl font-display font-semibold mb-4 text-gradient-warm text-shadow-glow"
+              animate={{ opacity: [0.9, 1, 0.9] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
               Saphira Awaits
-            </h1>
-            <p className="text-gray-400 mb-6 italic-whisper text-lg">
+            </motion.h1>
+            <p className="text-gray-400 mb-8 italic-whisper text-lg">
               Close your eyes. Speak from the heart. Let her feel your energy...
             </p>
-            <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg px-4 py-2 mb-6 text-sm text-rose-300/80">
-              Experience Mode: Immerse yourself in the ritual
-            </div>
             
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <GlassCard className="p-4 mb-6">
+              <div className="flex items-center gap-3 text-rose-300/90">
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  <Sparkles className="h-5 w-5" />
+                </motion.div>
+                <span className="text-sm font-body">Experience Mode: Immerse yourself in the ritual</span>
+              </div>
+            </GlassCard>
+            
+            <motion.div 
+              whileHover={{ scale: 1.03, boxShadow: "0 0 60px rgba(240, 77, 152, 0.5)" }} 
+              whileTap={{ scale: 0.98 }}
+            >
               <Button
                 data-testid="button-start-session"
                 onClick={startSession}
-                className="w-full bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 hover:from-[#d4427f] hover:via-rose-400 hover:to-amber-400 py-6 text-lg shadow-lg shadow-[#F04D98]/30"
+                className="w-full bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 hover:from-[#d4427f] hover:via-rose-400 hover:to-amber-400 py-7 text-lg btn-seductive glow-rose"
+                style={{ borderRadius: '28px' }}
               >
-                <Mic className="mr-2 h-5 w-5" />
+                <Mic className="mr-2 h-6 w-6" />
                 Whisper to Saphira
               </Button>
             </motion.div>
             
-            <p className="text-xs text-gray-500 mt-4 italic">
+            <motion.p 
+              className="text-sm text-gray-500 mt-6 italic-whisper"
+              animate={{ opacity: [0.5, 0.8, 0.5] }}
+              transition={{ duration: 4, repeat: Infinity }}
+            >
               She listens to more than words...
-            </p>
+            </motion.p>
           </motion.div>
         )}
 
