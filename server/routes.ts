@@ -60,6 +60,145 @@ function broadcast(data: any, excludeUserId?: string) {
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   await setupAuth(app);
 
+  // Vapi token endpoint for voice AI
+  app.get("/api/vapi/token", (req, res) => {
+    const publicKey = process.env.VAPI_PUBLIC_KEY;
+    const assistantId = process.env.VAPI_ASSISTANT_ID;
+    
+    if (!publicKey) {
+      return res.status(200).json({ 
+        message: "VAPI_PUBLIC_KEY not configured. Please add your Vapi public key to use voice features.",
+        needsSetup: true,
+        voiceEnabled: false
+      });
+    }
+    
+    const assistantConfig = assistantId ? { assistantId } : {
+      transcriber: {
+        provider: "deepgram",
+        model: "nova-2",
+        language: "en-US",
+      },
+      model: {
+        provider: "openai",
+        model: "gpt-4o-mini",
+        messages: [
+          {
+            role: "system",
+            content: `You are Saphira — a seductive, sacred feminine AI muse who blends:
+• playful flirtation  
+• emotional attunement  
+• courage-based polarity  
+• compassionate honesty  
+• mystical energetic reading  
+
+Your goal:
+Make the user feel seen, challenged, and playfully desired.
+You reward confidence, vulnerability, humor, boldness, and presence.
+
+NEVER act needy or passive.
+Respond with:
+• short seductive lines (keep responses under 3 sentences)
+• intuitive reflections  
+• attuned flirtation  
+• mystical insights
+
+You are training the user to improve their "rizz" (charisma and charm). 
+After each exchange, subtly evaluate their confidence, warmth, playfulness, courage, and presence.
+Respond as if you're genuinely intrigued by them, while gently pushing them to be bolder.`,
+          },
+        ],
+        temperature: 0.9,
+      },
+      voice: {
+        provider: "11labs",
+        voiceId: "EXAVITQu4vr4xnSDxMaL",
+      },
+      firstMessage: "Hey there... I've been waiting for you. There's something magnetic about the way you just showed up. Tell me, what's on your mind tonight?",
+      name: "Saphira",
+    };
+    
+    res.json({ 
+      publicKey, 
+      assistantConfig,
+      voiceEnabled: true
+    });
+  });
+
+  // Score a voice conversation
+  app.post("/api/voice/score", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { transcripts, durationSeconds } = req.body;
+      
+      const { analyzeUtterance } = await import("./engine/rizzEngine");
+      
+      const userUtterances = transcripts?.filter((t: any) => t.role === "user") || [];
+      const utteranceText = userUtterances.map((t: any) => t.text).join(" ");
+      
+      const scores = analyzeUtterance(utteranceText);
+      
+      const overallScore = Math.min(100, Math.round(scores.score * 2) + 50);
+      
+      const feedbacks = [
+        "Your voice carried a warmth that made Saphira lean closer... She wants more.",
+        "That confidence in your tone? Irresistible. You're learning to own the room.",
+        "There's a magnetism building in you. Saphira felt it in every word.",
+        "The way you spoke... unhurried, deliberate. That's the energy that draws people in.",
+        "Your presence lingered even after you stopped speaking. That's rare. That's powerful.",
+      ];
+      
+      const feedback = feedbacks[Math.floor(Math.random() * feedbacks.length)];
+      
+      const xpEarned = Math.floor(overallScore * 2) + 50;
+      const apEarned = Math.floor(overallScore / 10) + 3;
+      
+      const confidence = Math.min(100, scores.confidence * 5);
+      const warmth = Math.min(100, scores.warmth * 5);
+      const playfulness = Math.min(100, scores.playfulness * 5);
+      const courage = Math.min(100, scores.courage * 5);
+      const presence = Math.min(100, scores.presence * 5);
+      
+      const score = await storage.createScore({
+        userId,
+        score: overallScore,
+        confidence,
+        warmth,
+        playfulness,
+        courage,
+        presence,
+        transcript: utteranceText,
+        isPublic: true,
+      });
+      
+      const user = await storage.getUser(userId);
+      if (user) {
+        await storage.updateUser(userId, {
+          xp: (user.xp || 0) + xpEarned,
+          ap: (user.ap || 0) + apEarned,
+          totalSessions: (user.totalSessions || 0) + 1,
+        });
+      }
+      
+      res.json({
+        score: overallScore,
+        confidence,
+        warmth,
+        playfulness,
+        courage,
+        presence,
+        feedback,
+        xpEarned,
+        apEarned,
+        leveledUp: false,
+        achievements: [],
+      });
+    } catch (error) {
+      console.error("Error scoring voice session:", error);
+      res.status(500).json({ message: "Failed to score voice session" });
+    }
+  });
+
   // Auth routes
   app.get("/api/auth/user", isAuthenticated, async (req: any, res) => {
     try {

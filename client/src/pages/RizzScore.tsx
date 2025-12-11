@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw, HelpCircle, X, Smartphone, Monitor, Chrome, Settings, Lock } from "lucide-react";
+import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw, HelpCircle, X, Smartphone, Monitor, Chrome, Settings, Lock, Volume2, VolumeX, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { useSoundscape } from "@/hooks/useSoundscape";
+import { useVapi } from "@/hooks/useVapi";
 import { MorphingBlob, PulsingRing, GlowingOrb } from "@/components/ParticleField";
 import { GlassCard, BreathingGlow, LiquidBackground } from "@/components/LuxuryAnimations";
 
@@ -204,7 +205,24 @@ export default function RizzScore() {
   const [sessionState, setSessionState] = useState<SessionState>("idle");
   const [result, setResult] = useState<SessionResult | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
+  const [useRealVoice, setUseRealVoice] = useState(true);
   const { playWhisper, playHeartbeat, playSuccess, playAchievement } = useSoundscape();
+  
+  const { 
+    status: vapiStatus, 
+    transcript, 
+    saphiraResponse, 
+    volumeLevel, 
+    error: vapiError, 
+    voiceEnabled,
+    needsSetup,
+    startCall, 
+    endCall, 
+    isMuted, 
+    toggleMute,
+    transcripts,
+    sessionStartTime,
+  } = useVapi();
 
   useEffect(() => {
     if (sessionState === "starting") {
@@ -219,6 +237,14 @@ export default function RizzScore() {
       }
     }
   }, [sessionState, result]);
+
+  useEffect(() => {
+    if (vapiStatus === "connected" || vapiStatus === "listening" || vapiStatus === "speaking") {
+      setSessionState("active");
+    } else if (vapiStatus === "error" && useRealVoice) {
+      setSessionState("idle");
+    }
+  }, [vapiStatus, useRealVoice]);
 
   const submitScoreMutation = useMutation({
     mutationFn: async (scoreData: Partial<SessionResult>) => {
@@ -240,17 +266,51 @@ export default function RizzScore() {
     },
   });
 
-  const startSession = () => {
+  const startSession = async () => {
     setSessionState("starting");
     setResult(null);
     
-    setTimeout(() => {
-      setSessionState("active");
-    }, 1500);
+    if (useRealVoice && voiceEnabled) {
+      await startCall();
+    } else {
+      setTimeout(() => {
+        setSessionState("active");
+      }, 1500);
+    }
   };
 
-  const endSession = () => {
+  const scoreVoiceSession = async () => {
+    try {
+      const res = await apiRequest("POST", "/api/voice/score", {
+        transcripts: transcripts,
+        durationSeconds: sessionStartTime ? Math.floor((Date.now() - sessionStartTime) / 1000) : 60,
+      });
+      const data = await res.json();
+      return data;
+    } catch (error) {
+      console.error("Failed to score voice session:", error);
+      return null;
+    }
+  };
+
+  const endSession = async () => {
     setSessionState("analyzing");
+    
+    if (useRealVoice && voiceEnabled) {
+      endCall();
+      
+      const voiceResult = await scoreVoiceSession();
+      if (voiceResult) {
+        setResult(voiceResult);
+        setSessionState("complete");
+        
+        if (voiceResult.leveledUp || (voiceResult.achievements?.length > 0)) {
+          setShowCelebration(true);
+          setTimeout(() => setShowCelebration(false), 3000);
+        }
+        return;
+      }
+    }
     
     setTimeout(() => {
       const feedbacks = [
@@ -289,6 +349,9 @@ export default function RizzScore() {
   const resetSession = () => {
     setSessionState("idle");
     setResult(null);
+    if (vapiStatus !== "idle") {
+      endCall();
+    }
   };
 
   return (
