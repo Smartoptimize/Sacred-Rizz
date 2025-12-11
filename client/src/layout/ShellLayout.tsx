@@ -5,8 +5,15 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu
 } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
 import NotificationCenter from "@/components/NotificationCenter";
@@ -36,7 +43,20 @@ const mobileNavItems = [
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
   { href: "/arena", label: "Arena", icon: Swords },
-  { href: "/profile", label: "More", icon: User },
+  { href: "menu", label: "More", icon: Menu, isMenu: true },
+];
+
+const mobileMenuItems = [
+  { href: "/feed", label: "Social Feed", icon: Activity, color: "text-[#F04D98]" },
+  { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400" },
+  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, color: "text-amber-400" },
+  { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400" },
+  { href: "/weekly-challenges", label: "Weekly Challenges", icon: Calendar, color: "text-green-400" },
+  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300" },
+  { href: "/cosmic-identity", label: "Cosmic Identity", icon: Star, color: "text-[#F04D98]" },
+  { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300" },
+  { href: "/settings", label: "Settings", icon: Settings, color: "text-gray-300" },
+  { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400" },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -202,6 +222,72 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
             {mobileNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href;
+              
+              if ((item as any).isMenu) {
+                return (
+                  <Sheet key={item.href}>
+                    <SheetTrigger asChild>
+                      <div
+                        data-testid="mobile-nav-more"
+                        className="flex-1 cursor-pointer"
+                      >
+                        <motion.div 
+                          className="flex flex-col items-center py-2 px-1 rounded-2xl transition-all mobile-touch-target"
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          <motion.div className="relative p-2 rounded-xl">
+                            <Icon className="h-5 w-5 text-gray-400" />
+                          </motion.div>
+                          <span className="text-xs mt-1 font-medium text-gray-500">
+                            {item.label}
+                          </span>
+                        </motion.div>
+                      </div>
+                    </SheetTrigger>
+                    <SheetContent side="bottom" className="bg-[#0B0714] border-t border-[#F04D98]/30 rounded-t-3xl pb-8">
+                      <SheetHeader>
+                        <SheetTitle className="text-white text-center font-display">
+                          <span className="bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+                            Explore
+                          </span>
+                        </SheetTitle>
+                      </SheetHeader>
+                      <div className="grid grid-cols-3 gap-3 mt-6">
+                        {mobileMenuItems.map((menuItem) => {
+                          const MenuIcon = menuItem.icon;
+                          return (
+                            <Link key={menuItem.href} href={menuItem.href}>
+                              <motion.div
+                                whileTap={{ scale: 0.95 }}
+                                className="flex flex-col items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                              >
+                                <MenuIcon className={`h-6 w-6 ${menuItem.color} mb-2`} />
+                                <span className="text-xs text-center text-gray-300">{menuItem.label}</span>
+                              </motion.div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                      {isAuthenticated && (
+                        <div className="mt-6 pt-4 border-t border-white/10">
+                          <a href="/api/logout" className="block">
+                            <Button 
+                              variant="ghost" 
+                              className="w-full text-gray-400 hover:text-white hover:bg-white/5"
+                              data-testid="mobile-logout"
+                            >
+                              <LogOut className="h-4 w-4 mr-2" />
+                              Sign Out
+                            </Button>
+                          </a>
+                        </div>
+                      )}
+                    </SheetContent>
+                  </Sheet>
+                );
+              }
+              
               return (
                 <Link 
                   key={item.href} 
