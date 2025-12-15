@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu
+  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass
 } from "lucide-react";
 import {
   Sheet,
@@ -52,8 +52,11 @@ const mobileMenuItems = [
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy, color: "text-amber-400" },
   { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400" },
   { href: "/weekly-challenges", label: "Weekly Challenges", icon: Calendar, color: "text-green-400" },
-  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300" },
+  { href: "/tarot", label: "Tarot Reading", icon: Wand2, color: "text-purple-400" },
+  { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400" },
+  { href: "/spiritual", label: "Spiritual Guide", icon: Compass, color: "text-emerald-400" },
   { href: "/cosmic-identity", label: "Cosmic Identity", icon: Star, color: "text-[#F04D98]" },
+  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300" },
   { href: "/settings", label: "Settings", icon: Settings, color: "text-gray-300" },
   { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400" },
