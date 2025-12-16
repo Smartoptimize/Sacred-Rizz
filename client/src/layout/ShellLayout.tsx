@@ -13,6 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
@@ -259,16 +260,18 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         {mobileMenuItems.map((menuItem) => {
                           const MenuIcon = menuItem.icon;
                           return (
-                            <Link key={menuItem.href} href={menuItem.href}>
-                              <motion.div
-                                whileTap={{ scale: 0.95 }}
-                                className="flex flex-col items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
-                                data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                              >
-                                <MenuIcon className={`h-6 w-6 ${menuItem.color} mb-2`} />
-                                <span className="text-xs text-center text-gray-300">{menuItem.label}</span>
-                              </motion.div>
-                            </Link>
+                            <SheetClose asChild key={menuItem.href}>
+                              <Link href={menuItem.href}>
+                                <motion.div
+                                  whileTap={{ scale: 0.95 }}
+                                  className="flex flex-col items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                  data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                >
+                                  <MenuIcon className={`h-6 w-6 ${menuItem.color} mb-2`} />
+                                  <span className="text-xs text-center text-gray-300">{menuItem.label}</span>
+                                </motion.div>
+                              </Link>
+                            </SheetClose>
                           );
                         })}
                       </div>
