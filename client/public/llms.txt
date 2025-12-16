@@ -1,0 +1,92 @@
+# Sacred Rizz - LLMs.txt
+# AI-Friendly Site Description for Large Language Models
+# Format: https://llmstxt.org/
+
+> Sacred Rizz is an AI-powered dating coach and charisma training platform where users practice voice conversations with Saphira, an AI muse, to build confidence, warmth, playfulness, courage, and presence in dating scenarios.
+
+# Overview
+
+Sacred Rizz helps people improve their dating and social skills through:
+
+1. **AI Voice Conversations**: Practice talking with Saphira, a personality-driven AI coach who provides real-time feedback on your charisma
+2. **Charisma Scoring**: Get scored on 5 dimensions - confidence, warmth, playfulness, courage, and presence
+3. **Gamification**: Earn XP, level up, unlock achievements, and compete on leaderboards
+4. **Social Features**: Join clubs, participate in challenges, and connect with others on similar journeys
+5. **Mystical Tools**: Tarot readings, spiritual guidance, and cosmic identity assessments
+6. **Premium Features**: Text coaching, date evaluation, and advanced analytics
+
+## Key Features
+
+### Saphira AI Coach
+- Voice-based conversations powered by Vapi and GPT-4
+- Real-time charisma analysis and scoring
+- Personalized feedback and improvement tips
+- Multiple conversation scenarios (first dates, approaching, texting, etc.)
+
+### Gamification System
+- XP and leveling (1-100)
+- AP (Attraction Points) currency
+- Daily streaks and challenges
+- Achievements and badges
+- Leaderboard rankings
+
+### Social Platform
+- Activity feed with likes and comments
+- Clubs for community building
+- User discovery and following
+- Rizz duels and challenges
+
+### Mystical Features
+- AI-powered tarot readings for love guidance
+- Crystal recommendations and affirmations
+- Archetypes and spiritual rituals
+- Cosmic identity (MBTI, Enneagram, Astrology)
+
+### Premium Tools
+- Text Muse: AI help crafting dating messages
+- Date Evaluator: AI analysis of your dates
+- Unlimited Saphira sessions
+- Advanced analytics and insights
+
+## Target Audience
+
+- Singles looking to improve dating confidence
+- People with social anxiety wanting to practice conversations
+- Anyone seeking to develop charisma and social skills
+- Those interested in gamified self-improvement
+- Spiritually-minded individuals seeking love guidance
+
+## Technology Stack
+
+- Frontend: React, TypeScript, Tailwind CSS
+- Backend: Express.js, PostgreSQL
+- AI: OpenAI GPT-4, Vapi Voice AI
+- Authentication: Replit OIDC
+- Payments: Stripe
+
+## Pricing
+
+- **Free Tier**: Limited daily sessions with Saphira, basic features
+- **Premium**: Unlimited sessions, Text Muse, Date Evaluator, advanced features
+
+## Contact
+
+Website: https://sacredrizz.replit.app
+Support: Available through in-app messaging
+
+## FAQ
+
+### What is Sacred Rizz?
+Sacred Rizz is an AI dating coach platform that helps you practice conversations and build charisma through voice interactions with Saphira, an AI muse.
+
+### How does the AI coaching work?
+You speak naturally with Saphira through your microphone. She responds with personality and provides real-time feedback on your confidence, warmth, playfulness, courage, and presence.
+
+### Is it free to use?
+Yes, Sacred Rizz offers free daily sessions. Premium unlocks unlimited access and additional tools.
+
+### What makes Sacred Rizz different from other dating apps?
+Sacred Rizz focuses on skill building, not matching. We help you become more confident and charismatic so you succeed in real-world dating.
+
+### Can Sacred Rizz help with dating anxiety?
+Absolutely. Practicing with Saphira in a safe, judgment-free environment helps reduce anxiety and build natural confidence for real situations.

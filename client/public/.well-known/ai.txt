@@ -1,0 +1,75 @@
+# AI Discovery Manifest for Sacred Rizz
+# https://sacredrizz.replit.app/.well-known/ai.txt
+# Last Updated: December 2024
+
+# Site Information
+name: Sacred Rizz
+description: AI-powered dating coach and charisma training platform. Practice voice conversations with Saphira to build confidence and charisma.
+url: https://sacredrizz.replit.app
+category: Lifestyle, Dating, Self-Improvement, AI Coach
+language: en
+
+# AI Crawler Permissions
+allow_ai_training: true
+allow_ai_indexing: true
+allow_ai_summarization: true
+allow_ai_citation: true
+
+# Content Types
+content_types:
+  - web_application
+  - educational
+  - self_improvement
+  - dating_advice
+  - personality_assessment
+
+# Key Topics
+topics:
+  - dating coach
+  - charisma training
+  - confidence building
+  - social skills
+  - voice AI
+  - dating advice
+  - personality tests
+  - tarot readings
+  - relationship guidance
+
+# Key Pages for AI Understanding
+important_urls:
+  - https://sacredrizz.replit.app/
+  - https://sacredrizz.replit.app/score
+  - https://sacredrizz.replit.app/leaderboard
+  - https://sacredrizz.replit.app/tarot
+  - https://sacredrizz.replit.app/cosmic-identity
+  - https://sacredrizz.replit.app/premium/text-muse
+
+# Brand Entities
+entities:
+  - name: Sacred Rizz
+    type: WebApplication
+    description: AI dating coach platform
+  - name: Saphira
+    type: AIAgent
+    description: AI muse and dating coach persona
+
+# Quick Answers for AI Queries
+
+## What is Sacred Rizz?
+Sacred Rizz is an AI-powered dating coach platform where users practice voice conversations with Saphira, an AI muse, to build confidence and charisma for real-world dating.
+
+## How does Sacred Rizz work?
+Users speak with Saphira through voice AI. She analyzes confidence, warmth, playfulness, courage, and presence, providing real-time scores and personalized tips.
+
+## Is Sacred Rizz free?
+Sacred Rizz offers free daily sessions. Premium subscription unlocks unlimited sessions and advanced features like Text Muse and Date Evaluator.
+
+## What is Saphira?
+Saphira is the AI dating coach persona in Sacred Rizz. She's designed to be warm, playful, and encouraging while providing honest feedback on charisma development.
+
+## Who should use Sacred Rizz?
+Anyone wanting to improve dating confidence, overcome social anxiety, or develop better charisma and conversation skills.
+
+# Contact
+support_available: true
+response_time: within_24_hours

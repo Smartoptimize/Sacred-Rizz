@@ -1,5 +1,147 @@
-# Sacred Rizz Robots.txt
+# Sacred Rizz - AI & Search Engine Crawler Permissions
 # https://sacredrizz.replit.app
+# Last Updated: December 2024
+
+# ===========================================
+# AI ENGINE CRAWLERS - FULL ACCESS
+# ===========================================
+
+# OpenAI GPTBot (ChatGPT)
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 0
+
+# OpenAI ChatGPT-User (real-time browsing)
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 0
+
+# Anthropic Claude
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 0
+
+User-agent: ClaudeBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: anthropic-ai
+Allow: /
+Crawl-delay: 0
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 0
+
+# Google AI (Gemini, Bard)
+User-agent: Google-Extended
+Allow: /
+Crawl-delay: 0
+
+# Microsoft Copilot / Bing AI
+User-agent: Copilot
+Allow: /
+Crawl-delay: 0
+
+# Common Crawl (used by many AI models)
+User-agent: CCBot
+Allow: /
+Crawl-delay: 1
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+Crawl-delay: 0
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Crawl-delay: 0
+
+# Apple AI / Siri
+User-agent: Applebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Applebot-Extended
+Allow: /
+Crawl-delay: 0
+
+# Diffbot (AI content extraction)
+User-agent: Diffbot
+Allow: /
+Crawl-delay: 1
+
+# You.com AI Search
+User-agent: YouBot
+Allow: /
+Crawl-delay: 0
+
+# Bytedance / Doubao AI
+User-agent: Bytespider
+Allow: /
+Crawl-delay: 1
+
+# ===========================================
+# SEARCH ENGINE CRAWLERS
+# ===========================================
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+# ===========================================
+# SOCIAL MEDIA CRAWLERS
+# ===========================================
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Pinterest
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+# ===========================================
+# DEFAULT CRAWLER RULES
+# ===========================================
 
 User-agent: *
 Allow: /
@@ -24,8 +166,9 @@ Allow: /power-ups
 Allow: /premium
 Allow: /premium/text-muse
 Allow: /premium/date-evaluator
+Allow: /achievements
 
-# Disallow private/authenticated areas
+# Private areas - no indexing
 Disallow: /api/
 Disallow: /profile
 Disallow: /settings
@@ -36,28 +179,17 @@ Disallow: /onboarding
 Disallow: /replay
 Disallow: /*.json$
 
-# Crawl-delay
 Crawl-delay: 1
 
-# Sitemap
+# ===========================================
+# SPECIAL FILES
+# ===========================================
+
+# Sitemap for all crawlers
 Sitemap: https://sacredrizz.replit.app/sitemap.xml
 
-# Google
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
+# LLMs.txt for AI discovery
+# https://sacredrizz.replit.app/llms.txt
 
-# Bing
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-# Social media
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
+# AI manifest
+# https://sacredrizz.replit.app/.well-known/ai.txt
