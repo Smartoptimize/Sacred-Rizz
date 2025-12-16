@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 
 const CRYSTAL_CATEGORIES = [
@@ -202,6 +203,8 @@ export default function Spiritual() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [selectedCategory, setSelectedCategory] = useState("love");
+  
+  useSEO('/spiritual');
 
   const { data: crystals } = useQuery({
     queryKey: ["/api/spiritual/crystals"],

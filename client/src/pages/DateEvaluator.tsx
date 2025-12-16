@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { formatDistanceToNow } from "date-fns";
@@ -64,6 +65,8 @@ export default function DateEvaluator() {
   const [showNewEvaluation, setShowNewEvaluation] = useState(false);
   const [chatMessage, setChatMessage] = useState("");
   const chatEndRef = useRef<HTMLDivElement>(null);
+  
+  useSEO('/premium/date-evaluator');
   
   const [newDate, setNewDate] = useState({
     dateWith: "",

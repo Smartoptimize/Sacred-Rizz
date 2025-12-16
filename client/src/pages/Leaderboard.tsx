@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, Medal, Crown, Flame, TrendingUp, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useSEO } from "@/hooks/useSEO";
 import type { User } from "@shared/schema";
 
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
@@ -12,6 +13,7 @@ type Period = "all" | "weekly" | "daily";
 
 export default function Leaderboard() {
   const [period, setPeriod] = useState<Period>("all");
+  useSEO('/leaderboard');
   
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/leaderboard", period],

@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 import QuizWizard from "@/components/QuizWizard";
 
@@ -90,6 +91,8 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
 export default function CosmicIdentity() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  useSEO('/cosmic-identity');
   
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");

@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
 import { InviteModal } from "@/components/InviteModal";
 import type { User, Activity as ActivityType, RizzScore } from "@shared/schema";
 
@@ -27,6 +28,8 @@ import toastImage from "@assets/generated_images/champagne_toast_celebration_han
 export default function Home() {
   const { user } = useAuth();
   const [showInviteModal, setShowInviteModal] = useState(false);
+  
+  useSEO('/');
 
   const { data: leaderboard = [] } = useQuery<User[]>({
     queryKey: ["/api/leaderboard/daily"],

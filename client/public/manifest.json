@@ -1,0 +1,37 @@
+{
+  "name": "Sacred Rizz - AI Dating Coach & Charisma Training",
+  "short_name": "Sacred Rizz",
+  "description": "Master your charisma with Saphira, your AI dating coach. Practice voice conversations and unlock your inner confidence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#F04D98",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": ["lifestyle", "social", "education"],
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/opengraph.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "label": "Sacred Rizz Homepage"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

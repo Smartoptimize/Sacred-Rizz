@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,9 @@ import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighti
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
 
 export default function Landing() {
+  useEffect(() => {
+    document.title = "Sacred Rizz - AI Dating Coach & Charisma Training | Practice with Saphira";
+  }, []);
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

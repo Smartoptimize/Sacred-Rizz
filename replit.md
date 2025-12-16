@@ -99,3 +99,30 @@ The engine modules in `server/engine/` handle:
 - Chart.js: Data visualization for emotion graphs
 - date-fns: Date formatting
 - Radix UI: Accessible component primitives (via shadcn/ui)
+
+## SEO Implementation
+
+### Meta Tags & Structured Data
+- **Primary Meta Tags**: Title, description, keywords, author, robots directives
+- **Open Graph**: Full OG tags for Facebook/social sharing (og:title, og:description, og:image, og:url)
+- **Twitter Cards**: summary_large_image cards with all required fields
+- **JSON-LD Schemas**: WebApplication, Organization, FAQPage, SoftwareApplication structured data
+- **Mobile PWA**: manifest.json, theme-color, apple-mobile-web-app tags
+
+### SEO Files
+- `client/public/robots.txt`: Search engine crawl directives with sitemap reference
+- `client/public/sitemap.xml`: XML sitemap with all public pages, lastmod dates, priorities
+- `client/public/manifest.json`: PWA manifest for app-like experience
+- `client/public/.well-known/security.txt`: Security contact information
+
+### Dynamic SEO Hook
+- `client/src/hooks/useSEO.ts`: React hook for per-page SEO customization
+- Automatically updates document title, meta description, canonical URL, OG/Twitter tags
+- Pre-configured SEO settings for all main pages (/, /practice, /leaderboard, /feed, etc.)
+- Used in: Home, RizzScore, Leaderboard, Feed, TarotReading, Spiritual, CosmicIdentity, TextMuse
+
+### Performance Optimizations
+- Preconnect hints for fonts.googleapis.com, fonts.gstatic.com, api.openai.com
+- DNS-prefetch for api.vapi.ai
+- Font display swap for better loading performance
+- Noscript fallback content for SEO crawlers

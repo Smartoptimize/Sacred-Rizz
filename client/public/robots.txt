@@ -1,0 +1,63 @@
+# Sacred Rizz Robots.txt
+# https://sacredrizz.replit.app
+
+User-agent: *
+Allow: /
+Allow: /score
+Allow: /leaderboard
+Allow: /feed
+Allow: /clubs
+Allow: /challenges
+Allow: /weekly-challenges
+Allow: /discover
+Allow: /tarot
+Allow: /spiritual
+Allow: /divination
+Allow: /cosmic-identity
+Allow: /cosmic-events
+Allow: /arena
+Allow: /moments
+Allow: /mentorship
+Allow: /speed-dates
+Allow: /gamification
+Allow: /power-ups
+Allow: /premium
+Allow: /premium/text-muse
+Allow: /premium/date-evaluator
+
+# Disallow private/authenticated areas
+Disallow: /api/
+Disallow: /profile
+Disallow: /settings
+Disallow: /admin
+Disallow: /coach
+Disallow: /messages
+Disallow: /onboarding
+Disallow: /replay
+Disallow: /*.json$
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://sacredrizz.replit.app/sitemap.xml
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Social media
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /

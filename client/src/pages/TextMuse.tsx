@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 
@@ -50,6 +51,8 @@ export default function TextMuse() {
   const [selectedConversation, setSelectedConversation] = useState<number | null>(null);
   const [newMessage, setNewMessage] = useState("");
   const [newContactName, setNewContactName] = useState("");
+  
+  useSEO('/premium/text-muse');
   const [newGoal, setNewGoal] = useState("");
   const [showNewConversation, setShowNewConversation] = useState(false);
   const [copiedReply, setCopiedReply] = useState<number | null>(null);

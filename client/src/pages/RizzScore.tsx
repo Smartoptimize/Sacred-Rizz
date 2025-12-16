@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 import { useSoundscape } from "@/hooks/useSoundscape";
 import { useVapi } from "@/hooks/useVapi";
@@ -207,6 +208,8 @@ export default function RizzScore() {
   const [showCelebration, setShowCelebration] = useState(false);
   const [useRealVoice, setUseRealVoice] = useState(true);
   const { playWhisper, playHeartbeat, playSuccess, playAchievement } = useSoundscape();
+  
+  useSEO('/score');
   
   const { 
     status: vapiStatus, 

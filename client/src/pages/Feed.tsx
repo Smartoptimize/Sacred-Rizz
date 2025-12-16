@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/hooks/useAuth";
+import { useSEO } from "@/hooks/useSEO";
 import { useLocation } from "wouter";
 import { formatDistanceToNow } from "date-fns";
 import type { Activity as ActivityType, User, RizzScore, Reaction, Comment } from "@shared/schema";
@@ -389,6 +390,8 @@ export default function Feed() {
   const [mode, setMode] = useState<FeedMode>("global");
   const { isAuthenticated, user } = useAuth();
   const queryClient = useQueryClient();
+  
+  useSEO('/feed');
 
   const { data: activities = [], isLoading } = useQuery<EnrichedActivity[]>({
     queryKey: ["/api/feed/enriched", mode],

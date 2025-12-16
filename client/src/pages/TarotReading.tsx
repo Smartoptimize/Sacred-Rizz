@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 
 const CARD_BACKS = [
@@ -84,6 +85,8 @@ export default function TarotReading() {
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [question, setQuestion] = useState("");
   const [showHistory, setShowHistory] = useState(false);
+  
+  useSEO('/tarot');
 
   const { data: dailyCard, isLoading: loadingDaily } = useQuery({
     queryKey: ["/api/divination/tarot/daily"],
