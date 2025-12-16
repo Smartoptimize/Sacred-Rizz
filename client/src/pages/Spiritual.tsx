@@ -213,22 +213,24 @@ export default function Spiritual() {
   });
 
   const { data: userCrystals } = useQuery({
-    queryKey: ["/api/spiritual/crystals/collection"],
+    queryKey: ["/api/spiritual/my-crystals"],
     queryFn: async () => {
-      const res = await fetch("/api/spiritual/crystals/collection", { credentials: "include" });
+      const res = await fetch("/api/spiritual/my-crystals", { credentials: "include" });
       if (!res.ok) return [];
       return res.json();
     },
   });
 
-  const { data: dailyAffirmation } = useQuery({
-    queryKey: ["/api/spiritual/affirmations/daily"],
+  const { data: affirmations } = useQuery({
+    queryKey: ["/api/spiritual/affirmations"],
     queryFn: async () => {
-      const res = await fetch("/api/spiritual/affirmations/daily", { credentials: "include" });
-      if (!res.ok) return null;
+      const res = await fetch("/api/spiritual/affirmations", { credentials: "include" });
+      if (!res.ok) return [];
       return res.json();
     },
   });
+
+  const dailyAffirmation = affirmations?.[0] || null;
 
   const { data: rituals } = useQuery({
     queryKey: ["/api/spiritual/rituals"],
@@ -240,9 +242,9 @@ export default function Spiritual() {
   });
 
   const { data: userRituals } = useQuery({
-    queryKey: ["/api/spiritual/rituals/active"],
+    queryKey: ["/api/spiritual/my-rituals"],
     queryFn: async () => {
-      const res = await fetch("/api/spiritual/rituals/active", { credentials: "include" });
+      const res = await fetch("/api/spiritual/my-rituals", { credentials: "include" });
       if (!res.ok) return [];
       return res.json();
     },
@@ -258,30 +260,31 @@ export default function Spiritual() {
   });
 
   const { data: userArchetype } = useQuery({
-    queryKey: ["/api/spiritual/archetypes/primary"],
+    queryKey: ["/api/spiritual/my-archetypes"],
     queryFn: async () => {
-      const res = await fetch("/api/spiritual/archetypes/primary", { credentials: "include" });
+      const res = await fetch("/api/spiritual/my-archetypes", { credentials: "include" });
       if (!res.ok) return null;
-      return res.json();
+      const archetypes = await res.json();
+      return archetypes?.[0] || null;
     },
   });
 
   const addCrystalMutation = useMutation({
     mutationFn: async (crystalId: number) => {
-      return apiRequest("POST", "/api/spiritual/crystals/add", { crystalId });
+      return apiRequest("POST", `/api/spiritual/crystals/${crystalId}/add`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/crystals/collection"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/my-crystals"] });
       toast({ title: "Crystal added!", description: "Added to your collection" });
     },
   });
 
   const completeAffirmationMutation = useMutation({
-    mutationFn: async () => {
-      return apiRequest("POST", "/api/spiritual/affirmations/complete");
+    mutationFn: async (affirmationId: number) => {
+      return apiRequest("POST", `/api/spiritual/affirmations/${affirmationId}/use`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/affirmations/daily"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/affirmations"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({ title: "Affirmation complete!", description: "+5 XP earned" });
     },
@@ -289,20 +292,20 @@ export default function Spiritual() {
 
   const startRitualMutation = useMutation({
     mutationFn: async (ritualId: number) => {
-      return apiRequest("POST", "/api/spiritual/rituals/start", { ritualId });
+      return apiRequest("POST", `/api/spiritual/rituals/${ritualId}/complete`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/rituals/active"] });
-      toast({ title: "Ritual started!", description: "Complete it to earn XP" });
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/my-rituals"] });
+      toast({ title: "Ritual completed!", description: "XP earned!" });
     },
   });
 
   const completeRitualMutation = useMutation({
-    mutationFn: async (userRitualId: number) => {
-      return apiRequest("POST", `/api/spiritual/rituals/complete/${userRitualId}`);
+    mutationFn: async (ritualId: number) => {
+      return apiRequest("POST", `/api/spiritual/rituals/${ritualId}/complete`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/rituals/active"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/my-rituals"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({ title: "Ritual completed!", description: "XP reward earned" });
     },
@@ -310,10 +313,10 @@ export default function Spiritual() {
 
   const discoverArchetypeMutation = useMutation({
     mutationFn: async (archetypeId: number) => {
-      return apiRequest("POST", "/api/spiritual/archetypes/discover", { archetypeId });
+      return apiRequest("POST", `/api/spiritual/archetypes/${archetypeId}/discover`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/archetypes/primary"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/my-archetypes"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({ title: "Archetype discovered!", description: "Your cosmic identity grows" });
     },
@@ -428,7 +431,7 @@ export default function Spiritual() {
               {dailyAffirmation ? (
                 <AffirmationCard
                   affirmation={dailyAffirmation}
-                  onComplete={() => completeAffirmationMutation.mutate()}
+                  onComplete={() => completeAffirmationMutation.mutate(dailyAffirmation.id)}
                 />
               ) : (
                 <div className="text-center py-8 text-gray-400">

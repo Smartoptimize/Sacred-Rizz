@@ -95,9 +95,9 @@ export default function TarotReading() {
   });
 
   const { data: history } = useQuery({
-    queryKey: ["/api/divination/tarot/history"],
+    queryKey: ["/api/divination/tarot/readings"],
     queryFn: async () => {
-      const res = await fetch("/api/divination/tarot/history", { credentials: "include" });
+      const res = await fetch("/api/divination/tarot/readings", { credentials: "include" });
       if (!res.ok) return [];
       return res.json();
     },
@@ -126,7 +126,7 @@ export default function TarotReading() {
     },
     onSuccess: () => {
       setRevealedCards([]);
-      queryClient.invalidateQueries({ queryKey: ["/api/divination/tarot/history"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/divination/tarot/readings"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({ title: "Reading complete!", description: "+25 XP for tarot reading" });
     },
@@ -137,10 +137,10 @@ export default function TarotReading() {
 
   const saveReadingMutation = useMutation({
     mutationFn: async (readingId: number) => {
-      return apiRequest("POST", `/api/divination/tarot/save/${readingId}`);
+      return apiRequest("POST", `/api/divination/tarot/readings/${readingId}/save`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/divination/tarot/history"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/divination/tarot/readings"] });
       toast({ title: "Saved!", description: "Reading saved to your journal" });
     },
   });
