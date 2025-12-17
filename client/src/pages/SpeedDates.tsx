@@ -78,7 +78,6 @@ export default function SpeedDates() {
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
   const [isSearching, setIsSearching] = useState(false);
-  const [sessionMode, setSessionMode] = useState<"practice" | "live">("live");
   const [countdown, setCountdown] = useState<number | null>(null);
   const [dateTimer, setDateTimer] = useState<number>(180);
   const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
@@ -121,7 +120,7 @@ export default function SpeedDates() {
   const findMatchMutation = useMutation({
     mutationFn: async () => {
       return apiRequest("POST", "/api/speed-dates/queue/join", {
-        sessionType: sessionMode,
+        sessionType: "live",
       });
     },
     onSuccess: (data: any) => {
@@ -603,7 +602,7 @@ export default function SpeedDates() {
               3-minute video dates with amazing people
             </p>
             <p className="text-gray-400 text-sm max-w-md">
-              Get matched with real people for quick conversations. Practice mode lets you warm up with Saphira first!
+              Get matched with real people for quick live video conversations. Make a connection, send a heart!
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-4">
@@ -622,48 +621,6 @@ export default function SpeedDates() {
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Main Action Area */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Mode Selector */}
-          <div className="glass-card p-6">
-            <h2 className="text-xl font-display text-white mb-4">Choose Your Mode</h2>
-            <div className="grid grid-cols-2 gap-4">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSessionMode("live")}
-                className={`p-6 rounded-2xl border-2 transition-all ${
-                  sessionMode === "live" 
-                    ? 'border-[#F04D98] bg-[#F04D98]/10' 
-                    : 'border-gray-700 hover:border-gray-600'
-                }`}
-                data-testid="button-mode-live"
-              >
-                <Users className={`h-8 w-8 mx-auto mb-3 ${sessionMode === "live" ? 'text-[#F04D98]' : 'text-gray-400'}`} />
-                <div className={`font-semibold ${sessionMode === "live" ? 'text-white' : 'text-gray-300'}`}>
-                  Live Dates
-                </div>
-                <div className="text-gray-400 text-sm mt-1">Meet real people</div>
-              </motion.button>
-              
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSessionMode("practice")}
-                className={`p-6 rounded-2xl border-2 transition-all ${
-                  sessionMode === "practice" 
-                    ? 'border-purple-500 bg-purple-500/10' 
-                    : 'border-gray-700 hover:border-gray-600'
-                }`}
-                data-testid="button-mode-practice"
-              >
-                <Sparkles className={`h-8 w-8 mx-auto mb-3 ${sessionMode === "practice" ? 'text-purple-400' : 'text-gray-400'}`} />
-                <div className={`font-semibold ${sessionMode === "practice" ? 'text-white' : 'text-gray-300'}`}>
-                  Practice Mode
-                </div>
-                <div className="text-gray-400 text-sm mt-1">Train with Saphira</div>
-              </motion.button>
-            </div>
-          </div>
-
           {/* Find Match Button */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -703,13 +660,11 @@ export default function SpeedDates() {
               </div>
             ) : (
               <div className="space-y-6">
-                <div>
-                  <h3 className="text-2xl font-display text-white mb-2">Ready for Love?</h3>
+                <div className="mb-4">
+                  <Video className="h-12 w-12 mx-auto mb-4 text-[#F04D98]" />
+                  <h3 className="text-2xl font-display text-white mb-2">Ready for a Live Date?</h3>
                   <p className="text-gray-400">
-                    {sessionMode === "live" 
-                      ? "Get matched with someone for a 3-minute video date"
-                      : "Practice your charm with Saphira AI"
-                    }
+                    Get matched with someone for a 3-minute live video conversation
                   </p>
                 </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -721,7 +676,7 @@ export default function SpeedDates() {
                     data-testid="button-find-match"
                   >
                     <Heart className="h-5 w-5 mr-2" />
-                    {sessionMode === "live" ? "Find My Date" : "Start Practice"}
+                    Find My Date
                   </Button>
                 </motion.div>
                 <p className="text-gray-500 text-sm">
