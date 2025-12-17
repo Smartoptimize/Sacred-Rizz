@@ -142,6 +142,9 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
             <p className="text-gray-400 mt-2">
               Transform lives with the power of Sacred Rizz
             </p>
+            <p className="text-purple-300/70 text-sm mt-3 text-left">
+              This is for professional dating coaches who want to manage their practice through Sacred Rizz. Invite clients, assign practice sessions with Saphira, track their progress, and celebrate their growth.
+            </p>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
@@ -485,6 +488,9 @@ export default function CoachPortal() {
               </h1>
               <p className="text-gray-400 mt-1">
                 {dashboardData?.coach.businessName || "Your Coaching Practice"}
+              </p>
+              <p className="text-sm text-purple-300/70 mt-2 max-w-lg">
+                Manage your dating coaching practice. Invite clients, track their progress with Saphira, schedule sessions, and celebrate their growth.
               </p>
             </div>
             <div className="flex gap-3">

@@ -446,7 +446,8 @@ export default function Clubs() {
         <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
             <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">Inner Circles</h1>
-            <p className="text-white/70 text-sm sm:text-base italic-whisper">Find your tribe... rise together in desire</p>
+            <p className="text-white/70 text-sm sm:text-base italic-whisper mb-1">Find your tribe... rise together in desire</p>
+            <p className="text-white/50 text-xs sm:text-sm max-w-md">Join or create private communities. Chat with like-minded people, share wins, compete on club leaderboards, and attend exclusive events together.</p>
           </div>
         </div>
       </motion.div>

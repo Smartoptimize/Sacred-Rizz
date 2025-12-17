@@ -469,7 +469,8 @@ export default function Feed() {
         <div className="relative z-10 h-full flex items-center p-4 sm:p-6">
           <div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-white text-glow-strong mb-1">The Pulse</h1>
-            <p className="text-white/70 text-xs sm:text-sm italic-whisper">Feel the heartbeat of the community...</p>
+            <p className="text-white/70 text-xs sm:text-sm italic-whisper mb-1">Feel the heartbeat of the community...</p>
+            <p className="text-white/50 text-xs max-w-sm">See scores and achievements from the community. React, comment, and follow people who inspire you.</p>
           </div>
         </div>
       </motion.div>

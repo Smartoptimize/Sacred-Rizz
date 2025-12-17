@@ -173,8 +173,11 @@ export default function Arena() {
             <h1 className="text-3xl sm:text-5xl font-display font-bold text-white text-glow-strong mb-2">
               ⚔️ Rizz Arena
             </h1>
-            <p className="text-white/70 text-sm sm:text-base italic-whisper">
+            <p className="text-white/70 text-sm sm:text-base italic-whisper mb-1">
               Battle for glory. Prove your rizz. Become legend.
+            </p>
+            <p className="text-white/50 text-xs sm:text-sm max-w-md">
+              Challenge other players to real-time charm duels. Compete head-to-head, earn XP and AP rewards, and climb the duel leaderboard!
             </p>
           </div>
           <div className="hidden sm:flex gap-4">

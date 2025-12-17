@@ -328,6 +328,14 @@ export default function Mentorship() {
           >
             Learn from the best, become the best
           </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="text-muted-foreground/70 text-sm mt-2 max-w-lg mx-auto"
+          >
+            Connect with experienced mentors who can guide your charisma journey. Get personalized advice, track your progress, or become a mentor and help others grow.
+          </motion.p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>

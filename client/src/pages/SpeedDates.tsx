@@ -235,7 +235,8 @@ export default function SpeedDates() {
       <div className="max-w-2xl mx-auto p-6 text-center py-20" data-testid="speed-dates-unauthenticated">
         <Heart className="h-16 w-16 mx-auto mb-4 text-[#F04D98]" />
         <h2 className="text-2xl font-display text-white mb-2">Live Speed Dates</h2>
-        <p className="text-gray-400 mb-6">Sign in to meet amazing people in 3-minute video dates</p>
+        <p className="text-gray-400 mb-4">Meet amazing people in 3-minute live conversations!</p>
+        <p className="text-gray-500 text-sm mb-6 max-w-md mx-auto">Practice your charm with real people. Get matched, chat, and if there's chemistry - send a heart to connect!</p>
         <a href="/api/login">
           <Button className="bg-[#F04D98] hover:bg-[#F04D98]/90" data-testid="button-signin">
             Sign In to Start Dating
@@ -598,8 +599,11 @@ export default function SpeedDates() {
             <h1 className="text-3xl sm:text-5xl font-display font-bold text-white text-glow-strong mb-2">
               💕 Speed Dates
             </h1>
-            <p className="text-gray-300 text-lg">
+            <p className="text-gray-300 text-lg mb-1">
               3-minute video dates with amazing people
+            </p>
+            <p className="text-gray-400 text-sm max-w-md">
+              Get matched with real people for quick conversations. Practice mode lets you warm up with Saphira first!
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-4">

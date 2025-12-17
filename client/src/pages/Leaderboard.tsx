@@ -66,7 +66,8 @@ export default function Leaderboard() {
         <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
             <h1 className="text-2xl sm:text-4xl font-display font-bold text-white text-glow-strong mb-1 sm:mb-2">The Most Desired</h1>
-            <p className="text-white/70 text-sm sm:text-base italic-whisper">Where legends rise and hearts surrender...</p>
+            <p className="text-white/70 text-sm sm:text-base italic-whisper mb-1">Where legends rise and hearts surrender...</p>
+            <p className="text-white/50 text-xs sm:text-sm max-w-md">See who's earning the most XP and AP. Compete for the top spot daily, weekly, or all-time. Practice more to climb the ranks!</p>
           </div>
         </div>
       </motion.div>

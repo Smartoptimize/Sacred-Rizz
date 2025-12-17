@@ -302,6 +302,14 @@ export default function Moments() {
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            transition={{ delay: 0.15 }}
+            className="text-muted-foreground/70 text-sm mt-2 max-w-lg mx-auto"
+          >
+            Capture and share your best achievements! Create shareable moment cards for high scores, streaks, level ups, and more. Show off your progress to friends.
+          </motion.p>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="text-muted-foreground mt-2"
           >
