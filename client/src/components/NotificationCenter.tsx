@@ -48,6 +48,8 @@ function NotificationItem({
       case "challenge": return `/challenges`;
       case "club": return `/clubs`;
       case "weekly_challenge": return `/challenges`;
+      case "message": return `/messages`;
+      case "conversation": return `/messages`;
       default: return "/";
     }
   };
