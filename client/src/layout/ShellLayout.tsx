@@ -15,6 +15,13 @@ import {
   SheetTrigger,
   SheetClose,
 } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
 import NotificationCenter from "@/components/NotificationCenter";
@@ -144,6 +151,61 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 </Link>
               );
             })}
+            
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative overflow-hidden px-3 py-2 rounded-xl transition-all cursor-pointer bg-[#0B0714]/70 hover:bg-[#0B0714]/90"
+                  data-testid="nav-explore-menu"
+                >
+                  <div className="relative z-10 flex items-center gap-2">
+                    <Compass className="h-4 w-4 text-purple-400" />
+                    <span className="text-sm font-medium text-gray-300">Explore</span>
+                  </div>
+                </motion.div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+                <Link href="/tarot">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-tarot">
+                    <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
+                    <span className="text-white">Tarot Reading</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/divination">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-divination">
+                    <Eye className="h-4 w-4 mr-2 text-cyan-400" />
+                    <span className="text-white">Crystal Ball</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/spiritual">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-spiritual">
+                    <Compass className="h-4 w-4 mr-2 text-emerald-400" />
+                    <span className="text-white">Spiritual Guide</span>
+                  </DropdownMenuItem>
+                </Link>
+                <DropdownMenuSeparator className="bg-white/10" />
+                <Link href="/clubs">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-clubs">
+                    <Users className="h-4 w-4 mr-2 text-purple-400" />
+                    <span className="text-white">Inner Circles</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/moments">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-moments">
+                    <Heart className="h-4 w-4 mr-2 text-pink-400" />
+                    <span className="text-white">Moments</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/mentorship">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-mentorship">
+                    <GraduationCap className="h-4 w-4 mr-2 text-amber-400" />
+                    <span className="text-white">Mentorship</span>
+                  </DropdownMenuItem>
+                </Link>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           <div className="flex items-center gap-3">
