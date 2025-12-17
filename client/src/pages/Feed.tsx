@@ -535,7 +535,7 @@ export default function Feed() {
           </motion.div>
           <p className="text-white/50 italic mb-4">The room is quiet... be the first to make waves</p>
           <Button 
-            onClick={() => window.location.href = "/practice"}
+            onClick={() => window.location.href = "/score"}
             className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl"
           >
             <Zap className="h-4 w-4 mr-2" />
