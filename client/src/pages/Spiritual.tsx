@@ -357,7 +357,7 @@ export default function Spiritual() {
           <Moon className="w-5 h-5 text-purple-400" />
           Oracle & Divination
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <Link href="/tarot">
             <motion.div
               whileHover={{ scale: 1.03 }}
@@ -387,6 +387,23 @@ export default function Spiritual() {
                 <div className="text-3xl mb-2">⭐</div>
                 <h3 className="text-sm font-semibold text-white">Horoscope</h3>
                 <p className="text-white/60 text-xs">Daily guidance</p>
+              </div>
+              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+            </motion.div>
+          </Link>
+
+          <Link href="/cosmic-identity?tab=human-design">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 p-4 cursor-pointer"
+              data-testid="link-human-design"
+            >
+              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="text-3xl mb-2">🧬</div>
+                <h3 className="text-sm font-semibold text-white">Human Design</h3>
+                <p className="text-white/60 text-xs">Your blueprint</p>
               </div>
               <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
             </motion.div>

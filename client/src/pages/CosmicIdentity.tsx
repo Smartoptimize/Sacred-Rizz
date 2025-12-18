@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSearch } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star, Moon, Sun, Sparkles, Heart, Brain, Zap, Users,
@@ -91,6 +92,7 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
 export default function CosmicIdentity() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const searchString = useSearch();
   
   useSEO('/cosmic-identity');
   
@@ -101,6 +103,18 @@ export default function CosmicIdentity() {
   
   const [activeQuiz, setActiveQuiz] = useState<"mbti" | "enneagram" | "love_languages" | null>(null);
   const [selectedTradition, setSelectedTradition] = useState("western");
+  
+  // Read tab from URL query parameter
+  const params = new URLSearchParams(searchString);
+  const initialTab = params.get("tab") || "birth";
+  const [activeTab, setActiveTab] = useState(initialTab);
+  
+  useEffect(() => {
+    const newTab = params.get("tab");
+    if (newTab && ["birth", "astro", "human-design", "personality", "palm"].includes(newTab)) {
+      setActiveTab(newTab);
+    }
+  }, [searchString]);
 
   const { data: profile, isLoading } = useQuery({
     queryKey: ["/api/personality/profile"],
@@ -314,7 +328,7 @@ export default function CosmicIdentity() {
         </div>
       </motion.div>
 
-      <Tabs defaultValue="birth" className="space-y-6">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1">
           <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0">
             <Calendar className="w-4 h-4 mr-1" />
@@ -327,6 +341,10 @@ export default function CosmicIdentity() {
           <TabsTrigger value="astro" data-testid="tab-astro" className="flex-shrink-0">
             <Star className="w-4 h-4 mr-1" />
             Astro
+          </TabsTrigger>
+          <TabsTrigger value="human-design" data-testid="tab-human-design" className="flex-shrink-0">
+            <Zap className="w-4 h-4 mr-1" />
+            Human Design
           </TabsTrigger>
           <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0">
             <Hand className="w-4 h-4 mr-1" />
@@ -461,6 +479,9 @@ export default function CosmicIdentity() {
             )}
           </ProfileCard>
 
+        </TabsContent>
+
+        <TabsContent value="human-design" className="space-y-6">
           <ProfileCard title="Human Design" icon={Zap} completed={hasHD}>
             {hasHD ? (
               <div className="space-y-4">
