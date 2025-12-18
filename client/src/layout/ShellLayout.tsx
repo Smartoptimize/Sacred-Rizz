@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Swords, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass
+  Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass
 } from "lucide-react";
 import {
   Sheet,
@@ -58,7 +58,6 @@ const mobileMenuItems = [
   { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400", category: "Social" },
   { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400", category: "Social" },
   { href: "/weekly-challenges", label: "Challenges", icon: Calendar, color: "text-green-400", category: "Growth" },
-  { href: "/arena", label: "Charm Duels", icon: Swords, color: "text-orange-400", category: "Growth" },
   { href: "/tarot", label: "Tarot Cards", icon: Wand2, color: "text-purple-400", category: "Guidance" },
   { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400", category: "Guidance" },
   { href: "/spiritual", label: "Spiritual Habits", icon: Compass, color: "text-emerald-400", category: "Guidance" },
