@@ -75,7 +75,7 @@ function MicrophoneHelpDialog() {
                     When the Browser Asks
                   </h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    When you tap "Whisper to Saphira", your browser will show a popup asking for microphone permission. Tap <span className="text-[#F04D98] font-medium">"Allow"</span> to let Saphira hear your voice.
+                    When you tap "Start Speed Date", your browser will show a popup asking for microphone permission. Tap <span className="text-[#F04D98] font-medium">"Allow"</span> to let Saphira hear your voice.
                   </p>
                 </div>
                 
@@ -129,7 +129,7 @@ function MicrophoneHelpDialog() {
                     When the Browser Asks
                   </h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    Click "Whisper to Saphira" and your browser will show a popup near the address bar. Click <span className="text-[#F04D98] font-medium">"Allow"</span> to give microphone access.
+                    Click "Start Speed Date" and your browser will show a popup near the address bar. Click <span className="text-[#F04D98] font-medium">"Allow"</span> to give microphone access.
                   </p>
                 </div>
                 
@@ -422,25 +422,25 @@ export default function RizzScore() {
             >
               Practice Room
             </motion.h1>
-            <p className="text-lg text-[#F04D98] font-medium mb-2">Train your charisma with Saphira</p>
+            <p className="text-lg text-[#F04D98] font-medium mb-2">AI Speed Date with Saphira</p>
             <p className="text-gray-400 mb-6 text-sm max-w-sm mx-auto">
-              Speak naturally and Saphira will evaluate your presence, warmth, confidence, playfulness, and courage. 
-              Earn XP based on your score to level up!
+              Practice your dating skills in a simulated speed date with Saphira, your AI muse. 
+              She'll respond naturally and score your rizz based on confidence, warmth, playfulness, courage, and presence.
             </p>
             
             <GlassCard className="p-4 mb-6">
               <div className="space-y-3">
                 <div className="flex items-start gap-3 text-rose-300/90">
                   <Mic className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-left">Speak for 30-60 seconds about anything - introduce yourself, share a story, or practice flirting</span>
+                  <span className="text-sm text-left">Talk to Saphira like a real date — introduce yourself, flirt, tell stories, ask questions</span>
                 </div>
                 <div className="flex items-start gap-3 text-amber-300/90">
                   <Zap className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-left">Higher scores = more XP! Aim for confidence and presence</span>
+                  <span className="text-sm text-left">Get instant rizz score feedback after each session — higher scores earn more XP</span>
                 </div>
                 <div className="flex items-start gap-3 text-purple-300/90">
                   <AlertCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-left">Make sure your microphone is enabled before starting</span>
+                  <span className="text-sm text-left">Enable your microphone to have a voice conversation with Saphira</span>
                 </div>
               </div>
             </GlassCard>
@@ -456,7 +456,7 @@ export default function RizzScore() {
                 style={{ borderRadius: '28px' }}
               >
                 <Mic className="mr-2 h-6 w-6" />
-                Whisper to Saphira
+                Start Speed Date
               </Button>
             </motion.div>
             
@@ -465,7 +465,7 @@ export default function RizzScore() {
               animate={{ opacity: [0.5, 0.8, 0.5] }}
               transition={{ duration: 4, repeat: Infinity }}
             >
-              She listens to more than words...
+              Practice makes perfect... Saphira doesn't judge, she coaches.
             </motion.p>
             
             <div className="mt-6 flex justify-center">
