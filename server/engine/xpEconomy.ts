@@ -134,7 +134,7 @@ export async function awardXp(
   const leveledUp = levelInfo.level > (user.level || 1);
 
   const updatedCategoryXp = { 
-    ...(user.dailyXpByCategory || {}), 
+    ...(currentDailyXp as Record<string, number>), 
     [category]: todayXpInCategory + xpToAward 
   };
 
