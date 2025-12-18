@@ -43,10 +43,80 @@ router.get("/stats", isAuthenticated, async (req: any, res) => {
   }
 });
 
+// Readiness check endpoint - returns user's readiness status for live dating
+router.get("/readiness", isAuthenticated, async (req: any, res) => {
+  try {
+    const userId = req.user.claims.sub;
+    const user = await storage.getUser(userId);
+    
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    
+    const totalSessions = user.totalSessions || 0;
+    const avgScore = user.avgScore || 0;
+    
+    // Readiness requirements: 5 AI sessions + 65 average score
+    const minSessions = 5;
+    const minAvgScore = 65;
+    
+    const isReady = totalSessions >= minSessions && avgScore >= minAvgScore;
+    const sessionsNeeded = Math.max(0, minSessions - totalSessions);
+    const scoreNeeded = avgScore < minAvgScore ? minAvgScore - avgScore : 0;
+    
+    res.json({
+      isReady,
+      totalSessions,
+      avgScore,
+      minSessions,
+      minAvgScore,
+      sessionsNeeded,
+      scoreNeeded,
+      message: isReady 
+        ? "Your presence is strong enough to connect with others"
+        : sessionsNeeded > 0 
+          ? `Complete ${sessionsNeeded} more practice session${sessionsNeeded > 1 ? 's' : ''} with Saphira`
+          : `Raise your average score to ${minAvgScore} (currently ${Math.round(avgScore)})`
+    });
+  } catch (error) {
+    console.error("Error checking readiness:", error);
+    res.status(500).json({ message: "Failed to check readiness" });
+  }
+});
+
 router.post("/queue/join", isAuthenticated, async (req: any, res) => {
   try {
     const userId = req.user.claims.sub;
     const { sessionType = "live" } = req.body;
+    
+    // READINESS GATE: Check if user meets requirements for live dating
+    const user = await storage.getUser(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    
+    const totalSessions = user.totalSessions || 0;
+    const avgScore = user.avgScore || 0;
+    const minSessions = 5;
+    const minAvgScore = 65;
+    
+    if (totalSessions < minSessions) {
+      return res.status(403).json({ 
+        message: "Not ready yet",
+        reason: "sessions",
+        sessionsNeeded: minSessions - totalSessions,
+        hint: `Complete ${minSessions - totalSessions} more practice session${minSessions - totalSessions > 1 ? 's' : ''} with Saphira to unlock live dating`
+      });
+    }
+    
+    if (avgScore < minAvgScore) {
+      return res.status(403).json({ 
+        message: "Not ready yet",
+        reason: "score",
+        scoreNeeded: minAvgScore - avgScore,
+        hint: `Raise your average score to ${minAvgScore} (currently ${Math.round(avgScore)}) to unlock live dating`
+      });
+    }
     
     const existingSession = await storage.findWaitingSpeedDateSession(userId);
     if (existingSession) {

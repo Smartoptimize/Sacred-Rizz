@@ -260,6 +260,31 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
     }
   });
 
+  // Trait unlock status endpoint
+  app.get("/api/traits/unlocked", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      const { getUnlockedTraits } = await import("./engine/traitSystem");
+      const traits = getUnlockedTraits(user.totalSessions || 0);
+      
+      res.json({
+        totalSessions: user.totalSessions || 0,
+        traits,
+        primaryTraits: traits.filter(t => t.isPrimary),
+        advancedTraits: traits.filter(t => !t.isPrimary),
+      });
+    } catch (error) {
+      console.error("Error fetching trait unlocks:", error);
+      res.status(500).json({ message: "Failed to fetch trait unlocks" });
+    }
+  });
+
   // Score routes
   app.post("/api/scores", isAuthenticated, async (req: any, res) => {
     try {

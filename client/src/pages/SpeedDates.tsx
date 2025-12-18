@@ -74,6 +74,17 @@ interface SpeedDateEvent {
   host?: UserType;
 }
 
+interface ReadinessStatus {
+  isReady: boolean;
+  totalSessions: number;
+  avgScore: number;
+  minSessions: number;
+  minAvgScore: number;
+  sessionsNeeded: number;
+  scoreNeeded: number;
+  message: string;
+}
+
 export default function SpeedDates() {
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
@@ -85,10 +96,16 @@ export default function SpeedDates() {
   const [hearted, setHearted] = useState(false);
   const [activeSession, setActiveSession] = useState<SpeedDateSession | null>(null);
 
+  // Check readiness status for live dating
+  const { data: readiness } = useQuery<ReadinessStatus>({
+    queryKey: ["/api/speed-dates/readiness"],
+    enabled: isAuthenticated,
+  });
+
   // Poll for active session using dedicated endpoint
   const { data: mySession } = useQuery<SpeedDateSession | null>({
     queryKey: ["/api/speed-dates/session/active"],
-    enabled: isAuthenticated,
+    enabled: isAuthenticated && readiness?.isReady,
     refetchInterval: isSearching || activeSession !== null ? 2000 : false,
   });
 
@@ -241,6 +258,94 @@ export default function SpeedDates() {
             Sign In to Start Dating
           </Button>
         </a>
+      </div>
+    );
+  }
+
+  // Readiness Gate - Show if user hasn't unlocked live dating yet
+  if (readiness && !readiness.isReady) {
+    const sessionProgress = Math.min(100, (readiness.totalSessions / readiness.minSessions) * 100);
+    const scoreProgress = readiness.avgScore > 0 ? Math.min(100, (readiness.avgScore / readiness.minAvgScore) * 100) : 0;
+    
+    return (
+      <div className="max-w-2xl mx-auto p-6" data-testid="speed-dates-readiness-gate">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center py-8"
+        >
+          <div className="relative inline-block mb-6">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 flex items-center justify-center border-2 border-[#F04D98]/30">
+              <Heart className="h-12 w-12 text-[#F04D98]/50" />
+            </div>
+            <div className="absolute -bottom-1 -right-1 bg-amber-500/20 rounded-full p-2 border border-amber-500/30">
+              <Clock className="h-5 w-5 text-amber-400" />
+            </div>
+          </div>
+          
+          <h2 className="text-2xl font-display text-white mb-2">Build Your Presence First</h2>
+          <p className="text-gray-400 mb-6 max-w-md mx-auto">
+            Before connecting with real people, practice with Saphira to develop your confidence and presence. 
+            This protects both you and your future matches.
+          </p>
+          
+          <div className="bg-white/5 rounded-2xl p-6 mb-6 border border-white/10">
+            <div className="space-y-6">
+              {/* Sessions Progress */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-gray-300 flex items-center gap-2">
+                    <Flame className="h-4 w-4 text-orange-400" />
+                    Practice Sessions
+                  </span>
+                  <span className="text-white font-medium">
+                    {readiness.totalSessions} / {readiness.minSessions}
+                  </span>
+                </div>
+                <Progress value={sessionProgress} className="h-3" />
+                {readiness.sessionsNeeded > 0 && (
+                  <p className="text-sm text-gray-500 mt-1">
+                    {readiness.sessionsNeeded} more session{readiness.sessionsNeeded > 1 ? 's' : ''} needed
+                  </p>
+                )}
+              </div>
+              
+              {/* Score Progress */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-gray-300 flex items-center gap-2">
+                    <Star className="h-4 w-4 text-yellow-400" />
+                    Average Score
+                  </span>
+                  <span className="text-white font-medium">
+                    {Math.round(readiness.avgScore)} / {readiness.minAvgScore}
+                  </span>
+                </div>
+                <Progress value={scoreProgress} className="h-3" />
+                {readiness.avgScore > 0 && readiness.avgScore < readiness.minAvgScore && (
+                  <p className="text-sm text-gray-500 mt-1">
+                    Raise your score by {Math.round(readiness.minAvgScore - readiness.avgScore)} points
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+          
+          <div className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 rounded-xl p-4 border border-[#F04D98]/20 mb-6">
+            <p className="text-[#F04D98] text-sm font-medium mb-1">Why the gate?</p>
+            <p className="text-gray-400 text-sm">
+              Users who practice first have 3x better connection rates and report feeling more confident 
+              in live conversations. Your presence is growing — trust the process.
+            </p>
+          </div>
+          
+          <a href="/score">
+            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700" data-testid="button-practice-now">
+              <Sparkles className="h-4 w-4 mr-2" />
+              Practice with Saphira
+            </Button>
+          </a>
+        </motion.div>
       </div>
     );
   }
