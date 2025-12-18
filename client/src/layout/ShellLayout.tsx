@@ -61,7 +61,7 @@ const mobileMenuItems = [
   { href: "/arena", label: "Charm Duels", icon: Swords, color: "text-orange-400", category: "Growth" },
   { href: "/tarot", label: "Tarot Cards", icon: Wand2, color: "text-purple-400", category: "Guidance" },
   { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400", category: "Guidance" },
-  { href: "/spiritual", label: "Daily Guidance", icon: Compass, color: "text-emerald-400", category: "Guidance" },
+  { href: "/spiritual", label: "Spiritual Habits", icon: Compass, color: "text-emerald-400", category: "Guidance" },
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
   { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400", category: "Account" },

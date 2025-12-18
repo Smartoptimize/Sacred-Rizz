@@ -340,12 +340,12 @@ export default function Spiritual() {
           <div className="flex items-center gap-3 mb-2">
             <Sparkles className="w-6 h-6 text-[#F04D98]" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
-              Spiritual Practice
+              Spiritual Habits
             </h1>
           </div>
           <p className="text-gray-400 max-w-lg">
-            Cultivate your inner radiance through crystals, affirmations, rituals, 
-            and archetypal wisdom. Build daily habits that enhance your love energy.
+            Build daily wellness habits that boost your confidence and love energy. 
+            Collect crystals, speak affirmations, complete rituals, and discover your archetype.
           </p>
         </div>
       </motion.div>
