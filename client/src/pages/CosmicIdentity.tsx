@@ -318,15 +318,15 @@ export default function CosmicIdentity() {
         <TabsList className="grid grid-cols-4 bg-white/5 border border-white/10">
           <TabsTrigger value="birth" data-testid="tab-birth">
             <Calendar className="w-4 h-4 mr-2" />
-            Birth
-          </TabsTrigger>
-          <TabsTrigger value="astro" data-testid="tab-astro">
-            <Star className="w-4 h-4 mr-2" />
-            Astro
+            Birthday
           </TabsTrigger>
           <TabsTrigger value="personality" data-testid="tab-personality">
             <Brain className="w-4 h-4 mr-2" />
             Personality
+          </TabsTrigger>
+          <TabsTrigger value="astro" data-testid="tab-astro">
+            <Star className="w-4 h-4 mr-2" />
+            Astro
           </TabsTrigger>
           <TabsTrigger value="guidance" data-testid="tab-guidance">
             <Compass className="w-4 h-4 mr-2" />
