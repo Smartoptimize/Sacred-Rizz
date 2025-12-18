@@ -64,8 +64,11 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
           onClick={(e) => e.stopPropagation()}
         >
           <button
-            onClick={onClose}
-            className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors z-10"
             data-testid="button-close-mic-modal"
           >
             <X className="h-5 w-5" />
@@ -163,13 +166,6 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
                 Saphira needs to hear your voice to evaluate your charisma and give you a Rizz score. 
                 Tap the button below to allow microphone access.
               </p>
-              
-              <div className="bg-white/5 rounded-xl p-4 border border-white/10 mb-6 text-left">
-                <p className="text-sm text-gray-300 flex items-start gap-2">
-                  <Mic className="h-4 w-4 text-[#F04D98] mt-0.5 flex-shrink-0" />
-                  <span>Your voice is processed securely and never stored permanently.</span>
-                </p>
-              </div>
               
               <Button
                 onClick={requestMicrophoneAccess}
