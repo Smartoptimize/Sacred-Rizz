@@ -156,9 +156,9 @@ export default function Home() {
           image={handsImage}
         />
         <FeatureCard 
-          href="/challenges" 
-          title="Intimate Duels"
-          description="Challenge others. Test your allure against worthy rivals in voice battles."
+          href="/speed-dates" 
+          title="Speed Dates"
+          description="3-minute video dates. Meet compatible matches and practice your charm live."
           image={champagneImage}
         />
         <FeatureCard 
