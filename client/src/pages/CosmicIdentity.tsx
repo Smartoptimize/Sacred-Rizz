@@ -329,24 +329,24 @@ export default function CosmicIdentity() {
       </motion.div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1">
-          <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0">
+        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1 sm:grid sm:grid-cols-5">
+          <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Calendar className="w-4 h-4 mr-1" />
             Birth
           </TabsTrigger>
-          <TabsTrigger value="personality" data-testid="tab-personality" className="flex-shrink-0">
+          <TabsTrigger value="personality" data-testid="tab-personality" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Brain className="w-4 h-4 mr-1" />
             Tests
           </TabsTrigger>
-          <TabsTrigger value="astro" data-testid="tab-astro" className="flex-shrink-0">
+          <TabsTrigger value="astro" data-testid="tab-astro" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Star className="w-4 h-4 mr-1" />
             Astro
           </TabsTrigger>
-          <TabsTrigger value="human-design" data-testid="tab-human-design" className="flex-shrink-0">
+          <TabsTrigger value="human-design" data-testid="tab-human-design" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Zap className="w-4 h-4 mr-1" />
             Human Design
           </TabsTrigger>
-          <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0">
+          <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Hand className="w-4 h-4 mr-1" />
             Palm
           </TabsTrigger>
