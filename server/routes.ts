@@ -1220,17 +1220,40 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
     }
   });
 
-  // Save user's birth data
+  // Save user's birth data (+25 XP for first time)
   app.post("/api/personality/birth-data", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      // Check if this is first time saving birth data
+      const existingBirthData = await storage.getUserBirthData(userId);
+      const isFirstTime = !existingBirthData?.birthDate;
+      
       // Convert birthDate string to Date object if provided
       const data = {
         ...req.body,
         birthDate: req.body.birthDate ? new Date(req.body.birthDate) : null,
       };
       const birthData = await storage.upsertUserBirthData(userId, data);
-      res.json(birthData);
+      
+      // Award 25 XP for first time birth data entry
+      let xpAwarded = 0;
+      if (isFirstTime && data.birthDate) {
+        const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+        const user = await storage.getUser(userId);
+        if (user) {
+          const newTotalXp = (user.totalXp || 0) + 25;
+          const levelInfo = getLevelFromTotalXp(newTotalXp);
+          await storage.updateUser(userId, {
+            xp: levelInfo.xpInLevel,
+            xpToNextLevel: levelInfo.xpToNextLevel,
+            totalXp: newTotalXp,
+            level: levelInfo.level,
+          });
+          xpAwarded = 25;
+        }
+      }
+      
+      res.json({ ...birthData, xpAwarded });
     } catch (error) {
       console.error("Error saving birth data:", error);
       res.status(500).json({ message: "Failed to save birth data" });
@@ -1301,10 +1324,15 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
     }
   });
 
-  // Calculate and save astrology + human design from birth data
+  // Calculate and save astrology + human design from birth data (+50 XP for first calculation)
   app.post("/api/personality/calculate", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      // Check if this is first time calculating profile
+      const existingProfile = await storage.getUserAstroProfile(userId);
+      const isFirstTime = !existingProfile?.sunSign;
+      
       const { calculateAndSaveAstroProfile } = await import("./engine/personalityEngine");
       const result = await calculateAndSaveAstroProfile(userId);
       
@@ -1312,14 +1340,32 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
         return res.status(400).json({ message: "Birth data required to calculate profile" });
       }
       
-      res.json(result);
+      // Award 50 XP for first time cosmic profile calculation
+      let xpAwarded = 0;
+      if (isFirstTime) {
+        const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+        const user = await storage.getUser(userId);
+        if (user) {
+          const newTotalXp = (user.totalXp || 0) + 50;
+          const levelInfo = getLevelFromTotalXp(newTotalXp);
+          await storage.updateUser(userId, {
+            xp: levelInfo.xpInLevel,
+            xpToNextLevel: levelInfo.xpToNextLevel,
+            totalXp: newTotalXp,
+            level: levelInfo.level,
+          });
+          xpAwarded = 50;
+        }
+      }
+      
+      res.json({ ...result, xpAwarded });
     } catch (error) {
       console.error("Error calculating personality:", error);
       res.status(500).json({ message: "Failed to calculate personality" });
     }
   });
 
-  // Save personality dimension (MBTI, Enneagram, Love Languages)
+  // Save personality dimension (MBTI, Enneagram, Love Languages) (+30 XP per quiz)
   app.post("/api/personality/dimension", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -1329,6 +1375,11 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
         return res.status(400).json({ message: "Framework is required" });
       }
       
+      // Check if this is first time completing this quiz
+      const existingDims = await storage.getUserPersonalityDimensions(userId);
+      const existingDim = existingDims?.find((d: any) => d.framework === framework);
+      const isFirstTime = !existingDim?.quizCompleted && quizCompleted;
+      
       const dimension = await storage.upsertUserPersonalityDimension(userId, framework, {
         primaryType,
         secondaryType,
@@ -1336,7 +1387,25 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
         quizCompleted,
       });
       
-      res.json(dimension);
+      // Award 30 XP for first time completing each quiz type
+      let xpAwarded = 0;
+      if (isFirstTime) {
+        const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+        const user = await storage.getUser(userId);
+        if (user) {
+          const newTotalXp = (user.totalXp || 0) + 30;
+          const levelInfo = getLevelFromTotalXp(newTotalXp);
+          await storage.updateUser(userId, {
+            xp: levelInfo.xpInLevel,
+            xpToNextLevel: levelInfo.xpToNextLevel,
+            totalXp: newTotalXp,
+            level: levelInfo.level,
+          });
+          xpAwarded = 30;
+        }
+      }
+      
+      res.json({ ...dimension, xpAwarded });
     } catch (error) {
       console.error("Error saving personality dimension:", error);
       res.status(500).json({ message: "Failed to save personality dimension" });

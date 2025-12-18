@@ -185,10 +185,11 @@ export default function CosmicIdentity() {
     mutationFn: async () => {
       return apiRequest("POST", "/api/personality/calculate");
     },
-    onSuccess: () => {
+    onSuccess: (data: any) => {
       queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      toast({ title: "Cosmic identity revealed!", description: "Your astrological profile is ready" });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Cosmic identity revealed!", description: `Your astrological profile is ready${xpMsg}` });
     },
     onError: () => {
       toast({ title: "Error", description: "Failed to calculate profile", variant: "destructive" });
@@ -214,9 +215,10 @@ export default function CosmicIdentity() {
         birthCountry: countryToSave,
       });
     },
-    onSuccess: async () => {
+    onSuccess: async (data: any) => {
       await queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
-      toast({ title: "Birth data saved!", description: "Calculating your cosmic profile..." });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Birth data saved!", description: `Calculating your cosmic profile...${xpMsg}` });
       // Automatically calculate the profile after saving birth data
       calculateProfileMutation.mutate();
     },
@@ -238,9 +240,11 @@ export default function CosmicIdentity() {
         quizCompleted: true,
       });
     },
-    onSuccess: () => {
+    onSuccess: (data: any) => {
       queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
-      toast({ title: "Assessment complete!", description: "Your results have been saved" });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Assessment complete!", description: `Your results have been saved${xpMsg}` });
     },
   });
 
