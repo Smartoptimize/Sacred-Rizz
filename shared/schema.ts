@@ -72,7 +72,7 @@ export const users = pgTable("users", {
   equippedAvatarId: varchar("equipped_avatar_id"),
   unlockedAvatars: text("unlocked_avatars").array().default(sql`ARRAY['flame-heart', 'mystic-rose', 'starlight', 'ocean-wave', 'cosmic-swirl', 'sunset-glow', 'emerald-dream', 'velvet-night']`),
   dailyXpByCategory: jsonb("daily_xp_by_category").default({}),
-  completedFoundationXp: text("completed_foundation_xp").array().default(sql`ARRAY[]::text[]`),
+  completedFoundationXp: jsonb("completed_foundation_xp").default([]),
   lastDailyXpReset: timestamp("last_daily_xp_reset"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
