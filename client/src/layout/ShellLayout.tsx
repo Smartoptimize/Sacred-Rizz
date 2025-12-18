@@ -199,8 +199,24 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Link href="/messages" data-testid="nav-messages" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
-                  <MessageCircle className="h-4 w-4" />
+                <Link href="/feed" data-testid="nav-feed" className="flex items-center gap-1 text-[#F04D98] hover:text-[#d4427f] transition-colors">
+                  <Activity className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Feed</span>
+                </Link>
+                
+                <Link href="/leaderboard" data-testid="nav-ranks" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
+                  <Trophy className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Ranks</span>
+                </Link>
+                
+                <Link href="/clubs" data-testid="nav-circles" className="flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors">
+                  <Users className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Circles</span>
+                </Link>
+                
+                <Link href="/discover" data-testid="nav-discover" className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors">
+                  <Compass className="h-4 w-4" />
+                  <span className="text-sm hidden sm:inline">Discover</span>
                 </Link>
 
                 <NotificationCenter />
