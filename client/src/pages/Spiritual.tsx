@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import {
   Sparkles, Gem, Heart, Moon, Star, Sun, Flame, Loader2,
-  Check, Plus, RefreshCw, ChevronRight, BookOpen
+  Check, Plus, RefreshCw, ChevronRight, BookOpen, Eye, Wand2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -340,15 +341,101 @@ export default function Spiritual() {
           <div className="flex items-center gap-3 mb-2">
             <Sparkles className="w-6 h-6 text-[#F04D98]" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
-              Spiritual Habits
+              Spiritual Guidance
             </h1>
           </div>
           <p className="text-gray-400 max-w-lg">
-            Build daily wellness habits that boost your confidence and love energy. 
-            Collect crystals, speak affirmations, complete rituals, and discover your archetype.
+            Discover your cosmic path with tarot readings, horoscopes, and divination tools.
+            Build daily habits that boost your confidence and love energy.
           </p>
         </div>
       </motion.div>
+
+      {/* Oracle & Divination Quick Access */}
+      <div className="mb-8">
+        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+          <Moon className="w-5 h-5 text-purple-400" />
+          Oracle & Divination
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <Link href="/tarot">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-600 to-indigo-700 p-4 cursor-pointer"
+              data-testid="link-tarot"
+            >
+              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="text-3xl mb-2">🃏</div>
+                <h3 className="text-sm font-semibold text-white">Tarot</h3>
+                <p className="text-white/60 text-xs">Love readings</p>
+              </div>
+              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+            </motion.div>
+          </Link>
+
+          <Link href="/cosmic-identity">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 p-4 cursor-pointer"
+              data-testid="link-horoscope"
+            >
+              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="text-3xl mb-2">⭐</div>
+                <h3 className="text-sm font-semibold text-white">Horoscope</h3>
+                <p className="text-white/60 text-xs">Daily guidance</p>
+              </div>
+              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+            </motion.div>
+          </Link>
+
+          <Link href="/divination">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-cyan-600 to-teal-600 p-4 cursor-pointer"
+              data-testid="link-divination"
+            >
+              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="text-3xl mb-2">🔮</div>
+                <h3 className="text-sm font-semibold text-white">Crystal Ball</h3>
+                <p className="text-white/60 text-xs">Palm & I Ching</p>
+              </div>
+              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+            </motion.div>
+          </Link>
+
+          <Link href="/cosmic-events">
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#F04D98] to-rose-600 p-4 cursor-pointer"
+              data-testid="link-events"
+            >
+              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+              <div className="relative">
+                <div className="text-3xl mb-2">🌙</div>
+                <h3 className="text-sm font-semibold text-white">Events</h3>
+                <p className="text-white/60 text-xs">Cosmic matches</p>
+              </div>
+              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+            </motion.div>
+          </Link>
+        </div>
+      </div>
+
+      {/* Habits Section */}
+      <div className="mb-4">
+        <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+          <Flame className="w-5 h-5 text-orange-400" />
+          Daily Habits
+        </h2>
+        <p className="text-gray-400 text-sm">Build wellness practices for confidence</p>
+      </div>
 
       <Tabs defaultValue="crystals" className="space-y-6">
         <TabsList className="grid grid-cols-4 bg-white/5 border border-white/10">
