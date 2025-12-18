@@ -203,20 +203,11 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   <span className="text-sm hidden sm:inline">Coach</span>
                 </Link>
                 
-                <Link href="/cosmic-identity" data-testid="nav-cosmic" className="flex items-center gap-1 text-[#F04D98] hover:text-[#d4427f] transition-colors">
-                  <Star className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Cosmic</span>
-                </Link>
-                
                 <Link href="/messages" data-testid="nav-messages" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
                   <MessageCircle className="h-4 w-4" />
                 </Link>
 
                 <NotificationCenter />
-                
-                <Link href="/settings" data-testid="nav-settings" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
-                  <Settings className="h-4 w-4" />
-                </Link>
                 
                 <Link href="/premium" data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
                   <Crown className="h-4 w-4" />
