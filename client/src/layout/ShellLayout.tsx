@@ -36,12 +36,10 @@ import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighti
 import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 
 const navItems = [
-  { href: "/", label: "Home", icon: Sparkles, image: roseImage },
-  { href: "/cosmic-identity", label: "Cosmic", icon: Star, image: phoenixImage },
-  { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
-  { href: "/speed-dates", label: "Dates", icon: Heart, image: toastImage },
   { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
+  { href: "/clubs", label: "Circles", icon: Users, image: phoenixImage },
+  { href: "/discover", label: "Discover", icon: Users, image: toastImage },
 ];
 
 const mobileNavItems = [
