@@ -306,83 +306,10 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         </SheetTitle>
                       </SheetHeader>
                       
-                      {/* Social Section */}
-                      <div className="mt-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Social</p>
-                        <div className="grid grid-cols-4 gap-2">
-                          {mobileMenuItems.filter(item => item.category === "Social").map((menuItem) => {
-                            const MenuIcon = menuItem.icon;
-                            return (
-                              <SheetClose asChild key={menuItem.href}>
-                                <Link href={menuItem.href}>
-                                  <motion.div
-                                    whileTap={{ scale: 0.95 }}
-                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
-                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                                  >
-                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
-                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
-                                  </motion.div>
-                                </Link>
-                              </SheetClose>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      
-                      {/* Growth Section */}
-                      <div className="mt-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Growth</p>
-                        <div className="grid grid-cols-4 gap-2">
-                          {mobileMenuItems.filter(item => item.category === "Growth").map((menuItem) => {
-                            const MenuIcon = menuItem.icon;
-                            return (
-                              <SheetClose asChild key={menuItem.href}>
-                                <Link href={menuItem.href}>
-                                  <motion.div
-                                    whileTap={{ scale: 0.95 }}
-                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
-                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                                  >
-                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
-                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
-                                  </motion.div>
-                                </Link>
-                              </SheetClose>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      
-                      {/* Guidance Section */}
-                      <div className="mt-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Guidance & Divination</p>
-                        <div className="grid grid-cols-3 gap-2">
-                          {mobileMenuItems.filter(item => item.category === "Guidance").map((menuItem) => {
-                            const MenuIcon = menuItem.icon;
-                            return (
-                              <SheetClose asChild key={menuItem.href}>
-                                <Link href={menuItem.href}>
-                                  <motion.div
-                                    whileTap={{ scale: 0.95 }}
-                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
-                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                                  >
-                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
-                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
-                                  </motion.div>
-                                </Link>
-                              </SheetClose>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      
                       {/* Account Section */}
                       <div className="mt-4">
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Account</p>
                         <div className="grid grid-cols-3 gap-2">
-                          {mobileMenuItems.filter(item => item.category === "Account").map((menuItem) => {
+                          {mobileMenuItems.map((menuItem) => {
                             const MenuIcon = menuItem.icon;
                             return (
                               <SheetClose asChild key={menuItem.href}>
