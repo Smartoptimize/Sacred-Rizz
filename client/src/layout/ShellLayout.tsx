@@ -54,6 +54,7 @@ const mobileNavItems = [
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
+  { href: "/coach", label: "Coach Portal", icon: GraduationCap, color: "text-purple-400", category: "Account" },
   { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400", category: "Account" },
 ];
 
@@ -198,11 +199,6 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Link href="/coach" data-testid="nav-coach" className="flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors">
-                  <GraduationCap className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Coach</span>
-                </Link>
-                
                 <Link href="/messages" data-testid="nav-messages" className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors">
                   <MessageCircle className="h-4 w-4" />
                 </Link>
