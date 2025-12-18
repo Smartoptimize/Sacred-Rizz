@@ -49,6 +49,7 @@ const mobileNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
+  { href: "/spiritual", label: "Guidance", icon: Compass },
   { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 
