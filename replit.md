@@ -99,7 +99,27 @@ The engine modules in `server/engine/` handle:
 - **Achievements**: Unlockable badges for milestones
 - **Streaks**: Daily engagement tracking
 - **AP (Attraction Points)**: Currency for unlocking features
-- **Challenges**: User vs user "rizz duels"
+
+### XP Economy (MVP Spec Aligned)
+Located in `server/engine/xpEconomy.ts`, the XP system follows the ROI-FIRST MVP principle:
+
+**XP = Exposure Weight Hierarchy:**
+1. **Foundation** (lowest) - One-time rewards for profile setup: personality forms (+50 XP), cosmic identity (+75 XP), first tarot (+50 XP)
+2. **Practice** - AI sessions with daily caps: base session (+30-50 XP), high scores (+25-100 XP bonus)
+3. **Live Exposure** (3x practice) - Speed dates (+150 XP), group voice rooms (+100 XP)
+4. **Real-World** (5x practice, highest) - Event attendance (+300-500 XP), verified interactions
+
+**Key Rules:**
+- Daily XP caps per category prevent grinding
+- Foundation rewards are one-time only (tracked in `completedFoundationXp`)
+- Daily login gives minimal XP (10-25), emphasizes AP rewards instead
+- Oracle/mystical features don't generate grindable XP
+- Leaderboards reflect exposure-weighted XP only
+
+**Anti-Gaming Enforcement:**
+- Diminishing returns per category per day
+- XP caps: Foundation 375, Practice 300, Live 500, Real-World 500
+- No XP for passive actions (scrolling, reading)
 
 ## External Dependencies
 

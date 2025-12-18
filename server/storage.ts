@@ -2219,6 +2219,21 @@ export class DatabaseStorage implements IStorage {
       .set({ status: "feedback", endedAt: new Date() })
       .where(eq(speedDateSessions.id, sessionId))
       .returning();
+    
+    // Award live exposure XP through the xpEconomy system
+    // Uses awardLiveExposureXp which applies proper caps and level calculations
+    if (session && session.sessionType === "live") {
+      const { awardLiveExposureXp } = await import("./engine/xpEconomy");
+      
+      if (session.user1Id) {
+        await awardLiveExposureXp(session.user1Id, "speed_date_participation");
+      }
+      
+      if (session.user2Id) {
+        await awardLiveExposureXp(session.user2Id, "speed_date_participation");
+      }
+    }
+    
     return session;
   }
 

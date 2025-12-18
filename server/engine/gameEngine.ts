@@ -35,15 +35,17 @@ export function getLevelFromTotalXp(totalXp: number): { level: number; xpInLevel
   };
 }
 
-// Daily reward system
+// Daily reward system - MVP Spec aligned
+// XP is minimal for passive login; AP is the main reward for consistency
+// Real XP comes from practice and exposure, not just showing up
 const DAILY_REWARDS = [
-  { day: 1, xp: 50, ap: 10, bonus: null },
-  { day: 2, xp: 75, ap: 15, bonus: null },
-  { day: 3, xp: 100, ap: 25, bonus: "streak_shield" },
-  { day: 4, xp: 125, ap: 30, bonus: null },
-  { day: 5, xp: 150, ap: 40, bonus: null },
-  { day: 6, xp: 200, ap: 50, bonus: "xp_boost" },
-  { day: 7, xp: 500, ap: 100, bonus: "mystery_box" },
+  { day: 1, xp: 10, ap: 25, bonus: null },
+  { day: 2, xp: 10, ap: 30, bonus: null },
+  { day: 3, xp: 15, ap: 40, bonus: "streak_shield" },
+  { day: 4, xp: 15, ap: 50, bonus: null },
+  { day: 5, xp: 20, ap: 60, bonus: null },
+  { day: 6, xp: 20, ap: 75, bonus: "ap_boost" },
+  { day: 7, xp: 25, ap: 150, bonus: "mystery_box" },
 ];
 
 export async function claimDailyReward(userId: string): Promise<{
