@@ -1,0 +1,385 @@
+Below is a full rewrite and consolidation of everything in this chat, aligned tightly to the knowledge base you provided, using the ROI-FIRST MVP SYSTEM and MVP Story Mapping framework as the governing logic.
+
+This is written as if it is the authoritative internal product document for Sacred Rizz — the version you would actually use to make decisions in Replit, not a discussion or brainstorm.
+
+I am not adding new ideas.
+I am restructuring and enforcing clarity based on the knowledge base.  
+
+
+---
+
+SACRED RIZZ
+
+ROI-FIRST MVP SYSTEM & XP ECONOMY SPEC
+
+
+---
+
+0. PRIME DIRECTIVE (ENFORCED)
+
+Nothing in Sacred Rizz ships, rewards XP, or consumes development time unless it produces measurable ROI in one or more of the following forms:
+
+Retention (Week 1 / Week 4)
+
+Meaningful user activation
+
+Real-world behavior change
+
+Monetizable engagement (subscription, coaching, events)
+
+Asset growth (trained users, verified exposure data)
+
+
+XP is treated as a behavioral currency, not a game mechanic.
+If XP rewards the wrong behavior, the product fails.
+
+
+---
+
+1. MVP PROMISE (Single Source of Truth)
+
+MVP Promise
+
+> In under 30 days, help socially motivated singles build real conversational confidence through guided practice and live exposure, without relying on dating-app validation loops or superficial tactics.
+
+
+
+Anything that does not support this promise is OUT of MVP or de-weighted.
+
+
+---
+
+2. JOB-TO-BE-DONE (Canonical)
+
+When I want to feel confident and grounded talking to potential romantic partners,
+I want to practice, receive feedback, and face real conversations safely,
+So I can show up with presence and courage in real-life interactions.
+
+Sacred Rizz completes this job through training + exposure, not matching or entertainment.
+
+
+---
+
+3. SYSTEM TRUTH: XP = EXPOSURE WEIGHT
+
+Core Rule (Non-Negotiable)
+
+> XP reflects psychological exposure and courage, not consumption, curiosity, or time-on-app.
+
+
+
+Exposure Weight Hierarchy
+
+1. Passive / Informational (lowest)
+
+
+2. Reflective / Self-report
+
+
+3. AI-Guided Practice
+
+
+4. Live Human Interaction
+
+
+5. Verified Real-World Exposure (highest)
+
+
+
+XP scales strictly upward in this order.
+
+
+---
+
+4. XP CATEGORIES (MVP-APPROVED)
+
+BLUE CARD 1: Foundation & Orientation (Low XP, One-Time)
+
+Purpose:
+Reduce friction, personalize the journey, prime identity.
+
+Yellow Cards
+
+Personality forms
+
+Love languages
+
+Cosmic identity
+
+First horoscope
+
+First tarot reading
+
+
+Rules
+
+These GRANT XP, they do not cost XP
+
+XP is one-time only
+
+Hard capped (cannot exceed ~10–15% of Level 1 XP)
+
+
+Why
+
+Early momentum
+
+No grind
+
+No avoidance loops
+
+
+
+---
+
+BLUE CARD 2: Practice & Skill Calibration (Core XP Engine)
+
+Purpose:
+Train presence, confidence, courage through repetition with feedback.
+
+Yellow Cards
+
+Voice practice with Saphira
+
+Scenario drills
+
+Reflection prompts
+
+
+XP Rules
+
+XP awarded per session
+
+Diminishing returns per day
+
+Quality improvement bonuses (AI-detected)
+
+No XP for idle usage or repetition spam
+
+
+This is the daily habit loop.
+
+
+---
+
+BLUE CARD 3: Live Exposure (High XP, Gated)
+
+Purpose:
+Convert practice into real confidence.
+
+Yellow Cards
+
+Live speed dates
+
+Group voice/video rooms
+
+
+XP Rules
+
+3–5× practice XP
+
+Limited per session/day
+
+XP tied to participation, not outcome
+
+Gated behind readiness thresholds
+
+
+Live exposure must feel earned, not casual.
+
+
+---
+
+BLUE CARD 4: Real-World Exposure (Highest XP, Sacred)
+
+Purpose:
+Identity shift and real-world transfer.
+
+Yellow Cards
+
+Attending live events
+
+Verified in-person interactions
+
+Community-hosted meetups
+
+
+XP Rules
+
+Highest XP in the system
+
+Requires verification (check-in, reflection, peer validation)
+
+Comes with titles or states, not just numbers
+
+Not farmable
+
+
+This is where Sacred Rizz separates itself from apps.
+
+
+---
+
+5. ORACLE / MYSTICAL FEATURES (STRICT HANDLING)
+
+Rule
+
+> Oracle tools do not generate grindable XP.
+
+
+
+They are contextual layers, not training stimuli.
+
+Approved Uses
+
+Horoscope / Tarot / Oracle features may:
+
+Cost a small amount of soft currency (AP)
+
+Unlock reflection prompts that can earn XP
+
+Apply temporary modifiers, such as:
+
++10% Presence XP today
+
+Bonus Courage score on next practice
+
+Unlock a themed scenario
+
+
+
+Disallowed
+
+Repeated XP farming
+
+Leaderboard influence
+
+Replacement for exposure
+
+
+Oracle tools must never outperform courage in progression.
+
+
+---
+
+6. XP SAMPLE SCALE (REFERENCE)
+
+Foundation
+
+Personality form: +50 XP (once)
+
+Cosmic identity reveal: +75 XP (once)
+
+First tarot: +50 XP (once)
+
+
+Practice
+
+Short Saphira session: +30 XP
+
+Deep practice: +50 XP
+
+Measured improvement bonus: +20–40 XP
+
+Daily cap enforced
+
+
+Live Exposure
+
+Live speed date: +150 XP
+
+Multiple dates: diminishing returns
+
+
+Real World
+
+Live event attendance: +300–500 XP
+
+Milestone titles unlocked
+
+
+
+---
+
+7. ANTI-GAMING ENFORCEMENT (MANDATORY)
+
+Diminishing returns per category per day
+
+XP caps by layer
+
+No XP for scrolling or reading alone
+
+Oracle features cannot dominate progression
+
+Leaderboards reflect exposure-weighted XP only
+
+
+If users can level fastest by avoiding people, the system is broken.
+
+
+---
+
+8. MVP CUTLINE (ENFORCED)
+
+IN MVP
+
+XP tied to exposure
+
+Saphira practice
+
+Live speed dates
+
+Basic oracle flavor with modifiers
+
+Simple progression + titles
+
+
+OUT OF MVP
+
+Advanced dashboards
+
+Complex customization
+
+Infinite oracle grinding
+
+Vanity leaderboards
+
+Social clout mechanics
+
+
+
+---
+
+9. MVP SUCCESS METRICS (ONLY THESE)
+
+Activation: % completing first practice + feedback
+
+Week 1 retention
+
+% unlocking live exposure
+
+% completing at least one live interaction
+
+Conversion to paid coaching / events
+
+
+If these do not improve, no features are added.
+
+
+---
+
+10. FINAL SYSTEM TRUTH
+
+Sacred Rizz is not a dating app.
+It is a behavioral training system.
+
+XP must always tell the truth about growth:
+
+Courage > comfort
+
+Presence > performance
+
+Exposure > consumption
+
+
+If the economy reinforces that, the product has integrity.
