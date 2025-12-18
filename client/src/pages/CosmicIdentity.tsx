@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Star, Moon, Sun, Sparkles, Heart, Brain, Zap, Users,
   Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw, Play,
-  Compass, TrendingUp, Activity, Clover, Hand, Wand2
+  Compass, TrendingUp, Activity, Clover, Hand
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -328,10 +328,6 @@ export default function CosmicIdentity() {
             <Star className="w-4 h-4 mr-1" />
             Astro
           </TabsTrigger>
-          <TabsTrigger value="lovecards" data-testid="tab-lovecards" className="flex-shrink-0">
-            <Wand2 className="w-4 h-4 mr-1" />
-            Love Cards
-          </TabsTrigger>
           <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0">
             <Hand className="w-4 h-4 mr-1" />
             Palm
@@ -641,39 +637,6 @@ export default function CosmicIdentity() {
                 </div>
               </div>
             )}
-          </ProfileCard>
-        </TabsContent>
-
-        <TabsContent value="lovecards" className="space-y-6">
-          <ProfileCard title="Love Cards Reading" icon={Wand2}>
-            <p className="text-gray-400 text-sm mb-4">
-              Discover your romantic archetype through love-focused tarot cards. This personality reading 
-              reveals your relationship style, emotional patterns, and love energy.
-            </p>
-            
-            <div className="bg-gradient-to-br from-purple-900/30 to-[#F04D98]/20 rounded-xl p-5 mb-4">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center text-3xl">
-                  💕
-                </div>
-                <div>
-                  <h4 className="text-white font-semibold mb-1">Romantic Archetype Cards</h4>
-                  <p className="text-gray-400 text-sm">Draw cards to reveal your love personality and romantic energy patterns.</p>
-                </div>
-              </div>
-              <Button
-                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
-                onClick={() => window.location.href = '/tarot'}
-                data-testid="button-love-cards"
-              >
-                <Wand2 className="w-4 h-4 mr-2" />
-                Draw Love Cards
-              </Button>
-            </div>
-            
-            <div className="text-center text-gray-500 text-sm">
-              Your love card readings contribute to your personality profile and compatibility matching.
-            </div>
           </ProfileCard>
         </TabsContent>
 
