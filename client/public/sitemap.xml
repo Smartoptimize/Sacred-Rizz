@@ -8,7 +8,7 @@
   <!-- Homepage - Highest Priority -->
   <url>
     <loc>https://sacredrizz.replit.app/</loc>
-    <lastmod>2024-12-16</lastmod>
+    <lastmod>2025-01-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -150,10 +150,18 @@
     <priority>0.65</priority>
   </url>
   
+  <!-- Pricing -->
+  <url>
+    <loc>https://sacredrizz.replit.app/pricing</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
   <!-- Premium Tools -->
   <url>
     <loc>https://sacredrizz.replit.app/premium</loc>
-    <lastmod>2024-12-16</lastmod>
+    <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -66,8 +66,9 @@ Sacred Rizz helps people improve their dating and social skills through:
 
 ## Pricing
 
-- **Free Tier**: Limited daily sessions with Saphira, basic features
-- **Premium**: Unlimited sessions, Text Muse, Date Evaluator, advanced features
+- **Free Tier** ($0/forever): 3 sessions per day with Saphira, basic gamification, leaderboards, streaks
+- **Rizz+** ($9.99/mo): Unlimited sessions, Text Muse, Date Evaluator, priority matching, extended coaching
+- **Ascendant** ($24.99/mo): Everything in Rizz+, plus 1-on-1 voice mentorship, VIP events, custom playbooks, coach portal access
 
 ## Contact
 
