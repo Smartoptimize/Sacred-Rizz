@@ -33,12 +33,10 @@ import TarotReading from "./pages/TarotReading";
 import Divination from "./pages/Divination";
 import Spiritual from "./pages/Spiritual";
 import NotFound from "./pages/not-found";
-import MicPermissionModal from "./components/MicPermissionModal";
 
 function AuthenticatedRoutes() {
   return (
     <ShellLayout>
-      <MicPermissionModal />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/score" component={RizzScore} />
