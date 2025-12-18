@@ -701,13 +701,14 @@ export default function SpeedDates() {
         <div className="relative z-10 h-full flex items-center justify-between p-6 sm:p-8">
           <div>
             <h1 className="text-3xl sm:text-5xl font-display font-bold text-white text-glow-strong mb-2">
-              💕 Speed Dates
+              💕 Live Speed Dates
             </h1>
             <p className="text-gray-300 text-lg mb-1">
-              3-minute video dates with amazing people
+              3-minute live video dates with real people
             </p>
             <p className="text-gray-400 text-sm max-w-md">
-              Get matched with real people for quick live video conversations. Make a connection, send a heart!
+              Get matched based on your cosmic profile and personality compatibility. 
+              Connect via video, and if there's chemistry - send a heart to match!
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-4">

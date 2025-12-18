@@ -12,6 +12,7 @@ import { useSoundscape } from "@/hooks/useSoundscape";
 import { useVapi } from "@/hooks/useVapi";
 import { MorphingBlob, PulsingRing, GlowingOrb } from "@/components/ParticleField";
 import { GlassCard, BreathingGlow, LiquidBackground } from "@/components/LuxuryAnimations";
+import MicPermissionModal from "@/components/MicPermissionModal";
 
 type SessionState = "idle" | "starting" | "active" | "analyzing" | "complete";
 
@@ -207,6 +208,7 @@ export default function RizzScore() {
   const [result, setResult] = useState<SessionResult | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
   const [useRealVoice, setUseRealVoice] = useState(true);
+  const [showMicModal, setShowMicModal] = useState(false);
   const { playWhisper, playHeartbeat, playSuccess, playAchievement } = useSoundscape();
   
   useSEO('/score');
@@ -269,7 +271,16 @@ export default function RizzScore() {
     },
   });
 
+  const handleStartClick = () => {
+    if (useRealVoice) {
+      setShowMicModal(true);
+    } else {
+      startSession();
+    }
+  };
+
   const startSession = async () => {
+    setShowMicModal(false);
     setSessionState("starting");
     setResult(null);
     
@@ -361,6 +372,13 @@ export default function RizzScore() {
     <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center p-6 relative">
       <LiquidBackground className="opacity-30" />
       
+      {showMicModal && (
+        <MicPermissionModal
+          onPermissionGranted={startSession}
+          onClose={() => setShowMicModal(false)}
+        />
+      )}
+      
       <AnimatePresence mode="wait">
         {sessionState === "idle" && (
           <motion.div
@@ -402,21 +420,28 @@ export default function RizzScore() {
               animate={{ opacity: [0.9, 1, 0.9] }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              Saphira Awaits
+              Practice Room
             </motion.h1>
-            <p className="text-gray-400 mb-8 italic-whisper text-lg">
-              Close your eyes. Speak from the heart. Let her feel your energy...
+            <p className="text-lg text-[#F04D98] font-medium mb-2">Train your charisma with Saphira</p>
+            <p className="text-gray-400 mb-6 text-sm max-w-sm mx-auto">
+              Speak naturally and Saphira will evaluate your presence, warmth, confidence, playfulness, and courage. 
+              Earn XP based on your score to level up!
             </p>
             
             <GlassCard className="p-4 mb-6">
-              <div className="flex items-center gap-3 text-rose-300/90">
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Sparkles className="h-5 w-5" />
-                </motion.div>
-                <span className="text-sm font-body">Experience Mode: Immerse yourself in the ritual</span>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 text-rose-300/90">
+                  <Mic className="h-5 w-5 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-left">Speak for 30-60 seconds about anything - introduce yourself, share a story, or practice flirting</span>
+                </div>
+                <div className="flex items-start gap-3 text-amber-300/90">
+                  <Zap className="h-5 w-5 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-left">Higher scores = more XP! Aim for confidence and presence</span>
+                </div>
+                <div className="flex items-start gap-3 text-purple-300/90">
+                  <AlertCircle className="h-5 w-5 mt-0.5 flex-shrink-0" />
+                  <span className="text-sm text-left">Make sure your microphone is enabled before starting</span>
+                </div>
               </div>
             </GlassCard>
             
@@ -426,7 +451,7 @@ export default function RizzScore() {
             >
               <Button
                 data-testid="button-start-session"
-                onClick={startSession}
+                onClick={handleStartClick}
                 className="w-full bg-gradient-to-r from-[#F04D98] via-rose-500 to-amber-500 hover:from-[#d4427f] hover:via-rose-400 hover:to-amber-400 py-7 text-lg btn-seductive glow-rose"
                 style={{ borderRadius: '28px' }}
               >

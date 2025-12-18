@@ -39,10 +39,8 @@ const navItems = [
   { href: "/", label: "Home", icon: Sparkles, image: roseImage },
   { href: "/score", label: "Practice", icon: Mic, image: lipsImage },
   { href: "/speed-dates", label: "Dates", icon: Heart, image: toastImage },
-  { href: "/arena", label: "Arena", icon: Swords, image: swordsImage },
-  { href: "/weekly-challenges", label: "Weekly", icon: Calendar, image: phoenixImage },
+  { href: "/cosmic-identity", label: "Cosmic", icon: Star, image: phoenixImage },
   { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
-  { href: "/discover", label: "Discover", icon: Users, image: toastImage },
   { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
 ];
 
@@ -50,24 +48,23 @@ const mobileNavItems = [
   { href: "/", label: "Home", icon: Sparkles },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
-  { href: "/arena", label: "Arena", icon: Swords },
+  { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 
 const mobileMenuItems = [
-  { href: "/feed", label: "Social Feed", icon: Activity, color: "text-[#F04D98]" },
-  { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400" },
-  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, color: "text-amber-400" },
-  { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400" },
-  { href: "/weekly-challenges", label: "Weekly Challenges", icon: Calendar, color: "text-green-400" },
-  { href: "/cosmic-identity", label: "Cosmic Identity", icon: Star, color: "text-[#F04D98]" },
-  { href: "/tarot", label: "Tarot Reading", icon: Wand2, color: "text-purple-400" },
-  { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400" },
-  { href: "/spiritual", label: "Spiritual Guide", icon: Compass, color: "text-emerald-400" },
-  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300" },
-  { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300" },
-  { href: "/settings", label: "Settings", icon: Settings, color: "text-gray-300" },
-  { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400" },
+  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, color: "text-amber-400", category: "Social" },
+  { href: "/feed", label: "Social Feed", icon: Activity, color: "text-[#F04D98]", category: "Social" },
+  { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400", category: "Social" },
+  { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400", category: "Social" },
+  { href: "/weekly-challenges", label: "Challenges", icon: Calendar, color: "text-green-400", category: "Growth" },
+  { href: "/arena", label: "Charm Duels", icon: Swords, color: "text-orange-400", category: "Growth" },
+  { href: "/tarot", label: "Tarot Cards", icon: Wand2, color: "text-purple-400", category: "Guidance" },
+  { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400", category: "Guidance" },
+  { href: "/spiritual", label: "Daily Guidance", icon: Compass, color: "text-emerald-400", category: "Guidance" },
+  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
+  { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
+  { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400", category: "Account" },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -310,7 +307,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         </motion.div>
                       </div>
                     </SheetTrigger>
-                    <SheetContent side="bottom" className="bg-[#0B0714] border-t border-[#F04D98]/30 rounded-t-3xl pb-8">
+                    <SheetContent side="bottom" className="bg-[#0B0714] border-t border-[#F04D98]/30 rounded-t-3xl pb-8 max-h-[80vh] overflow-y-auto">
                       <SheetHeader>
                         <SheetTitle className="text-white text-center font-display">
                           <span className="bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
@@ -318,24 +315,101 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                           </span>
                         </SheetTitle>
                       </SheetHeader>
-                      <div className="grid grid-cols-3 gap-3 mt-6">
-                        {mobileMenuItems.map((menuItem) => {
-                          const MenuIcon = menuItem.icon;
-                          return (
-                            <SheetClose asChild key={menuItem.href}>
-                              <Link href={menuItem.href}>
-                                <motion.div
-                                  whileTap={{ scale: 0.95 }}
-                                  className="flex flex-col items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
-                                  data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                                >
-                                  <MenuIcon className={`h-6 w-6 ${menuItem.color} mb-2`} />
-                                  <span className="text-xs text-center text-gray-300">{menuItem.label}</span>
-                                </motion.div>
-                              </Link>
-                            </SheetClose>
-                          );
-                        })}
+                      
+                      {/* Social Section */}
+                      <div className="mt-4">
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Social</p>
+                        <div className="grid grid-cols-4 gap-2">
+                          {mobileMenuItems.filter(item => item.category === "Social").map((menuItem) => {
+                            const MenuIcon = menuItem.icon;
+                            return (
+                              <SheetClose asChild key={menuItem.href}>
+                                <Link href={menuItem.href}>
+                                  <motion.div
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                  >
+                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
+                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
+                                  </motion.div>
+                                </Link>
+                              </SheetClose>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      
+                      {/* Growth Section */}
+                      <div className="mt-4">
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Growth</p>
+                        <div className="grid grid-cols-4 gap-2">
+                          {mobileMenuItems.filter(item => item.category === "Growth").map((menuItem) => {
+                            const MenuIcon = menuItem.icon;
+                            return (
+                              <SheetClose asChild key={menuItem.href}>
+                                <Link href={menuItem.href}>
+                                  <motion.div
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                  >
+                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
+                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
+                                  </motion.div>
+                                </Link>
+                              </SheetClose>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      
+                      {/* Guidance Section */}
+                      <div className="mt-4">
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Guidance & Divination</p>
+                        <div className="grid grid-cols-3 gap-2">
+                          {mobileMenuItems.filter(item => item.category === "Guidance").map((menuItem) => {
+                            const MenuIcon = menuItem.icon;
+                            return (
+                              <SheetClose asChild key={menuItem.href}>
+                                <Link href={menuItem.href}>
+                                  <motion.div
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                  >
+                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
+                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
+                                  </motion.div>
+                                </Link>
+                              </SheetClose>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      
+                      {/* Account Section */}
+                      <div className="mt-4">
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-2 px-1">Account</p>
+                        <div className="grid grid-cols-3 gap-2">
+                          {mobileMenuItems.filter(item => item.category === "Account").map((menuItem) => {
+                            const MenuIcon = menuItem.icon;
+                            return (
+                              <SheetClose asChild key={menuItem.href}>
+                                <Link href={menuItem.href}>
+                                  <motion.div
+                                    whileTap={{ scale: 0.95 }}
+                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                  >
+                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
+                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
+                                  </motion.div>
+                                </Link>
+                              </SheetClose>
+                            );
+                          })}
+                        </div>
                       </div>
                       {isAuthenticated && (
                         <div className="mt-6 pt-4 border-t border-white/10">
