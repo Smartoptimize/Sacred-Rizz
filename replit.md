@@ -64,9 +64,34 @@ The coach portal enables professional dating coaches to manage their practice th
 Replit OIDC authentication is used. Users authenticate via Replit's OAuth flow, sessions are stored in PostgreSQL, and the `isAuthenticated` middleware protects API routes. User data is upserted on first login.
 
 ### AI Integration
-- **Saphira AI**: Uses OpenAI GPT-4o-mini for generating personality-driven responses
+- **Saphira AI (Voice)**: Uses OpenAI GPT-4o-mini for generating personality-driven responses in Practice Room
+- **Saphira Muse (Text)**: Comprehensive dating coach for text-based conversations with 5-rung attraction ladder
 - **Voice Processing**: Designed for Vapi integration (voice AI platform) with hooks for processing user speech
 - **Scoring Engine**: Analyzes utterances for confidence, warmth, playfulness, courage, and presence metrics
+
+### Saphira Muse System (Text Dating Coach)
+Located in `server/engine/saphiraMusePrompt.ts`, this is the master system prompt for text-based dating coaching:
+
+**Five-Rung Attraction Ladder:**
+1. Discovery - Initial contact, building rapport
+2. Play - Creating curiosity through playful banter
+3. Emotional Texture - Meaningful conversations, vulnerability
+4. Polarity - Building romantic tension and chemistry
+5. Connection - Moving towards meeting in person
+
+**Five-Phase Relationship Arc:**
+1. Opening - Curiosity and resonance
+2. Spark - Escalation leading to first date
+3. Chemistry - First-date presence and connection
+4. Deepening - Emotional anchors and sustainable desire
+5. Design - Conscious relationship and long-term stability
+
+**Core Functions:**
+- Message crafting with intensity options (soft/balanced/bold)
+- Sentiment analysis of partner messages
+- Polarity calibration based on ladder position
+- Behavioral pattern tracking (chasing, fawning, withdrawal)
+- Long-arc relationship continuity
 
 ### Gamification Systems
 The engine modules in `server/engine/` handle:

@@ -57,7 +57,6 @@ const mobileMenuItems = [
   { href: "/feed", label: "Social Feed", icon: Activity, color: "text-[#F04D98]", category: "Social" },
   { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400", category: "Social" },
   { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400", category: "Social" },
-  { href: "/weekly-challenges", label: "Challenges", icon: Calendar, color: "text-green-400", category: "Growth" },
   { href: "/tarot", label: "Tarot Cards", icon: Wand2, color: "text-purple-400", category: "Guidance" },
   { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400", category: "Guidance" },
   { href: "/spiritual", label: "Spiritual Habits", icon: Compass, color: "text-emerald-400", category: "Guidance" },
