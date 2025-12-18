@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Star, Moon, Sun, Sparkles, Heart, Brain, Zap, Users,
   Calendar, MapPin, Clock, ChevronRight, Check, Loader2, RefreshCw, Play,
-  Compass, TrendingUp, Activity, Clover
+  Compass, TrendingUp, Activity, Clover, Hand, Wand2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -315,22 +315,30 @@ export default function CosmicIdentity() {
       </motion.div>
 
       <Tabs defaultValue="birth" className="space-y-6">
-        <TabsList className="grid grid-cols-4 bg-white/5 border border-white/10">
-          <TabsTrigger value="birth" data-testid="tab-birth">
-            <Calendar className="w-4 h-4 mr-2" />
-            Birthday
+        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1">
+          <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0">
+            <Calendar className="w-4 h-4 mr-1" />
+            Birth
           </TabsTrigger>
-          <TabsTrigger value="personality" data-testid="tab-personality">
-            <Brain className="w-4 h-4 mr-2" />
-            Personality
+          <TabsTrigger value="personality" data-testid="tab-personality" className="flex-shrink-0">
+            <Brain className="w-4 h-4 mr-1" />
+            Tests
           </TabsTrigger>
-          <TabsTrigger value="astro" data-testid="tab-astro">
-            <Star className="w-4 h-4 mr-2" />
+          <TabsTrigger value="astro" data-testid="tab-astro" className="flex-shrink-0">
+            <Star className="w-4 h-4 mr-1" />
             Astro
           </TabsTrigger>
-          <TabsTrigger value="guidance" data-testid="tab-guidance">
-            <Compass className="w-4 h-4 mr-2" />
-            Guidance
+          <TabsTrigger value="lovecards" data-testid="tab-lovecards" className="flex-shrink-0">
+            <Wand2 className="w-4 h-4 mr-1" />
+            Love Cards
+          </TabsTrigger>
+          <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0">
+            <Hand className="w-4 h-4 mr-1" />
+            Palm
+          </TabsTrigger>
+          <TabsTrigger value="guidance" data-testid="tab-guidance" className="flex-shrink-0">
+            <Compass className="w-4 h-4 mr-1" />
+            Daily
           </TabsTrigger>
         </TabsList>
 
@@ -633,6 +641,86 @@ export default function CosmicIdentity() {
                 </div>
               </div>
             )}
+          </ProfileCard>
+        </TabsContent>
+
+        <TabsContent value="lovecards" className="space-y-6">
+          <ProfileCard title="Love Cards Reading" icon={Wand2}>
+            <p className="text-gray-400 text-sm mb-4">
+              Discover your romantic archetype through love-focused tarot cards. This personality reading 
+              reveals your relationship style, emotional patterns, and love energy.
+            </p>
+            
+            <div className="bg-gradient-to-br from-purple-900/30 to-[#F04D98]/20 rounded-xl p-5 mb-4">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center text-3xl">
+                  💕
+                </div>
+                <div>
+                  <h4 className="text-white font-semibold mb-1">Romantic Archetype Cards</h4>
+                  <p className="text-gray-400 text-sm">Draw cards to reveal your love personality and romantic energy patterns.</p>
+                </div>
+              </div>
+              <Button
+                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                onClick={() => window.location.href = '/tarot'}
+                data-testid="button-love-cards"
+              >
+                <Wand2 className="w-4 h-4 mr-2" />
+                Draw Love Cards
+              </Button>
+            </div>
+            
+            <div className="text-center text-gray-500 text-sm">
+              Your love card readings contribute to your personality profile and compatibility matching.
+            </div>
+          </ProfileCard>
+        </TabsContent>
+
+        <TabsContent value="palm" className="space-y-6">
+          <ProfileCard title="Palm Reading" icon={Hand}>
+            <p className="text-gray-400 text-sm mb-4">
+              Palmistry reveals personality traits through the lines and mounts of your hand. 
+              This ancient practice provides insights into your character, relationships, and life path.
+            </p>
+            
+            <div className="bg-gradient-to-br from-amber-900/30 to-orange-600/20 rounded-xl p-5 mb-4">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-3xl">
+                  🤚
+                </div>
+                <div>
+                  <h4 className="text-white font-semibold mb-1">Palm Analysis</h4>
+                  <p className="text-gray-400 text-sm">Upload a photo of your palm to discover personality insights hidden in your lines.</p>
+                </div>
+              </div>
+              <Button
+                className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+                data-testid="button-palm-reading"
+                disabled
+              >
+                <Hand className="w-4 h-4 mr-2" />
+                Coming Soon
+              </Button>
+            </div>
+            
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">💗</div>
+                <div className="text-xs text-gray-400">Heart Line</div>
+                <div className="text-sm text-white">Love & Emotions</div>
+              </div>
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">🧠</div>
+                <div className="text-xs text-gray-400">Head Line</div>
+                <div className="text-sm text-white">Mind & Logic</div>
+              </div>
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">🌟</div>
+                <div className="text-xs text-gray-400">Life Line</div>
+                <div className="text-sm text-white">Vitality & Path</div>
+              </div>
+            </div>
           </ProfileCard>
         </TabsContent>
 
