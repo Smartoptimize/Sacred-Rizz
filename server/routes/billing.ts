@@ -1,71 +1,157 @@
 import { Router } from "express";
 import express from "express";
 import Stripe from "stripe";
-import { prisma } from "../db";
+import { storage } from "../storage";
 
 const router = Router();
-// Mock Stripe if key is missing to prevent crash
+
 const stripe = process.env.STRIPE_SECRET 
     ? new Stripe(process.env.STRIPE_SECRET) 
-    : { checkout: { sessions: { create: async () => ({ url: "/billing/success?mock=true" }) } }, webhooks: { constructEvent: () => ({ type: "mock" }) } } as any;
+    : null;
 
-const PRICE_IDS = {
-  BASIC: process.env.PRICE_BASIC || "price_basic_mock",
-  PREMIUM: process.env.PRICE_PREMIUM || "price_premium_mock",
-  ASCENDANT: process.env.PRICE_ASCENDANT || "price_ascendant_mock"
+const PRICE_IDS: Record<string, string> = {
+  paid: process.env.STRIPE_PRICE_PAID || "price_paid_mock",
+  premium: process.env.STRIPE_PRICE_PREMIUM || "price_premium_mock",
 };
 
-// Create checkout session
+const TIER_NAMES: Record<string, string> = {
+  paid: "Rizz+",
+  premium: "Ascendant",
+};
+
 router.post("/checkout", async (req, res) => {
-  const { userId, tier } = req.body;
+  try {
+    const user = (req as any).user;
+    if (!user) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
 
-  const session = await stripe.checkout.sessions.create({
-    payment_method_types: ["card"],
-    mode: "subscription",
-    line_items: [
-      {
-        price: PRICE_IDS[tier as keyof typeof PRICE_IDS],
-        quantity: 1
-      }
-    ],
-    success_url: `${process.env.APP_URL || "http://localhost:5000"}/billing/success?uid=${userId}`,
-    cancel_url: `${process.env.APP_URL || "http://localhost:5000"}/billing/cancel`
-  });
+    const { tier } = req.body;
+    
+    if (!tier || !PRICE_IDS[tier]) {
+      return res.status(400).json({ error: "Invalid tier" });
+    }
 
-  res.json({ url: session.url });
+    if (!stripe) {
+      return res.json({ 
+        url: `/pricing?mock=true&tier=${tier}`,
+        message: "Stripe not configured - mock checkout" 
+      });
+    }
+
+    const priceId = PRICE_IDS[tier];
+    const appUrl = process.env.REPLIT_DEPLOYMENT_URL 
+      ? `https://${process.env.REPLIT_DEPLOYMENT_URL}`
+      : process.env.APP_URL || "http://localhost:5000";
+
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ["card"],
+      mode: "subscription",
+      line_items: [{ price: priceId, quantity: 1 }],
+      success_url: `${appUrl}/pricing?success=true&tier=${tier}`,
+      cancel_url: `${appUrl}/pricing?canceled=true`,
+      client_reference_id: user.id,
+      customer_email: user.email || undefined,
+      subscription_data: {
+        metadata: {
+          userId: user.id,
+          tier: tier,
+        },
+        trial_period_days: 7,
+      },
+      metadata: {
+        userId: user.id,
+        tier: tier,
+      },
+    });
+
+    res.json({ url: session.url });
+  } catch (error: any) {
+    console.error("Checkout error:", error);
+    res.status(500).json({ error: error.message || "Failed to create checkout session" });
+  }
 });
 
-// Stripe webhook → activate subscription
 router.post("/webhook", express.raw({ type: "application/json" }), async (req, res) => {
+  if (!stripe) {
+    return res.status(400).json({ error: "Stripe not configured" });
+  }
+
   const sig = req.headers["stripe-signature"];
   let event;
 
   try {
-    if (process.env.STRIPE_WEBHOOK_SECRET) {
-        event = stripe.webhooks.constructEvent(req.body, sig as string, process.env.STRIPE_WEBHOOK_SECRET);
+    if (process.env.STRIPE_WEBHOOK_SECRET && sig) {
+      event = stripe.webhooks.constructEvent(
+        req.body, 
+        sig as string, 
+        process.env.STRIPE_WEBHOOK_SECRET
+      );
     } else {
-        // Dev mode mock event
-        event = { type: "checkout.session.completed", data: { object: { success_url: `?uid=1` } } }; 
+      return res.status(400).json({ error: "Missing webhook signature" });
     }
   } catch (err: any) {
+    console.error("Webhook signature verification failed:", err.message);
     return res.status(400).send(`Webhook error: ${err.message}`);
   }
 
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object as any;
-    const uidStr = new URL(session.success_url, "http://localhost").searchParams.get("uid");
-    
-    if (uidStr) {
-        const userId = Number(uidStr);
-        await prisma.subscription.upsert({
-        where: { userId },
-        update: { active: true },
-        create: { userId, tier: "PREMIUM", active: true }
-        });
+  try {
+    switch (event.type) {
+      case "checkout.session.completed": {
+        const session = event.data.object as any;
+        const userId = session.client_reference_id || session.metadata?.userId;
+        const tier = session.metadata?.tier || "paid";
+        
+        if (userId) {
+          await storage.updateUser(userId, { tier });
+          console.log(`User ${userId} upgraded to ${tier}`);
+        }
+        break;
+      }
+
+      case "customer.subscription.updated": {
+        const subscription = event.data.object as any;
+        const userId = subscription.metadata?.userId;
+        const status = subscription.status;
+        
+        if (userId && status === "active") {
+          const tier = subscription.metadata?.tier || "paid";
+          await storage.updateUser(userId, { tier });
+        } else if (userId && (status === "canceled" || status === "unpaid")) {
+          await storage.updateUser(userId, { tier: "free" });
+        }
+        break;
+      }
+
+      case "customer.subscription.deleted": {
+        const subscription = event.data.object as any;
+        const userId = subscription.metadata?.userId;
+        
+        if (userId) {
+          await storage.updateUser(userId, { tier: "free" });
+          console.log(`User ${userId} subscription canceled, reverted to free`);
+        }
+        break;
+      }
     }
+
+    res.json({ received: true });
+  } catch (error: any) {
+    console.error("Webhook processing error:", error);
+    res.status(500).json({ error: "Webhook processing failed" });
+  }
+});
+
+router.get("/subscription", async (req, res) => {
+  const user = (req as any).user;
+  if (!user) {
+    return res.status(401).json({ error: "Not authenticated" });
   }
 
-  res.json({ received: true });
+  res.json({
+    tier: user.tier || "free",
+    tierName: user.tier === "premium" ? "Ascendant" : user.tier === "paid" ? "Rizz+" : "Free",
+  });
 });
 
 export default router;

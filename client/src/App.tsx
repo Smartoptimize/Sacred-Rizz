@@ -32,6 +32,7 @@ import SpeedDates from "./pages/SpeedDates";
 import TarotReading from "./pages/TarotReading";
 import Divination from "./pages/Divination";
 import Spiritual from "./pages/Spiritual";
+import Pricing from "./pages/Pricing";
 import NotFound from "./pages/not-found";
 
 function AuthenticatedRoutes() {
@@ -70,6 +71,7 @@ function AuthenticatedRoutes() {
         <Route path="/tarot" component={TarotReading} />
         <Route path="/divination" component={Divination} />
         <Route path="/spiritual" component={Spiritual} />
+        <Route path="/pricing" component={Pricing} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>
