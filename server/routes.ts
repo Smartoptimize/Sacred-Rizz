@@ -1224,7 +1224,12 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
   app.post("/api/personality/birth-data", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const birthData = await storage.upsertUserBirthData(userId, req.body);
+      // Convert birthDate string to Date object if provided
+      const data = {
+        ...req.body,
+        birthDate: req.body.birthDate ? new Date(req.body.birthDate) : null,
+      };
+      const birthData = await storage.upsertUserBirthData(userId, data);
       res.json(birthData);
     } catch (error) {
       console.error("Error saving birth data:", error);

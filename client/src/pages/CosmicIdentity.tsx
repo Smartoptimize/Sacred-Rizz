@@ -181,24 +181,6 @@ export default function CosmicIdentity() {
     },
   });
 
-  const saveBirthDataMutation = useMutation({
-    mutationFn: async () => {
-      return apiRequest("POST", "/api/personality/birth-data", {
-        birthDate: birthDate ? new Date(birthDate).toISOString() : null,
-        birthTime,
-        birthCity,
-        birthCountry,
-      });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
-      toast({ title: "Birth data saved!", description: "Ready to calculate your cosmic profile" });
-    },
-    onError: () => {
-      toast({ title: "Error", description: "Failed to save birth data", variant: "destructive" });
-    },
-  });
-
   const calculateProfileMutation = useMutation({
     mutationFn: async () => {
       return apiRequest("POST", "/api/personality/calculate");
@@ -206,10 +188,44 @@ export default function CosmicIdentity() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      toast({ title: "Profile calculated!", description: "Your cosmic identity has been revealed" });
+      toast({ title: "Cosmic identity revealed!", description: "Your astrological profile is ready" });
     },
     onError: () => {
-      toast({ title: "Error", description: "Save your birth data first", variant: "destructive" });
+      toast({ title: "Error", description: "Failed to calculate profile", variant: "destructive" });
+    },
+  });
+
+  const saveBirthDataMutation = useMutation({
+    mutationFn: async () => {
+      // Use local state if set, otherwise use existing profile data
+      const dateToSave = birthDate || (profile?.birthData?.birthDate ? new Date(profile.birthData.birthDate).toISOString().split('T')[0] : null);
+      const timeToSave = birthTime || profile?.birthData?.birthTime || null;
+      const cityToSave = birthCity || profile?.birthData?.birthCity || null;
+      const countryToSave = birthCountry || profile?.birthData?.birthCountry || null;
+      
+      if (!dateToSave) {
+        throw new Error("Birth date is required");
+      }
+      
+      return apiRequest("POST", "/api/personality/birth-data", {
+        birthDate: new Date(dateToSave).toISOString(),
+        birthTime: timeToSave,
+        birthCity: cityToSave,
+        birthCountry: countryToSave,
+      });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
+      toast({ title: "Birth data saved!", description: "Calculating your cosmic profile..." });
+      // Automatically calculate the profile after saving birth data
+      calculateProfileMutation.mutate();
+    },
+    onError: (error: any) => {
+      toast({ 
+        title: "Error", 
+        description: error?.message || "Failed to save birth data", 
+        variant: "destructive" 
+      });
     },
   });
 
@@ -370,28 +386,16 @@ export default function CosmicIdentity() {
             <div className="flex gap-3 mt-6">
               <Button
                 onClick={() => saveBirthDataMutation.mutate()}
-                disabled={saveBirthDataMutation.isPending}
-                className="bg-white/10 hover:bg-white/20"
+                disabled={saveBirthDataMutation.isPending || calculateProfileMutation.isPending || (!birthDate && !profile?.birthData?.birthDate)}
+                className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
                 data-testid="button-save-birth"
               >
-                {saveBirthDataMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                ) : null}
-                Save Birth Data
-              </Button>
-              
-              <Button
-                onClick={() => calculateProfileMutation.mutate()}
-                disabled={calculateProfileMutation.isPending || !profile?.birthData?.birthDate}
-                className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
-                data-testid="button-calculate"
-              >
-                {calculateProfileMutation.isPending ? (
+                {(saveBirthDataMutation.isPending || calculateProfileMutation.isPending) ? (
                   <Loader2 className="w-4 h-4 animate-spin mr-2" />
                 ) : (
                   <Sparkles className="w-4 h-4 mr-2" />
                 )}
-                Calculate Cosmic Profile
+                {saveBirthDataMutation.isPending ? "Saving..." : calculateProfileMutation.isPending ? "Calculating..." : "Reveal My Cosmic Identity"}
               </Button>
             </div>
           </ProfileCard>
