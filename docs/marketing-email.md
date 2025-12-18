@@ -42,7 +42,7 @@ Compete on leaderboards, earn XP, unlock achievements, join clubs, and challenge
 ## Choose Your Path
 
 ### Free
-**$0/month - Forever Free**
+**$0/month - Always Free**
 - 3 AI practice sessions per day
 - Basic Rizz Score tracking
 - View Leaderboard
@@ -50,10 +50,12 @@ Compete on leaderboards, earn XP, unlock achievements, join clubs, and challenge
 - Daily Horoscope
 - Basic personality tests
 
+*No credit card required. Use forever at no cost.*
+
 ---
 
 ### Rizz+ (Most Popular)
-**$9.99/month**
+**$9.99/month** - Try free for 7 days
 - 15 AI practice sessions per day
 - Advanced Rizz Analytics
 - Full Leaderboard access
@@ -68,7 +70,7 @@ Compete on leaderboards, earn XP, unlock achievements, join clubs, and challenge
 ---
 
 ### Ascendant
-**$24.99/month**
+**$24.99/month** - Try free for 7 days
 - Unlimited AI practice sessions
 - Saphira Muse Text Coach
 - Date evaluation & coaching
@@ -96,7 +98,7 @@ Compete on leaderboards, earn XP, unlock achievements, join clubs, and challenge
 
 ## Start Your Journey Today
 
-All paid plans include a **7-day free trial**. Cancel anytime with no hidden fees.
+**Start free forever** with our basic plan, or **try any paid plan free for 7 days** - cancel anytime with no hidden fees.
 
 [Start Free Trial]
 
