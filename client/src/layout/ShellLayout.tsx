@@ -52,10 +52,6 @@ const mobileNavItems = [
 ];
 
 const mobileMenuItems = [
-  { href: "/leaderboard", label: "Leaderboard", icon: Trophy, color: "text-amber-400", category: "Social" },
-  { href: "/feed", label: "Social Feed", icon: Activity, color: "text-[#F04D98]", category: "Social" },
-  { href: "/clubs", label: "Inner Circles", icon: Users, color: "text-purple-400", category: "Social" },
-  { href: "/discover", label: "Discover", icon: Users, color: "text-blue-400", category: "Social" },
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
   { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400", category: "Account" },
