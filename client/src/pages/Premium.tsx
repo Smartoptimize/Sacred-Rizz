@@ -5,7 +5,7 @@ import { LucideIcon } from "lucide-react";
 import { 
   Crown, Sparkles, MessageCircle, Heart, Lock, Check, Star, 
   Zap, ArrowRight, Shield, Infinity, Gift, Upload, Send,
-  Calendar, Brain, TrendingUp, Target
+  Calendar, Brain, TrendingUp, Target, GraduationCap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -181,6 +181,33 @@ export default function Premium() {
                   <p className="text-white/70 text-xs sm:text-sm italic-whisper">Post-date coaching with Saphira</p>
                 </div>
                 <ArrowRight className="h-6 w-6 text-purple-400" />
+              </div>
+            </motion.div>
+          </Link>
+
+          <Link href="/course" data-testid="link-rizz-course-top">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse sm:col-span-2"
+              style={{ borderRadius: '16px' }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-900/90 via-[#F04D98]/40 to-amber-900/80" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/60 via-transparent to-[#0B0714]/60" />
+              <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                    <GraduationCap className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Rizz Mastery Course</h3>
+                    <p className="text-white/70 text-xs sm:text-sm italic-whisper">5-level voice training to transform your presence</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="hidden sm:inline-block px-3 py-1 bg-amber-500/20 border border-amber-500/50 rounded-full text-amber-400 text-xs font-medium">NEW</span>
+                  <ArrowRight className="h-6 w-6 text-amber-400" />
+                </div>
               </div>
             </motion.div>
           </Link>
