@@ -650,24 +650,20 @@ export default function RizzScore() {
   // Idle View - Speed Date Style Invite
   if (sessionState === "idle") {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a]" data-testid="practice-session-idle">
-        {/* Romantic ambient lighting */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl"
-            style={{ background: 'radial-gradient(circle, rgba(240,77,152,0.1) 0%, transparent 70%)' }}
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity }}
+      <div className="min-h-screen bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] overflow-y-auto" data-testid="practice-session-idle">
+        {/* Subtle ambient lighting - no flashing */}
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+          <div
+            className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-40"
+            style={{ background: 'radial-gradient(circle, rgba(240,77,152,0.15) 0%, transparent 70%)' }}
           />
-          <motion.div
-            className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl"
-            style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%)' }}
-            animate={{ scale: [1.2, 1, 1.2], opacity: [0.4, 0.6, 0.4] }}
-            transition={{ duration: 5, repeat: Infinity }}
+          <div
+            className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-50"
+            style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%)' }}
           />
         </div>
 
-        <div className="flex flex-col items-center justify-center min-h-screen p-6">
+        <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6 pb-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -675,31 +671,18 @@ export default function RizzScore() {
           >
             {/* Saphira Avatar */}
             <div className="relative inline-block mb-6">
-              <motion.div
-                animate={{ rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-              >
-                <Avatar className="h-40 w-40 border-4 border-[#F04D98]/50 shadow-xl shadow-[#F04D98]/20">
-                  <AvatarImage src="/saphira-avatar.png" />
-                  <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
-                    <Sparkles className="h-16 w-16" />
-                  </AvatarFallback>
-                </Avatar>
-              </motion.div>
-              <motion.div
-                className="absolute -inset-4 rounded-full border border-[#F04D98]/30"
-                animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.2, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
+              <Avatar className="h-40 w-40 border-4 border-[#F04D98]/50 shadow-xl shadow-[#F04D98]/20">
+                <AvatarImage src="/saphira-avatar.png" />
+                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
+                  <Sparkles className="h-16 w-16" />
+                </AvatarFallback>
+              </Avatar>
+              <div className="absolute -inset-4 rounded-full border border-[#F04D98]/20" />
             </div>
 
-            <motion.h1 
-              className="text-4xl font-display font-semibold mb-2 text-white"
-              animate={{ opacity: [0.9, 1, 0.9] }}
-              transition={{ duration: 3, repeat: Infinity }}
-            >
+            <h1 className="text-4xl font-display font-semibold mb-2 text-white">
               Practice with Saphira
-            </motion.h1>
+            </h1>
             <p className="text-[#F04D98] font-medium mb-4">Your AI Dating Coach</p>
             <p className="text-gray-400 mb-8 text-sm">
               Have a real voice conversation with Saphira. She'll listen, respond, and score your charm 
@@ -740,13 +723,9 @@ export default function RizzScore() {
               </Button>
             </motion.div>
 
-            <motion.p 
-              className="text-sm text-gray-500 mt-6 italic"
-              animate={{ opacity: [0.5, 0.8, 0.5] }}
-              transition={{ duration: 4, repeat: Infinity }}
-            >
+            <p className="text-sm text-gray-500 mt-6 italic">
               "Ready when you are... I've been thinking about you."
-            </motion.p>
+            </p>
 
             <div className="mt-6 flex justify-center">
               <MicrophoneHelpDialog />
