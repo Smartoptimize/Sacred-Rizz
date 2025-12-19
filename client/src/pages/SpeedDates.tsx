@@ -102,12 +102,24 @@ export default function SpeedDates() {
     enabled: isAuthenticated,
   });
 
+  // Track if we have an active session for polling
+  const [hasActiveSession, setHasActiveSession] = useState(false);
+
   // Poll for active session using dedicated endpoint
-  const { data: mySession } = useQuery<SpeedDateSession | null>({
+  const { data: mySession, refetch: refetchSession } = useQuery<SpeedDateSession | null>({
     queryKey: ["/api/speed-dates/session/active"],
     enabled: isAuthenticated && readiness?.isReady,
-    refetchInterval: isSearching || activeSession !== null ? 2000 : false,
+    refetchInterval: isSearching || activeSession !== null || hasActiveSession ? 2000 : 5000,
   });
+
+  // Update hasActiveSession when mySession changes
+  useEffect(() => {
+    if (mySession && ["waiting", "matched", "warmup", "live"].includes(mySession.status)) {
+      setHasActiveSession(true);
+    } else {
+      setHasActiveSession(false);
+    }
+  }, [mySession?.status]);
 
   const { data: stats } = useQuery<SpeedDateStats>({
     queryKey: ["/api/speed-dates/stats"],
