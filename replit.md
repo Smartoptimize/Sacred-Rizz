@@ -34,7 +34,7 @@ The backend uses a modular route structure with separate route files for differe
 ### Data Storage
 - **Primary Database**: PostgreSQL via Drizzle ORM
 - **Schema Location**: `shared/schema.ts` - contains all table definitions
-- **Key Tables**: users, rizzScores, achievements, userAchievements, follows, challenges, clubs, clubMembers, activities, reactions, comments, muses, sessions, textConversations, textMessages, dateEvaluations, dateEvalMessages, referrals, coaches, coachClients, coachPackages, coachSessions, clientMilestones, clientAssignments, coachPlaybooks, coachAnalytics
+- **Key Tables**: users, rizzScores, achievements, userAchievements, follows, challenges, clubs, clubMembers, activities, reactions, comments, muses, sessions, textConversations, textMessages, dateEvaluations, dateEvalMessages, referrals, coaches, coachClients, coachPackages, coachSessions, clientMilestones, clientAssignments, coachPlaybooks, coachAnalytics, courseLevels, courseLessons, userCourseProgress, coursePracticeScores
 
 The schema supports a full social gaming platform with user profiles, gamification stats (level, XP, AP, streak), social features (follows, clubs, activities), the core rizz scoring system, and a comprehensive B2B coach portal.
 
@@ -92,6 +92,30 @@ Located in `server/engine/saphiraMusePrompt.ts`, this is the master system promp
 - Polarity calibration based on ladder position
 - Behavioral pattern tracking (chasing, fawning, withdrawal)
 - Long-arc relationship continuity
+
+### Real-World Connection Skills Course (Premium Feature)
+A 5-level progressive course designed to transform how users connect through AI-evaluated voice training:
+
+**Course Levels:**
+1. **The Listener** - Deep listening, reflective responses, emotional mirroring
+2. **The Flirt** - Playful polarity, push-pull dynamics, confident teasing
+3. **The Confidant** - Emotional depth, vulnerability timing, story sharing
+4. **The Alchemist** - Resistance handling, sexual polarity, frame control
+5. **King/Priestess** - Embodied presence, authentic integration, natural magnetism
+
+**Database Tables:**
+- `courseLevels`: Level definitions with skills, criteria, XP rewards, voice practices
+- `courseLessons`: Individual lessons per level
+- `userCourseProgress`: User's status, highest score, attempts per level
+- `coursePracticeScores`: AI-evaluated voice practice scores with embodiment dimensions
+
+**Key Features:**
+- Progressive unlocking (pass one level to unlock the next)
+- AI scoring on breath, tone, pace, emotional congruence, resistance response
+- Real-life challenges after passing each level
+- XP rewards upon level completion
+
+**API Routes:** `/api/course/*` - levels, progress, practice scoring, seeding
 
 ### Gamification Systems
 The engine modules in `server/engine/` handle:
