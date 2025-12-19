@@ -1,14 +1,15 @@
-const CACHE_NAME = 'sacred-rizz-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/manifest.json',
-  '/favicon.png',
-];
+const CACHE_NAME = 'sacred-rizz-v2';
+const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll([
+        '/',
+        '/manifest.json',
+        '/favicon.png',
+        '/offline.html',
+      ]);
     })
   );
   self.skipWaiting();
@@ -19,7 +20,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name.startsWith('sacred-rizz') && name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       );
     })
@@ -32,6 +33,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   
   if (request.method !== 'GET') return;
+  if (url.origin !== self.location.origin) return;
   
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
@@ -47,32 +49,47 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => {
-        return caches.match('/').then((cached) => {
-          return cached || new Response('Offline', { status: 503 });
-        });
+      fetch(request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          return response;
+        })
+        .catch(() => {
+          return caches.match(request).then((cached) => {
+            return cached || caches.match('/') || caches.match(OFFLINE_URL);
+          });
+        })
+    );
+    return;
+  }
+
+  if (url.pathname.match(/\.(js|css|png|jpg|jpeg|svg|woff2?|ttf|eot)$/)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        
+        return fetch(request).then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        }).catch(() => new Response('', { status: 503 }));
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) {
-        return cached;
-      }
-      
-      return fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
         if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, clone);
-          });
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         }
         return response;
-      }).catch(() => {
-        return new Response('', { status: 503 });
-      });
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });

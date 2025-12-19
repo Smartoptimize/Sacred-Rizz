@@ -195,3 +195,26 @@ Located in `server/engine/xpEconomy.ts`, the XP system follows the ROI-FIRST MVP
 - DNS-prefetch for api.vapi.ai
 - Font display swap for better loading performance
 - Noscript fallback content for SEO crawlers
+
+## Progressive Web App (PWA)
+
+Sacred Rizz is a fully installable Progressive Web App that works on mobile devices:
+
+**Key Files:**
+- `client/public/manifest.json`: App manifest with icons, shortcuts, and display settings
+- `client/public/sw.js`: Service worker for offline caching and network fallback
+- `client/src/components/InstallPrompt.tsx`: Install prompt component for mobile users
+
+**Features:**
+- Installable from browser to home screen (Android/iOS)
+- Offline support with cached shell fallback
+- App shortcuts for quick access to Practice, Leaderboard, and Course
+- Standalone display mode (no browser chrome)
+- Service worker caching for static assets
+- Network-first strategy for API calls with offline fallback
+
+**Installation Flow:**
+1. User visits the site on mobile browser
+2. After 3 seconds, install prompt appears (if browser supports)
+3. User can install to home screen
+4. App launches in standalone mode without browser UI
