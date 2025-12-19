@@ -103,6 +103,11 @@ const PAGE_SEO: Record<string, SEOConfig> = {
     description: 'Connect with dating mentors or become one. Learn from experienced members.',
     keywords: ['mentorship', 'dating advice', 'coaching', 'guidance'],
   },
+  '/course': {
+    title: 'Real-World Connection Skills Course',
+    description: 'Master authentic connection through 5 progressive levels of AI-evaluated voice training. From deep listening to embodied presence.',
+    keywords: ['dating course', 'connection skills', 'voice training', 'charisma mastery', 'AI coaching'],
+  },
   '/speed-dates': {
     title: 'Speed Dates',
     description: 'Quick practice sessions to sharpen your dating skills in rapid-fire scenarios.',

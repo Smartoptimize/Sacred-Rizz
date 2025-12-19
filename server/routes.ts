@@ -4132,6 +4132,120 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // ================== SACRED RIZZ COURSE ==================
+
+  app.get("/api/course/levels", async (req, res) => {
+    try {
+      const levels = await storage.getCourseLevels();
+      res.json(levels);
+    } catch (error) {
+      console.error("Error fetching course levels:", error);
+      res.status(500).json({ message: "Failed to fetch course levels" });
+    }
+  });
+
+  app.get("/api/course/levels/:levelNumber", async (req, res) => {
+    try {
+      const level = await storage.getCourseLevel(parseInt(req.params.levelNumber));
+      if (!level) return res.status(404).json({ message: "Level not found" });
+      const lessons = await storage.getCourseLessons(level.id);
+      res.json({ ...level, lessons });
+    } catch (error) {
+      console.error("Error fetching course level:", error);
+      res.status(500).json({ message: "Failed to fetch course level" });
+    }
+  });
+
+  app.get("/api/course/progress", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.initializeUserCourseProgress(userId);
+      const progress = await storage.getUserCourseProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error fetching course progress:", error);
+      res.status(500).json({ message: "Failed to fetch course progress" });
+    }
+  });
+
+  app.post("/api/course/practice", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { levelId, practiceType, score, breath, tone, pace, emotionalCongruence, resistanceResponse, transcript, feedback, duration } = req.body;
+      
+      const passed = score >= 70;
+      const practiceScore = await storage.saveCoursePracticeScore({
+        userId, levelId, practiceType, score, breath, tone, pace, emotionalCongruence, resistanceResponse, transcript, feedback, passed, duration,
+      });
+
+      if (passed) {
+        const level = await storage.getCourseLevel(await storage.getCourseLevels().then(ls => ls.find(l => l.id === levelId)?.levelNumber || 1));
+        const progress = await storage.getUserLevelProgress(userId, levelId);
+        const newHighest = Math.max(progress?.highestScore || 0, score);
+        
+        await storage.updateUserCourseProgress(userId, levelId, {
+          highestScore: newHighest,
+          attempts: (progress?.attempts || 0) + 1,
+          status: 'completed',
+          completedAt: new Date(),
+        });
+        
+        if (level) {
+          await storage.unlockNextLevel(userId, level.levelNumber);
+          await storage.updateUser(userId, { xp: (await storage.getUser(userId))!.xp + (level.xpReward || 100) });
+        }
+      } else {
+        const progress = await storage.getUserLevelProgress(userId, levelId);
+        await storage.updateUserCourseProgress(userId, levelId, {
+          attempts: (progress?.attempts || 0) + 1,
+        });
+      }
+      
+      res.json(practiceScore);
+    } catch (error) {
+      console.error("Error saving practice score:", error);
+      res.status(500).json({ message: "Failed to save practice score" });
+    }
+  });
+
+  app.get("/api/course/practice/:levelId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const scores = await storage.getCoursePracticeScores(userId, parseInt(req.params.levelId));
+      res.json(scores);
+    } catch (error) {
+      console.error("Error fetching practice scores:", error);
+      res.status(500).json({ message: "Failed to fetch practice scores" });
+    }
+  });
+
+  // Seed course data
+  app.post("/api/course/seed", async (req, res) => {
+    try {
+      const existingLevels = await storage.getCourseLevels();
+      if (existingLevels.length > 0) {
+        return res.json({ message: "Course already seeded", levels: existingLevels.length });
+      }
+
+      const levels = [
+        { levelNumber: 1, title: "The Listener", subtitle: "Level 1", skill: "deep_listening", coreProblem: "The user talks too much or zones out. They're not present.", whatTheyLearn: ["Reflective listening", "Emotional mirroring", "Presence markers"], icon: "ear", color: "#8B5CF6", passCriteria: ["Eye contact maintained", "Pauses before speaking", "References what was said"], realLifeChallenge: "Have a 10-minute conversation where you speak less than 30% of the time", voicePractices: ["Listen and reflect", "Emotional echo", "Presence check"], requiredScore: 70, xpReward: 100 },
+        { levelNumber: 2, title: "The Flirt", subtitle: "Level 2", skill: "playful_polarity", coreProblem: "The user is too serious, friend-zoned, or awkward about attraction.", whatTheyLearn: ["Tonal playfulness", "Push-pull dynamics", "Confident teasing"], icon: "sparkles", color: "#EC4899", passCriteria: ["Voice has warmth and play", "Creates tension then release", "Stays grounded while light"], realLifeChallenge: "Give 3 genuine compliments to strangers with confident eye contact", voicePractices: ["Playful banter", "Compliment delivery", "Tension building"], requiredScore: 70, xpReward: 150 },
+        { levelNumber: 3, title: "The Confidant", subtitle: "Level 3", skill: "emotional_depth", coreProblem: "Conversations stay surface level. No real connection forms.", whatTheyLearn: ["Vulnerability timing", "Emotional bridge building", "Story sharing"], icon: "heart", color: "#F97316", passCriteria: ["Shares authentically", "Creates safe space", "Deepens without forcing"], realLifeChallenge: "Share something personal with someone and ask them to share too", voicePractices: ["Vulnerability practice", "Emotional bridging", "Deep question asking"], requiredScore: 70, xpReward: 200 },
+        { levelNumber: 4, title: "The Alchemist", subtitle: "Level 4", skill: "polarity_mastery", coreProblem: "Attraction fizzles. They can't maintain chemistry or handle pushback.", whatTheyLearn: ["Resistance handling", "Sexual polarity", "Frame control"], icon: "flame", color: "#EF4444", passCriteria: ["Handles objections gracefully", "Maintains frame under pressure", "Creates and holds tension"], realLifeChallenge: "Ask someone on a date and handle any objection with grace", voicePractices: ["Objection handling", "Frame battles", "Polarity escalation"], requiredScore: 75, xpReward: 300 },
+        { levelNumber: 5, title: "King/Priestess", subtitle: "Level 5", skill: "embodied_presence", coreProblem: "They know the techniques but it feels forced or inauthentic.", whatTheyLearn: ["Authentic integration", "Effortless presence", "Natural magnetism"], icon: "crown", color: "#FBBF24", passCriteria: ["Natural confidence", "Spontaneous flow", "Magnetic without trying"], realLifeChallenge: "Lead a group conversation at a social event, guiding it naturally", voicePractices: ["Integrated presence", "Leadership scenarios", "Natural flow"], requiredScore: 80, xpReward: 500 },
+      ];
+
+      for (const levelData of levels) {
+        await storage.createCourseLevel(levelData);
+      }
+
+      res.json({ message: "Course seeded successfully", levels: levels.length });
+    } catch (error) {
+      console.error("Error seeding course:", error);
+      res.status(500).json({ message: "Failed to seed course" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 
