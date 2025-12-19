@@ -64,9 +64,11 @@ The coach portal enables professional dating coaches to manage their practice th
 Replit OIDC authentication is used. Users authenticate via Replit's OAuth flow, sessions are stored in PostgreSQL, and the `isAuthenticated` middleware protects API routes. User data is upserted on first login.
 
 ### AI Integration
-- **Saphira AI (Voice)**: Uses OpenAI GPT-4o-mini for generating personality-driven responses in Practice Room
+- **Saphira AI (Voice)**: Vapi-powered voice AI with two distinct agents:
+  - **Practice Agent** (VAPI_PRACTICE_ASSISTANT_ID): Speed date style practice conversations in Practice Room
+  - **Course Agent** (VAPI_ASSISTANT_ID): Rizz scoring agent for the 5-level Course
 - **Saphira Muse (Text)**: Comprehensive dating coach for text-based conversations with 5-rung attraction ladder
-- **Voice Processing**: Designed for Vapi integration (voice AI platform) with hooks for processing user speech
+- **Voice Processing**: Vapi integration with `useVapi(type)` hook where type is "practice" (default) or "course"
 - **Scoring Engine**: Analyzes utterances for confidence, warmth, playfulness, courage, and presence metrics
 
 ### Saphira Muse System (Text Dating Coach)

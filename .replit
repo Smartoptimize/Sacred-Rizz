@@ -45,3 +45,8 @@ waitForPort = 5000
 [agent]
 mockupState = "FULLSTACK"
 integrations = ["javascript_log_in_with_replit:1.0.0", "javascript_websocket:1.0.0", "stripe:2.0.0"]
+
+[userenv]
+
+[userenv.shared]
+VAPI_PRACTICE_ASSISTANT_ID = "f0ddaeac-ce7d-4a02-9122-ac18c2105a23"

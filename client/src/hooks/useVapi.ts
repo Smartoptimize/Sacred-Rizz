@@ -32,7 +32,7 @@ interface UseVapiResult {
   sessionStartTime: number | null;
 }
 
-export function useVapi(): UseVapiResult {
+export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult {
   const [status, setStatus] = useState<VapiStatus>("idle");
   const [transcript, setTranscript] = useState("");
   const [saphiraResponse, setSaphiraResponse] = useState("");
@@ -47,7 +47,7 @@ export function useVapi(): UseVapiResult {
   const configRef = useRef<any>(null);
 
   useEffect(() => {
-    fetch("/api/vapi/token")
+    fetch(`/api/vapi/token?type=${type}`)
       .then(res => res.json())
       .then(data => {
         setVoiceEnabled(data.voiceEnabled === true);
@@ -58,7 +58,7 @@ export function useVapi(): UseVapiResult {
         setVoiceEnabled(false);
         setNeedsSetup(true);
       });
-  }, []);
+  }, [type]);
 
   useEffect(() => {
     return () => {
