@@ -2439,3 +2439,90 @@ export type CosmicAchievement = typeof cosmicAchievements.$inferSelect;
 export type InsertCosmicAchievement = z.infer<typeof insertCosmicAchievementSchema>;
 export type UserCosmicAchievement = typeof userCosmicAchievements.$inferSelect;
 export type InsertUserCosmicAchievement = z.infer<typeof insertUserCosmicAchievementSchema>;
+
+// ================== SACRED RIZZ COURSE ==================
+
+// Course Levels - The 5 core levels
+export const courseLevels = pgTable("course_levels", {
+  id: serial("id").primaryKey(),
+  levelNumber: integer("level_number").notNull().unique(),
+  title: varchar("title").notNull(),
+  subtitle: varchar("subtitle").notNull(),
+  skill: varchar("skill").notNull(),
+  coreProblem: text("core_problem").notNull(),
+  whatTheyLearn: text("what_they_learn").array().notNull(),
+  icon: varchar("icon").notNull(),
+  color: varchar("color").notNull(),
+  passCriteria: text("pass_criteria").array().notNull(),
+  realLifeChallenge: text("real_life_challenge").notNull(),
+  voicePractices: text("voice_practices").array().notNull(),
+  requiredScore: integer("required_score").default(70),
+  xpReward: integer("xp_reward").default(100),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCourseLevelSchema = createInsertSchema(courseLevels).omit({ id: true, createdAt: true });
+
+// Course Lessons - Lessons within each level
+export const courseLessons = pgTable("course_lessons", {
+  id: serial("id").primaryKey(),
+  levelId: integer("level_id").notNull().references(() => courseLevels.id),
+  lessonNumber: integer("lesson_number").notNull(),
+  title: varchar("title").notNull(),
+  description: text("description").notNull(),
+  content: text("content"),
+  videoUrl: varchar("video_url"),
+  duration: integer("duration"),
+  xpReward: integer("xp_reward").default(25),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCourseLessonSchema = createInsertSchema(courseLessons).omit({ id: true, createdAt: true });
+
+// User Course Progress - Track user progress through course
+export const userCourseProgress = pgTable("user_course_progress", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  levelId: integer("level_id").notNull().references(() => courseLevels.id),
+  lessonId: integer("lesson_id").references(() => courseLessons.id),
+  status: varchar("status").default("locked"),
+  highestScore: integer("highest_score").default(0),
+  attempts: integer("attempts").default(0),
+  completedAt: timestamp("completed_at"),
+  unlockedAt: timestamp("unlocked_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertUserCourseProgressSchema = createInsertSchema(userCourseProgress).omit({ id: true, createdAt: true, updatedAt: true });
+
+// Course Practice Scores - Voice practice session results
+export const coursePracticeScores = pgTable("course_practice_scores", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  levelId: integer("level_id").notNull().references(() => courseLevels.id),
+  practiceType: varchar("practice_type").notNull(),
+  score: integer("score").notNull(),
+  breath: integer("breath").default(0),
+  tone: integer("tone").default(0),
+  pace: integer("pace").default(0),
+  emotionalCongruence: integer("emotional_congruence").default(0),
+  resistanceResponse: integer("resistance_response").default(0),
+  transcript: text("transcript"),
+  feedback: text("feedback"),
+  passed: boolean("passed").default(false),
+  duration: integer("duration").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCoursePracticeScoreSchema = createInsertSchema(coursePracticeScores).omit({ id: true, createdAt: true });
+
+// Course Types
+export type CourseLevel = typeof courseLevels.$inferSelect;
+export type InsertCourseLevel = z.infer<typeof insertCourseLevelSchema>;
+export type CourseLesson = typeof courseLessons.$inferSelect;
+export type InsertCourseLesson = z.infer<typeof insertCourseLessonSchema>;
+export type UserCourseProgress = typeof userCourseProgress.$inferSelect;
+export type InsertUserCourseProgress = z.infer<typeof insertUserCourseProgressSchema>;
+export type CoursePracticeScore = typeof coursePracticeScores.$inferSelect;
+export type InsertCoursePracticeScore = z.infer<typeof insertCoursePracticeScoreSchema>;

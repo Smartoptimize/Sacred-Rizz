@@ -86,6 +86,10 @@ import {
   retrogrades,
   cosmicAchievements,
   userCosmicAchievements,
+  courseLevels,
+  courseLessons,
+  userCourseProgress,
+  coursePracticeScores,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -221,6 +225,14 @@ import {
   type InsertCosmicAchievement,
   type UserCosmicAchievement,
   type InsertUserCosmicAchievement,
+  type CourseLevel,
+  type InsertCourseLevel,
+  type CourseLesson,
+  type InsertCourseLesson,
+  type UserCourseProgress,
+  type InsertUserCourseProgress,
+  type CoursePracticeScore,
+  type InsertCoursePracticeScore,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
@@ -2989,6 +3001,90 @@ export class DatabaseStorage implements IStorage {
   async createCosmicAchievement(data: InsertCosmicAchievement): Promise<CosmicAchievement> {
     const [achievement] = await db.insert(cosmicAchievements).values(data).returning();
     return achievement;
+  }
+
+  // ================== SACRED RIZZ COURSE ==================
+
+  async getCourseLevels(): Promise<CourseLevel[]> {
+    return db.select().from(courseLevels).orderBy(courseLevels.levelNumber);
+  }
+
+  async getCourseLevel(levelNumber: number): Promise<CourseLevel | undefined> {
+    const [level] = await db.select().from(courseLevels).where(eq(courseLevels.levelNumber, levelNumber));
+    return level;
+  }
+
+  async getCourseLessons(levelId: number): Promise<CourseLesson[]> {
+    return db.select().from(courseLessons).where(eq(courseLessons.levelId, levelId)).orderBy(courseLessons.lessonNumber);
+  }
+
+  async getUserCourseProgress(userId: string): Promise<UserCourseProgress[]> {
+    return db.select().from(userCourseProgress).where(eq(userCourseProgress.userId, userId));
+  }
+
+  async getUserLevelProgress(userId: string, levelId: number): Promise<UserCourseProgress | undefined> {
+    const [progress] = await db.select().from(userCourseProgress)
+      .where(and(eq(userCourseProgress.userId, userId), eq(userCourseProgress.levelId, levelId)));
+    return progress;
+  }
+
+  async initializeUserCourseProgress(userId: string): Promise<void> {
+    const levels = await this.getCourseLevels();
+    const existing = await this.getUserCourseProgress(userId);
+    
+    for (const level of levels) {
+      const hasProgress = existing.some(p => p.levelId === level.id);
+      if (!hasProgress) {
+        await db.insert(userCourseProgress).values({
+          userId,
+          levelId: level.id,
+          status: level.levelNumber === 1 ? 'unlocked' : 'locked',
+          unlockedAt: level.levelNumber === 1 ? new Date() : null,
+        });
+      }
+    }
+  }
+
+  async updateUserCourseProgress(userId: string, levelId: number, data: Partial<UserCourseProgress>): Promise<UserCourseProgress | undefined> {
+    const [updated] = await db.update(userCourseProgress)
+      .set({ ...data, updatedAt: new Date() })
+      .where(and(eq(userCourseProgress.userId, userId), eq(userCourseProgress.levelId, levelId)))
+      .returning();
+    return updated;
+  }
+
+  async unlockNextLevel(userId: string, currentLevelNumber: number): Promise<void> {
+    const nextLevel = await this.getCourseLevel(currentLevelNumber + 1);
+    if (nextLevel) {
+      const existing = await this.getUserLevelProgress(userId, nextLevel.id);
+      if (existing && existing.status === 'locked') {
+        await this.updateUserCourseProgress(userId, nextLevel.id, {
+          status: 'unlocked',
+          unlockedAt: new Date(),
+        });
+      }
+    }
+  }
+
+  async saveCoursePracticeScore(data: InsertCoursePracticeScore): Promise<CoursePracticeScore> {
+    const [score] = await db.insert(coursePracticeScores).values(data).returning();
+    return score;
+  }
+
+  async getCoursePracticeScores(userId: string, levelId: number): Promise<CoursePracticeScore[]> {
+    return db.select().from(coursePracticeScores)
+      .where(and(eq(coursePracticeScores.userId, userId), eq(coursePracticeScores.levelId, levelId)))
+      .orderBy(desc(coursePracticeScores.createdAt));
+  }
+
+  async createCourseLevel(data: InsertCourseLevel): Promise<CourseLevel> {
+    const [level] = await db.insert(courseLevels).values(data).returning();
+    return level;
+  }
+
+  async createCourseLesson(data: InsertCourseLesson): Promise<CourseLesson> {
+    const [lesson] = await db.insert(courseLessons).values(data).returning();
+    return lesson;
   }
 }
 
