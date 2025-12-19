@@ -35,6 +35,7 @@ import Spiritual from "./pages/Spiritual";
 import Pricing from "./pages/Pricing";
 import Course from "./pages/Course";
 import NotFound from "./pages/not-found";
+import InstallPrompt from "./components/InstallPrompt";
 
 function AuthenticatedRoutes() {
   return (
@@ -115,5 +116,10 @@ export default function App() {
     );
   }
 
-  return isAuthenticated ? <AuthenticatedRoutes /> : <PublicRoutes />;
+  return (
+    <>
+      {isAuthenticated ? <AuthenticatedRoutes /> : <PublicRoutes />}
+      <InstallPrompt />
+    </>
+  );
 }

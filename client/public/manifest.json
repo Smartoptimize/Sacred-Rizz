@@ -4,18 +4,55 @@
   "description": "Master your charisma with Saphira, your AI dating coach. Practice voice conversations and unlock your inner confidence.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1a1a2e",
+  "background_color": "#0B0714",
   "theme_color": "#F04D98",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en-US",
   "categories": ["lifestyle", "social", "education"],
+  "id": "/",
+  "dir": "ltr",
   "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
     {
       "src": "/favicon.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "384x384",
+      "type": "image/png"
     },
     {
       "src": "/favicon.png",
@@ -29,9 +66,37 @@
       "src": "/opengraph.jpg",
       "sizes": "1200x630",
       "type": "image/jpeg",
-      "label": "Sacred Rizz Homepage"
+      "label": "Sacred Rizz Homepage",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Practice with Saphira",
+      "short_name": "Practice",
+      "description": "Start a voice session with Saphira",
+      "url": "/score",
+      "icons": [{"src": "/favicon.png", "sizes": "96x96"}]
+    },
+    {
+      "name": "View Leaderboard",
+      "short_name": "Leaderboard",
+      "description": "See top rizz scores",
+      "url": "/leaderboard",
+      "icons": [{"src": "/favicon.png", "sizes": "96x96"}]
+    },
+    {
+      "name": "Connection Skills Course",
+      "short_name": "Course",
+      "description": "5-level voice training course",
+      "url": "/course",
+      "icons": [{"src": "/favicon.png", "sizes": "96x96"}]
     }
   ],
   "related_applications": [],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "display_override": ["standalone", "minimal-ui"],
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
 }
