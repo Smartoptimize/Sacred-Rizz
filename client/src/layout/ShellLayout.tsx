@@ -56,6 +56,8 @@ const desktopMoreMenuItems = [
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
   { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400" },
+  { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", isPro: true },
+  { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", isPro: true },
 ];
 
 const mobileNavItems = [
@@ -70,8 +72,8 @@ const mobileNavItems = [
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
-  { href: "/coach", label: "Coach Portal", icon: GraduationCap, color: "text-purple-400", category: "Account" },
-  { href: "/premium", label: "Premium", icon: Crown, color: "text-amber-400", category: "Account" },
+  { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", category: "Pro", isPro: true },
+  { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", category: "Pro", isPro: true },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -244,14 +246,17 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="center" side="top">
                 {desktopMoreMenuItems.map((menuItem) => {
                   const MenuIcon = menuItem.icon;
+                  const isPro = (menuItem as any).isPro;
+                  const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
                   return (
-                    <Link key={menuItem.href} href={menuItem.href}>
+                    <Link key={menuItem.href} href={targetHref}>
                       <DropdownMenuItem 
                         className="cursor-pointer hover:bg-white/10 focus:bg-white/10" 
                         data-testid={`desktop-more-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         <MenuIcon className={`h-4 w-4 mr-2 ${menuItem.color}`} />
                         <span className="text-white">{menuItem.label}</span>
+                        {isPro && <Crown className="h-3 w-3 ml-auto text-amber-400" />}
                       </DropdownMenuItem>
                     </Link>
                   );
@@ -261,12 +266,6 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-more-profile">
                     <User className="h-4 w-4 mr-2 text-gray-400" />
                     <span className="text-white">My Profile</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/premium">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-more-premium">
-                    <Crown className="h-4 w-4 mr-2 text-amber-400" />
-                    <span className="text-white">Premium</span>
                   </DropdownMenuItem>
                 </Link>
               </DropdownMenuContent>
@@ -318,14 +317,23 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         <div className="grid grid-cols-3 gap-2">
                           {mobileMenuItems.map((menuItem) => {
                             const MenuIcon = menuItem.icon;
+                            const isPro = (menuItem as any).isPro;
+                            const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
                             return (
                               <SheetClose asChild key={menuItem.href}>
-                                <Link href={menuItem.href}>
+                                <Link href={targetHref}>
                                   <motion.div
                                     whileTap={{ scale: 0.95 }}
-                                    className="flex flex-col items-center p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#F04D98]/30 transition-all"
+                                    className={`flex flex-col items-center p-3 rounded-xl border transition-all relative ${
+                                      isPro 
+                                        ? "bg-gradient-to-br from-purple-900/30 to-amber-900/20 border-amber-500/30" 
+                                        : "bg-white/5 border-white/10 hover:border-[#F04D98]/30"
+                                    }`}
                                     data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
                                   >
+                                    {isPro && (
+                                      <Crown className="absolute top-1 right-1 h-3 w-3 text-amber-400" />
+                                    )}
                                     <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
                                     <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
                                   </motion.div>
