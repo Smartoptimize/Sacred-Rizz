@@ -41,7 +41,6 @@ const navItems = [
   { href: "/clubs", label: "Circles", icon: Users },
   { href: "/discover", label: "Discover", icon: Compass },
   { href: "/spiritual", label: "Daily Habits", icon: Sun },
-  { href: "/divination", label: "Guidance", icon: Wand2 },
 ];
 
 const desktopBottomNavItems = [
