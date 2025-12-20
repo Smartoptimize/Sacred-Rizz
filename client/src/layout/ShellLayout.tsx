@@ -40,7 +40,7 @@ const navItems = [
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/clubs", label: "Circles", icon: Users },
   { href: "/discover", label: "Discover", icon: Compass },
-  { href: "/spiritual", label: "Guidance", icon: Wand2 },
+  { href: "/divination", label: "Guidance", icon: Wand2 },
 ];
 
 const desktopBottomNavItems = [
@@ -48,7 +48,7 @@ const desktopBottomNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
-  { href: "/spiritual", label: "Guidance", icon: Compass },
+  { href: "/divination", label: "Guidance", icon: Compass },
 ];
 
 const desktopMoreMenuItems = [
@@ -65,7 +65,7 @@ const mobileNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
-  { href: "/spiritual", label: "Guidance", icon: Compass },
+  { href: "/divination", label: "Guidance", icon: Compass },
   { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 

@@ -524,7 +524,7 @@ export default function Divination() {
                 <div className="flex items-center gap-3 mb-2">
                   <Compass className="w-6 h-6 text-[#F04D98]" />
                   <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
-                    Divination Tools
+                    Guidance
                   </h1>
                 </div>
                 <p className="text-gray-400 max-w-lg">
