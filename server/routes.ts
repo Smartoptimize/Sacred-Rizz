@@ -4773,9 +4773,17 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
   // Get public watch events
   app.get("/api/watch/events", isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 20;
       const events = await storage.getPublicWatchEvents(limit);
-      res.json(events);
+      
+      // Add hasRsvped flag for each event
+      const eventsWithRsvp = await Promise.all(events.map(async (event) => {
+        const hasRsvped = await storage.hasUserRsvpedToWatchEvent(event.id, userId);
+        return { ...event, hasRsvped };
+      }));
+      
+      res.json(eventsWithRsvp);
     } catch (error) {
       console.error("Error fetching watch events:", error);
       res.status(500).json({ message: "Failed to fetch watch events" });

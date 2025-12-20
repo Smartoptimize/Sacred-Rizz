@@ -3,7 +3,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Calendar, MapPin, Star, Heart, Users, Sparkles, Filter, 
-  ChevronRight, Clock, DollarSign, ExternalLink, Check, X
+  ChevronRight, Clock, DollarSign, ExternalLink, Check, X,
+  Play, Plus, Video, Globe, Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,10 +12,13 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
 import { format } from "date-fns";
+import { useLocation } from "wouter";
 
 interface CosmicEvent {
   id: number;
@@ -59,11 +63,48 @@ interface EventPreferences {
   preferredCity: string | null;
 }
 
+interface WatchEvent {
+  id: number;
+  roomCode: string;
+  videoUrl: string;
+  videoTitle: string | null;
+  description: string | null;
+  visibility: string | null;
+  scheduledAt: string | null;
+  capacity: number | null;
+  rsvpCount: number | null;
+  status: string | null;
+  host: {
+    id: string;
+    username: string | null;
+    profileImageUrl: string | null;
+  };
+  hasRsvped?: boolean;
+  participants?: Array<{
+    user: {
+      id: string;
+      username: string | null;
+      profileImageUrl: string | null;
+    };
+  }>;
+}
+
 export default function CosmicEvents() {
   const queryClient = useQueryClient();
+  const [, setLocation] = useLocation();
   const [selectedCity, setSelectedCity] = useState("Los Angeles");
   const [selectedEvent, setSelectedEvent] = useState<CosmicEvent | null>(null);
   const [showPreferences, setShowPreferences] = useState(false);
+  const [showCreateWatchEvent, setShowCreateWatchEvent] = useState(false);
+  const [selectedWatchEvent, setSelectedWatchEvent] = useState<WatchEvent | null>(null);
+  
+  // Watch event form state
+  const [watchVideoUrl, setWatchVideoUrl] = useState("");
+  const [watchTitle, setWatchTitle] = useState("");
+  const [watchDescription, setWatchDescription] = useState("");
+  const [watchVisibility, setWatchVisibility] = useState("public");
+  const [watchScheduledAt, setWatchScheduledAt] = useState("");
+  const [watchCapacity, setWatchCapacity] = useState("10");
 
   const { data: recommendations = [], isLoading: loadingEvents } = useQuery<EventRecommendation[]>({
     queryKey: ["/api/events/recommendations", selectedCity],
@@ -127,6 +168,85 @@ export default function CosmicEvents() {
       queryClient.invalidateQueries({ queryKey: ["/api/events/preferences"] });
     },
   });
+
+  // Watch Together Events queries
+  const { data: watchEvents = [], isLoading: loadingWatchEvents } = useQuery<WatchEvent[]>({
+    queryKey: ["/api/watch/events"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/watch/events");
+      return res.json();
+    },
+  });
+
+  const { data: upcomingWatchEvents = [] } = useQuery<WatchEvent[]>({
+    queryKey: ["/api/watch/events/upcoming"],
+    queryFn: async () => {
+      const res = await apiRequest("GET", "/api/watch/events/upcoming");
+      return res.json();
+    },
+  });
+
+  const createWatchEventMutation = useMutation({
+    mutationFn: async (data: {
+      videoUrl: string;
+      videoTitle: string;
+      description: string;
+      visibility: string;
+      scheduledAt: string;
+      capacity: number;
+    }) => {
+      const res = await apiRequest("POST", "/api/watch/events", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/watch/events"] });
+      setShowCreateWatchEvent(false);
+      resetWatchEventForm();
+    },
+  });
+
+  const watchRsvpMutation = useMutation({
+    mutationFn: async (eventId: number) => {
+      const res = await apiRequest("POST", `/api/watch/events/${eventId}/rsvp`);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/watch/events"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/watch/events/upcoming"] });
+    },
+  });
+
+  const cancelWatchRsvpMutation = useMutation({
+    mutationFn: async (eventId: number) => {
+      const res = await apiRequest("DELETE", `/api/watch/events/${eventId}/rsvp`);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/watch/events"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/watch/events/upcoming"] });
+    },
+  });
+
+  const resetWatchEventForm = () => {
+    setWatchVideoUrl("");
+    setWatchTitle("");
+    setWatchDescription("");
+    setWatchVisibility("public");
+    setWatchScheduledAt("");
+    setWatchCapacity("10");
+  };
+
+  const handleCreateWatchEvent = () => {
+    if (!watchVideoUrl || !watchScheduledAt) return;
+    createWatchEventMutation.mutate({
+      videoUrl: watchVideoUrl,
+      videoTitle: watchTitle || "Watch Party",
+      description: watchDescription,
+      visibility: watchVisibility,
+      scheduledAt: watchScheduledAt,
+      capacity: parseInt(watchCapacity) || 10,
+    });
+  };
 
   const isRsvped = (eventId: number) => userRsvps.some(r => r.eventId === eventId);
 
@@ -212,6 +332,10 @@ export default function CosmicEvents() {
             <TabsTrigger value="attending" data-testid="tab-attending">
               <Heart className="h-4 w-4 mr-2" />
               Attending
+            </TabsTrigger>
+            <TabsTrigger value="watch" data-testid="tab-watch">
+              <Video className="h-4 w-4 mr-2" />
+              Watch Parties
             </TabsTrigger>
           </TabsList>
 
@@ -386,8 +510,279 @@ export default function CosmicEvents() {
               </div>
             )}
           </TabsContent>
+          
+          <TabsContent value="watch" className="mt-6">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-semibold text-white">Watch Together Events</h2>
+              <Button
+                data-testid="button-create-watch-event"
+                onClick={() => setShowCreateWatchEvent(true)}
+                className="bg-gradient-to-r from-pink-500 to-purple-600"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Create Watch Party
+              </Button>
+            </div>
+            
+            {upcomingWatchEvents.length > 0 && (
+              <div className="mb-8">
+                <h3 className="text-lg font-medium text-purple-400 mb-4">Your Upcoming Watch Parties</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {upcomingWatchEvents.map((event) => (
+                    <Card
+                      key={event.id}
+                      data-testid={`card-upcoming-watch-${event.id}`}
+                      className="bg-purple-500/10 border-purple-500/30 overflow-hidden"
+                    >
+                      <CardContent className="p-4 space-y-3">
+                        <div className="flex items-center gap-2">
+                          <Play className="h-5 w-5 text-purple-400" />
+                          <h4 className="font-semibold text-white line-clamp-1">
+                            {event.videoTitle || "Watch Party"}
+                          </h4>
+                        </div>
+                        {event.scheduledAt && (
+                          <div className="flex items-center gap-2 text-sm text-gray-400">
+                            <Clock className="h-4 w-4" />
+                            {format(new Date(event.scheduledAt), "MMM d, h:mm a")}
+                          </div>
+                        )}
+                        <div className="flex items-center gap-2 text-sm text-gray-400">
+                          <Users className="h-4 w-4" />
+                          {event.rsvpCount || 0}/{event.capacity || 10} attending
+                        </div>
+                        <Button
+                          size="sm"
+                          onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
+                          className="w-full bg-purple-600 hover:bg-purple-700"
+                        >
+                          Join Room
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            <h3 className="text-lg font-medium text-gray-300 mb-4">Public Watch Parties</h3>
+            {loadingWatchEvents ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3].map(i => (
+                  <Card key={i} className="bg-white/5 border-white/10 animate-pulse">
+                    <CardContent className="p-4 space-y-3">
+                      <div className="h-6 bg-white/10 rounded w-3/4" />
+                      <div className="h-4 bg-white/10 rounded w-1/2" />
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : watchEvents.length === 0 ? (
+              <div className="text-center py-12">
+                <Video className="h-12 w-12 mx-auto text-gray-600 mb-4" />
+                <h3 className="text-lg font-medium text-gray-400">No watch parties yet</h3>
+                <p className="text-gray-500 mb-4">Be the first to create a watch party!</p>
+                <Button
+                  onClick={() => setShowCreateWatchEvent(true)}
+                  className="bg-gradient-to-r from-pink-500 to-purple-600"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Watch Party
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {watchEvents.map((event, index) => (
+                  <motion.div
+                    key={event.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Card
+                      data-testid={`card-watch-event-${event.id}`}
+                      className="bg-white/5 border-white/10 overflow-hidden hover:border-pink-500/50 transition-all"
+                    >
+                      <CardContent className="p-4 space-y-3">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-2">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+                              <Play className="h-5 w-5 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-white line-clamp-1">
+                                {event.videoTitle || "Watch Party"}
+                              </h4>
+                              <p className="text-xs text-gray-400">
+                                by {event.host?.username || "Anonymous"}
+                              </p>
+                            </div>
+                          </div>
+                          <Badge className={event.visibility === "public" 
+                            ? "bg-green-500/20 text-green-400" 
+                            : "bg-gray-500/20 text-gray-400"
+                          }>
+                            {event.visibility === "public" ? (
+                              <><Globe className="h-3 w-3 mr-1" /> Public</>
+                            ) : (
+                              <><Lock className="h-3 w-3 mr-1" /> Private</>
+                            )}
+                          </Badge>
+                        </div>
+                        
+                        {event.description && (
+                          <p className="text-sm text-gray-400 line-clamp-2">{event.description}</p>
+                        )}
+                        
+                        <div className="flex items-center gap-4 text-sm text-gray-400">
+                          {event.scheduledAt && (
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              {format(new Date(event.scheduledAt), "MMM d, h:mm a")}
+                            </div>
+                          )}
+                          <div className="flex items-center gap-1">
+                            <Users className="h-4 w-4" />
+                            {event.rsvpCount || 0}/{event.capacity || 10}
+                          </div>
+                        </div>
+                        
+                        <div className="flex gap-2 pt-2">
+                          {event.hasRsvped ? (
+                            <>
+                              <Button
+                                size="sm"
+                                onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
+                                className="flex-1 bg-purple-600 hover:bg-purple-700"
+                              >
+                                Join Room
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => cancelWatchRsvpMutation.mutate(event.id)}
+                                className="border-red-500/50 text-red-400 hover:bg-red-500/10"
+                              >
+                                <X className="h-4 w-4" />
+                              </Button>
+                            </>
+                          ) : (
+                            <Button
+                              data-testid={`button-rsvp-watch-${event.id}`}
+                              size="sm"
+                              onClick={() => watchRsvpMutation.mutate(event.id)}
+                              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
+                              disabled={(event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity) || false}
+                            >
+                              {event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity ? (
+                                "Full"
+                              ) : (
+                                <>
+                                  <Heart className="h-4 w-4 mr-1" />
+                                  RSVP
+                                </>
+                              )}
+                            </Button>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </TabsContent>
         </Tabs>
       </div>
+      
+      {/* Create Watch Event Dialog */}
+      <Dialog open={showCreateWatchEvent} onOpenChange={setShowCreateWatchEvent}>
+        <DialogContent className="bg-[#1a1625] border-white/10">
+          <DialogHeader>
+            <DialogTitle className="text-white">Create Watch Party</DialogTitle>
+            <DialogDescription>
+              Schedule a watch party event for others to join
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm text-gray-400 mb-1 block">YouTube Video URL</label>
+              <Input
+                data-testid="input-watch-video-url"
+                placeholder="https://youtube.com/watch?v=..."
+                value={watchVideoUrl}
+                onChange={(e) => setWatchVideoUrl(e.target.value)}
+                className="bg-white/10 border-white/20 text-white"
+              />
+            </div>
+            <div>
+              <label className="text-sm text-gray-400 mb-1 block">Event Title</label>
+              <Input
+                data-testid="input-watch-title"
+                placeholder="Movie Night, Documentary Club, etc."
+                value={watchTitle}
+                onChange={(e) => setWatchTitle(e.target.value)}
+                className="bg-white/10 border-white/20 text-white"
+              />
+            </div>
+            <div>
+              <label className="text-sm text-gray-400 mb-1 block">Description (optional)</label>
+              <Textarea
+                data-testid="input-watch-description"
+                placeholder="What's this watch party about?"
+                value={watchDescription}
+                onChange={(e) => setWatchDescription(e.target.value)}
+                className="bg-white/10 border-white/20 text-white"
+                rows={2}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm text-gray-400 mb-1 block">Visibility</label>
+                <Select value={watchVisibility} onValueChange={setWatchVisibility}>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white" data-testid="select-watch-visibility">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="public">Public</SelectItem>
+                    <SelectItem value="private">Private</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-sm text-gray-400 mb-1 block">Max Capacity</label>
+                <Input
+                  data-testid="input-watch-capacity"
+                  type="number"
+                  min="2"
+                  max="50"
+                  value={watchCapacity}
+                  onChange={(e) => setWatchCapacity(e.target.value)}
+                  className="bg-white/10 border-white/20 text-white"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm text-gray-400 mb-1 block">Scheduled Time</label>
+              <Input
+                data-testid="input-watch-scheduled-at"
+                type="datetime-local"
+                value={watchScheduledAt}
+                onChange={(e) => setWatchScheduledAt(e.target.value)}
+                className="bg-white/10 border-white/20 text-white"
+              />
+            </div>
+            <Button
+              data-testid="button-submit-watch-event"
+              onClick={handleCreateWatchEvent}
+              disabled={!watchVideoUrl || !watchScheduledAt || createWatchEventMutation.isPending}
+              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
+            >
+              {createWatchEventMutation.isPending ? "Creating..." : "Create Watch Party"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
         <DialogContent className="bg-[#1a1625] border-white/10 max-w-2xl max-h-[90vh] overflow-y-auto">
