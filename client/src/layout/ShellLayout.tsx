@@ -128,46 +128,6 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 </Link>
               );
             })}
-            
-            {/* Mobile More Menu */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
-                  data-testid="mobile-top-more"
-                >
-                  <Menu className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
-                {mobileMenuItems.map((menuItem) => {
-                  const MenuIcon = menuItem.icon;
-                  const isPro = (menuItem as any).isPro;
-                  const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
-                  return (
-                    <Link key={menuItem.href} href={targetHref}>
-                      <DropdownMenuItem 
-                        className="cursor-pointer hover:bg-white/10 focus:bg-white/10" 
-                        data-testid={`mobile-menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                      >
-                        <MenuIcon className={`h-4 w-4 mr-2 ${menuItem.color}`} />
-                        <span className="text-white">{menuItem.label}</span>
-                        {isPro && <Crown className="h-3 w-3 ml-auto text-amber-400" />}
-                      </DropdownMenuItem>
-                    </Link>
-                  );
-                })}
-                <DropdownMenuSeparator className="bg-white/10" />
-                <a href="/api/logout">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-menu-logout">
-                    <LogOut className="h-4 w-4 mr-2 text-gray-400" />
-                    <span className="text-white">Sign Out</span>
-                  </DropdownMenuItem>
-                </a>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
 
           {/* Desktop Top Nav */}
@@ -202,27 +162,92 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <>
                 <NotificationCenter />
                 
-                <Link href="/premium" data-testid="nav-premium" className="flex">
+                {/* Mobile Pro Dropdown with Profile + Pro Features */}
+                <div className="md:hidden">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        className="relative overflow-hidden px-2 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30 flex items-center gap-1"
+                        data-testid="mobile-pro-dropdown"
+                      >
+                        <Crown className="h-4 w-4 text-amber-400" />
+                        <ChevronDown className="h-3 w-3 text-amber-400" />
+                      </motion.button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+                      <Link href="/profile">
+                        <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-pro-profile">
+                          <Avatar className="h-6 w-6 mr-2 border border-[#F04D98]/50">
+                            <AvatarImage src={user?.profileImageUrl || undefined} />
+                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-xs font-bold">
+                              {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <span className="text-white font-medium">{user?.username || user?.firstName || "Charmer"}</span>
+                            <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
+                          </div>
+                        </DropdownMenuItem>
+                      </Link>
+                      <DropdownMenuSeparator className="bg-white/10" />
+                      <Link href="/premium">
+                        <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-pro-premium">
+                          <Crown className="h-4 w-4 mr-2 text-amber-400" />
+                          <span className="text-white">Upgrade to Pro</span>
+                        </DropdownMenuItem>
+                      </Link>
+                      <DropdownMenuSeparator className="bg-white/10" />
+                      {mobileMenuItems.filter(item => (item as any).isPro).map((menuItem) => {
+                        const MenuIcon = menuItem.icon;
+                        const isPremiumUser = user?.tier && user.tier !== 'free';
+                        const targetHref = !isPremiumUser ? "/premium" : menuItem.href;
+                        return (
+                          <Link key={menuItem.href} href={targetHref}>
+                            <DropdownMenuItem 
+                              className="cursor-pointer hover:bg-white/10 focus:bg-white/10" 
+                              data-testid={`mobile-pro-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                            >
+                              <MenuIcon className={`h-4 w-4 mr-2 ${menuItem.color}`} />
+                              <span className="text-white">{menuItem.label}</span>
+                              <Crown className="h-3 w-3 ml-auto text-amber-400" />
+                            </DropdownMenuItem>
+                          </Link>
+                        );
+                      })}
+                      <DropdownMenuSeparator className="bg-white/10" />
+                      <a href="/api/logout">
+                        <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-pro-logout">
+                          <LogOut className="h-4 w-4 mr-2 text-gray-400" />
+                          <span className="text-white">Sign Out</span>
+                        </DropdownMenuItem>
+                      </a>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+                
+                {/* Desktop Premium Button */}
+                <Link href="/premium" data-testid="nav-premium" className="hidden md:flex">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="relative overflow-hidden px-2 md:px-3 py-1.5 md:py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30"
+                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30"
                   >
-                    <div className="flex items-center gap-1 md:gap-2">
+                    <div className="flex items-center gap-2">
                       <Crown className="h-4 w-4 text-amber-400" />
-                      <span className="text-xs md:text-sm font-medium text-white hidden sm:inline">Premium</span>
+                      <span className="text-sm font-medium text-white">Premium</span>
                     </div>
                   </motion.div>
                 </Link>
                 
-                <Link href="/profile" data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <Link href="/profile" data-testid="nav-profile" className="hidden md:flex items-center gap-2 hover:opacity-80 transition-opacity">
                   <Avatar className="h-8 w-8 border-2 border-[#F04D98]/50 ring-2 ring-[#F04D98]/20">
                     <AvatarImage src={user?.profileImageUrl || undefined} />
                     <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-sm font-bold">
                       {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="hidden md:block text-left">
+                  <div className="text-left">
                     <p className="text-sm font-medium bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">{user?.username || user?.firstName || "Charmer"}</p>
                     <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
                   </div>
@@ -305,7 +330,8 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 {desktopMoreMenuItems.map((menuItem) => {
                   const MenuIcon = menuItem.icon;
                   const isPro = (menuItem as any).isPro;
-                  const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
+                  const isPremiumUser = user?.tier && user.tier !== 'free';
+                  const targetHref = isPro && !isPremiumUser ? "/premium" : menuItem.href;
                   return (
                     <Link key={menuItem.href} href={targetHref}>
                       <DropdownMenuItem 
