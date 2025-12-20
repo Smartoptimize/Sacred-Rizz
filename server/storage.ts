@@ -436,6 +436,14 @@ export interface IStorage {
   createWatchRoomPollVote(data: InsertWatchRoomPollVote): Promise<WatchRoomPollVote>;
   getWatchRoomPollVotes(pollId: number): Promise<(WatchRoomPollVote & { user: User })[]>;
   hasUserVotedOnPoll(pollId: number, userId: string): Promise<boolean>;
+  
+  // Watch Together Events Methods
+  getPublicWatchEvents(limit?: number): Promise<(WatchRoom & { host: User })[]>;
+  getUpcomingWatchEvents(userId: string, limit?: number): Promise<(WatchRoom & { host: User })[]>;
+  rsvpToWatchEvent(roomId: number, userId: string): Promise<WatchRoomParticipant>;
+  cancelWatchEventRsvp(roomId: number, userId: string): Promise<void>;
+  hasUserRsvpedToWatchEvent(roomId: number, userId: string): Promise<boolean>;
+  isRoomParticipant(roomId: number, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -3293,6 +3301,128 @@ export class DatabaseStorage implements IStorage {
     const [vote] = await db.select().from(watchRoomPollVotes)
       .where(and(eq(watchRoomPollVotes.pollId, pollId), eq(watchRoomPollVotes.userId, userId)));
     return !!vote;
+  }
+  
+  // Watch Together Events Methods
+  async getPublicWatchEvents(limit = 20): Promise<(WatchRoom & { host: User })[]> {
+    const rooms = await db.select().from(watchRooms)
+      .where(and(
+        eq(watchRooms.isEvent, true),
+        eq(watchRooms.visibility, "public"),
+        eq(watchRooms.status, "waiting")
+      ))
+      .orderBy(watchRooms.scheduledAt)
+      .limit(limit);
+    
+    const result: (WatchRoom & { host: User })[] = [];
+    for (const room of rooms) {
+      const host = await this.getUser(room.hostId);
+      if (host) {
+        result.push({ ...room, host });
+      }
+    }
+    return result;
+  }
+  
+  async getUpcomingWatchEvents(userId: string, limit = 10): Promise<(WatchRoom & { host: User })[]> {
+    // Get rooms where user has RSVPed
+    const participations = await db.select().from(watchRoomParticipants)
+      .where(and(
+        eq(watchRoomParticipants.userId, userId),
+        eq(watchRoomParticipants.rsvpStatus, "confirmed")
+      ));
+    
+    if (participations.length === 0) return [];
+    
+    const roomIds = participations.map(p => p.roomId);
+    const rooms = await db.select().from(watchRooms)
+      .where(and(
+        inArray(watchRooms.id, roomIds),
+        eq(watchRooms.isEvent, true),
+        eq(watchRooms.status, "waiting")
+      ))
+      .orderBy(watchRooms.scheduledAt)
+      .limit(limit);
+    
+    const result: (WatchRoom & { host: User })[] = [];
+    for (const room of rooms) {
+      const host = await this.getUser(room.hostId);
+      if (host) {
+        result.push({ ...room, host });
+      }
+    }
+    return result;
+  }
+  
+  async rsvpToWatchEvent(roomId: number, userId: string): Promise<WatchRoomParticipant> {
+    // Check if already RSVPed
+    const existing = await db.select().from(watchRoomParticipants)
+      .where(and(
+        eq(watchRoomParticipants.roomId, roomId),
+        eq(watchRoomParticipants.userId, userId)
+      ));
+    
+    if (existing.length > 0) {
+      // Update RSVP status
+      const [updated] = await db.update(watchRoomParticipants)
+        .set({ rsvpStatus: "confirmed" })
+        .where(eq(watchRoomParticipants.id, existing[0].id))
+        .returning();
+      
+      await db.update(watchRooms)
+        .set({ rsvpCount: sql`${watchRooms.rsvpCount} + 1` })
+        .where(eq(watchRooms.id, roomId));
+      
+      return updated;
+    }
+    
+    // Create new participation
+    const [participant] = await db.insert(watchRoomParticipants)
+      .values({
+        roomId,
+        userId,
+        role: "guest",
+        rsvpStatus: "confirmed",
+      })
+      .returning();
+    
+    await db.update(watchRooms)
+      .set({ rsvpCount: sql`${watchRooms.rsvpCount} + 1` })
+      .where(eq(watchRooms.id, roomId));
+    
+    return participant;
+  }
+  
+  async cancelWatchEventRsvp(roomId: number, userId: string): Promise<void> {
+    await db.update(watchRoomParticipants)
+      .set({ rsvpStatus: "cancelled" })
+      .where(and(
+        eq(watchRoomParticipants.roomId, roomId),
+        eq(watchRoomParticipants.userId, userId)
+      ));
+    
+    await db.update(watchRooms)
+      .set({ rsvpCount: sql`GREATEST(${watchRooms.rsvpCount} - 1, 0)` })
+      .where(eq(watchRooms.id, roomId));
+  }
+  
+  async hasUserRsvpedToWatchEvent(roomId: number, userId: string): Promise<boolean> {
+    const [participant] = await db.select().from(watchRoomParticipants)
+      .where(and(
+        eq(watchRoomParticipants.roomId, roomId),
+        eq(watchRoomParticipants.userId, userId),
+        eq(watchRoomParticipants.rsvpStatus, "confirmed")
+      ));
+    return !!participant;
+  }
+  
+  async isRoomParticipant(roomId: number, userId: string): Promise<boolean> {
+    const [participant] = await db.select().from(watchRoomParticipants)
+      .where(and(
+        eq(watchRoomParticipants.roomId, roomId),
+        eq(watchRoomParticipants.userId, userId)
+      ));
+    return !!participant;
   }
 }
 
