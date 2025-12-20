@@ -144,15 +144,15 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <>
                 <NotificationCenter />
                 
-                <Link href="/premium" data-testid="nav-premium" className="hidden md:flex">
+                <Link href="/premium" data-testid="nav-premium" className="flex">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30"
+                    className="relative overflow-hidden px-2 md:px-3 py-1.5 md:py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 md:gap-2">
                       <Crown className="h-4 w-4 text-amber-400" />
-                      <span className="text-sm font-medium text-white">Premium</span>
+                      <span className="text-xs md:text-sm font-medium text-white hidden sm:inline">Premium</span>
                     </div>
                   </motion.div>
                 </Link>
