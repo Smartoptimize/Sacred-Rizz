@@ -34,6 +34,7 @@ import Divination from "./pages/Divination";
 import Spiritual from "./pages/Spiritual";
 import Pricing from "./pages/Pricing";
 import Course from "./pages/Course";
+import WatchTogether from "./pages/WatchTogether";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -75,6 +76,7 @@ function AuthenticatedRoutes() {
         <Route path="/spiritual" component={Spiritual} />
         <Route path="/pricing" component={Pricing} />
         <Route path="/course" component={Course} />
+        <Route path="/watch" component={WatchTogether} />
         <Route component={NotFound} />
       </Switch>
     </ShellLayout>

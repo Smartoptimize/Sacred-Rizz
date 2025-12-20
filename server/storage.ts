@@ -90,6 +90,11 @@ import {
   courseLessons,
   userCourseProgress,
   coursePracticeScores,
+  watchRooms,
+  watchRoomParticipants,
+  watchRoomReactions,
+  watchRoomPolls,
+  watchRoomPollVotes,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -233,6 +238,16 @@ import {
   type InsertUserCourseProgress,
   type CoursePracticeScore,
   type InsertCoursePracticeScore,
+  type WatchRoom,
+  type InsertWatchRoom,
+  type WatchRoomParticipant,
+  type InsertWatchRoomParticipant,
+  type WatchRoomReaction,
+  type InsertWatchRoomReaction,
+  type WatchRoomPoll,
+  type InsertWatchRoomPoll,
+  type WatchRoomPollVote,
+  type InsertWatchRoomPollVote,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, gte, count, avg, inArray } from "drizzle-orm";
@@ -399,6 +414,28 @@ export interface IStorage {
   createNotification(data: InsertNotification): Promise<Notification>;
   markNotificationRead(notificationId: number): Promise<void>;
   markAllNotificationsRead(userId: string): Promise<void>;
+  
+  // Watch Together Methods
+  createWatchRoom(data: InsertWatchRoom): Promise<WatchRoom>;
+  getWatchRoom(id: number): Promise<WatchRoom | undefined>;
+  getWatchRoomByCode(roomCode: string): Promise<WatchRoom | undefined>;
+  updateWatchRoom(id: number, data: Partial<WatchRoom>): Promise<WatchRoom | undefined>;
+  getUserActiveWatchRoom(userId: string): Promise<WatchRoom | undefined>;
+  
+  addWatchRoomParticipant(data: InsertWatchRoomParticipant): Promise<WatchRoomParticipant>;
+  getWatchRoomParticipants(roomId: number): Promise<(WatchRoomParticipant & { user: User })[]>;
+  updateWatchRoomParticipant(id: number, data: Partial<WatchRoomParticipant>): Promise<WatchRoomParticipant | undefined>;
+  
+  createWatchRoomReaction(data: InsertWatchRoomReaction): Promise<WatchRoomReaction>;
+  getWatchRoomReactions(roomId: number, limit?: number): Promise<(WatchRoomReaction & { user: User })[]>;
+  
+  createWatchRoomPoll(data: InsertWatchRoomPoll): Promise<WatchRoomPoll>;
+  getWatchRoomPolls(roomId: number): Promise<WatchRoomPoll[]>;
+  updateWatchRoomPoll(id: number, data: Partial<WatchRoomPoll>): Promise<WatchRoomPoll | undefined>;
+  
+  createWatchRoomPollVote(data: InsertWatchRoomPollVote): Promise<WatchRoomPollVote>;
+  getWatchRoomPollVotes(pollId: number): Promise<(WatchRoomPollVote & { user: User })[]>;
+  hasUserVotedOnPoll(pollId: number, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -3101,6 +3138,161 @@ export class DatabaseStorage implements IStorage {
   async createCourseLesson(data: InsertCourseLesson): Promise<CourseLesson> {
     const [lesson] = await db.insert(courseLessons).values(data).returning();
     return lesson;
+  }
+
+  // ================== WATCH TOGETHER ==================
+
+  async createWatchRoom(data: InsertWatchRoom): Promise<WatchRoom> {
+    const [room] = await db.insert(watchRooms).values(data).returning();
+    return room;
+  }
+
+  async getWatchRoom(id: number): Promise<WatchRoom | undefined> {
+    const [room] = await db.select().from(watchRooms).where(eq(watchRooms.id, id));
+    return room;
+  }
+
+  async getWatchRoomByCode(roomCode: string): Promise<WatchRoom | undefined> {
+    const [room] = await db.select().from(watchRooms).where(eq(watchRooms.roomCode, roomCode));
+    return room;
+  }
+
+  async updateWatchRoom(id: number, data: Partial<WatchRoom>): Promise<WatchRoom | undefined> {
+    const [room] = await db.update(watchRooms).set(data).where(eq(watchRooms.id, id)).returning();
+    return room;
+  }
+
+  async getUserActiveWatchRoom(userId: string): Promise<WatchRoom | undefined> {
+    const [room] = await db.select().from(watchRooms)
+      .where(and(
+        eq(watchRooms.hostId, userId),
+        or(eq(watchRooms.status, 'waiting'), eq(watchRooms.status, 'active'))
+      ));
+    return room;
+  }
+
+  async addWatchRoomParticipant(data: InsertWatchRoomParticipant): Promise<WatchRoomParticipant> {
+    const [participant] = await db.insert(watchRoomParticipants).values(data).returning();
+    return participant;
+  }
+
+  async getWatchRoomParticipants(roomId: number): Promise<(WatchRoomParticipant & { user: User })[]> {
+    const participants = await db.select().from(watchRoomParticipants)
+      .where(eq(watchRoomParticipants.roomId, roomId));
+    
+    const result: (WatchRoomParticipant & { user: User })[] = [];
+    for (const p of participants) {
+      const user = await this.getUser(p.userId);
+      if (user) {
+        result.push({ ...p, user });
+      }
+    }
+    return result;
+  }
+
+  async updateWatchRoomParticipant(id: number, data: Partial<WatchRoomParticipant>): Promise<WatchRoomParticipant | undefined> {
+    const [participant] = await db.update(watchRoomParticipants)
+      .set(data)
+      .where(eq(watchRoomParticipants.id, id))
+      .returning();
+    return participant;
+  }
+
+  async createWatchRoomReaction(data: InsertWatchRoomReaction): Promise<WatchRoomReaction> {
+    const [reaction] = await db.insert(watchRoomReactions).values(data).returning();
+    
+    // Update total reactions count
+    await db.update(watchRooms)
+      .set({ totalReactions: sql`${watchRooms.totalReactions} + 1` })
+      .where(eq(watchRooms.id, data.roomId));
+    
+    // Update participant reaction count
+    await db.update(watchRoomParticipants)
+      .set({ reactionCount: sql`${watchRoomParticipants.reactionCount} + 1` })
+      .where(and(
+        eq(watchRoomParticipants.roomId, data.roomId),
+        eq(watchRoomParticipants.userId, data.userId)
+      ));
+    
+    return reaction;
+  }
+
+  async getWatchRoomReactions(roomId: number, limit = 50): Promise<(WatchRoomReaction & { user: User })[]> {
+    const reactions = await db.select().from(watchRoomReactions)
+      .where(eq(watchRoomReactions.roomId, roomId))
+      .orderBy(desc(watchRoomReactions.createdAt))
+      .limit(limit);
+    
+    const result: (WatchRoomReaction & { user: User })[] = [];
+    for (const r of reactions) {
+      const user = await this.getUser(r.userId);
+      if (user) {
+        result.push({ ...r, user });
+      }
+    }
+    return result;
+  }
+
+  async createWatchRoomPoll(data: InsertWatchRoomPoll): Promise<WatchRoomPoll> {
+    const [poll] = await db.insert(watchRoomPolls).values(data).returning();
+    
+    // Update polls created count
+    await db.update(watchRooms)
+      .set({ pollsCreated: sql`${watchRooms.pollsCreated} + 1` })
+      .where(eq(watchRooms.id, data.roomId));
+    
+    return poll;
+  }
+
+  async getWatchRoomPolls(roomId: number): Promise<WatchRoomPoll[]> {
+    return db.select().from(watchRoomPolls)
+      .where(eq(watchRoomPolls.roomId, roomId))
+      .orderBy(desc(watchRoomPolls.createdAt));
+  }
+
+  async updateWatchRoomPoll(id: number, data: Partial<WatchRoomPoll>): Promise<WatchRoomPoll | undefined> {
+    const [poll] = await db.update(watchRoomPolls)
+      .set(data)
+      .where(eq(watchRoomPolls.id, id))
+      .returning();
+    return poll;
+  }
+
+  async createWatchRoomPollVote(data: InsertWatchRoomPollVote): Promise<WatchRoomPollVote> {
+    const [vote] = await db.insert(watchRoomPollVotes).values(data).returning();
+    
+    // Get poll and update participant poll vote count
+    const [poll] = await db.select().from(watchRoomPolls).where(eq(watchRoomPolls.id, data.pollId));
+    if (poll) {
+      await db.update(watchRoomParticipants)
+        .set({ pollVotes: sql`${watchRoomParticipants.pollVotes} + 1` })
+        .where(and(
+          eq(watchRoomParticipants.roomId, poll.roomId),
+          eq(watchRoomParticipants.userId, data.userId)
+        ));
+    }
+    
+    return vote;
+  }
+
+  async getWatchRoomPollVotes(pollId: number): Promise<(WatchRoomPollVote & { user: User })[]> {
+    const votes = await db.select().from(watchRoomPollVotes)
+      .where(eq(watchRoomPollVotes.pollId, pollId));
+    
+    const result: (WatchRoomPollVote & { user: User })[] = [];
+    for (const v of votes) {
+      const user = await this.getUser(v.userId);
+      if (user) {
+        result.push({ ...v, user });
+      }
+    }
+    return result;
+  }
+
+  async hasUserVotedOnPoll(pollId: number, userId: string): Promise<boolean> {
+    const [vote] = await db.select().from(watchRoomPollVotes)
+      .where(and(eq(watchRoomPollVotes.pollId, pollId), eq(watchRoomPollVotes.userId, userId)));
+    return !!vote;
   }
 }
 

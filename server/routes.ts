@@ -4406,6 +4406,368 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // ================== WATCH TOGETHER (Remote Video Dates) ==================
+  
+  // Generate unique room code
+  function generateRoomCode(): string {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) {
+      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return code;
+  }
+  
+  // Create a watch room
+  app.post("/api/watch/rooms", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { videoUrl, videoTitle } = req.body;
+      
+      if (!videoUrl) {
+        return res.status(400).json({ message: "Video URL is required" });
+      }
+      
+      // Check if user already has an active room
+      const existingRoom = await storage.getUserActiveWatchRoom(userId);
+      if (existingRoom) {
+        return res.status(400).json({ 
+          message: "You already have an active watch room",
+          roomCode: existingRoom.roomCode,
+        });
+      }
+      
+      // Generate unique room code
+      let roomCode = generateRoomCode();
+      while (await storage.getWatchRoomByCode(roomCode)) {
+        roomCode = generateRoomCode();
+      }
+      
+      const room = await storage.createWatchRoom({
+        hostId: userId,
+        roomCode,
+        videoUrl,
+        videoTitle,
+        status: "waiting",
+      });
+      
+      // Add host as participant
+      await storage.addWatchRoomParticipant({
+        roomId: room.id,
+        userId,
+        role: "host",
+      });
+      
+      res.json(room);
+    } catch (error) {
+      console.error("Error creating watch room:", error);
+      res.status(500).json({ message: "Failed to create watch room" });
+    }
+  });
+  
+  // Get room by code (for joining)
+  app.get("/api/watch/rooms/:code", isAuthenticated, async (req: any, res) => {
+    try {
+      const room = await storage.getWatchRoomByCode(req.params.code.toUpperCase());
+      if (!room) {
+        return res.status(404).json({ message: "Room not found" });
+      }
+      
+      const participants = await storage.getWatchRoomParticipants(room.id);
+      const host = await storage.getUser(room.hostId);
+      
+      res.json({ ...room, participants, host });
+    } catch (error) {
+      console.error("Error fetching watch room:", error);
+      res.status(500).json({ message: "Failed to fetch watch room" });
+    }
+  });
+  
+  // Join a watch room
+  app.post("/api/watch/rooms/:code/join", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const room = await storage.getWatchRoomByCode(req.params.code.toUpperCase());
+      
+      if (!room) {
+        return res.status(404).json({ message: "Room not found" });
+      }
+      
+      if (room.status === "completed") {
+        return res.status(400).json({ message: "This watch party has ended" });
+      }
+      
+      // Check if already a participant
+      const participants = await storage.getWatchRoomParticipants(room.id);
+      const alreadyJoined = participants.some(p => p.userId === userId);
+      
+      if (!alreadyJoined) {
+        await storage.addWatchRoomParticipant({
+          roomId: room.id,
+          userId,
+          role: "guest",
+        });
+      }
+      
+      // Update room status to active if host and guest are present
+      if (room.status === "waiting" && (alreadyJoined || participants.length >= 1)) {
+        await storage.updateWatchRoom(room.id, { 
+          status: "active",
+          startedAt: new Date(),
+        });
+      }
+      
+      const updatedRoom = await storage.getWatchRoom(room.id);
+      const updatedParticipants = await storage.getWatchRoomParticipants(room.id);
+      
+      // Broadcast to room that someone joined
+      broadcast({ 
+        type: "watch_room_joined", 
+        data: { roomId: room.id, roomCode: room.roomCode, userId } 
+      });
+      
+      res.json({ ...updatedRoom, participants: updatedParticipants });
+    } catch (error) {
+      console.error("Error joining watch room:", error);
+      res.status(500).json({ message: "Failed to join watch room" });
+    }
+  });
+  
+  // Send reaction
+  app.post("/api/watch/rooms/:id/reactions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      const { emoji, videoTimestamp } = req.body;
+      
+      // Verify user is a participant in this room
+      const participants = await storage.getWatchRoomParticipants(roomId);
+      const isParticipant = participants.some(p => p.userId === userId);
+      if (!isParticipant) {
+        return res.status(403).json({ message: "You are not a participant in this room" });
+      }
+      
+      const validEmojis = ["👍", "👎", "😂", "😬", "🔥"];
+      if (!validEmojis.includes(emoji)) {
+        return res.status(400).json({ message: "Invalid emoji" });
+      }
+      
+      const reaction = await storage.createWatchRoomReaction({
+        roomId,
+        userId,
+        emoji,
+        videoTimestamp,
+      });
+      
+      const user = await storage.getUser(userId);
+      
+      // Broadcast reaction to room
+      broadcast({ 
+        type: "watch_reaction", 
+        data: { roomId, reaction: { ...reaction, user } } 
+      });
+      
+      res.json(reaction);
+    } catch (error) {
+      console.error("Error sending reaction:", error);
+      res.status(500).json({ message: "Failed to send reaction" });
+    }
+  });
+  
+  // Create poll
+  app.post("/api/watch/rooms/:id/polls", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      const { question, pollType, options } = req.body;
+      
+      // Verify user is a participant (and host for creating polls)
+      const room = await storage.getWatchRoom(roomId);
+      if (!room || room.hostId !== userId) {
+        return res.status(403).json({ message: "Only the host can create polls" });
+      }
+      
+      const validTypes = ["yes_no", "rating", "binary"];
+      if (!validTypes.includes(pollType)) {
+        return res.status(400).json({ message: "Invalid poll type" });
+      }
+      
+      const poll = await storage.createWatchRoomPoll({
+        roomId,
+        question,
+        pollType,
+        options: options || null,
+        status: "active",
+      });
+      
+      // Broadcast new poll to room
+      broadcast({ 
+        type: "watch_poll_created", 
+        data: { roomId, poll } 
+      });
+      
+      res.json(poll);
+    } catch (error) {
+      console.error("Error creating poll:", error);
+      res.status(500).json({ message: "Failed to create poll" });
+    }
+  });
+  
+  // Get polls for room
+  app.get("/api/watch/rooms/:id/polls", isAuthenticated, async (req: any, res) => {
+    try {
+      const roomId = parseInt(req.params.id);
+      const polls = await storage.getWatchRoomPolls(roomId);
+      res.json(polls);
+    } catch (error) {
+      console.error("Error fetching polls:", error);
+      res.status(500).json({ message: "Failed to fetch polls" });
+    }
+  });
+  
+  // Get reactions for room
+  app.get("/api/watch/rooms/:id/reactions", isAuthenticated, async (req: any, res) => {
+    try {
+      const roomId = parseInt(req.params.id);
+      const limit = parseInt(req.query.limit as string) || 20;
+      const reactions = await storage.getWatchRoomReactions(roomId, limit);
+      res.json(reactions);
+    } catch (error) {
+      console.error("Error fetching reactions:", error);
+      res.status(500).json({ message: "Failed to fetch reactions" });
+    }
+  });
+  
+  // Vote on poll
+  app.post("/api/watch/polls/:pollId/vote", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const pollId = parseInt(req.params.pollId);
+      const { vote } = req.body;
+      
+      // Check if already voted
+      const hasVoted = await storage.hasUserVotedOnPoll(pollId, userId);
+      if (hasVoted) {
+        return res.status(400).json({ message: "Already voted on this poll" });
+      }
+      
+      const voteResult = await storage.createWatchRoomPollVote({
+        pollId,
+        userId,
+        vote,
+      });
+      
+      const votes = await storage.getWatchRoomPollVotes(pollId);
+      
+      // Broadcast vote update
+      broadcast({ 
+        type: "watch_poll_vote", 
+        data: { pollId, totalVotes: votes.length, votes } 
+      });
+      
+      res.json(voteResult);
+    } catch (error) {
+      console.error("Error voting:", error);
+      res.status(500).json({ message: "Failed to vote" });
+    }
+  });
+  
+  // Complete watch room and calculate sync score
+  app.post("/api/watch/rooms/:id/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      
+      const room = await storage.getWatchRoom(roomId);
+      if (!room) {
+        return res.status(404).json({ message: "Room not found" });
+      }
+      
+      if (room.hostId !== userId) {
+        return res.status(403).json({ message: "Only host can end the session" });
+      }
+      
+      // Calculate sync score based on reactions
+      const reactions = await storage.getWatchRoomReactions(roomId);
+      const participants = await storage.getWatchRoomParticipants(roomId);
+      
+      // Simple sync score: reactions per participant * matching emoji frequency
+      let syncScore = 50; // Base score
+      
+      if (participants.length >= 2 && reactions.length > 0) {
+        const emojiCounts: Record<string, Record<string, number>> = {};
+        
+        for (const r of reactions) {
+          if (!emojiCounts[r.userId]) emojiCounts[r.userId] = {};
+          emojiCounts[r.userId][r.emoji] = (emojiCounts[r.userId][r.emoji] || 0) + 1;
+        }
+        
+        // Count matching reactions (same emoji within time window)
+        const userIds = Object.keys(emojiCounts);
+        if (userIds.length === 2) {
+          const user1Emojis = emojiCounts[userIds[0]];
+          const user2Emojis = emojiCounts[userIds[1]];
+          
+          let matchingReactions = 0;
+          for (const emoji of Object.keys(user1Emojis)) {
+            if (user2Emojis[emoji]) {
+              matchingReactions += Math.min(user1Emojis[emoji], user2Emojis[emoji]);
+            }
+          }
+          
+          // Sync score based on matching reactions
+          syncScore = Math.min(100, 50 + matchingReactions * 5);
+        }
+      }
+      
+      // Award XP based on sync score (150 XP for remote dates)
+      const baseXp = 100;
+      const bonusXp = Math.floor(syncScore / 20) * 10;
+      const xpAwarded = baseXp + bonusXp;
+      
+      // Update room
+      const updatedRoom = await storage.updateWatchRoom(roomId, {
+        status: "completed",
+        completedAt: new Date(),
+        syncScore,
+        xpAwarded,
+      });
+      
+      // Award XP to all participants
+      for (const p of participants) {
+        const user = await storage.getUser(p.userId);
+        if (user) {
+          await storage.updateUser(p.userId, {
+            xp: (user.xp || 0) + xpAwarded,
+          });
+        }
+      }
+      
+      // Broadcast completion
+      broadcast({ 
+        type: "watch_room_completed", 
+        data: { roomId, syncScore, xpAwarded } 
+      });
+      
+      res.json({ ...updatedRoom, syncScore, xpAwarded });
+    } catch (error) {
+      console.error("Error completing watch room:", error);
+      res.status(500).json({ message: "Failed to complete watch room" });
+    }
+  });
+  
+  // Get user's watch history
+  app.get("/api/watch/history", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const activeRoom = await storage.getUserActiveWatchRoom(userId);
+      res.json({ activeRoom });
+    } catch (error) {
+      console.error("Error fetching watch history:", error);
+      res.status(500).json({ message: "Failed to fetch watch history" });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 

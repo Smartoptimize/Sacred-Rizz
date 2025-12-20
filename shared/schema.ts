@@ -2181,6 +2181,89 @@ export const userCosmicAchievementsRelations = relations(userCosmicAchievements,
   achievement: one(cosmicAchievements, { fields: [userCosmicAchievements.achievementId], references: [cosmicAchievements.id] }),
 }));
 
+// Watch Together (Remote Date with Video)
+export const watchRooms = pgTable("watch_rooms", {
+  id: serial("id").primaryKey(),
+  hostId: varchar("host_id").notNull().references(() => users.id),
+  roomCode: varchar("room_code").notNull().unique(),
+  videoUrl: text("video_url").notNull(),
+  videoTitle: varchar("video_title"),
+  status: varchar("status").default("waiting"), // waiting, active, completed
+  syncScore: integer("sync_score").default(0), // 0-100 chemistry score
+  totalReactions: integer("total_reactions").default(0),
+  pollsCreated: integer("polls_created").default(0),
+  xpAwarded: integer("xp_awarded").default(0),
+  startedAt: timestamp("started_at"),
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const watchRoomParticipants = pgTable("watch_room_participants", {
+  id: serial("id").primaryKey(),
+  roomId: integer("room_id").notNull().references(() => watchRooms.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  role: varchar("role").default("guest"), // host, guest
+  reactionCount: integer("reaction_count").default(0),
+  pollVotes: integer("poll_votes").default(0),
+  joinedAt: timestamp("joined_at").defaultNow(),
+  leftAt: timestamp("left_at"),
+});
+
+export const watchRoomReactions = pgTable("watch_room_reactions", {
+  id: serial("id").primaryKey(),
+  roomId: integer("room_id").notNull().references(() => watchRooms.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  emoji: varchar("emoji").notNull(), // 👍 👎 😂 😬 🔥
+  videoTimestamp: integer("video_timestamp"), // seconds into video
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const watchRoomPolls = pgTable("watch_room_polls", {
+  id: serial("id").primaryKey(),
+  roomId: integer("room_id").notNull().references(() => watchRooms.id),
+  question: varchar("question").notNull(),
+  pollType: varchar("poll_type").notNull(), // yes_no, rating, binary
+  options: jsonb("options"), // for binary: ["Cringe", "Iconic"]
+  status: varchar("status").default("active"), // active, closed
+  createdAt: timestamp("created_at").defaultNow(),
+  closedAt: timestamp("closed_at"),
+});
+
+export const watchRoomPollVotes = pgTable("watch_room_poll_votes", {
+  id: serial("id").primaryKey(),
+  pollId: integer("poll_id").notNull().references(() => watchRoomPolls.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  vote: varchar("vote").notNull(), // "yes", "no", "1"-"5", or custom option
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const watchRoomsRelations = relations(watchRooms, ({ one, many }) => ({
+  host: one(users, { fields: [watchRooms.hostId], references: [users.id] }),
+  participants: many(watchRoomParticipants),
+  reactions: many(watchRoomReactions),
+  polls: many(watchRoomPolls),
+}));
+
+export const watchRoomParticipantsRelations = relations(watchRoomParticipants, ({ one }) => ({
+  room: one(watchRooms, { fields: [watchRoomParticipants.roomId], references: [watchRooms.id] }),
+  user: one(users, { fields: [watchRoomParticipants.userId], references: [users.id] }),
+}));
+
+export const watchRoomReactionsRelations = relations(watchRoomReactions, ({ one }) => ({
+  room: one(watchRooms, { fields: [watchRoomReactions.roomId], references: [watchRooms.id] }),
+  user: one(users, { fields: [watchRoomReactions.userId], references: [users.id] }),
+}));
+
+export const watchRoomPollsRelations = relations(watchRoomPolls, ({ one, many }) => ({
+  room: one(watchRooms, { fields: [watchRoomPolls.roomId], references: [watchRooms.id] }),
+  votes: many(watchRoomPollVotes),
+}));
+
+export const watchRoomPollVotesRelations = relations(watchRoomPollVotes, ({ one }) => ({
+  poll: one(watchRoomPolls, { fields: [watchRoomPollVotes.pollId], references: [watchRoomPolls.id] }),
+  user: one(users, { fields: [watchRoomPollVotes.userId], references: [users.id] }),
+}));
+
 // Speed Dating Insert Schemas
 export const insertSpeedDatePreferencesSchema = createInsertSchema(speedDatePreferences).omit({ id: true, updatedAt: true });
 export const insertSpeedDateSessionSchema = createInsertSchema(speedDateSessions).omit({ id: true, createdAt: true });
@@ -2246,6 +2329,13 @@ export const insertMoonEventSchema = createInsertSchema(moonEvents).omit({ id: t
 export const insertRetrogradeSchema = createInsertSchema(retrogrades).omit({ id: true });
 export const insertCosmicAchievementSchema = createInsertSchema(cosmicAchievements).omit({ id: true });
 export const insertUserCosmicAchievementSchema = createInsertSchema(userCosmicAchievements).omit({ id: true });
+
+// Watch Together schemas
+export const insertWatchRoomSchema = createInsertSchema(watchRooms).omit({ id: true, createdAt: true });
+export const insertWatchRoomParticipantSchema = createInsertSchema(watchRoomParticipants).omit({ id: true, joinedAt: true });
+export const insertWatchRoomReactionSchema = createInsertSchema(watchRoomReactions).omit({ id: true, createdAt: true });
+export const insertWatchRoomPollSchema = createInsertSchema(watchRoomPolls).omit({ id: true, createdAt: true });
+export const insertWatchRoomPollVoteSchema = createInsertSchema(watchRoomPollVotes).omit({ id: true, createdAt: true });
 
 // Types
 export type UpsertUser = typeof users.$inferInsert;
@@ -2529,6 +2619,18 @@ export type UserCourseProgress = typeof userCourseProgress.$inferSelect;
 export type InsertUserCourseProgress = z.infer<typeof insertUserCourseProgressSchema>;
 export type CoursePracticeScore = typeof coursePracticeScores.$inferSelect;
 export type InsertCoursePracticeScore = z.infer<typeof insertCoursePracticeScoreSchema>;
+
+// Watch Together Types
+export type WatchRoom = typeof watchRooms.$inferSelect;
+export type InsertWatchRoom = z.infer<typeof insertWatchRoomSchema>;
+export type WatchRoomParticipant = typeof watchRoomParticipants.$inferSelect;
+export type InsertWatchRoomParticipant = z.infer<typeof insertWatchRoomParticipantSchema>;
+export type WatchRoomReaction = typeof watchRoomReactions.$inferSelect;
+export type InsertWatchRoomReaction = z.infer<typeof insertWatchRoomReactionSchema>;
+export type WatchRoomPoll = typeof watchRoomPolls.$inferSelect;
+export type InsertWatchRoomPoll = z.infer<typeof insertWatchRoomPollSchema>;
+export type WatchRoomPollVote = typeof watchRoomPollVotes.$inferSelect;
+export type InsertWatchRoomPollVote = z.infer<typeof insertWatchRoomPollVoteSchema>;
 
 // Re-export chat models for integrations
 export * from "./models/chat";
