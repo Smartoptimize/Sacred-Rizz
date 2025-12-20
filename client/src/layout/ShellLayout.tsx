@@ -124,13 +124,13 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 >
                   <Button
                     variant="ghost"
-                    className={`px-3 py-2 rounded-lg font-medium transition-all ${
+                    className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-[#F04D98]/20 text-[#F04D98] border border-[#F04D98]/40" 
-                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
+                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >
-                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-white" : "text-white/80"}`} />
                     {item.label}
                   </Button>
                 </Link>
@@ -216,13 +216,13 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 >
                   <Button
                     variant="ghost"
-                    className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                    className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-[#F04D98]/20 text-[#F04D98] border border-[#F04D98]/40" 
-                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
+                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >
-                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-white" : "text-white/80"}`} />
                     {item.label}
                   </Button>
                 </Link>
@@ -234,10 +234,10 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="px-4 py-2 rounded-lg bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
+                  className="px-4 py-2.5 rounded-xl font-semibold bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl shadow-lg transition-all"
                   data-testid="desktop-bottom-nav-more"
                 >
-                  <Menu className="h-4 w-4 mr-2 text-gray-400" />
+                  <Menu className="h-4 w-4 mr-2 text-white/80" />
                   More
                   <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
                 </Button>
