@@ -74,10 +74,21 @@ export default function Course() {
     return progress.find(p => p.levelId === levelId);
   };
 
-  const getLevelStatus = (levelId: number) => {
+  const getLevelStatus = (levelNumber: number, levelId: number) => {
     const p = getProgressForLevel(levelId);
-    if (!p) return "locked";
-    return p.status;
+    if (p) return p.status;
+    
+    // First level is always unlocked
+    if (levelNumber === 1) return "unlocked";
+    
+    // Check if previous level is completed
+    const prevLevel = levels.find(l => l.levelNumber === levelNumber - 1);
+    if (prevLevel) {
+      const prevProgress = getProgressForLevel(prevLevel.id);
+      if (prevProgress?.status === "completed") return "unlocked";
+    }
+    
+    return "locked";
   };
 
   const isLoading = levelsLoading || progressLoading;
@@ -116,7 +127,7 @@ export default function Course() {
         <div className="grid gap-4">
           {levels.map((level, index) => {
             const Icon = iconMap[level.icon] || Sparkles;
-            const status = getLevelStatus(level.id);
+            const status = getLevelStatus(level.levelNumber, level.id);
             const levelProgress = getProgressForLevel(level.id);
             const isLocked = status === "locked";
             const isCompleted = status === "completed";
