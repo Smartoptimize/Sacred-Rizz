@@ -49,11 +49,11 @@ const desktopBottomNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
+  { href: "/mentorship", label: "Mentors", icon: GraduationCap },
 ];
 
 const desktopMoreMenuItems = [
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
-  { href: "/mentorship", label: "Mentorship", icon: GraduationCap, color: "text-amber-400" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
   { href: "/coach", label: "Coach Portal", icon: GraduationCap, color: "text-purple-400" },
   { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400" },
@@ -64,6 +64,7 @@ const mobileNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
+  { href: "/mentorship", label: "Mentors", icon: GraduationCap },
   { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 
