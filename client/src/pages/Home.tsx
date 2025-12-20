@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Mic, Trophy, Activity, Users, Swords, Flame, Zap, 
-  TrendingUp, Star, Target, Gift
+  TrendingUp, Star, Target, Gift, GraduationCap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
