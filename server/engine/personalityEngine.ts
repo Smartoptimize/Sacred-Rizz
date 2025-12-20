@@ -44,6 +44,30 @@ const NICKNAME_NOUNS = [
   "River", "Dream", "Phoenix", "Dove", "Wolf", "Raven", "Serpent"
 ];
 
+const LOVE_CARDS = [
+  { card: "The Eternal Flame", suit: "Hearts", meaning: "You love with fierce intensity. Your passion is magnetic and transformative, drawing others into your warmth." },
+  { card: "The Moonlit Garden", suit: "Hearts", meaning: "You nurture love with patience. Relationships blossom under your care, growing deeper with time." },
+  { card: "The Dancing Stars", suit: "Hearts", meaning: "You bring joy and spontaneity to love. Your playful spirit keeps romance alive and exciting." },
+  { card: "The Ocean Depths", suit: "Hearts", meaning: "You love with profound emotional depth. Your connections are soulful and transcendent." },
+  { card: "The Golden Crown", suit: "Diamonds", meaning: "You love with generosity and grace. Your partnerships are marked by mutual respect and admiration." },
+  { card: "The Rising Phoenix", suit: "Diamonds", meaning: "You transform through love. Each relationship helps you become more fully yourself." },
+  { card: "The Sacred Mirror", suit: "Diamonds", meaning: "You seek a love that reflects your deepest self. Your ideal partner is your equal and complement." },
+  { card: "The Velvet Storm", suit: "Spades", meaning: "You bring intensity and passion. Your love is bold, challenging partners to grow." },
+  { card: "The Silent Forest", suit: "Spades", meaning: "You love with quiet strength. Your presence is grounding, offering stability and peace." },
+  { card: "The Crystal Tower", suit: "Spades", meaning: "You value clarity and honesty in love. Communication is your love language." },
+  { card: "The Wandering Muse", suit: "Clubs", meaning: "You inspire others through love. Your creative spirit attracts those seeking adventure." },
+  { card: "The Ancient Oak", suit: "Clubs", meaning: "You build lasting love. Your relationships are rooted in loyalty and enduring commitment." },
+];
+
+export function calculateLoveCard(birthDate: Date): { card: string; suit: string; meaning: string } {
+  const dayOfYear = Math.floor((birthDate.getTime() - new Date(birthDate.getFullYear(), 0, 0).getTime()) / (1000 * 60 * 60 * 24));
+  const birthMonth = birthDate.getMonth();
+  const birthDay = birthDate.getDate();
+  
+  const loveCardIndex = (dayOfYear + birthMonth + birthDay) % LOVE_CARDS.length;
+  return LOVE_CARDS[loveCardIndex];
+}
+
 export function getSunSign(birthDate: Date): { sign: string; element: string; modality: string } {
   const month = birthDate.getMonth() + 1;
   const day = birthDate.getDate();
@@ -169,6 +193,7 @@ export async function calculateAndSaveAstroProfile(userId: string): Promise<any>
   
   const hdData = calculateHumanDesign(birthDate, birthData.birthTime || undefined);
   const archetype = generateArchetype(sunData.sign, moonSign, hdData.type);
+  const loveCardData = calculateLoveCard(birthDate);
 
   const astroProfile = await storage.upsertUserAstroProfile(userId, {
     sunSign: sunData.sign,
@@ -180,6 +205,9 @@ export async function calculateAndSaveAstroProfile(userId: string): Promise<any>
     dominantElement: sunData.element,
     dominantModality: sunData.modality,
     astroArchetype: archetype,
+    loveCard: loveCardData.card,
+    loveCardSuit: loveCardData.suit,
+    loveCardMeaning: loveCardData.meaning,
     fullChart: {
       sun: sunData,
       moon: moonSign,

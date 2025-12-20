@@ -11,6 +11,7 @@ interface CompatibilityResult {
     sunSignMatch: number;
     moonSignMatch: number;
     elementMatch: number;
+    loveCardMatch: number;
   };
   matchReasons: string[];
 }
@@ -167,6 +168,30 @@ function getLoveLanguageCompatibility(ll1: string | null, ll2: string | null): n
   return 60;
 }
 
+function getLoveCardCompatibility(card1: string | null, suit1: string | null, card2: string | null, suit2: string | null): number {
+  if (!card1 || !card2) return 50;
+  
+  if (card1 === card2) return 95;
+  
+  if (!suit1 || !suit2) return 60;
+  
+  const s1 = suit1.toLowerCase();
+  const s2 = suit2.toLowerCase();
+  
+  if (s1 === s2) return 85;
+  
+  const compatibleSuits: Record<string, string[]> = {
+    hearts: ["diamonds", "hearts"],
+    diamonds: ["hearts", "clubs"],
+    clubs: ["diamonds", "spades"],
+    spades: ["clubs", "hearts"],
+  };
+  
+  if (compatibleSuits[s1]?.includes(s2)) return 75;
+  
+  return 55;
+}
+
 export async function calculateCompatibility(
   userId1: string,
   userId2: string
@@ -203,11 +228,18 @@ export async function calculateCompatibility(
     }
   }
   
+  const loveCardMatch = getLoveCardCompatibility(
+    astro1?.loveCard || null, 
+    astro1?.loveCardSuit || null,
+    astro2?.loveCard || null,
+    astro2?.loveCardSuit || null
+  );
+  
   const mbtiMatch = getMBTICompatibility(mbti1 || null, mbti2 || null);
   const enneagramMatch = getEnneagramCompatibility(enneagram1 || null, enneagram2 || null);
   const loveLanguageMatch = getLoveLanguageCompatibility(loveLanguage1 || null, loveLanguage2 || null);
   
-  const astroScore = Math.round((sunSignMatch * 0.4) + (moonSignMatch * 0.35) + (elementMatch * 0.25));
+  const astroScore = Math.round((sunSignMatch * 0.3) + (moonSignMatch * 0.25) + (elementMatch * 0.2) + (loveCardMatch * 0.25));
   const personalityScore = Math.round((mbtiMatch * 0.4) + (enneagramMatch * 0.3) + (loveLanguageMatch * 0.3));
   
   const overallScore = Math.round((astroScore * 0.4) + (personalityScore * 0.6));
@@ -232,6 +264,9 @@ export async function calculateCompatibility(
   if (elementMatch >= 75) {
     matchReasons.push(`${astro1?.dominantElement} and ${astro2?.dominantElement} elements create natural chemistry`);
   }
+  if (loveCardMatch >= 80) {
+    matchReasons.push(`Your Love Cards create a powerful romantic connection`);
+  }
   
   if (matchReasons.length === 0) {
     matchReasons.push("An intriguing combination worth exploring");
@@ -248,6 +283,7 @@ export async function calculateCompatibility(
       sunSignMatch,
       moonSignMatch,
       elementMatch,
+      loveCardMatch,
     },
     matchReasons,
   };

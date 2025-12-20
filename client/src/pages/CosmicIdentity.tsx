@@ -499,6 +499,25 @@ export default function CosmicIdentity() {
                     <div className="font-semibold text-xl">{profile.astroProfile.astroArchetype}</div>
                   </div>
                 </div>
+                
+                {profile.astroProfile.loveCard && (
+                  <div className="mt-6 bg-gradient-to-br from-[#F04D98]/30 to-pink-600/30 rounded-2xl p-6 border border-[#F04D98]/30">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="text-4xl">💕</div>
+                      <div>
+                        <div className="text-sm text-[#F04D98] uppercase tracking-wider">Your Love Card</div>
+                        <div className="text-2xl font-bold text-white">{profile.astroProfile.loveCard}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Badge className="bg-white/10 text-gray-300">{profile.astroProfile.loveCardSuit}</Badge>
+                      <span className="text-xs text-gray-400">Used for compatibility matching</span>
+                    </div>
+                    <p className="text-gray-300 italic leading-relaxed">
+                      {profile.astroProfile.loveCardMeaning}
+                    </p>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="text-center py-8 text-gray-400">
