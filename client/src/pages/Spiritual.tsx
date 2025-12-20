@@ -339,105 +339,18 @@ export default function Spiritual() {
         <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
-            <Wand2 className="w-6 h-6 text-[#F04D98]" />
+            <Sun className="w-6 h-6 text-amber-400" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
-              Guidance
+              Daily Habits
             </h1>
           </div>
           <p className="text-gray-400 max-w-lg">
-            Discover your cosmic path with tarot readings, crystal ball divination, and spiritual rituals.
             Build daily habits that boost your confidence and love energy.
+            Crystals, affirmations, rituals, and archetypes to transform your presence.
           </p>
         </div>
       </motion.div>
 
-      {/* Oracle & Divination Quick Access */}
-      <div className="mb-8">
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <Moon className="w-5 h-5 text-purple-400" />
-          Oracle & Divination
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <Link href="/tarot">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-600 to-indigo-700 p-4 cursor-pointer"
-              data-testid="link-tarot"
-            >
-              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-              <div className="relative">
-                <div className="text-3xl mb-2">🃏</div>
-                <h3 className="text-sm font-semibold text-white">Tarot</h3>
-                <p className="text-white/60 text-xs">Love readings</p>
-              </div>
-              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
-            </motion.div>
-          </Link>
-
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 p-4 cursor-pointer"
-            data-testid="link-affirmations"
-            onClick={() => {
-              const el = document.getElementById('affirmations-section');
-              el?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-            <div className="relative">
-              <div className="text-3xl mb-2">✨</div>
-              <h3 className="text-sm font-semibold text-white">Affirmations</h3>
-              <p className="text-white/60 text-xs">Daily mantras</p>
-            </div>
-            <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
-          </motion.div>
-
-          <Link href="/divination">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-cyan-600 to-teal-600 p-4 cursor-pointer"
-              data-testid="link-divination"
-            >
-              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-              <div className="relative">
-                <div className="text-3xl mb-2">🔮</div>
-                <h3 className="text-sm font-semibold text-white">Mystic Tools</h3>
-                <p className="text-white/60 text-xs">Palm & I Ching</p>
-              </div>
-              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
-            </motion.div>
-          </Link>
-
-          <Link href="/cosmic-events">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#F04D98] to-rose-600 p-4 cursor-pointer"
-              data-testid="link-events"
-            >
-              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-              <div className="relative">
-                <div className="text-3xl mb-2">🌙</div>
-                <h3 className="text-sm font-semibold text-white">Events</h3>
-                <p className="text-white/60 text-xs">Cosmic matches</p>
-              </div>
-              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
-            </motion.div>
-          </Link>
-        </div>
-      </div>
-
-      {/* Habits Section */}
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-          <Flame className="w-5 h-5 text-orange-400" />
-          Daily Habits
-        </h2>
-        <p className="text-gray-400 text-sm">Build wellness practices for confidence</p>
-      </div>
 
       <Tabs defaultValue="crystals" className="space-y-6">
         <TabsList className="grid grid-cols-4 bg-white/5 border border-white/10">

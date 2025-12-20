@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass, Video, Bot, ChevronDown
+  Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass, Video, Bot, ChevronDown, Sun
 } from "lucide-react";
 import {
   Sheet,
@@ -40,6 +40,7 @@ const navItems = [
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/clubs", label: "Circles", icon: Users },
   { href: "/discover", label: "Discover", icon: Compass },
+  { href: "/spiritual", label: "Daily Habits", icon: Sun },
   { href: "/divination", label: "Guidance", icon: Wand2 },
 ];
 
