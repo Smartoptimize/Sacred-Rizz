@@ -39,6 +39,25 @@ const navItems = [
   { href: "/feed", label: "Feed", icon: Activity },
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/clubs", label: "Circles", icon: Users },
+  { href: "/discover", label: "Discover", icon: Compass },
+];
+
+const desktopBottomNavItems = [
+  { href: "/", label: "Home", icon: Sparkles },
+  { href: "/cosmic-identity", label: "Cosmic", icon: Star },
+  { href: "/score", label: "Practice", icon: Mic },
+  { href: "/speed-dates", label: "Dates", icon: Heart },
+  { href: "/spiritual", label: "Guidance", icon: Compass },
+];
+
+const desktopMoreMenuItems = [
+  { href: "/tarot", label: "Tarot Reading", icon: Wand2, color: "text-purple-400" },
+  { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400" },
+  { href: "/moments", label: "Moments", icon: Heart, color: "text-pink-400" },
+  { href: "/mentorship", label: "Mentorship", icon: GraduationCap, color: "text-amber-400" },
+  { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
+  { href: "/coach", label: "Coach Portal", icon: GraduationCap, color: "text-purple-400" },
+  { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400" },
 ];
 
 const mobileNavItems = [
@@ -118,123 +137,6 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 </Link>
               );
             })}
-            
-            {/* Speed Date Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#F04D98] to-rose-500 text-white font-medium hover:opacity-90 border-0"
-                  data-testid="nav-speed-dates-menu"
-                >
-                  <Heart className="h-4 w-4 mr-2" />
-                  Speed Date
-                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-64 bg-[#151320] border-[#F04D98]/30" align="center">
-                <Link href="/score">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-ai">
-                    <Bot className="h-5 w-5 mr-3 text-purple-400" />
-                    <div className="flex flex-col">
-                      <span className="text-white font-medium">Practice with Saphira</span>
-                      <span className="text-xs text-gray-400">AI warm-up session</span>
-                    </div>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/speed-dates">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-live">
-                    <Video className="h-5 w-5 mr-3 text-[#F04D98]" />
-                    <div className="flex flex-col">
-                      <span className="text-white font-medium">Match with Someone</span>
-                      <span className="text-xs text-gray-400">Live video with a real person</span>
-                    </div>
-                  </DropdownMenuItem>
-                </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Mystic Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 hover:border-purple-400/30"
-                  data-testid="nav-mystic-menu"
-                >
-                  <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
-                  Mystic
-                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-48 bg-[#151320] border-purple-500/20" align="center">
-                <Link href="/tarot">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-tarot">
-                    <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
-                    <span className="text-white">Tarot Reading</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/divination">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-divination">
-                    <Eye className="h-4 w-4 mr-2 text-cyan-400" />
-                    <span className="text-white">Crystal Ball</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/spiritual">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-spiritual">
-                    <Compass className="h-4 w-4 mr-2 text-emerald-400" />
-                    <span className="text-white">Spiritual Guide</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/cosmic-identity">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-cosmic">
-                    <Star className="h-4 w-4 mr-2 text-amber-400" />
-                    <span className="text-white">Cosmic Identity</span>
-                  </DropdownMenuItem>
-                </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Community Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 hover:border-pink-400/30"
-                  data-testid="nav-community-menu"
-                >
-                  <Users className="h-4 w-4 mr-2 text-pink-400" />
-                  Community
-                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-48 bg-[#151320] border-pink-500/20" align="center">
-                <Link href="/discover">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-discover">
-                    <Compass className="h-4 w-4 mr-2 text-cyan-400" />
-                    <span className="text-white">Discover</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/moments">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-moments">
-                    <Heart className="h-4 w-4 mr-2 text-pink-400" />
-                    <span className="text-white">Moments</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/mentorship">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-mentorship">
-                    <GraduationCap className="h-4 w-4 mr-2 text-amber-400" />
-                    <span className="text-white">Mentorship</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/messages">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-messages">
-                    <MessageCircle className="h-4 w-4 mr-2 text-blue-400" />
-                    <span className="text-white">Messages</span>
-                  </DropdownMenuItem>
-                </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
 
           <div className="flex items-center gap-2">
@@ -290,7 +192,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto relative z-10 pb-24 md:pb-6">
+      <main className="max-w-7xl mx-auto relative z-10 pb-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -300,7 +202,82 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </motion.div>
       </main>
 
-      {/* Premium Mobile Bottom Navigation */}
+      {/* Desktop Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 hidden md:block">
+        <div className="bg-[#110B1A]/95 backdrop-blur-xl border-t border-white/10 px-6 py-3">
+          <div className="max-w-7xl mx-auto flex justify-center items-center gap-2">
+            {desktopBottomNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location === item.href;
+              return (
+                <Link 
+                  key={item.href} 
+                  href={item.href}
+                  data-testid={`desktop-bottom-nav-${item.label.toLowerCase()}`}
+                >
+                  <Button
+                    variant="ghost"
+                    className={`px-4 py-2 rounded-lg font-medium transition-all ${
+                      isActive 
+                        ? "bg-[#F04D98]/20 text-[#F04D98] border border-[#F04D98]/40" 
+                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
+                    }`}
+                  >
+                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                    {item.label}
+                  </Button>
+                </Link>
+              );
+            })}
+            
+            {/* More Menu */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="px-4 py-2 rounded-lg bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
+                  data-testid="desktop-bottom-nav-more"
+                >
+                  <Menu className="h-4 w-4 mr-2 text-gray-400" />
+                  More
+                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="center" side="top">
+                {desktopMoreMenuItems.map((menuItem) => {
+                  const MenuIcon = menuItem.icon;
+                  return (
+                    <Link key={menuItem.href} href={menuItem.href}>
+                      <DropdownMenuItem 
+                        className="cursor-pointer hover:bg-white/10 focus:bg-white/10" 
+                        data-testid={`desktop-more-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        <MenuIcon className={`h-4 w-4 mr-2 ${menuItem.color}`} />
+                        <span className="text-white">{menuItem.label}</span>
+                      </DropdownMenuItem>
+                    </Link>
+                  );
+                })}
+                <DropdownMenuSeparator className="bg-white/10" />
+                <Link href="/profile">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-more-profile">
+                    <User className="h-4 w-4 mr-2 text-gray-400" />
+                    <span className="text-white">My Profile</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/premium">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-more-premium">
+                    <Crown className="h-4 w-4 mr-2 text-amber-400" />
+                    <span className="text-white">Premium</span>
+                  </DropdownMenuItem>
+                </Link>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-safe-area">
         <div className="glass-premium border-t border-[#F04D98]/20 px-2 pt-2 pb-1">
           <div className="flex justify-around items-center">
