@@ -4767,6 +4767,190 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
       res.status(500).json({ message: "Failed to fetch watch history" });
     }
   });
+  
+  // ==================== WATCH TOGETHER EVENTS ====================
+  
+  // Get public watch events
+  app.get("/api/watch/events", isAuthenticated, async (req: any, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 20;
+      const events = await storage.getPublicWatchEvents(limit);
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching watch events:", error);
+      res.status(500).json({ message: "Failed to fetch watch events" });
+    }
+  });
+  
+  // Get user's upcoming watch events (RSVPed)
+  app.get("/api/watch/events/upcoming", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const events = await storage.getUpcomingWatchEvents(userId, limit);
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching upcoming events:", error);
+      res.status(500).json({ message: "Failed to fetch upcoming events" });
+    }
+  });
+  
+  // Create a watch event (scheduled watch party)
+  app.post("/api/watch/events", isAuthenticated, async (req: any, res) => {
+    try {
+      const hostId = req.user.claims.sub;
+      const { videoUrl, videoTitle, description, visibility, scheduledAt, capacity } = req.body;
+      
+      if (!videoUrl) {
+        return res.status(400).json({ message: "Video URL is required" });
+      }
+      
+      if (!scheduledAt) {
+        return res.status(400).json({ message: "Scheduled time is required" });
+      }
+      
+      // Generate room code
+      const roomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+      
+      const room = await storage.createWatchRoom({
+        hostId,
+        roomCode,
+        videoUrl,
+        videoTitle: videoTitle || "Watch Together Event",
+        isEvent: true,
+        visibility: visibility || "public",
+        scheduledAt: new Date(scheduledAt),
+        description: description || null,
+        capacity: capacity || 10,
+      });
+      
+      // Auto-add host as participant
+      await storage.addWatchRoomParticipant({
+        roomId: room.id,
+        userId: hostId,
+        role: "host",
+        rsvpStatus: "confirmed",
+      });
+      
+      // Update RSVP count
+      await storage.updateWatchRoom(room.id, { rsvpCount: 1 });
+      
+      const host = await storage.getUser(hostId);
+      res.json({ ...room, host });
+    } catch (error) {
+      console.error("Error creating watch event:", error);
+      res.status(500).json({ message: "Failed to create watch event" });
+    }
+  });
+  
+  // Get a specific watch event
+  app.get("/api/watch/events/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      
+      const room = await storage.getWatchRoom(roomId);
+      if (!room || !room.isEvent) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      const host = await storage.getUser(room.hostId);
+      const participants = await storage.getWatchRoomParticipants(roomId);
+      const hasRsvped = await storage.hasUserRsvpedToWatchEvent(roomId, userId);
+      
+      res.json({ ...room, host, participants, hasRsvped });
+    } catch (error) {
+      console.error("Error fetching watch event:", error);
+      res.status(500).json({ message: "Failed to fetch watch event" });
+    }
+  });
+  
+  // RSVP to a watch event
+  app.post("/api/watch/events/:id/rsvp", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      
+      const room = await storage.getWatchRoom(roomId);
+      if (!room || !room.isEvent) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      // Check capacity
+      if (room.capacity && room.rsvpCount && room.rsvpCount >= room.capacity) {
+        return res.status(400).json({ message: "Event is at full capacity" });
+      }
+      
+      // Check if already RSVPed
+      const hasRsvped = await storage.hasUserRsvpedToWatchEvent(roomId, userId);
+      if (hasRsvped) {
+        return res.status(400).json({ message: "Already RSVPed to this event" });
+      }
+      
+      const participant = await storage.rsvpToWatchEvent(roomId, userId);
+      res.json({ success: true, participant });
+    } catch (error) {
+      console.error("Error RSVPing to watch event:", error);
+      res.status(500).json({ message: "Failed to RSVP to event" });
+    }
+  });
+  
+  // Cancel RSVP to a watch event
+  app.delete("/api/watch/events/:id/rsvp", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      
+      const room = await storage.getWatchRoom(roomId);
+      if (!room || !room.isEvent) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      // Can't cancel if you're the host
+      if (room.hostId === userId) {
+        return res.status(400).json({ message: "Host cannot cancel their own event RSVP" });
+      }
+      
+      await storage.cancelWatchEventRsvp(roomId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error canceling RSVP:", error);
+      res.status(500).json({ message: "Failed to cancel RSVP" });
+    }
+  });
+  
+  // Start a watch event (transition from waiting to active)
+  app.post("/api/watch/events/:id/start", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const roomId = parseInt(req.params.id);
+      
+      const room = await storage.getWatchRoom(roomId);
+      if (!room || !room.isEvent) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      
+      if (room.hostId !== userId) {
+        return res.status(403).json({ message: "Only the host can start the event" });
+      }
+      
+      const updatedRoom = await storage.updateWatchRoom(roomId, {
+        status: "active",
+        startedAt: new Date(),
+      });
+      
+      // Notify all participants
+      broadcast({
+        type: "watch_event_started",
+        data: { roomId, room: updatedRoom },
+      });
+      
+      res.json(updatedRoom);
+    } catch (error) {
+      console.error("Error starting watch event:", error);
+      res.status(500).json({ message: "Failed to start event" });
+    }
+  });
 
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
