@@ -196,25 +196,59 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
             </DropdownMenu>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <>
+                <Link href="/score" data-testid="nav-practice" className="hidden md:flex">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border border-[#F04D98]/30"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Mic className="h-4 w-4 text-[#F04D98]" />
+                      <span className="text-sm font-medium text-white">Practice</span>
+                    </div>
+                  </motion.div>
+                </Link>
+                
+                <Link href="/course" data-testid="nav-course" className="hidden md:flex">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-600/20 border border-amber-500/30"
+                  >
+                    <div className="flex items-center gap-2">
+                      <GraduationCap className="h-4 w-4 text-amber-400" />
+                      <span className="text-sm font-medium text-white">Course</span>
+                    </div>
+                  </motion.div>
+                </Link>
+
                 <NotificationCenter />
                 
-                <Link href="/premium" data-testid="nav-premium" className="hidden md:flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
-                  <Crown className="h-4 w-4" />
-                  <span className="text-sm">Premium</span>
+                <Link href="/premium" data-testid="nav-premium" className="hidden md:flex">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-600/20 border border-amber-500/30"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-amber-400" />
+                      <span className="text-sm font-medium text-white">Premium</span>
+                    </div>
+                  </motion.div>
                 </Link>
                 
                 <Link href="/profile" data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                  <Avatar className="h-8 w-8 border border-[#F04D98]/50">
+                  <Avatar className="h-8 w-8 border-2 border-[#F04D98]/50 ring-2 ring-[#F04D98]/20">
                     <AvatarImage src={user?.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-[#F04D98] text-white text-sm">
+                    <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-sm font-bold">
                       {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                   <div className="hidden md:block text-left">
-                    <p className="text-sm font-medium">{user?.username || user?.firstName || "Charmer"}</p>
+                    <p className="text-sm font-medium bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">{user?.username || user?.firstName || "Charmer"}</p>
                     <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
                   </div>
                 </Link>
@@ -224,7 +258,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     variant="ghost" 
                     size="sm" 
                     data-testid="button-logout"
-                    className="text-gray-400 hover:text-white"
+                    className="text-gray-400 hover:text-[#F04D98] transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                   </Button>
@@ -232,7 +266,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               </>
             ) : (
               <a href="/api/login">
-                <Button data-testid="button-login" className="bg-[#F04D98] hover:bg-[#d4427f]">
+                <Button data-testid="button-login" className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 text-white font-medium">
                   Sign In
                 </Button>
               </a>
