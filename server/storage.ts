@@ -235,7 +235,7 @@ import {
   type InsertCoursePracticeScore,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, gte, count, avg } from "drizzle-orm";
+import { eq, desc, and, or, sql, gte, count, avg, inArray } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -509,7 +509,7 @@ export class DatabaseStorage implements IStorage {
 
     const usersResult = await db.select()
       .from(users)
-      .where(sql`${users.id} = ANY(${userIds})`);
+      .where(inArray(users.id, userIds));
 
     return usersResult.sort((a, b) => {
       return userIds.indexOf(a.id) - userIds.indexOf(b.id);

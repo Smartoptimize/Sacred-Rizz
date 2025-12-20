@@ -35,7 +35,9 @@ export default function Home() {
     queryKey: ["/api/leaderboard/daily"],
     queryFn: async () => {
       const res = await fetch("/api/leaderboard/daily");
-      return res.json();
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
     },
   });
 
