@@ -1,10 +1,11 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Mic, Trophy, Activity, Users, Swords, Flame, Zap, 
-  TrendingUp, Star, Target, Gift, GraduationCap, Sparkles, Sun
+  TrendingUp, Star, Target, Gift, GraduationCap, Sparkles, Sun,
+  Heart, Video, Compass, Eye, MessageCircle, Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -17,15 +18,12 @@ import { apiRequest } from "@/lib/queryClient";
 import type { User, Activity as ActivityType, RizzScore } from "@shared/schema";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
-import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
 import champagneImage from "@assets/generated_images/champagne_glass_elegant_fingers.png";
-import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 import energyImage from "@assets/generated_images/golden_lightning_velvet_energy.png";
 import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
 import fireImage from "@assets/generated_images/fire_reflected_in_eyes.png";
 import hourglassImage from "@assets/generated_images/golden_hourglass_flowing_sand.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
-import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
 import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
 
 export default function Home() {
@@ -92,9 +90,11 @@ export default function Home() {
         className="mb-6 sm:mb-8"
       >
         <h1 className="text-2xl sm:text-4xl font-display font-semibold mb-2 sm:mb-3 text-shimmer">
-          The night awaits, {user?.username || user?.firstName || "beautiful"}
+          Welcome back, {user?.username || user?.firstName || "beautiful"}
         </h1>
-        <p className="text-gray-400 italic-whisper text-base sm:text-lg">Let your voice work its magic...</p>
+        <p className="text-gray-400 text-base sm:text-lg">
+          Train your charisma with AI voice coaching. Level up your dating life.
+        </p>
       </motion.div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
@@ -124,77 +124,108 @@ export default function Home() {
         />
       </div>
 
-      <div className="mb-6 sm:mb-8">
+      {/* Primary CTAs - Practice & Dates */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 sm:mb-8">
         <Link href="/score" data-testid="button-start-session">
           <motion.div
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
-            className="relative overflow-hidden cursor-pointer h-36 sm:h-48 glow-pulse"
+            className="relative overflow-hidden cursor-pointer h-36 sm:h-44 glow-pulse"
             style={{ borderRadius: '24px' }}
           >
-            <img 
-              src={lipsImage} 
-              alt="" 
-              className="absolute inset-0 w-full h-full object-cover"
-            />
+            <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
             <motion.div 
               className="absolute inset-0"
-              style={{ 
-                background: 'linear-gradient(90deg, transparent, rgba(240, 77, 152, 0.3), transparent)',
-                backgroundSize: '200% 100%'
-              }}
+              style={{ background: 'linear-gradient(90deg, transparent, rgba(240, 77, 152, 0.3), transparent)', backgroundSize: '200% 100%' }}
               animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
               transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
             />
-            <motion.div
-              className="absolute inset-0"
-              style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.3) 0%, transparent 50%)' }}
-              animate={{ opacity: [0.4, 0.8, 0.4] }}
-              transition={{ duration: 2.5, repeat: Infinity }}
-            />
-            <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-8">
+            <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
               <div className="flex-1">
-                <h2 className="text-xl sm:text-3xl font-display font-bold mb-1 sm:mb-2 text-white text-glow-strong">Meet Saphira</h2>
-                <p className="text-white/80 text-sm sm:text-lg italic-whisper hidden sm:block">Let Saphira trace your voice and ignite your charm...</p>
-                <p className="text-white/80 text-xs italic-whisper sm:hidden">Ignite your charm with Saphira</p>
+                <div className="flex items-center gap-2 mb-1">
+                  <Mic className="h-4 w-4 text-[#F04D98]" />
+                  <span className="text-xs uppercase tracking-wider text-[#F04D98]">Practice</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-white text-glow-strong">Voice Training</h2>
+                <p className="text-white/70 text-sm mt-1 hidden sm:block">Train with Saphira AI</p>
               </div>
               <motion.div
-                animate={{ scale: [1, 1.15, 1], boxShadow: ['0 0 30px rgba(240, 77, 152, 0.3)', '0 0 50px rgba(240, 77, 152, 0.6)', '0 0 30px rgba(240, 77, 152, 0.3)'] }}
+                animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#F04D98]/30 backdrop-blur-sm flex items-center justify-center border border-[#F04D98]/50 flex-shrink-0"
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#F04D98]/30 backdrop-blur-sm flex items-center justify-center border border-[#F04D98]/50"
               >
-                <Mic className="h-7 w-7 sm:h-10 sm:w-10 text-white" />
+                <Mic className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
+              </motion.div>
+            </div>
+          </motion.div>
+        </Link>
+
+        <Link href="/speed-dates" data-testid="button-speed-dates">
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative overflow-hidden cursor-pointer h-36 sm:h-44"
+            style={{ borderRadius: '24px' }}
+          >
+            <img src={champagneImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+            <motion.div 
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent)', backgroundSize: '200% 100%' }}
+              animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+            />
+            <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <Video className="h-4 w-4 text-purple-400" />
+                  <span className="text-xs uppercase tracking-wider text-purple-400">Live</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-white text-glow-strong">Speed Dates</h2>
+                <p className="text-white/70 text-sm mt-1 hidden sm:block">3-min video matches</p>
+              </div>
+              <motion.div
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity }}
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-purple-500/30 backdrop-blur-sm flex items-center justify-center border border-purple-500/50"
+              >
+                <Heart className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </motion.div>
             </div>
           </motion.div>
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <FeatureCard 
-          href="/score" 
-          title="Voice Training"
-          description="Saphira analyzes your confidence, warmth, playfulness, courage and presence in real-time."
-          image={lipsImage}
+      {/* Feature Grid - Aligned with Navigation */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <QuickLinkCard 
+          href="/feed" 
+          icon={Activity}
+          title="Feed"
+          description="See what's happening"
+          color="text-purple-400"
         />
-        <FeatureCard 
+        <QuickLinkCard 
           href="/leaderboard" 
-          title="Global Leaderboards"
-          description="Compete daily and weekly. Climb the ranks. Prove you have the highest Sacred Rizz."
-          image={handsImage}
+          icon={Trophy}
+          title="Ranks"
+          description="Climb the leaderboard"
+          color="text-amber-400"
         />
-        <FeatureCard 
-          href="/speed-dates" 
-          title="Speed Dates"
-          description="3-minute video dates. Meet compatible matches and practice your charm live."
-          image={champagneImage}
+        <QuickLinkCard 
+          href="/cosmic-identity" 
+          icon={Eye}
+          title="Cosmic ID"
+          description="Discover your archetype"
+          color="text-cyan-400"
         />
-        <FeatureCard 
-          href="/clubs" 
-          title="Inner Circle"
-          description="Join exclusive clubs. Find your tribe. Practice together, rise together."
-          image={roseImage}
+        <QuickLinkCard 
+          href="/mentorship" 
+          icon={GraduationCap}
+          title="Mentors"
+          description="Get expert guidance"
+          color="text-rose-400"
         />
       </div>
 
@@ -404,41 +435,28 @@ function ImageStatCard({ image, label, value, subtext }: { image: string; label:
   );
 }
 
-function FeatureCard({ href, title, description, image }: { href: string; title: string; description: string; image: string }) {
+function QuickLinkCard({ href, icon: Icon, title, description, color }: { 
+  href: string; 
+  icon: React.ComponentType<{ className?: string }>; 
+  title: string; 
+  description: string;
+  color: string;
+}) {
   return (
-    <Link href={href} data-testid={`feature-${title.toLowerCase().replace(/\s/g, "-")}`}>
+    <Link href={href} data-testid={`quick-${title.toLowerCase().replace(/\s/g, "-")}`}>
       <motion.div
-        whileHover={{ scale: 1.02 }}
+        whileHover={{ scale: 1.03, y: -2 }}
         whileTap={{ scale: 0.97 }}
-        className="relative overflow-hidden cursor-pointer h-44 sm:h-56 glow-border group"
-        style={{ borderRadius: '24px' }}
+        className="relative overflow-hidden cursor-pointer p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all h-full"
       >
-        <motion.img 
-          src={image} 
-          alt="" 
-          className="absolute inset-0 w-full h-full object-cover"
-          whileHover={{ scale: 1.08 }}
-          transition={{ duration: 0.6 }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/60 to-transparent" />
-        <motion.div
-          className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.25) 0%, transparent 70%)' }}
-          animate={{ opacity: [0.4, 0.9, 0.4] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100"
-          style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent)',
-            backgroundSize: '200% 100%'
-          }}
-          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 z-10">
-          <h3 className="text-lg sm:text-xl font-display font-semibold mb-1 sm:mb-2 text-white text-glow-strong">{title}</h3>
-          <p className="text-xs sm:text-sm text-white/80 italic-whisper leading-relaxed line-clamp-2">{description}</p>
+        <div className="flex items-start gap-3">
+          <div className={`p-2 rounded-xl bg-white/10 ${color}`}>
+            <Icon className="h-5 w-5" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className="text-sm font-semibold text-white mb-0.5">{title}</h3>
+            <p className="text-xs text-gray-400 line-clamp-2">{description}</p>
+          </div>
         </div>
       </motion.div>
     </Link>
