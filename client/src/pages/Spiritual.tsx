@@ -339,13 +339,13 @@ export default function Spiritual() {
         <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
-            <Sparkles className="w-6 h-6 text-[#F04D98]" />
+            <Wand2 className="w-6 h-6 text-[#F04D98]" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
-              Spiritual Guidance
+              Mystic Tools
             </h1>
           </div>
           <p className="text-gray-400 max-w-lg">
-            Discover your cosmic path with tarot readings, horoscopes, and divination tools.
+            Discover your cosmic path with tarot readings, crystal ball divination, and spiritual rituals.
             Build daily habits that boost your confidence and love energy.
           </p>
         </div>
@@ -375,22 +375,24 @@ export default function Spiritual() {
             </motion.div>
           </Link>
 
-          <Link href="/cosmic-identity">
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 p-4 cursor-pointer"
-              data-testid="link-horoscope"
-            >
-              <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
-              <div className="relative">
-                <div className="text-3xl mb-2">⭐</div>
-                <h3 className="text-sm font-semibold text-white">Horoscope</h3>
-                <p className="text-white/60 text-xs">Daily guidance</p>
-              </div>
-              <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
-            </motion.div>
-          </Link>
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 p-4 cursor-pointer"
+            data-testid="link-affirmations"
+            onClick={() => {
+              const el = document.getElementById('affirmations-section');
+              el?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
+            <div className="relative">
+              <div className="text-3xl mb-2">✨</div>
+              <h3 className="text-sm font-semibold text-white">Affirmations</h3>
+              <p className="text-white/60 text-xs">Daily mantras</p>
+            </div>
+            <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />
+          </motion.div>
 
           <Link href="/divination">
             <motion.div
