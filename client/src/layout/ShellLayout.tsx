@@ -54,7 +54,7 @@ const desktopMoreMenuItems = [
   { href: "/mentorship", label: "Mentors", icon: GraduationCap, color: "text-purple-400" },
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
-  { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400" },
+  { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400", isPro: true },
   { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", isPro: true },
 ];
