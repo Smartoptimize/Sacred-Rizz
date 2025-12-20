@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   Sparkles, Gem, Heart, Moon, Star, Sun, Flame, Loader2,
-  Check, Plus, RefreshCw, ChevronRight, BookOpen, Eye, Wand2
+  Check, Plus, RefreshCw, ChevronRight, BookOpen, Eye, Wand2, Crown, Lock
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -204,8 +205,50 @@ export default function Spiritual() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [selectedCategory, setSelectedCategory] = useState("love");
+  const { user } = useAuth();
+  const [, setLocation] = useLocation();
   
   useSEO('/spiritual');
+  
+  const isPremium = user?.tier === "premium" || user?.tier === "yearly" || user?.tier === "monthly";
+  
+  if (!isPremium) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 flex items-center justify-center p-4">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="max-w-md w-full text-center"
+        >
+          <div className="bg-gradient-to-br from-amber-500/20 to-purple-600/20 rounded-2xl p-8 border border-amber-500/30">
+            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+              <Crown className="w-8 h-8 text-white" />
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-3">Premium Feature</h2>
+            <p className="text-gray-300 mb-6">
+              Daily Habits is a premium feature. Upgrade to unlock daily affirmations, rituals, crystal collection, and more spiritual tools.
+            </p>
+            <div className="space-y-3">
+              <Link href="/premium">
+                <Button className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700" data-testid="button-upgrade-premium">
+                  <Crown className="w-4 h-4 mr-2" />
+                  Upgrade to Premium
+                </Button>
+              </Link>
+              <Button 
+                variant="ghost" 
+                className="w-full text-gray-400 hover:text-white"
+                onClick={() => setLocation("/")}
+                data-testid="button-go-home"
+              >
+                Go Back Home
+              </Button>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
 
   const { data: crystals } = useQuery({
     queryKey: ["/api/spiritual/crystals"],

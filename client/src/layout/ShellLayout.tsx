@@ -50,7 +50,7 @@ const desktopBottomNavItems = [
 ];
 
 const desktopMoreMenuItems = [
-  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400" },
+  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", isPro: true },
   { href: "/mentorship", label: "Mentors", icon: GraduationCap, color: "text-purple-400" },
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
@@ -70,7 +70,7 @@ const mobileNavItems = [
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
-  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", category: "Features" },
+  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", category: "Pro", isPro: true },
   { href: "/mentorship", label: "Mentors", icon: GraduationCap, color: "text-purple-400", category: "Features" },
   { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", category: "Pro", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", category: "Pro", isPro: true },
