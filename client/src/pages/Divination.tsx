@@ -23,13 +23,6 @@ const DIVINATION_TOOLS = [
     color: "from-purple-600 to-indigo-600",
   },
   {
-    id: "palm",
-    name: "Palm Reading",
-    emoji: "✋",
-    description: "Analyze your heart and love lines",
-    color: "from-amber-600 to-orange-600",
-  },
-  {
     id: "iching",
     name: "I Ching Oracle",
     emoji: "☯️",
