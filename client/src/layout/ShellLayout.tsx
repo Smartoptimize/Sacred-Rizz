@@ -51,10 +51,10 @@ const desktopBottomNavItems = [
 ];
 
 const desktopMoreMenuItems = [
-  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", isPro: true },
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
   { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400", isPro: true },
+  { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", isPro: true },
   { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", isPro: true },
 ];
@@ -71,6 +71,7 @@ const mobileNavItems = [
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-gray-300", category: "Account" },
+  { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400", category: "Pro", isPro: true },
   { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", category: "Pro", isPro: true },
   { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", category: "Pro", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", category: "Pro", isPro: true },
