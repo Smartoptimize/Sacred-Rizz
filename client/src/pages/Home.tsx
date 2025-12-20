@@ -128,7 +128,7 @@ export default function Home() {
             />
             <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-8">
               <div className="flex-1">
-                <h2 className="text-xl sm:text-3xl font-display font-bold mb-1 sm:mb-2 text-white text-glow-strong">Begin the Ritual</h2>
+                <h2 className="text-xl sm:text-3xl font-display font-bold mb-1 sm:mb-2 text-white text-glow-strong">Meet Saphira</h2>
                 <p className="text-white/80 text-sm sm:text-lg italic-whisper hidden sm:block">Let Saphira trace your voice and ignite your charm...</p>
                 <p className="text-white/80 text-xs italic-whisper sm:hidden">Ignite your charm with Saphira</p>
               </div>
