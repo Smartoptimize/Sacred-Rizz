@@ -8,14 +8,6 @@ import {
   Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass, Video, Bot, ChevronDown, Sun
 } from "lucide-react";
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  SheetClose,
-} from "@/components/ui/sheet";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -65,7 +57,6 @@ const mobileNavItems = [
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
   { href: "/mentorship", label: "Mentors", icon: GraduationCap },
-  { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 
 const mobileMenuItems = [
@@ -90,20 +81,21 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
       <ParticleField count={25} />
       <CursorGlow />
       
-      <nav className="sticky top-0 z-50 px-6 py-3 bg-[#110B1A]/80 backdrop-blur-xl border-b border-white/10">
+      <nav className="sticky top-0 z-50 px-3 md:px-6 py-2 md:py-3 bg-[#110B1A]/80 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Link href="/" data-testid="link-home">
               <Button
                 variant="ghost"
-                className={`px-3 py-2 rounded-xl font-semibold transition-all shadow-lg ${
+                size="sm"
+                className={`px-2 md:px-3 py-1.5 md:py-2 rounded-xl font-semibold transition-all shadow-lg ${
                   location === "/" 
                     ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
                     : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                 }`}
               >
-                <Sparkles className={`h-4 w-4 mr-1 ${location === "/" ? "text-white" : "text-white/80"}`} />
-                <span className="hidden sm:inline">Home</span>
+                <Sparkles className={`h-4 w-4 ${location === "/" ? "text-white" : "text-white/80"}`} />
+                <span className="hidden sm:inline ml-1">Home</span>
               </Button>
             </Link>
             <span className="text-xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent hidden md:inline">
@@ -111,6 +103,74 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
             </span>
           </div>
 
+          {/* Mobile Top Nav Icons */}
+          <div className="flex md:hidden items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location === item.href;
+              return (
+                <Link 
+                  key={item.href} 
+                  href={item.href}
+                  data-testid={`mobile-top-${item.label.toLowerCase()}`}
+                >
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className={`p-2 rounded-lg transition-all ${
+                      isActive 
+                        ? "bg-[#F04D98]/20 text-[#F04D98]" 
+                        : "text-gray-400 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </Button>
+                </Link>
+              );
+            })}
+            
+            {/* Mobile More Menu */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
+                  data-testid="mobile-top-more"
+                >
+                  <Menu className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+                {mobileMenuItems.map((menuItem) => {
+                  const MenuIcon = menuItem.icon;
+                  const isPro = (menuItem as any).isPro;
+                  const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
+                  return (
+                    <Link key={menuItem.href} href={targetHref}>
+                      <DropdownMenuItem 
+                        className="cursor-pointer hover:bg-white/10 focus:bg-white/10" 
+                        data-testid={`mobile-menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        <MenuIcon className={`h-4 w-4 mr-2 ${menuItem.color}`} />
+                        <span className="text-white">{menuItem.label}</span>
+                        {isPro && <Crown className="h-3 w-3 ml-auto text-amber-400" />}
+                      </DropdownMenuItem>
+                    </Link>
+                  );
+                })}
+                <DropdownMenuSeparator className="bg-white/10" />
+                <a href="/api/logout">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-menu-logout">
+                    <LogOut className="h-4 w-4 mr-2 text-gray-400" />
+                    <span className="text-white">Sign Out</span>
+                  </DropdownMenuItem>
+                </a>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Desktop Top Nav */}
           <div className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -272,7 +332,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </div>
       </nav>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Bottom Navigation - Matches Desktop */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-safe-area">
         <div className="glass-premium border-t border-[#F04D98]/20 px-2 pt-2 pb-1">
           <div className="flex justify-around items-center">
@@ -280,91 +340,11 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               const Icon = item.icon;
               const isActive = location === item.href;
               
-              if ((item as any).isMenu) {
-                return (
-                  <Sheet key={item.href}>
-                    <SheetTrigger asChild>
-                      <div
-                        data-testid="mobile-nav-more"
-                        className="flex-1 cursor-pointer"
-                      >
-                        <motion.div 
-                          className="flex flex-col items-center py-2 px-1 rounded-2xl transition-all mobile-touch-target"
-                          whileTap={{ scale: 0.9 }}
-                        >
-                          <motion.div className="relative p-2 rounded-xl">
-                            <Icon className="h-5 w-5 text-gray-400" />
-                          </motion.div>
-                          <span className="text-xs mt-1 font-medium text-gray-500">
-                            {item.label}
-                          </span>
-                        </motion.div>
-                      </div>
-                    </SheetTrigger>
-                    <SheetContent side="bottom" className="bg-[#0B0714] border-t border-[#F04D98]/30 rounded-t-3xl pb-8 max-h-[80vh] overflow-y-auto">
-                      <SheetHeader>
-                        <SheetTitle className="text-white text-center font-display">
-                          <span className="bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
-                            Explore
-                          </span>
-                        </SheetTitle>
-                      </SheetHeader>
-                      
-                      {/* Account Section */}
-                      <div className="mt-4">
-                        <div className="grid grid-cols-3 gap-2">
-                          {mobileMenuItems.map((menuItem) => {
-                            const MenuIcon = menuItem.icon;
-                            const isPro = (menuItem as any).isPro;
-                            const targetHref = isPro && !user?.isPremium ? "/premium" : menuItem.href;
-                            return (
-                              <SheetClose asChild key={menuItem.href}>
-                                <Link href={targetHref}>
-                                  <motion.div
-                                    whileTap={{ scale: 0.95 }}
-                                    className={`flex flex-col items-center p-3 rounded-xl border transition-all relative ${
-                                      isPro 
-                                        ? "bg-gradient-to-br from-purple-900/30 to-amber-900/20 border-amber-500/30" 
-                                        : "bg-white/5 border-white/10 hover:border-[#F04D98]/30"
-                                    }`}
-                                    data-testid={`menu-${menuItem.label.toLowerCase().replace(/\s+/g, '-')}`}
-                                  >
-                                    {isPro && (
-                                      <Crown className="absolute top-1 right-1 h-3 w-3 text-amber-400" />
-                                    )}
-                                    <MenuIcon className={`h-5 w-5 ${menuItem.color} mb-1`} />
-                                    <span className="text-[10px] text-center text-gray-300">{menuItem.label}</span>
-                                  </motion.div>
-                                </Link>
-                              </SheetClose>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      {isAuthenticated && (
-                        <div className="mt-6 pt-4 border-t border-white/10">
-                          <a href="/api/logout" className="block">
-                            <Button 
-                              variant="ghost" 
-                              className="w-full text-gray-400 hover:text-white hover:bg-white/5"
-                              data-testid="mobile-logout"
-                            >
-                              <LogOut className="h-4 w-4 mr-2" />
-                              Sign Out
-                            </Button>
-                          </a>
-                        </div>
-                      )}
-                    </SheetContent>
-                  </Sheet>
-                );
-              }
-              
               return (
                 <Link 
                   key={item.href} 
                   href={item.href}
-                  data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                  data-testid={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                   className="flex-1"
                 >
                   <motion.div 

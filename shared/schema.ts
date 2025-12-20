@@ -2526,3 +2526,6 @@ export type UserCourseProgress = typeof userCourseProgress.$inferSelect;
 export type InsertUserCourseProgress = z.infer<typeof insertUserCourseProgressSchema>;
 export type CoursePracticeScore = typeof coursePracticeScores.$inferSelect;
 export type InsertCoursePracticeScore = z.infer<typeof insertCoursePracticeScoreSchema>;
+
+// Re-export chat models for integrations
+export * from "./models/chat";
