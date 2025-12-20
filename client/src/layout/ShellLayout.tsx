@@ -32,12 +32,12 @@ const navItems = [
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/clubs", label: "Circles", icon: Users },
   { href: "/discover", label: "Discover", icon: Compass },
-  { href: "/messages", label: "Messages", icon: MessageCircle },
   { href: "/cosmic-events", label: "Events", icon: Calendar },
 ];
 
 const desktopBottomNavItems = [
   { href: "/profile", label: "Profile", icon: User },
+  { href: "/messages", label: "Messages", icon: MessageCircle },
   { href: "/divination", label: "Guidance", icon: Wand2 },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
@@ -53,6 +53,7 @@ const desktopMoreMenuItems = [
 
 const mobileNavItems = [
   { href: "/profile", label: "Profile", icon: User },
+  { href: "/messages", label: "Messages", icon: MessageCircle },
   { href: "/divination", label: "Guidance", icon: Wand2 },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
