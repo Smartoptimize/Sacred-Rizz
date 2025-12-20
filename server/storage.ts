@@ -2186,6 +2186,17 @@ export class DatabaseStorage implements IStorage {
     return session || null;
   }
 
+  async getAllWaitingSpeedDateUsers(excludeUserId: string): Promise<string[]> {
+    const sessions = await db.select({ userId: speedDateSessions.user1Id })
+      .from(speedDateSessions)
+      .where(and(
+        eq(speedDateSessions.status, "waiting"),
+        eq(speedDateSessions.sessionType, "live"),
+        sql`${speedDateSessions.user1Id} != ${excludeUserId}`
+      ));
+    return sessions.map(s => s.userId);
+  }
+
   async createSpeedDateSession(data: any): Promise<any> {
     const [session] = await db.insert(speedDateSessions)
       .values(data)
@@ -2193,9 +2204,14 @@ export class DatabaseStorage implements IStorage {
     return session;
   }
 
-  async matchSpeedDateSession(sessionId: number, user2Id: string): Promise<any> {
+  async matchSpeedDateSession(sessionId: number, user2Id: string, compatibilityScore?: number): Promise<any> {
     const [session] = await db.update(speedDateSessions)
-      .set({ user2Id, status: "matched", matchedAt: new Date() })
+      .set({ 
+        user2Id, 
+        status: "matched", 
+        matchedAt: new Date(),
+        ...(compatibilityScore !== undefined && { compatibilityScore })
+      })
       .where(eq(speedDateSessions.id, sessionId))
       .returning();
     return session;

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { storage } from "../storage";
 import { isAuthenticated } from "../replitAuth";
 import { nanoid } from "nanoid";
+import { findBestMatch, calculateCompatibility } from "../engine/compatibilityMatcher";
 
 const router = Router();
 
@@ -123,13 +124,41 @@ router.post("/queue/join", isAuthenticated, async (req: any, res) => {
       return res.json({ session: existingSession, status: "already_waiting" });
     }
     
-    const matchableSession = await storage.findMatchableSpeedDateSession(userId);
+    // Get all waiting users for compatibility matching
+    const waitingUsers = await storage.getAllWaitingSpeedDateUsers(userId);
     
-    if (matchableSession) {
-      const matched = await storage.matchSpeedDateSession(matchableSession.id, userId);
-      return res.json({ session: matched, status: "matched" });
+    if (waitingUsers.length > 0) {
+      // Find the best match based on personality and astrology compatibility
+      const bestMatch = await findBestMatch(userId, waitingUsers);
+      
+      if (bestMatch) {
+        // Find the session for this matched user
+        const matchableSession = await storage.findWaitingSpeedDateSession(bestMatch.matchedUserId);
+        
+        if (matchableSession) {
+          const matched = await storage.matchSpeedDateSession(
+            matchableSession.id, 
+            userId, 
+            bestMatch.compatibility.overallScore
+          );
+          
+          // Return match with compatibility info
+          return res.json({ 
+            session: matched, 
+            status: "matched",
+            compatibility: {
+              score: bestMatch.compatibility.overallScore,
+              astroScore: bestMatch.compatibility.astroScore,
+              personalityScore: bestMatch.compatibility.personalityScore,
+              reasons: bestMatch.compatibility.matchReasons,
+              breakdown: bestMatch.compatibility.breakdown
+            }
+          });
+        }
+      }
     }
     
+    // No compatible match found, create waiting session
     const session = await storage.createSpeedDateSession({
       sessionCode: nanoid(10),
       user1Id: userId,
@@ -186,10 +215,35 @@ router.get("/session/:id", isAuthenticated, async (req: any, res) => {
     if (!session) {
       return res.status(404).json({ message: "Session not found" });
     }
-    res.json(session);
+    
+    // Add compatibility info if both users exist
+    let compatibility = null;
+    if (session.user1Id && session.user2Id) {
+      try {
+        compatibility = await calculateCompatibility(session.user1Id, session.user2Id);
+      } catch (e) {
+        console.error("Error calculating compatibility:", e);
+      }
+    }
+    
+    res.json({ ...session, compatibility });
   } catch (error) {
     console.error("Error fetching session:", error);
     res.status(500).json({ message: "Failed to fetch session" });
+  }
+});
+
+// Get compatibility between current user and another user
+router.get("/compatibility/:userId", isAuthenticated, async (req: any, res) => {
+  try {
+    const currentUserId = req.user.claims.sub;
+    const otherUserId = req.params.userId;
+    
+    const compatibility = await calculateCompatibility(currentUserId, otherUserId);
+    res.json(compatibility);
+  } catch (error) {
+    console.error("Error calculating compatibility:", error);
+    res.status(500).json({ message: "Failed to calculate compatibility" });
   }
 });
 

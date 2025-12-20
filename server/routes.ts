@@ -21,6 +21,7 @@ import {
 import { seedAchievements } from "./engine/achievementEngine";
 
 const connectedClients = new Map<string, WebSocket>();
+const speedDateRooms = new Map<string, Set<string>>(); // roomId -> Set of userIds
 
 function generateSaphiraResponse(userMessage: string): string {
   const lowercaseMessage = userMessage.toLowerCase();
@@ -4258,6 +4259,7 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
 
   wss.on("connection", (ws, req) => {
     let userId: string | null = null;
+    let currentRoomId: string | null = null;
 
     ws.on("message", async (message) => {
       try {
@@ -4270,12 +4272,128 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
           await storage.updateUser(userId as string, { isOnline: true });
           broadcast({ type: "user_online", data: { userId } }, userId as string);
         }
+        
+        // Speed date room join
+        if (data.type === "join_speed_date_room" && data.roomId && userId) {
+          currentRoomId = data.roomId;
+          
+          if (!speedDateRooms.has(currentRoomId)) {
+            speedDateRooms.set(currentRoomId, new Set());
+          }
+          speedDateRooms.get(currentRoomId)!.add(userId);
+          
+          // Notify others in the room that a new user joined
+          const roomUsers = speedDateRooms.get(currentRoomId)!;
+          roomUsers.forEach(otherUserId => {
+            if (otherUserId !== userId) {
+              const otherWs = connectedClients.get(otherUserId);
+              if (otherWs && otherWs.readyState === WebSocket.OPEN) {
+                otherWs.send(JSON.stringify({
+                  type: "peer_joined",
+                  userId,
+                  roomId: currentRoomId
+                }));
+              }
+            }
+          });
+          
+          // Send current room participants to the joining user
+          ws.send(JSON.stringify({
+            type: "room_joined",
+            roomId: currentRoomId,
+            participants: Array.from(roomUsers).filter(id => id !== userId)
+          }));
+        }
+        
+        // WebRTC signaling - offer
+        if (data.type === "webrtc_offer" && data.targetUserId && userId) {
+          const targetWs = connectedClients.get(data.targetUserId);
+          if (targetWs && targetWs.readyState === WebSocket.OPEN) {
+            targetWs.send(JSON.stringify({
+              type: "webrtc_offer",
+              fromUserId: userId,
+              offer: data.offer,
+              roomId: data.roomId
+            }));
+          }
+        }
+        
+        // WebRTC signaling - answer
+        if (data.type === "webrtc_answer" && data.targetUserId && userId) {
+          const targetWs = connectedClients.get(data.targetUserId);
+          if (targetWs && targetWs.readyState === WebSocket.OPEN) {
+            targetWs.send(JSON.stringify({
+              type: "webrtc_answer",
+              fromUserId: userId,
+              answer: data.answer,
+              roomId: data.roomId
+            }));
+          }
+        }
+        
+        // WebRTC signaling - ICE candidate
+        if (data.type === "webrtc_ice_candidate" && data.targetUserId && userId) {
+          const targetWs = connectedClients.get(data.targetUserId);
+          if (targetWs && targetWs.readyState === WebSocket.OPEN) {
+            targetWs.send(JSON.stringify({
+              type: "webrtc_ice_candidate",
+              fromUserId: userId,
+              candidate: data.candidate,
+              roomId: data.roomId
+            }));
+          }
+        }
+        
+        // Leave speed date room
+        if (data.type === "leave_speed_date_room" && currentRoomId && userId) {
+          if (speedDateRooms.has(currentRoomId)) {
+            speedDateRooms.get(currentRoomId)!.delete(userId);
+            
+            // Notify others in the room
+            const roomUsers = speedDateRooms.get(currentRoomId)!;
+            roomUsers.forEach(otherUserId => {
+              const otherWs = connectedClients.get(otherUserId);
+              if (otherWs && otherWs.readyState === WebSocket.OPEN) {
+                otherWs.send(JSON.stringify({
+                  type: "peer_left",
+                  userId,
+                  roomId: currentRoomId
+                }));
+              }
+            });
+            
+            // Clean up empty rooms
+            if (roomUsers.size === 0) {
+              speedDateRooms.delete(currentRoomId);
+            }
+          }
+          currentRoomId = null;
+        }
       } catch (error) {
         console.error("WebSocket message error:", error);
       }
     });
 
     ws.on("close", async () => {
+      // Clean up from speed date room if in one
+      if (currentRoomId && userId && speedDateRooms.has(currentRoomId)) {
+        speedDateRooms.get(currentRoomId)!.delete(userId);
+        const roomUsers = speedDateRooms.get(currentRoomId)!;
+        roomUsers.forEach(otherUserId => {
+          const otherWs = connectedClients.get(otherUserId);
+          if (otherWs && otherWs.readyState === WebSocket.OPEN) {
+            otherWs.send(JSON.stringify({
+              type: "peer_left",
+              userId,
+              roomId: currentRoomId
+            }));
+          }
+        });
+        if (roomUsers.size === 0) {
+          speedDateRooms.delete(currentRoomId);
+        }
+      }
+      
       if (userId) {
         connectedClients.delete(userId);
         await storage.updateUser(userId, { isOnline: false });

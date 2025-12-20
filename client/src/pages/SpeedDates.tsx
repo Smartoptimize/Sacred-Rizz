@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Heart, Users, Sparkles, Clock, Flame, MessageCircle,
   Play, User, Star, Zap, Timer, Coffee, Wine, 
-  MapPin, Calendar, Crown, HeartHandshake, Video, Phone
+  MapPin, Calendar, Crown, HeartHandshake, Video, Phone,
+  VideoOff, Mic, MicOff, PhoneOff
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -13,6 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import type { User as UserType } from "@shared/schema";
+import { useWebRTC } from "@/hooks/useWebRTC";
 
 type SessionStatus = "waiting" | "matched" | "warmup" | "live" | "feedback" | "completed" | "cancelled";
 
@@ -95,6 +97,10 @@ export default function SpeedDates() {
   const [showFeedback, setShowFeedback] = useState(false);
   const [hearted, setHearted] = useState(false);
   const [activeSession, setActiveSession] = useState<SpeedDateSession | null>(null);
+  
+  // Video refs
+  const localVideoRef = useRef<HTMLVideoElement>(null);
+  const remoteVideoRef = useRef<HTMLVideoElement>(null);
 
   // Check readiness status for live dating
   const { data: readiness } = useQuery<ReadinessStatus>({
@@ -193,10 +199,41 @@ export default function SpeedDates() {
         setActiveSession(data);
       }
       setShowFeedback(true);
+      webrtc.disconnect();
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
     },
   });
+
+  // WebRTC for video calls
+  const roomId = mySession?.status === "live" ? mySession.sessionCode : null;
+  const webrtc = useWebRTC(roomId);
+  
+  // Connect to video room when session goes live
+  useEffect(() => {
+    if (mySession?.status === "live" && mySession.sessionCode) {
+      webrtc.connectToRoom();
+    }
+    return () => {
+      if (mySession?.status !== "live") {
+        webrtc.disconnect();
+      }
+    };
+  }, [mySession?.status, mySession?.sessionCode]);
+  
+  // Attach local stream to video element
+  useEffect(() => {
+    if (localVideoRef.current && webrtc.localStream) {
+      localVideoRef.current.srcObject = webrtc.localStream;
+    }
+  }, [webrtc.localStream]);
+  
+  // Attach remote stream to video element
+  useEffect(() => {
+    if (remoteVideoRef.current && webrtc.remoteStream) {
+      remoteVideoRef.current.srcObject = webrtc.remoteStream;
+    }
+  }, [webrtc.remoteStream]);
 
   // Timer effect for active dates
   useEffect(() => {
@@ -403,38 +440,91 @@ export default function SpeedDates() {
 
         {/* Main Content */}
         <div className="flex flex-col items-center justify-center min-h-screen p-4 pt-24 pb-32">
-          {/* Partner Info */}
+          {/* Video Container */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="text-center mb-8"
+            className="relative w-full max-w-2xl mb-8"
           >
-            <div className="relative inline-block">
-              <Avatar className="h-32 w-32 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30">
-                <AvatarImage src={otherUser?.profileImageUrl || undefined} />
-                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-3xl">
-                  {otherUser?.firstName?.[0] || otherUser?.username?.[0] || '?'}
-                </AvatarFallback>
-              </Avatar>
-              <motion.div
-                className="absolute -bottom-2 -right-2 bg-green-500 rounded-full p-2"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <Video className="h-4 w-4 text-white" />
-              </motion.div>
-            </div>
-            <h2 className="text-2xl font-display text-white mt-4">
-              {otherUser?.firstName || otherUser?.username || 'Your Date'}
-            </h2>
-            <div className="flex items-center justify-center gap-2 mt-2">
-              <span className="text-gray-400 text-sm">Level {otherUser?.level || 1}</span>
-              {mySession.compatibilityScore && (
-                <span className="text-[#F04D98] text-sm flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" />
-                  {mySession.compatibilityScore}% Match
-                </span>
+            {/* Remote Video (Main) */}
+            <div className="relative aspect-[4/3] bg-gray-900 rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-xl shadow-[#F04D98]/20">
+              {webrtc.remoteStream ? (
+                <video
+                  ref={remoteVideoRef}
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-cover"
+                  data-testid="video-remote"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center h-full">
+                  <Avatar className="h-24 w-24 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30 mb-4">
+                    <AvatarImage src={otherUser?.profileImageUrl || undefined} />
+                    <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-2xl">
+                      {otherUser?.firstName?.[0] || otherUser?.username?.[0] || '?'}
+                    </AvatarFallback>
+                  </Avatar>
+                  <p className="text-gray-400 text-sm">
+                    {webrtc.connectionState === "connecting" ? "Connecting video..." : "Waiting for video..."}
+                  </p>
+                </div>
               )}
+              
+              {/* Partner name overlay */}
+              <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm rounded-lg px-3 py-2">
+                <p className="text-white font-medium">{otherUser?.firstName || otherUser?.username || 'Your Date'}</p>
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="text-gray-300">Level {otherUser?.level || 1}</span>
+                  {mySession.compatibilityScore && (
+                    <span className="text-[#F04D98] flex items-center gap-1">
+                      <Sparkles className="h-3 w-3" />
+                      {mySession.compatibilityScore}% Match
+                    </span>
+                  )}
+                </div>
+              </div>
+              
+              {/* Connection status */}
+              <div className="absolute top-4 right-4">
+                <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full ${
+                  webrtc.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
+                }`}>
+                  <div className={`w-2 h-2 rounded-full ${webrtc.isConnected ? 'bg-green-500' : 'bg-yellow-500 animate-pulse'}`} />
+                  <span className="text-xs font-medium">{webrtc.isConnected ? 'Connected' : 'Connecting...'}</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Local Video (Picture-in-Picture) */}
+            <div className="absolute bottom-4 right-4 w-32 h-24 bg-gray-800 rounded-xl overflow-hidden border-2 border-gray-600 shadow-lg">
+              {webrtc.localStream ? (
+                <video
+                  ref={localVideoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover"
+                  data-testid="video-local"
+                />
+              ) : (
+                <div className="flex items-center justify-center h-full">
+                  <User className="h-8 w-8 text-gray-500" />
+                </div>
+              )}
+              
+              {/* Mute/Video status indicators */}
+              <div className="absolute bottom-1 right-1 flex gap-1">
+                {!webrtc.isAudioEnabled && (
+                  <div className="bg-red-500/80 rounded-full p-1">
+                    <MicOff className="h-3 w-3 text-white" />
+                  </div>
+                )}
+                {!webrtc.isVideoEnabled && (
+                  <div className="bg-red-500/80 rounded-full p-1">
+                    <VideoOff className="h-3 w-3 text-white" />
+                  </div>
+                )}
+              </div>
             </div>
           </motion.div>
 
@@ -490,35 +580,70 @@ export default function SpeedDates() {
 
         {/* Bottom Actions */}
         <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0B0714] to-transparent z-20">
-          <div className="max-w-xl mx-auto flex items-center justify-between gap-4">
-            <Button
-              variant="outline"
-              className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
-              onClick={() => mySession && endSessionMutation.mutate(mySession.id)}
-              data-testid="button-end-date"
-            >
-              End Date
-            </Button>
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => mySession && heartMutation.mutate(mySession.id)}
-              disabled={hearted}
-              className={`p-4 rounded-full transition-all ${
-                hearted 
-                  ? 'bg-[#F04D98] text-white shadow-lg shadow-[#F04D98]/50' 
-                  : 'bg-gray-800 text-gray-400 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
-              }`}
-              data-testid="button-heart"
-            >
-              <Heart className={`h-8 w-8 ${hearted ? 'fill-current' : ''}`} />
-            </motion.button>
-            <Button
-              className="flex-1 bg-purple-600 hover:bg-purple-700"
-              data-testid="button-extend"
-            >
-              <Zap className="h-4 w-4 mr-2" />
-              Extend +2 min
-            </Button>
+          <div className="max-w-xl mx-auto">
+            {/* Video Controls */}
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={webrtc.toggleAudio}
+                className={`p-3 rounded-full transition-all ${
+                  webrtc.isAudioEnabled 
+                    ? 'bg-gray-700 text-white hover:bg-gray-600' 
+                    : 'bg-red-500 text-white'
+                }`}
+                data-testid="button-toggle-audio"
+              >
+                {webrtc.isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
+              </motion.button>
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={webrtc.toggleVideo}
+                className={`p-3 rounded-full transition-all ${
+                  webrtc.isVideoEnabled 
+                    ? 'bg-gray-700 text-white hover:bg-gray-600' 
+                    : 'bg-red-500 text-white'
+                }`}
+                data-testid="button-toggle-video"
+              >
+                {webrtc.isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+              </motion.button>
+            </div>
+            
+            {/* Main Actions */}
+            <div className="flex items-center justify-between gap-4">
+              <Button
+                variant="outline"
+                className="flex-1 border-red-500/50 text-red-400 hover:bg-red-500/10 hover:border-red-500"
+                onClick={() => {
+                  webrtc.disconnect();
+                  mySession && endSessionMutation.mutate(mySession.id);
+                }}
+                data-testid="button-end-date"
+              >
+                <PhoneOff className="h-4 w-4 mr-2" />
+                End Call
+              </Button>
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={() => mySession && heartMutation.mutate(mySession.id)}
+                disabled={hearted}
+                className={`p-4 rounded-full transition-all ${
+                  hearted 
+                    ? 'bg-[#F04D98] text-white shadow-lg shadow-[#F04D98]/50' 
+                    : 'bg-gray-800 text-gray-400 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
+                }`}
+                data-testid="button-heart"
+              >
+                <Heart className={`h-8 w-8 ${hearted ? 'fill-current' : ''}`} />
+              </motion.button>
+              <Button
+                className="flex-1 bg-purple-600 hover:bg-purple-700"
+                data-testid="button-extend"
+              >
+                <Zap className="h-4 w-4 mr-2" />
+                Extend +2 min
+              </Button>
+            </div>
           </div>
         </div>
       </div>
