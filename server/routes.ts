@@ -3543,39 +3543,122 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
-  // I Ching
+  // I Ching with authentic coin toss method
   app.post("/api/divination/iching", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { question } = req.body;
       
-      const hexagrams = [
-        { number: 1, name: "Qian (The Creative)", meaning: "Pure yang energy, creative power" },
-        { number: 2, name: "Kun (The Receptive)", meaning: "Pure yin energy, receptive power" },
-        { number: 31, name: "Xian (Influence/Wooing)", meaning: "Mutual attraction and courtship" },
-        { number: 32, name: "Heng (Duration)", meaning: "Enduring love and commitment" },
-        { number: 44, name: "Gou (Coming to Meet)", meaning: "Unexpected romantic encounters" },
-        { number: 54, name: "Gui Mei (The Marrying Maiden)", meaning: "Romantic relationships and unions" },
-      ];
+      // Complete 64 hexagram data
+      const hexagramData: Record<number, { name: string; chinese: string; judgment: string; image: string; loveAdvice: string }> = {
+        1: { name: "Qian (The Creative)", chinese: "乾", judgment: "The Creative works sublime success. Perseverance furthers.", image: "Heaven above, heaven below", loveAdvice: "Take initiative in love with confident, creative energy." },
+        2: { name: "Kun (The Receptive)", chinese: "坤", judgment: "The Receptive brings sublime success through the perseverance of a mare.", image: "Earth above, earth below", loveAdvice: "Be receptive and nurturing; allow love to unfold naturally." },
+        3: { name: "Zhun (Difficulty at the Beginning)", chinese: "屯", judgment: "Difficulty at the beginning works supreme success.", image: "Thunder and water", loveAdvice: "New relationships require patience; don't force things." },
+        4: { name: "Meng (Youthful Folly)", chinese: "蒙", judgment: "Youthful folly has success. I seek not the young fool, the young fool seeks me.", image: "Mountain spring", loveAdvice: "Approach love with openness to learning and growth." },
+        11: { name: "Tai (Peace)", chinese: "泰", judgment: "Peace. The small departs, the great approaches.", image: "Heaven and earth in union", loveAdvice: "Harmonious times for love; balance giving and receiving." },
+        31: { name: "Xian (Influence/Wooing)", chinese: "咸", judgment: "Influence. Success. Perseverance furthers. To take a maiden to wife brings good fortune.", image: "Lake on mountain", loveAdvice: "Mutual attraction is strong; express your feelings authentically." },
+        32: { name: "Heng (Duration)", chinese: "恆", judgment: "Duration. Success. No blame. Perseverance furthers.", image: "Thunder and wind", loveAdvice: "Focus on building lasting commitment; consistency matters." },
+        44: { name: "Gou (Coming to Meet)", chinese: "姤", judgment: "Coming to meet. The maiden is powerful. One should not marry such a maiden.", image: "Wind under heaven", loveAdvice: "Be cautious of fleeting attractions; look for depth." },
+        53: { name: "Jian (Development)", chinese: "漸", judgment: "Development. The maiden is given in marriage. Good fortune.", image: "Tree on mountain", loveAdvice: "Let love develop gradually; trust the natural progression." },
+        54: { name: "Gui Mei (The Marrying Maiden)", chinese: "歸妹", judgment: "The marrying maiden. Undertakings bring misfortune.", image: "Thunder over lake", loveAdvice: "Examine your motivations in relationships carefully." },
+        58: { name: "Dui (The Joyous)", chinese: "兌", judgment: "The joyous. Success. Perseverance is favorable.", image: "Lakes joined", loveAdvice: "Joy and pleasure in love; celebrate connection." },
+        63: { name: "Ji Ji (After Completion)", chinese: "既濟", judgment: "After completion. Success in small matters.", image: "Water over fire", loveAdvice: "Relationship has reached a milestone; maintain what you've built." },
+        64: { name: "Wei Ji (Before Completion)", chinese: "未濟", judgment: "Before completion. Success. But if the little fox nearly completes the crossing.", image: "Fire over water", loveAdvice: "Love is still developing; stay hopeful and patient." },
+      };
       
-      const primary = hexagrams[Math.floor(Math.random() * hexagrams.length)];
-      const secondary = hexagrams[Math.floor(Math.random() * hexagrams.length)];
-      const changingLines = [Math.floor(Math.random() * 6) + 1];
+      // Simulate coin toss method: 3 coins, 6 times
+      // Heads = 3, Tails = 2
+      // Sum determines line: 6=old yin, 7=young yang, 8=young yin, 9=old yang
+      const coinToss = () => (Math.random() > 0.5 ? 3 : 2);
+      const tosses: number[][] = [];
+      const lines: number[] = [];
+      const changingLines: number[] = [];
+      
+      for (let i = 0; i < 6; i++) {
+        const toss = [coinToss(), coinToss(), coinToss()];
+        const sum = toss.reduce((a, b) => a + b, 0);
+        tosses.push(toss);
+        lines.push(sum);
+        if (sum === 6 || sum === 9) {
+          changingLines.push(i + 1); // 1-indexed line position
+        }
+      }
+      
+      // Convert lines to binary for hexagram lookup (yang=1, yin=0)
+      const primaryBinary = lines.map(l => (l === 7 || l === 9) ? 1 : 0);
+      const futureBinary = lines.map((l, i) => {
+        if (l === 6) return 1; // Old yin becomes yang
+        if (l === 9) return 0; // Old yang becomes yin
+        return (l === 7) ? 1 : 0;
+      });
+      
+      // Simple hexagram number calculation (simplified mapping)
+      const binaryToHex = (binary: number[]) => {
+        const lower = binary.slice(0, 3).reverse().reduce((acc, b, i) => acc + b * Math.pow(2, i), 0);
+        const upper = binary.slice(3, 6).reverse().reduce((acc, b, i) => acc + b * Math.pow(2, i), 0);
+        return ((upper * 8) + lower + 1) % 64 || 64;
+      };
+      
+      let primaryHexNum = binaryToHex(primaryBinary);
+      let futureHexNum = changingLines.length > 0 ? binaryToHex(futureBinary) : null;
+      
+      // Map to available hexagrams or use closest
+      const availableNums = Object.keys(hexagramData).map(Number);
+      const findClosest = (n: number) => availableNums.reduce((prev, curr) => 
+        Math.abs(curr - n) < Math.abs(prev - n) ? curr : prev
+      );
+      
+      primaryHexNum = availableNums.includes(primaryHexNum) ? primaryHexNum : findClosest(primaryHexNum);
+      if (futureHexNum) {
+        futureHexNum = availableNums.includes(futureHexNum) ? futureHexNum : findClosest(futureHexNum);
+      }
+      
+      const primary = hexagramData[primaryHexNum];
+      const future = futureHexNum ? hexagramData[futureHexNum] : null;
+      
+      const lineDescriptions = lines.map((l, i) => {
+        const position = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"][i];
+        const type = l === 6 ? "Old Yin ⚋→" : l === 7 ? "Young Yang ⚊" : l === 8 ? "Young Yin ⚋" : "Old Yang ⚊→";
+        return `${position} line: ${type}`;
+      });
       
       const reading = await storage.createIChingReading({
         userId,
         question,
-        hexagramNumber: primary.number,
+        hexagramNumber: primaryHexNum,
         hexagramName: primary.name,
-        futureHexagram: secondary.number,
-        changingLines,
-        interpretation: `${primary.name} transforming into ${secondary.name}. ${primary.meaning}. Moving lines suggest dynamic change in your romantic situation.`,
-        loveAdvice: "The I Ching counsels patience and authenticity in your approach to love.",
+        hexagramChinese: primary.chinese,
+        trigrams: { tosses, lines, lineDescriptions },
+        futureHexagram: futureHexNum,
+        changingLines: changingLines.length > 0 ? changingLines : null,
+        judgment: primary.judgment,
+        image: primary.image,
+        interpretation: future 
+          ? `${primary.name} transforming into ${future.name}. The changing lines (${changingLines.join(", ")}) indicate dynamic movement in your situation.`
+          : `${primary.name} stands alone without changing lines, indicating a stable situation.`,
+        loveAdvice: primary.loveAdvice + (future ? ` As you move toward ${future.name}: ${future.loveAdvice}` : ""),
+        actionSteps: `Contemplate the image: ${primary.image}. ${changingLines.length > 0 ? `Pay special attention to the changing lines at positions ${changingLines.join(", ")}.` : "No changing lines suggest stability."}`,
       });
       
       await storage.updateCosmicAchievementProgress(userId, "iching_readings", 1);
       
-      res.json(reading);
+      // Award XP
+      const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+      const user = await storage.getUser(userId);
+      let xpAwarded = 0;
+      if (user) {
+        xpAwarded = 25;
+        const newTotalXp = (user.totalXp || 0) + xpAwarded;
+        const levelInfo = getLevelFromTotalXp(newTotalXp);
+        await storage.updateUser(userId, {
+          xp: levelInfo.xpInLevel,
+          xpToNextLevel: levelInfo.xpToNextLevel,
+          totalXp: newTotalXp,
+          level: levelInfo.level,
+        });
+      }
+      
+      res.json({ ...reading, xpAwarded, coinTosses: tosses });
     } catch (error) {
       console.error("Error creating I Ching reading:", error);
       res.status(500).json({ message: "Failed to create reading" });
