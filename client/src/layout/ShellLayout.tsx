@@ -53,7 +53,6 @@ const desktopBottomNavItems = [
 
 const desktopMoreMenuItems = [
   { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
-  { href: "/moments", label: "Moments", icon: Heart, color: "text-pink-400" },
   { href: "/mentorship", label: "Mentorship", icon: GraduationCap, color: "text-amber-400" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
   { href: "/coach", label: "Coach Portal", icon: GraduationCap, color: "text-purple-400" },

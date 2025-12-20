@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw, HelpCircle, X, Smartphone, Monitor, Chrome, Settings, Lock, Volume2, VolumeX, AlertCircle, Phone, PhoneOff, Heart, MessageCircle } from "lucide-react";
+import { Mic, MicOff, Sparkles, Flame, Zap, Star, Trophy, ArrowRight, RotateCcw, HelpCircle, X, Smartphone, Monitor, Chrome, Settings, Lock, Volume2, VolumeX, AlertCircle, Phone, PhoneOff, Heart, MessageCircle, Share2 } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -876,7 +877,7 @@ export default function RizzScore() {
               </motion.div>
             )}
 
-            <div className="flex gap-4">
+            <div className="flex gap-3 mb-4">
               <Button
                 data-testid="button-new-session"
                 onClick={resetSession}
@@ -895,6 +896,16 @@ export default function RizzScore() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
+
+            <Link href="/moments">
+              <Button
+                data-testid="button-share-moment"
+                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#F04D98]/90 hover:to-purple-600/90"
+              >
+                <Share2 className="mr-2 h-4 w-4" />
+                Share This Moment
+              </Button>
+            </Link>
           </motion.div>
         </div>
 
