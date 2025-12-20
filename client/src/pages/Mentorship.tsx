@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { 
   GraduationCap, Star, Users, Heart, MessageCircle, Calendar, 
-  Award, Crown, Target, Sparkles, Check, Clock
+  Award, Crown, Target, Sparkles, Check, Clock, ArrowRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -336,6 +337,27 @@ export default function Mentorship() {
           >
             Connect with experienced mentors who can guide your charisma journey. Get personalized advice, track your progress, or become a mentor and help others grow.
           </motion.p>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="mt-6"
+          >
+            <Link href="/coach">
+              <Button
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg"
+                data-testid="link-coach-portal"
+              >
+                <Crown className="w-4 h-4 mr-2" />
+                Coach Portal
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <p className="text-xs text-muted-foreground mt-2">
+              Professional coaches: manage your clients and sessions
+            </p>
+          </motion.div>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
