@@ -30,6 +30,20 @@ const DIVINATION_TOOLS = [
     color: "from-[#F04D98] to-pink-600",
   },
   {
+    id: "palm",
+    name: "Palm Reading",
+    emoji: "🤚",
+    description: "Ancient palmistry reveals your love nature",
+    color: "from-amber-600 to-orange-600",
+  },
+  {
+    id: "gene_key",
+    name: "Today's Gene Key",
+    emoji: "🧬",
+    description: "Daily transformation wisdom for your soul",
+    color: "from-cyan-600 to-blue-600",
+  },
+  {
     id: "iching",
     name: "I Ching Oracle",
     emoji: "☯️",
@@ -502,6 +516,190 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
+const GENE_KEYS = [
+  { number: 1, shadow: "Entropy", gift: "Freshness", siddhi: "Beauty", codon: "Initiation" },
+  { number: 2, shadow: "Dislocation", gift: "Orientation", siddhi: "Unity", codon: "Responding" },
+  { number: 3, shadow: "Chaos", gift: "Innovation", siddhi: "Innocence", codon: "Ordering" },
+  { number: 4, shadow: "Intolerance", gift: "Understanding", siddhi: "Forgiveness", codon: "Youthful Folly" },
+  { number: 5, shadow: "Impatience", gift: "Patience", siddhi: "Timelessness", codon: "Waiting" },
+  { number: 6, shadow: "Conflict", gift: "Diplomacy", siddhi: "Peace", codon: "Conflict Resolution" },
+  { number: 7, shadow: "Division", gift: "Guidance", siddhi: "Virtue", codon: "The Army" },
+  { number: 8, shadow: "Mediocrity", gift: "Style", siddhi: "Exquisiteness", codon: "Holding Together" },
+  { number: 9, shadow: "Inertia", gift: "Determination", siddhi: "Invincibility", codon: "Small Taming" },
+  { number: 10, shadow: "Self-Obsession", gift: "Naturalness", siddhi: "Being", codon: "Treading" },
+  { number: 11, shadow: "Obscurity", gift: "Idealism", siddhi: "Light", codon: "Peace" },
+  { number: 12, shadow: "Vanity", gift: "Discrimination", siddhi: "Purity", codon: "Standstill" },
+  { number: 13, shadow: "Discord", gift: "Discernment", siddhi: "Empathy", codon: "Fellowship" },
+  { number: 14, shadow: "Compromise", gift: "Competence", siddhi: "Bounteousness", codon: "Great Possession" },
+  { number: 15, shadow: "Dullness", gift: "Magnetism", siddhi: "Florescence", codon: "Modesty" },
+  { number: 16, shadow: "Indifference", gift: "Versatility", siddhi: "Mastery", codon: "Enthusiasm" },
+  { number: 17, shadow: "Opinion", gift: "Far-Sightedness", siddhi: "Omniscience", codon: "Following" },
+  { number: 18, shadow: "Judgment", gift: "Integrity", siddhi: "Perfection", codon: "Work on Decay" },
+  { number: 19, shadow: "Co-Dependence", gift: "Sensitivity", siddhi: "Sacrifice", codon: "Approach" },
+  { number: 20, shadow: "Superficiality", gift: "Self-Assurance", siddhi: "Presence", codon: "Contemplation" },
+  { number: 21, shadow: "Control", gift: "Authority", siddhi: "Valour", codon: "Biting Through" },
+  { number: 22, shadow: "Dishonour", gift: "Graciousness", siddhi: "Grace", codon: "Adornment" },
+  { number: 23, shadow: "Complexity", gift: "Simplicity", siddhi: "Quintessence", codon: "Splitting Apart" },
+  { number: 24, shadow: "Addiction", gift: "Invention", siddhi: "Silence", codon: "Return" },
+  { number: 25, shadow: "Constriction", gift: "Acceptance", siddhi: "Universal Love", codon: "Innocence" },
+  { number: 26, shadow: "Pride", gift: "Artfulness", siddhi: "Invisibility", codon: "Taming Power" },
+  { number: 27, shadow: "Selfishness", gift: "Altruism", siddhi: "Selflessness", codon: "Nourishment" },
+  { number: 28, shadow: "Purposelessness", gift: "Totality", siddhi: "Immortality", codon: "Critical Mass" },
+  { number: 29, shadow: "Half-Heartedness", gift: "Commitment", siddhi: "Devotion", codon: "The Abyss" },
+  { number: 30, shadow: "Desire", gift: "Lightness", siddhi: "Rapture", codon: "Fire" },
+  { number: 31, shadow: "Arrogance", gift: "Leadership", siddhi: "Humility", codon: "Influence" },
+  { number: 32, shadow: "Failure", gift: "Preservation", siddhi: "Veneration", codon: "Duration" },
+  { number: 33, shadow: "Forgetting", gift: "Mindfulness", siddhi: "Revelation", codon: "Retreat" },
+  { number: 34, shadow: "Force", gift: "Strength", siddhi: "Majesty", codon: "Great Power" },
+  { number: 35, shadow: "Hunger", gift: "Adventure", siddhi: "Boundlessness", codon: "Progress" },
+  { number: 36, shadow: "Turbulence", gift: "Humanity", siddhi: "Compassion", codon: "Darkening Light" },
+  { number: 37, shadow: "Weakness", gift: "Equality", siddhi: "Tenderness", codon: "Family" },
+  { number: 38, shadow: "Struggle", gift: "Perseverance", siddhi: "Honour", codon: "Opposition" },
+  { number: 39, shadow: "Provocation", gift: "Dynamism", siddhi: "Liberation", codon: "Obstruction" },
+  { number: 40, shadow: "Exhaustion", gift: "Resolve", siddhi: "Divine Will", codon: "Deliverance" },
+  { number: 41, shadow: "Fantasy", gift: "Anticipation", siddhi: "Emanation", codon: "Decrease" },
+  { number: 42, shadow: "Expectation", gift: "Detachment", siddhi: "Celebration", codon: "Increase" },
+  { number: 43, shadow: "Deafness", gift: "Insight", siddhi: "Epiphany", codon: "Breakthrough" },
+  { number: 44, shadow: "Interference", gift: "Teamwork", siddhi: "Synarchy", codon: "Coming to Meet" },
+  { number: 45, shadow: "Dominance", gift: "Synergy", siddhi: "Communion", codon: "Gathering" },
+  { number: 46, shadow: "Seriousness", gift: "Delight", siddhi: "Ecstasy", codon: "Pushing Upward" },
+  { number: 47, shadow: "Oppression", gift: "Transmutation", siddhi: "Transfiguration", codon: "Oppression" },
+  { number: 48, shadow: "Inadequacy", gift: "Resourcefulness", siddhi: "Wisdom", codon: "The Well" },
+  { number: 49, shadow: "Reaction", gift: "Revolution", siddhi: "Rebirth", codon: "Revolution" },
+  { number: 50, shadow: "Corruption", gift: "Equilibrium", siddhi: "Harmony", codon: "The Cauldron" },
+  { number: 51, shadow: "Agitation", gift: "Initiative", siddhi: "Awakening", codon: "Shock" },
+  { number: 52, shadow: "Stress", gift: "Restraint", siddhi: "Stillness", codon: "Keeping Still" },
+  { number: 53, shadow: "Immaturity", gift: "Expansion", siddhi: "Superabundance", codon: "Development" },
+  { number: 54, shadow: "Greed", gift: "Aspiration", siddhi: "Ascension", codon: "The Marrying Maiden" },
+  { number: 55, shadow: "Victimization", gift: "Freedom", siddhi: "Freedom", codon: "Abundance" },
+  { number: 56, shadow: "Distraction", gift: "Enrichment", siddhi: "Intoxication", codon: "The Wanderer" },
+  { number: 57, shadow: "Unease", gift: "Intuition", siddhi: "Clarity", codon: "The Gentle" },
+  { number: 58, shadow: "Dissatisfaction", gift: "Vitality", siddhi: "Bliss", codon: "The Joyous" },
+  { number: 59, shadow: "Dishonesty", gift: "Intimacy", siddhi: "Transparency", codon: "Dispersion" },
+  { number: 60, shadow: "Limitation", gift: "Realism", siddhi: "Justice", codon: "Limitation" },
+  { number: 61, shadow: "Psychosis", gift: "Inspiration", siddhi: "Sanctity", codon: "Inner Truth" },
+  { number: 62, shadow: "Intellect", gift: "Precision", siddhi: "Impeccability", codon: "Small Exceeding" },
+  { number: 63, shadow: "Doubt", gift: "Inquiry", siddhi: "Truth", codon: "After Completion" },
+  { number: 64, shadow: "Confusion", gift: "Imagination", siddhi: "Illumination", codon: "Before Completion" },
+];
+
+function GeneKeyPanel({ onClose }: { onClose: () => void }) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
+  const todaysGeneKey = GENE_KEYS[(dayOfYear - 1) % 64];
+  
+  const generateReflectionMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/cosmic/gene-key-reflection", { geneKeyNumber: todaysGeneKey.number });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({ title: "Gene Key contemplation complete!", description: "+10 XP earned" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to generate reflection", variant: "destructive" });
+    },
+  });
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 100 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 100 }}
+      className="space-y-6"
+    >
+      <Button variant="ghost" onClick={onClose} className="mb-4" data-testid="button-back-genekey">
+        <ArrowLeft className="w-4 h-4 mr-2" />
+        Back to Tools
+      </Button>
+
+      <Card className="bg-white/5 border-white/10">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-white">
+            <span className="text-xl">🧬</span>
+            Today's Gene Key
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-6">
+            <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 rounded-2xl p-6 text-center">
+              <div className="text-6xl font-bold text-white mb-2">{todaysGeneKey.number}</div>
+              <div className="text-cyan-400 text-sm uppercase tracking-wider mb-1">Gene Key</div>
+              <div className="text-white font-semibold">{todaysGeneKey.codon}</div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-4">
+              <div className="bg-red-900/20 rounded-xl p-4 text-center border border-red-500/30">
+                <div className="text-xs text-red-400 uppercase tracking-wider mb-1">Shadow</div>
+                <div className="font-semibold text-white">{todaysGeneKey.shadow}</div>
+                <div className="text-xs text-gray-400 mt-1">Lower frequency</div>
+              </div>
+              <div className="bg-amber-900/20 rounded-xl p-4 text-center border border-amber-500/30">
+                <div className="text-xs text-amber-400 uppercase tracking-wider mb-1">Gift</div>
+                <div className="font-semibold text-white">{todaysGeneKey.gift}</div>
+                <div className="text-xs text-gray-400 mt-1">Higher expression</div>
+              </div>
+              <div className="bg-purple-900/20 rounded-xl p-4 text-center border border-purple-500/30">
+                <div className="text-xs text-purple-400 uppercase tracking-wider mb-1">Siddhi</div>
+                <div className="font-semibold text-white">{todaysGeneKey.siddhi}</div>
+                <div className="text-xs text-gray-400 mt-1">Highest potential</div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
+              <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                <Heart className="w-4 h-4 text-[#F04D98]" />
+                Contemplation for Relationships
+              </h3>
+              <p className="text-gray-300 text-sm leading-relaxed">
+                Today, notice where "{todaysGeneKey.shadow}" may appear in your relationships. 
+                The invitation is to transmute this shadow into the gift of "{todaysGeneKey.gift}". 
+                In your connections with others, how might you embody more "{todaysGeneKey.gift}"? 
+                At the highest octave, this Gene Key offers the Siddhi of "{todaysGeneKey.siddhi}" - 
+                a state of being that can transform your love life and all your relationships.
+              </p>
+            </div>
+
+            <div className="bg-white/5 rounded-xl p-4">
+              <h4 className="font-medium text-white mb-2">Daily Practice</h4>
+              <ul className="text-gray-300 text-sm space-y-2">
+                <li className="flex items-start gap-2">
+                  <span className="text-cyan-400">1.</span>
+                  Notice when you feel the shadow of "{todaysGeneKey.shadow}" arising in interactions
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-cyan-400">2.</span>
+                  Pause and breathe, allowing the energy to transmute
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-cyan-400">3.</span>
+                  Express the gift of "{todaysGeneKey.gift}" in one conversation today
+                </li>
+              </ul>
+            </div>
+
+            <Button
+              onClick={() => generateReflectionMutation.mutate()}
+              disabled={generateReflectionMutation.isPending}
+              className="w-full bg-gradient-to-r from-cyan-600 to-blue-600"
+              data-testid="button-genekey-complete"
+            >
+              {generateReflectionMutation.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin mr-2" />
+              ) : (
+                <Sparkles className="w-4 h-4 mr-2" />
+              )}
+              Complete Today's Contemplation (+10 XP)
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+}
+
 export default function Divination() {
   const [activeTool, setActiveTool] = useState<string | null>(null);
 
@@ -514,6 +712,8 @@ export default function Divination() {
           <IChingPanel key="iching" onClose={() => setActiveTool(null)} />
         ) : activeTool === "love_cards" ? (
           <LoveCardsPanel key="love_cards" onClose={() => setActiveTool(null)} />
+        ) : activeTool === "gene_key" ? (
+          <GeneKeyPanel key="gene_key" onClose={() => setActiveTool(null)} />
         ) : (
           <motion.div
             key="main"

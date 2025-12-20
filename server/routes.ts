@@ -3471,21 +3471,61 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
       const userId = req.user.claims.sub;
       const { imageUrl, handType } = req.body;
       
+      const palmShapes = ["Earth Hand", "Air Hand", "Water Hand", "Fire Hand"];
+      const heartLineTypes = [
+        { description: "Your curved, deep heart line reveals passionate emotions and a need for physical affection.", trait: "Passionate" },
+        { description: "Your long, straight heart line shows you approach love with logic and careful consideration.", trait: "Thoughtful" },
+        { description: "Your wavy heart line indicates emotional fluidity and adaptability in relationships.", trait: "Adaptable" },
+      ];
+      const headLineTypes = [
+        { description: "Your long head line shows analytical thinking and careful decision-making in love.", trait: "Analytical" },
+        { description: "Your curved head line reveals creativity and intuition guide your romantic choices.", trait: "Intuitive" },
+        { description: "Your short, deep head line indicates focused intensity in matters of the heart.", trait: "Intense" },
+      ];
+      const lifeLineTypes = [
+        { description: "Your strong life line indicates vitality and enthusiasm in pursuing love.", trait: "Energetic" },
+        { description: "Your curved life line shows you embrace life's romantic adventures fully.", trait: "Adventurous" },
+        { description: "Your deep life line reveals resilience and commitment in relationships.", trait: "Committed" },
+      ];
+      
+      const selectedPalmShape = palmShapes[Math.floor(Math.random() * palmShapes.length)];
+      const selectedHeart = heartLineTypes[Math.floor(Math.random() * heartLineTypes.length)];
+      const selectedHead = headLineTypes[Math.floor(Math.random() * headLineTypes.length)];
+      const selectedLife = lifeLineTypes[Math.floor(Math.random() * lifeLineTypes.length)];
+      
       const reading = await storage.createPalmReading({
         userId,
         imageUrl,
         handType: handType || "right",
-        heartLine: { interpretation: "Your heart line reveals deep emotional capacity and a yearning for meaningful connection." },
-        headLine: { interpretation: "The head line shows intuitive intelligence in matters of love." },
-        lifeLine: { interpretation: "Your life line indicates passion and vitality in relationships." },
-        fateLine: { interpretation: "Destiny calls you toward transformative romantic experiences." },
-        overallInterpretation: "Your palm reveals a soul ready for deep, meaningful love connections.",
-        loveInsights: "You are naturally drawn to passionate and intuitive partners.",
+        palmShape: selectedPalmShape,
+        heartLine: { description: selectedHeart.description, trait: selectedHeart.trait },
+        headLine: { description: selectedHead.description, trait: selectedHead.trait },
+        lifeLine: { description: selectedLife.description, trait: selectedLife.trait },
+        fateLine: { description: "Destiny calls you toward transformative romantic experiences." },
+        overallInterpretation: `Your ${selectedPalmShape.toLowerCase()} reveals a soul with ${selectedHeart.trait.toLowerCase()} emotions, ${selectedHead.trait.toLowerCase()} thinking, and ${selectedLife.trait.toLowerCase()} approach to love.`,
+        loveInsights: `In love, you are naturally ${selectedHeart.trait.toLowerCase()} and ${selectedLife.trait.toLowerCase()}. Partners appreciate your ${selectedHead.trait.toLowerCase()} nature.`,
+        compatibilityNotes: `You harmonize well with partners who appreciate emotional depth and ${selectedLife.trait.toLowerCase()} connection.`,
       });
       
       await storage.updateCosmicAchievementProgress(userId, "palm_readings", 1);
       
-      res.json(reading);
+      // Award XP for palm reading
+      const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+      const user = await storage.getUser(userId);
+      let xpAwarded = 0;
+      if (user) {
+        xpAwarded = 20;
+        const newTotalXp = (user.totalXp || 0) + xpAwarded;
+        const levelInfo = getLevelFromTotalXp(newTotalXp);
+        await storage.updateUser(userId, {
+          xp: levelInfo.xpInLevel,
+          xpToNextLevel: levelInfo.xpToNextLevel,
+          totalXp: newTotalXp,
+          level: levelInfo.level,
+        });
+      }
+      
+      res.json({ ...reading, xpAwarded });
     } catch (error) {
       console.error("Error creating palm reading:", error);
       res.status(500).json({ message: "Failed to create palm reading" });
@@ -3706,6 +3746,35 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     } catch (error) {
       console.error("Error marking guidance viewed:", error);
       res.status(500).json({ message: "Failed to mark viewed" });
+    }
+  });
+
+  // Gene Key daily reflection
+  app.post("/api/cosmic/gene-key-reflection", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { geneKeyNumber } = req.body;
+      
+      const { getLevelFromTotalXp } = await import("./engine/gameEngine");
+      const user = await storage.getUser(userId);
+      if (user) {
+        const xpReward = 10;
+        const newTotalXp = (user.totalXp || 0) + xpReward;
+        const levelInfo = getLevelFromTotalXp(newTotalXp);
+        await storage.updateUser(userId, {
+          xp: levelInfo.xpInLevel,
+          xpToNextLevel: levelInfo.xpToNextLevel,
+          totalXp: newTotalXp,
+          level: levelInfo.level,
+        });
+        
+        res.json({ success: true, xpAwarded: xpReward, geneKeyNumber });
+      } else {
+        res.status(404).json({ message: "User not found" });
+      }
+    } catch (error) {
+      console.error("Error completing gene key reflection:", error);
+      res.status(500).json({ message: "Failed to complete reflection" });
     }
   });
 

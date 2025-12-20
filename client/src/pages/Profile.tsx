@@ -1,22 +1,25 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRoute } from "wouter";
-import { motion } from "framer-motion";
+import { useRoute, Link } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   User, Trophy, Flame, Zap, Star, Users, Edit2, Check, X,
-  Calendar, Target, TrendingUp, Twitter, Instagram, Youtube, Link2, Share2, ExternalLink
+  Calendar, Target, TrendingUp, Twitter, Instagram, Youtube, Link2, Share2, ExternalLink,
+  Brain, Heart, Play, RefreshCw, Loader2, Sparkles, MapPin, Clock, Hand
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import type { User as UserType, RizzScore, Achievement } from "@shared/schema";
-import { Link } from "wouter";
+import QuizWizard from "@/components/QuizWizard";
 
 import moonImage from "@assets/generated_images/moonlit_profile_silhouette_rare.png";
 import starsImage from "@assets/generated_images/reaching_for_stars_silhouette.png";
@@ -33,16 +36,49 @@ type ProfileData = {
 };
 
 type PersonalityProfile = {
-  birthData: { birthDate?: string; birthTime?: string; birthCity?: string } | null;
-  astroProfile: { sunSign?: string; moonSign?: string; risingSign?: string; dominantElement?: string } | null;
-  humanDesign: { type?: string; strategy?: string; authority?: string; profile?: string } | null;
+  birthData: { birthDate?: string; birthTime?: string; birthCity?: string; birthCountry?: string } | null;
+  astroProfile: { 
+    sunSign?: string; moonSign?: string; risingSign?: string; dominantElement?: string;
+    venusSign?: string; marsSign?: string; mercurySign?: string; astroArchetype?: string;
+    loveCard?: string; loveCardSuit?: string; loveCardMeaning?: string;
+  } | null;
+  humanDesign: { 
+    type?: string; strategy?: string; authority?: string; profile?: string;
+    signature?: string; notSelfTheme?: string; incarnationCross?: string;
+  } | null;
   personalityDimensions: Array<{
     framework: string;
     primaryType: string;
     scores: Record<string, number> | null;
     quizCompleted: boolean;
   }>;
+  palmReading?: {
+    palmShape?: string;
+    heartLine?: any;
+    headLine?: any;
+    lifeLine?: any;
+    loveInsights?: string;
+    overallInterpretation?: string;
+  } | null;
   user: { zodiacSign?: string } | null;
+  nickname?: string;
+};
+
+const ZODIAC_EMOJI: Record<string, string> = {
+  Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋",
+  Leo: "♌", Virgo: "♍", Libra: "♎", Scorpio: "♏",
+  Sagittarius: "♐", Capricorn: "♑", Aquarius: "♒", Pisces: "♓",
+};
+
+const ENNEAGRAM_NAMES: Record<string, string> = {
+  "1": "The Reformer", "2": "The Helper", "3": "The Achiever",
+  "4": "The Individualist", "5": "The Investigator", "6": "The Loyalist",
+  "7": "The Enthusiast", "8": "The Challenger", "9": "The Peacemaker",
+};
+
+const LOVE_LANGUAGE_NAMES: Record<string, string> = {
+  words: "Words of Affirmation", acts: "Acts of Service", gifts: "Receiving Gifts",
+  time: "Quality Time", touch: "Physical Touch",
 };
 
 function CosmicBadge({ label, value, color = "pink" }: { label: string; value: string; color?: string }) {
@@ -130,10 +166,10 @@ function SocialLinks({ user }: { user: UserType }) {
                 href={(user as any).youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-[#FF0000]/20 flex items-center justify-center hover:bg-[#FF0000]/40 transition-colors"
+                className="w-8 h-8 rounded-lg bg-red-600/20 flex items-center justify-center hover:bg-red-600/40 transition-colors"
                 data-testid="link-youtube"
               >
-                <Youtube className="w-4 h-4 text-[#FF0000]" />
+                <Youtube className="w-4 h-4 text-red-500" />
               </a>
             </TooltipTrigger>
             <TooltipContent>YouTube</TooltipContent>
@@ -161,55 +197,43 @@ function SocialLinks({ user }: { user: UserType }) {
   );
 }
 
-function ShareButton({ title, text, url }: { title: string; text: string; url: string }) {
-  const { toast } = useToast();
-  
-  const share = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, text, url });
-      } catch (err) {
-        // User cancelled or error
-      }
-    } else {
-      // Fallback: copy to clipboard
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      toast({ title: "Copied!", description: "Link copied to clipboard" });
-    }
-  };
-  
-  const shareToTwitter = () => {
-    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-    window.open(twitterUrl, '_blank', 'width=550,height=420');
-  };
-  
+function ProfileCard({ title, icon: Icon, children, completed }: {
+  title: string;
+  icon: any;
+  children: React.ReactNode;
+  completed?: boolean;
+}) {
   return (
-    <div className="flex gap-2">
-      <Button
-        onClick={share}
-        size="sm"
-        variant="outline"
-        className="border-white/20 hover:border-[#F04D98]/50"
-        data-testid="button-share"
-      >
-        <Share2 className="w-4 h-4 mr-1" />
-        Share
-      </Button>
-      <Button
-        onClick={shareToTwitter}
-        size="sm"
-        variant="outline"
-        className="border-[#1DA1F2]/50 text-[#1DA1F2] hover:bg-[#1DA1F2]/20"
-        data-testid="button-share-twitter"
-      >
-        <Twitter className="w-4 h-4" />
-      </Button>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm"
+    >
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#F04D98]/10 rounded-full blur-3xl" />
+      <div className="relative p-5">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <Icon className="w-5 h-5 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold text-white">{title}</h3>
+          </div>
+          {completed && (
+            <Badge className="bg-green-500/20 text-green-400 border-green-500/30">
+              <Check className="w-3 h-3 mr-1" />
+              Verified
+            </Badge>
+          )}
+        </div>
+        {children}
+      </div>
+    </motion.div>
   );
 }
 
 export default function Profile() {
   const { user: currentUser, isAuthenticated } = useAuth();
+  const { toast } = useToast();
   const queryClient = useQueryClient();
   const [, params] = useRoute("/profile/:userId");
   const profileUserId = params?.userId || currentUser?.id;
@@ -218,6 +242,12 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [editUsername, setEditUsername] = useState("");
   const [editBio, setEditBio] = useState("");
+  
+  const [birthDate, setBirthDate] = useState("");
+  const [birthTime, setBirthTime] = useState("");
+  const [birthCity, setBirthCity] = useState("");
+  const [birthCountry, setBirthCountry] = useState("");
+  const [activeQuiz, setActiveQuiz] = useState<"mbti" | "enneagram" | "love_languages" | null>(null);
 
   const { data: profile, isLoading } = useQuery<ProfileData>({
     queryKey: ["/api/profile", profileUserId],
@@ -274,36 +304,95 @@ export default function Profile() {
     },
   });
 
+  const saveBirthDataMutation = useMutation({
+    mutationFn: async () => {
+      const dateToSave = birthDate || (personalityProfile?.birthData?.birthDate ? new Date(personalityProfile.birthData.birthDate).toISOString().split('T')[0] : null);
+      if (!dateToSave) throw new Error("Birth date is required");
+      return apiRequest("POST", "/api/personality/birth-data", {
+        birthDate: new Date(dateToSave).toISOString(),
+        birthTime: birthTime || personalityProfile?.birthData?.birthTime || null,
+        birthCity: birthCity || personalityProfile?.birthData?.birthCity || null,
+        birthCountry: birthCountry || personalityProfile?.birthData?.birthCountry || null,
+      });
+    },
+    onSuccess: async (data: any) => {
+      await queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Birth data saved!", description: `Calculating your cosmic profile...${xpMsg}` });
+      calculateProfileMutation.mutate();
+    },
+    onError: (error: any) => {
+      toast({ title: "Error", description: error?.message || "Failed to save birth data", variant: "destructive" });
+    },
+  });
+
+  const calculateProfileMutation = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/personality/calculate");
+    },
+    onSuccess: (data: any) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Cosmic identity revealed!", description: `Your profile is ready${xpMsg}` });
+    },
+  });
+
+  const saveDimensionMutation = useMutation({
+    mutationFn: async ({ framework, primaryType, scores }: { framework: string; primaryType: string; scores: Record<string, number> }) => {
+      return apiRequest("POST", "/api/personality/dimension", { framework, primaryType, scores, quizCompleted: true });
+    },
+    onSuccess: (data: any) => {
+      queryClient.invalidateQueries({ queryKey: ["/api/personality/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      const xpMsg = data?.xpAwarded ? ` +${data.xpAwarded} XP!` : "";
+      toast({ title: "Assessment complete!", description: `Your results have been saved${xpMsg}` });
+    },
+  });
+
+  const handleQuizComplete = (result: { primaryType: string; scores: Record<string, number> }) => {
+    if (activeQuiz) {
+      saveDimensionMutation.mutate({ framework: activeQuiz, primaryType: result.primaryType, scores: result.scores });
+    }
+  };
+
   if (isLoading) {
     return (
-      <div className="flex justify-center py-20">
-        <div className="animate-pulse flex items-center gap-2 text-[#F04D98]">
-          <User className="h-6 w-6 animate-bounce" />
-          <span>Loading profile...</span>
-        </div>
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="animate-pulse text-[#F04D98]">Loading profile...</div>
       </div>
     );
   }
 
-  if (!profile) {
+  if (!profile?.user) {
     return (
-      <div className="text-center py-20 text-gray-400">
-        <User className="h-16 w-16 mx-auto mb-4 opacity-20" />
-        <p>Profile not found</p>
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-4">
+        <User className="h-16 w-16 text-gray-600 mb-4" />
+        <h2 className="text-xl font-semibold mb-2">Profile Not Found</h2>
+        <p className="text-gray-400">This user doesn't exist or their profile is private.</p>
       </div>
     );
   }
 
   const { user, scores, achievements, followerCount, followingCount } = profile;
-
-  const startEdit = () => {
-    setEditUsername(user.username || "");
-    setEditBio(user.bio || "");
-    setIsEditing(true);
-  };
+  const hasAstro = personalityProfile?.astroProfile?.sunSign;
+  const hasHD = personalityProfile?.humanDesign?.type;
+  const mbti = personalityProfile?.personalityDimensions?.find((d) => d.framework === 'mbti');
+  const enneagram = personalityProfile?.personalityDimensions?.find((d) => d.framework === 'enneagram');
+  const loveLang = personalityProfile?.personalityDimensions?.find((d) => d.framework === 'love_languages');
 
   return (
-    <div className="max-w-4xl mx-auto p-4 sm:p-6">
+    <div className="max-w-4xl mx-auto p-4 sm:p-6 pb-24">
+      <AnimatePresence>
+        {activeQuiz && (
+          <QuizWizard
+            framework={activeQuiz}
+            onComplete={handleQuizComplete}
+            onClose={() => setActiveQuiz(null)}
+          />
+        )}
+      </AnimatePresence>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -317,15 +406,6 @@ export default function Profile() {
           style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.25) 0%, transparent 60%)' }}
           animate={{ opacity: [0.4, 0.8, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute inset-0 pointer-events-none"
-          style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(240, 77, 152, 0.1), transparent)',
-            backgroundSize: '200% 100%'
-          }}
-          animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
         />
         <div className="relative z-10 p-4 sm:p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
@@ -358,101 +438,422 @@ export default function Profile() {
                   placeholder="Bio"
                   className="bg-white/10 border-white/20 text-white"
                 />
-                <div className="flex gap-2">
+                <div className="flex gap-2 justify-center md:justify-start">
                   <Button
-                    data-testid="button-save-profile"
+                    size="sm"
                     onClick={() => updateMutation.mutate()}
                     disabled={updateMutation.isPending}
-                    className="bg-[#F04D98]"
+                    className="bg-green-600 hover:bg-green-700"
+                    data-testid="button-save-profile"
                   >
-                    <Check className="h-4 w-4 mr-1" />
+                    <Check className="w-4 h-4 mr-1" />
                     Save
                   </Button>
                   <Button
-                    data-testid="button-cancel-edit"
+                    size="sm"
                     variant="outline"
                     onClick={() => setIsEditing(false)}
                     className="border-white/20"
+                    data-testid="button-cancel-edit"
                   >
-                    <X className="h-4 w-4 mr-1" />
+                    <X className="w-4 h-4 mr-1" />
                     Cancel
                   </Button>
                 </div>
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-3 justify-center md:justify-start mb-1 sm:mb-2">
-                  <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">{user.username || user.firstName || "Anonymous"}</h1>
-                  {user.isOnline && (
-                    <span className="w-2 h-2 sm:w-3 sm:h-3 bg-green-400 rounded-full animate-pulse" />
+                <div className="flex items-center gap-2 justify-center md:justify-start flex-wrap">
+                  <h1 className="text-xl sm:text-2xl font-bold font-display text-glow-strong" data-testid="text-username">
+                    {user.username || user.firstName || "Mysterious Soul"}
+                  </h1>
+                  {(user as any).title && (
+                    <Badge className="bg-gradient-to-r from-[#F04D98]/30 to-purple-600/30 border-[#F04D98]/50 text-[#F04D98]">
+                      {(user as any).title}
+                    </Badge>
+                  )}
+                  {personalityProfile?.nickname && (
+                    <Badge className="bg-gradient-to-r from-purple-600/30 to-indigo-600/30 border-purple-500/50 text-purple-400">
+                      <Sparkles className="w-3 h-3 mr-1" />
+                      {personalityProfile.nickname}
+                    </Badge>
                   )}
                 </div>
-                <p className="text-[#F04D98] font-medium text-sm sm:text-base mb-1 sm:mb-2">{user.title || "Aspiring Charmer"}</p>
-                <p className="text-gray-400 text-sm mb-3 sm:mb-4 italic-whisper">{user.bio || "A mysterious charmer..."}</p>
-
-                <div className="flex gap-4 justify-center md:justify-start text-xs sm:text-sm mb-3">
-                  <span className="text-gray-400">
-                    <strong className="text-white">{followerCount}</strong> followers
-                  </span>
-                  <span className="text-gray-400">
-                    <strong className="text-white">{followingCount}</strong> following
-                  </span>
-                </div>
-                
+                <p className="text-gray-400 text-sm mt-1" data-testid="text-bio">
+                  {(user as any).bio || "No bio yet"}
+                </p>
                 <SocialLinks user={user} />
+                <div className="flex gap-4 mt-3 justify-center md:justify-start text-sm">
+                  <Link href={`/followers/${user.id}`} className="hover:text-[#F04D98] transition-colors">
+                    <span className="font-semibold" data-testid="text-followers">{followerCount}</span>
+                    <span className="text-gray-400 ml-1">Followers</span>
+                  </Link>
+                  <Link href={`/following/${user.id}`} className="hover:text-[#F04D98] transition-colors">
+                    <span className="font-semibold" data-testid="text-following">{followingCount}</span>
+                    <span className="text-gray-400 ml-1">Following</span>
+                  </Link>
+                </div>
               </>
             )}
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex gap-2">
             {isOwnProfile ? (
               !isEditing && (
-                <>
-                  <Button 
-                    data-testid="button-edit-profile"
-                    onClick={startEdit}
-                    variant="outline" 
-                    className="border-white/20"
-                  >
-                    <Edit2 className="h-4 w-4 mr-2" />
-                    Edit Profile
-                  </Button>
-                  <ShareButton 
-                    title="Check out my Sacred Rizz Profile"
-                    text={`Level ${user.level} charmer with a ${user.highestScore || 0} high score on Sacred Rizz!`}
-                    url={typeof window !== 'undefined' ? `${window.location.origin}/profile/${profileUserId}` : ''}
-                  />
-                </>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setEditUsername(user.username || "");
+                    setEditBio((user as any).bio || "");
+                    setIsEditing(true);
+                  }}
+                  className="border-[#F04D98]/50 text-[#F04D98] hover:bg-[#F04D98]/10"
+                  data-testid="button-edit-profile"
+                >
+                  <Edit2 className="w-4 h-4 mr-1" />
+                  Edit
+                </Button>
               )
-            ) : isAuthenticated && (
+            ) : (
               <Button
-                data-testid="button-follow"
+                size="sm"
                 onClick={() => followMutation.mutate()}
                 disabled={followMutation.isPending}
-                className={isFollowing ? "bg-white/10" : "bg-[#F04D98]"}
+                className={isFollowing 
+                  ? "bg-white/10 text-white hover:bg-white/20" 
+                  : "bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                }
+                data-testid="button-follow"
               >
-                <Users className="h-4 w-4 mr-2" />
-                {isFollowing ? "Unfollow" : "Follow"}
+                {isFollowing ? "Following" : "Follow"}
               </Button>
             )}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
-          <ImageStatBox image={starsImage} value={user.highestScore || 0} label="Best Score" />
+        <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-6">
+          <ImageStatBox image={starsImage} value={scores[0]?.score || 0} label="Best Score" />
           <ImageStatBox image={energyImage} value={user.xp || 0} label="XP" />
           <ImageStatBox image={fireImage} value={user.streak || 0} label="Streak" />
-          <ImageStatBox image={hourglassImage} value={user.totalSessions || 0} label="Sessions" />
+          <ImageStatBox image={hourglassImage} value={scores.length} label="Sessions" />
         </div>
         </div>
       </motion.div>
 
-      <Tabs defaultValue="scores" className="w-full">
+      <Tabs defaultValue="cosmic" className="w-full">
         <TabsList className="bg-white/5 border border-white/10 flex-wrap h-auto gap-1">
-          <TabsTrigger value="scores" data-testid="tab-scores">Recent Scores</TabsTrigger>
-          <TabsTrigger value="achievements" data-testid="tab-achievements">Achievements</TabsTrigger>
           <TabsTrigger value="cosmic" data-testid="tab-cosmic">Cosmic Identity</TabsTrigger>
+          <TabsTrigger value="personality" data-testid="tab-personality">Personality</TabsTrigger>
+          <TabsTrigger value="scores" data-testid="tab-scores">Scores</TabsTrigger>
+          <TabsTrigger value="achievements" data-testid="tab-achievements">Achievements</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="cosmic" className="mt-6 space-y-6">
+          {isOwnProfile && (
+            <ProfileCard title="Birth Information" icon={Calendar} completed={!!personalityProfile?.birthData?.birthDate}>
+              <p className="text-gray-400 text-sm mb-4">
+                Your birth data is the foundation of your cosmic profile. This unlocks your astrological chart, Human Design, and Love Card.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label className="text-gray-300">Birth Date</Label>
+                  <Input
+                    type="date"
+                    value={birthDate || (personalityProfile?.birthData?.birthDate ? new Date(personalityProfile.birthData.birthDate).toISOString().split('T')[0] : "")}
+                    onChange={(e) => setBirthDate(e.target.value)}
+                    className="bg-white/5 border-white/10 mt-1"
+                    data-testid="input-birth-date"
+                  />
+                </div>
+                <div>
+                  <Label className="text-gray-300">Birth Time (optional)</Label>
+                  <Input
+                    type="time"
+                    value={birthTime || personalityProfile?.birthData?.birthTime || ""}
+                    onChange={(e) => setBirthTime(e.target.value)}
+                    className="bg-white/5 border-white/10 mt-1"
+                    data-testid="input-birth-time"
+                  />
+                </div>
+                <div>
+                  <Label className="text-gray-300">Birth City</Label>
+                  <Input
+                    placeholder="e.g., Los Angeles"
+                    value={birthCity || personalityProfile?.birthData?.birthCity || ""}
+                    onChange={(e) => setBirthCity(e.target.value)}
+                    className="bg-white/5 border-white/10 mt-1"
+                    data-testid="input-birth-city"
+                  />
+                </div>
+                <div>
+                  <Label className="text-gray-300">Birth Country</Label>
+                  <Input
+                    placeholder="e.g., United States"
+                    value={birthCountry || personalityProfile?.birthData?.birthCountry || ""}
+                    onChange={(e) => setBirthCountry(e.target.value)}
+                    className="bg-white/5 border-white/10 mt-1"
+                    data-testid="input-birth-country"
+                  />
+                </div>
+              </div>
+              <div className="flex gap-3 mt-6">
+                <Button
+                  onClick={() => saveBirthDataMutation.mutate()}
+                  disabled={saveBirthDataMutation.isPending || calculateProfileMutation.isPending || (!birthDate && !personalityProfile?.birthData?.birthDate)}
+                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  data-testid="button-save-birth"
+                >
+                  {(saveBirthDataMutation.isPending || calculateProfileMutation.isPending) ? (
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  ) : (
+                    <Sparkles className="w-4 h-4 mr-2" />
+                  )}
+                  {saveBirthDataMutation.isPending ? "Saving..." : calculateProfileMutation.isPending ? "Calculating..." : "Reveal My Cosmic Identity"}
+                </Button>
+              </div>
+            </ProfileCard>
+          )}
+
+          {hasAstro && (
+            <ProfileCard title="Astrological Chart" icon={Star} completed>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="text-3xl mb-1">{ZODIAC_EMOJI[personalityProfile!.astroProfile!.sunSign!] || "☀️"}</div>
+                  <div className="text-sm text-gray-400">Sun Sign</div>
+                  <div className="font-semibold text-white">{personalityProfile!.astroProfile!.sunSign}</div>
+                </div>
+                {personalityProfile!.astroProfile!.moonSign && (
+                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                    <div className="text-3xl mb-1">🌙</div>
+                    <div className="text-sm text-gray-400">Moon Sign</div>
+                    <div className="font-semibold text-white">{personalityProfile!.astroProfile!.moonSign}</div>
+                  </div>
+                )}
+                {personalityProfile!.astroProfile!.risingSign && (
+                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                    <div className="text-3xl mb-1">⬆️</div>
+                    <div className="text-sm text-gray-400">Rising Sign</div>
+                    <div className="font-semibold text-white">{personalityProfile!.astroProfile!.risingSign}</div>
+                  </div>
+                )}
+                {personalityProfile!.astroProfile!.venusSign && (
+                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                    <div className="text-3xl mb-1">💕</div>
+                    <div className="text-sm text-gray-400">Venus Sign</div>
+                    <div className="font-semibold text-white">{personalityProfile!.astroProfile!.venusSign}</div>
+                  </div>
+                )}
+                {personalityProfile!.astroProfile!.marsSign && (
+                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                    <div className="text-3xl mb-1">🔥</div>
+                    <div className="text-sm text-gray-400">Mars Sign</div>
+                    <div className="font-semibold text-white">{personalityProfile!.astroProfile!.marsSign}</div>
+                  </div>
+                )}
+                {personalityProfile!.astroProfile!.dominantElement && (
+                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                    <div className="text-3xl mb-1">✨</div>
+                    <div className="text-sm text-gray-400">Element</div>
+                    <div className="font-semibold text-white">{personalityProfile!.astroProfile!.dominantElement}</div>
+                  </div>
+                )}
+              </div>
+              
+              {personalityProfile!.astroProfile!.loveCard && (
+                <div className="mt-6 bg-gradient-to-br from-[#F04D98]/30 to-pink-600/30 rounded-2xl p-6 border border-[#F04D98]/30">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="text-4xl">💕</div>
+                    <div>
+                      <div className="text-sm text-[#F04D98] uppercase tracking-wider">Your Love Card</div>
+                      <div className="text-2xl font-bold text-white">{personalityProfile!.astroProfile!.loveCard}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Badge className="bg-white/10 text-gray-300">{personalityProfile!.astroProfile!.loveCardSuit}</Badge>
+                    <span className="text-xs text-gray-400">Used for compatibility matching</span>
+                  </div>
+                  {personalityProfile!.astroProfile!.loveCardMeaning && (
+                    <p className="text-gray-300 italic leading-relaxed">
+                      {personalityProfile!.astroProfile!.loveCardMeaning}
+                    </p>
+                  )}
+                </div>
+              )}
+            </ProfileCard>
+          )}
+
+          {hasHD && (
+            <ProfileCard title="Human Design" icon={Zap} completed>
+              <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center mb-4">
+                <div className="text-4xl mb-2">✨</div>
+                <div className="text-2xl font-bold text-white mb-1">{personalityProfile!.humanDesign!.type}</div>
+                {personalityProfile!.humanDesign!.profile && (
+                  <div className="text-[#F04D98]">{personalityProfile!.humanDesign!.profile} Profile</div>
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {personalityProfile!.humanDesign!.strategy && (
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400">Strategy</div>
+                    <div className="font-semibold">{personalityProfile!.humanDesign!.strategy}</div>
+                  </div>
+                )}
+                {personalityProfile!.humanDesign!.authority && (
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400">Authority</div>
+                    <div className="font-semibold">{personalityProfile!.humanDesign!.authority}</div>
+                  </div>
+                )}
+                {personalityProfile!.humanDesign!.signature && (
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400">Signature</div>
+                    <div className="font-semibold text-green-400">{personalityProfile!.humanDesign!.signature}</div>
+                  </div>
+                )}
+                {personalityProfile!.humanDesign!.notSelfTheme && (
+                  <div className="bg-white/5 rounded-xl p-4">
+                    <div className="text-sm text-gray-400">Not-Self Theme</div>
+                    <div className="font-semibold text-red-400">{personalityProfile!.humanDesign!.notSelfTheme}</div>
+                  </div>
+                )}
+              </div>
+              {personalityProfile!.humanDesign!.incarnationCross && (
+                <div className="mt-4 bg-white/5 rounded-xl p-4">
+                  <div className="text-sm text-gray-400">Incarnation Cross</div>
+                  <div className="font-semibold">{personalityProfile!.humanDesign!.incarnationCross}</div>
+                </div>
+              )}
+            </ProfileCard>
+          )}
+
+          {personalityProfile?.palmReading && (
+            <ProfileCard title="Palm Reading" icon={Hand} completed>
+              <div className="grid grid-cols-3 gap-3 text-center mb-4">
+                <div className="bg-white/5 rounded-xl p-3">
+                  <div className="text-xl mb-1">💗</div>
+                  <div className="text-xs text-gray-400">Heart Line</div>
+                  <div className="text-sm text-white">Love & Emotions</div>
+                </div>
+                <div className="bg-white/5 rounded-xl p-3">
+                  <div className="text-xl mb-1">🧠</div>
+                  <div className="text-xs text-gray-400">Head Line</div>
+                  <div className="text-sm text-white">Mind & Logic</div>
+                </div>
+                <div className="bg-white/5 rounded-xl p-3">
+                  <div className="text-xl mb-1">🌟</div>
+                  <div className="text-xs text-gray-400">Life Line</div>
+                  <div className="text-sm text-white">Vitality & Path</div>
+                </div>
+              </div>
+              {personalityProfile.palmReading.loveInsights && (
+                <div className="bg-gradient-to-br from-amber-600/20 to-orange-600/20 rounded-xl p-4 border border-amber-500/30">
+                  <div className="text-sm text-amber-400 mb-2">Love Insights</div>
+                  <p className="text-gray-300 text-sm">{personalityProfile.palmReading.loveInsights}</p>
+                </div>
+              )}
+            </ProfileCard>
+          )}
+
+          {!hasAstro && !hasHD && !isOwnProfile && (
+            <div className="text-center py-12 text-gray-400">
+              <Star className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <p>This user hasn't revealed their cosmic identity yet</p>
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="personality" className="mt-6 space-y-6">
+          <ProfileCard title="MBTI Type" icon={Brain} completed={mbti?.quizCompleted}>
+            {mbti?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
+                  <div className="text-gray-400 text-sm">Verified through assessment</div>
+                </div>
+                {isOwnProfile && (
+                  <Button variant="outline" onClick={() => setActiveQuiz("mbti")} className="w-full border-white/20" data-testid="button-retake-mbti">
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                    Retake Assessment
+                  </Button>
+                )}
+              </div>
+            ) : isOwnProfile ? (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">Discover your personality type through a 20-question assessment.</p>
+                <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-mbti">
+                  <Play className="w-4 h-4 mr-2" />
+                  Take Test (5 min)
+                </Button>
+              </div>
+            ) : (
+              <div className="text-center py-6 text-gray-400">
+                <Brain className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                <p>Not completed yet</p>
+              </div>
+            )}
+          </ProfileCard>
+
+          <ProfileCard title="Enneagram Type" icon={Heart} completed={enneagram?.quizCompleted}>
+            {enneagram?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl font-bold text-white mb-2">Type {enneagram.primaryType}</div>
+                  <div className="text-[#F04D98]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
+                </div>
+                {isOwnProfile && (
+                  <Button variant="outline" onClick={() => setActiveQuiz("enneagram")} className="w-full border-white/20" data-testid="button-retake-enneagram">
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                    Retake Assessment
+                  </Button>
+                )}
+              </div>
+            ) : isOwnProfile ? (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">Uncover your core motivations through a 27-question assessment.</p>
+                <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-enneagram">
+                  <Play className="w-4 h-4 mr-2" />
+                  Take Test (7 min)
+                </Button>
+              </div>
+            ) : (
+              <div className="text-center py-6 text-gray-400">
+                <Heart className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                <p>Not completed yet</p>
+              </div>
+            )}
+          </ProfileCard>
+
+          <ProfileCard title="Love Language" icon={Heart} completed={loveLang?.quizCompleted}>
+            {loveLang?.quizCompleted ? (
+              <div className="space-y-4">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                  <div className="text-4xl mb-2">💕</div>
+                  <div className="text-2xl font-bold text-white mb-1">{LOVE_LANGUAGE_NAMES[loveLang.primaryType]}</div>
+                </div>
+                {isOwnProfile && (
+                  <Button variant="outline" onClick={() => setActiveQuiz("love_languages")} className="w-full border-white/20" data-testid="button-retake-love">
+                    <RefreshCw className="w-4 h-4 mr-2" />
+                    Retake Assessment
+                  </Button>
+                )}
+              </div>
+            ) : isOwnProfile ? (
+              <div className="space-y-4">
+                <p className="text-gray-400 text-sm">Discover how you give and receive love through 30 paired questions.</p>
+                <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-love">
+                  <Play className="w-4 h-4 mr-2" />
+                  Take Test (8 min)
+                </Button>
+              </div>
+            ) : (
+              <div className="text-center py-6 text-gray-400">
+                <Heart className="w-8 h-8 mx-auto mb-2 opacity-30" />
+                <p>Not completed yet</p>
+              </div>
+            )}
+          </ProfileCard>
+        </TabsContent>
 
         <TabsContent value="scores" className="mt-6">
           {scores.length === 0 ? (
@@ -521,126 +922,6 @@ export default function Profile() {
             </div>
           )}
         </TabsContent>
-
-        <TabsContent value="cosmic" className="mt-6">
-          {personalityProfile ? (
-              <div className="space-y-6">
-                {personalityProfile.astroProfile && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="bg-white/5 border border-white/10 rounded-xl p-4"
-                  >
-                    <h3 className="font-semibold mb-4 flex items-center gap-2">
-                      <Star className="w-5 h-5 text-amber-400" />
-                      Astrology
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {personalityProfile.astroProfile.sunSign && (
-                        <CosmicBadge label="Sun Sign" value={personalityProfile.astroProfile.sunSign} color="amber" />
-                      )}
-                      {personalityProfile.astroProfile.moonSign && (
-                        <CosmicBadge label="Moon Sign" value={personalityProfile.astroProfile.moonSign} color="purple" />
-                      )}
-                      {personalityProfile.astroProfile.risingSign && (
-                        <CosmicBadge label="Rising Sign" value={personalityProfile.astroProfile.risingSign} color="pink" />
-                      )}
-                      {personalityProfile.astroProfile.dominantElement && (
-                        <CosmicBadge label="Element" value={personalityProfile.astroProfile.dominantElement} color="blue" />
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-
-                {personalityProfile.humanDesign && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="bg-white/5 border border-white/10 rounded-xl p-4"
-                  >
-                    <h3 className="font-semibold mb-4 flex items-center gap-2">
-                      <Zap className="w-5 h-5 text-purple-400" />
-                      Human Design
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {personalityProfile.humanDesign.type && (
-                        <CosmicBadge label="Type" value={personalityProfile.humanDesign.type} color="purple" />
-                      )}
-                      {personalityProfile.humanDesign.strategy && (
-                        <CosmicBadge label="Strategy" value={personalityProfile.humanDesign.strategy} color="blue" />
-                      )}
-                      {personalityProfile.humanDesign.authority && (
-                        <CosmicBadge label="Authority" value={personalityProfile.humanDesign.authority} color="green" />
-                      )}
-                      {personalityProfile.humanDesign.profile && (
-                        <CosmicBadge label="Profile" value={personalityProfile.humanDesign.profile} color="amber" />
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-
-                {personalityProfile.personalityDimensions && personalityProfile.personalityDimensions.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="bg-white/5 border border-white/10 rounded-xl p-4"
-                  >
-                    <h3 className="font-semibold mb-4 flex items-center gap-2">
-                      <Target className="w-5 h-5 text-[#F04D98]" />
-                      Personality Types
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {personalityProfile.personalityDimensions.map((dim) => (
-                        <div key={dim.framework} className="bg-gradient-to-br from-[#F04D98]/10 to-purple-600/10 border border-[#F04D98]/20 rounded-xl p-4 text-center">
-                          <p className="text-xs text-gray-400 mb-1 uppercase">{dim.framework}</p>
-                          <p className="font-bold text-lg text-[#F04D98]">{dim.primaryType || "Not Set"}</p>
-                          {dim.quizCompleted && (
-                            <p className="text-xs text-green-400 mt-1">Quiz Completed</p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-
-                {(!personalityProfile.astroProfile && !personalityProfile.humanDesign && 
-                  (!personalityProfile.personalityDimensions || personalityProfile.personalityDimensions.length === 0)) && (
-                  <div className="text-center py-12">
-                    <Star className="h-12 w-12 mx-auto mb-4 text-[#F04D98] opacity-50" />
-                    <p className="text-gray-400 mb-4">Your cosmic identity awaits discovery!</p>
-                    <Link href="/cosmic-identity">
-                      <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
-                        <Star className="w-4 h-4 mr-2" />
-                        Discover Your Cosmic Identity
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-
-                <div className="text-center">
-                  <Link href="/cosmic-identity">
-                    <Button variant="outline" className="border-[#F04D98]/50 text-[#F04D98]">
-                      <Edit2 className="w-4 h-4 mr-2" />
-                      Edit Cosmic Identity
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <Star className="h-12 w-12 mx-auto mb-4 text-[#F04D98] opacity-50" />
-                <p className="text-gray-400 mb-4">Unlock your cosmic identity to find compatible matches!</p>
-                <Link href="/cosmic-identity">
-                  <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
-                    <Star className="w-4 h-4 mr-2" />
-                    Discover Your Cosmic Identity
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </TabsContent>
       </Tabs>
     </div>
   );
