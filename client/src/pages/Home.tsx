@@ -1,16 +1,19 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { 
   Mic, Trophy, Activity, Users, Swords, Flame, Zap, 
-  TrendingUp, Star, Target, Gift, GraduationCap
+  TrendingUp, Star, Target, Gift, GraduationCap, Sparkles, Sun
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
 import { useSEO } from "@/hooks/useSEO";
+import { useToast } from "@/hooks/use-toast";
 import { InviteModal } from "@/components/InviteModal";
+import { apiRequest } from "@/lib/queryClient";
 import type { User, Activity as ActivityType, RizzScore } from "@shared/schema";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
@@ -28,6 +31,8 @@ import toastImage from "@assets/generated_images/champagne_toast_celebration_han
 export default function Home() {
   const { user } = useAuth();
   const [showInviteModal, setShowInviteModal] = useState(false);
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   
   useSEO('/');
 
@@ -54,6 +59,28 @@ export default function Home() {
     queryFn: async () => {
       const res = await fetch("/api/scores/public");
       return res.json();
+    },
+  });
+
+  const { data: affirmations } = useQuery({
+    queryKey: ["/api/spiritual/affirmations"],
+    queryFn: async () => {
+      const res = await fetch("/api/spiritual/affirmations", { credentials: "include" });
+      if (!res.ok) return [];
+      return res.json();
+    },
+  });
+
+  const dailyAffirmation = affirmations?.[0] || null;
+
+  const completeAffirmationMutation = useMutation({
+    mutationFn: async (affirmationId: number) => {
+      return apiRequest("POST", `/api/spiritual/affirmations/${affirmationId}/use`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/spiritual/affirmations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({ title: "Affirmation complete!", description: "+5 XP earned" });
     },
   });
 
@@ -170,6 +197,41 @@ export default function Home() {
           image={roseImage}
         />
       </div>
+
+      {dailyAffirmation && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25 }}
+          className="mb-6 sm:mb-8"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <Sun className="w-5 h-5 text-amber-400" />
+            <h3 className="text-lg font-display font-semibold text-white">Daily Habits</h3>
+          </div>
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-600/20 to-orange-600/20 border border-amber-500/30 p-5"
+          >
+            <div className="text-center">
+              <div className="text-3xl mb-3">✨</div>
+              <p className="text-lg font-medium text-white italic mb-3">
+                "{dailyAffirmation.text}"
+              </p>
+              <Badge className="bg-white/10 text-gray-300 mb-4">{dailyAffirmation.category}</Badge>
+              <Button
+                onClick={() => completeAffirmationMutation.mutate(dailyAffirmation.id)}
+                disabled={completeAffirmationMutation.isPending}
+                className="w-full mt-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400"
+                data-testid="button-complete-affirmation"
+              >
+                <Sparkles className="w-4 h-4 mr-2" />
+                Speak This Affirmation (+5 XP)
+              </Button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
