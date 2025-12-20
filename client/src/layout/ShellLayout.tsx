@@ -199,31 +199,11 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <Link href="/feed" data-testid="nav-feed" className="flex items-center gap-1 text-[#F04D98] hover:text-[#d4427f] transition-colors">
-                  <Activity className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Feed</span>
-                </Link>
-                
-                <Link href="/leaderboard" data-testid="nav-ranks" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
-                  <Trophy className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Ranks</span>
-                </Link>
-                
-                <Link href="/clubs" data-testid="nav-circles" className="flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors">
-                  <Users className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Circles</span>
-                </Link>
-                
-                <Link href="/discover" data-testid="nav-discover" className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors">
-                  <Compass className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Discover</span>
-                </Link>
-
                 <NotificationCenter />
                 
-                <Link href="/premium" data-testid="nav-premium" className="flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
+                <Link href="/premium" data-testid="nav-premium" className="hidden md:flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors">
                   <Crown className="h-4 w-4" />
-                  <span className="text-sm hidden sm:inline">Premium</span>
+                  <span className="text-sm">Premium</span>
                 </Link>
                 
                 <Link href="/profile" data-testid="nav-profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -233,13 +213,13 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                       {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="hidden sm:block text-left">
+                  <div className="hidden md:block text-left">
                     <p className="text-sm font-medium">{user?.username || user?.firstName || "Charmer"}</p>
                     <p className="text-xs text-gray-400">Level {user?.level || 1}</p>
                   </div>
                 </Link>
                 
-                <a href="/api/logout">
+                <a href="/api/logout" className="hidden md:block">
                   <Button 
                     variant="ghost" 
                     size="sm" 
