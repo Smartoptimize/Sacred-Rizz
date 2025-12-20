@@ -36,10 +36,9 @@ import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighti
 import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 
 const navItems = [
-  { href: "/feed", label: "Feed", icon: Activity, image: roseImage },
-  { href: "/leaderboard", label: "Ranks", icon: Trophy, image: crownImage },
-  { href: "/clubs", label: "Circles", icon: Users, image: phoenixImage },
-  { href: "/discover", label: "Discover", icon: Users, image: toastImage },
+  { href: "/feed", label: "Feed", icon: Activity },
+  { href: "/leaderboard", label: "Ranks", icon: Trophy },
+  { href: "/clubs", label: "Circles", icon: Users },
 ];
 
 const mobileNavItems = [
@@ -95,7 +94,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
             </motion.div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-2">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location === item.href;
@@ -105,37 +104,17 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   href={item.href}
                   data-testid={`nav-${item.label.toLowerCase()}`}
                 >
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`relative overflow-hidden px-3 py-2 rounded-xl transition-all border ${
-                      isActive ? "ring-2 ring-[#F04D98]/60 border-[#F04D98]/50" : "border-white/10 hover:border-[#F04D98]/30"
+                  <Button
+                    variant="ghost"
+                    className={`px-3 py-2 rounded-lg font-medium transition-all ${
+                      isActive 
+                        ? "bg-[#F04D98]/20 text-[#F04D98] border border-[#F04D98]/40" 
+                        : "bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
                     }`}
                   >
-                    <img 
-                      src={item.image} 
-                      alt="" 
-                      className="absolute inset-0 w-full h-full object-cover opacity-60"
-                    />
-                    <div className={`absolute inset-0 ${
-                      isActive 
-                        ? "bg-gradient-to-r from-[#F04D98]/50 to-purple-600/50" 
-                        : "bg-gradient-to-r from-[#0B0714]/60 to-[#0B0714]/40"
-                    }`} />
-                    {isActive && (
-                      <motion.div
-                        className="absolute inset-0 bg-[#F04D98]/30"
-                        animate={{ opacity: [0.3, 0.5, 0.3] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      />
-                    )}
-                    <div className="relative z-10 flex items-center gap-2">
-                      <Icon className={`h-4 w-4 ${isActive ? "text-[#F04D98] drop-shadow-lg" : "text-white"}`} />
-                      <span className={`text-sm font-medium ${isActive ? "text-white text-shadow" : "text-white"}`}>
-                        {item.label}
-                      </span>
-                    </div>
-                  </motion.div>
+                    <Icon className={`h-4 w-4 mr-2 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                    {item.label}
+                  </Button>
                 </Link>
               );
             })}
@@ -230,6 +209,12 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-48 bg-[#151320] border-pink-500/20" align="center">
+                <Link href="/discover">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-discover">
+                    <Compass className="h-4 w-4 mr-2 text-cyan-400" />
+                    <span className="text-white">Discover</span>
+                  </DropdownMenuItem>
+                </Link>
                 <Link href="/moments">
                   <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-moments">
                     <Heart className="h-4 w-4 mr-2 text-pink-400" />
