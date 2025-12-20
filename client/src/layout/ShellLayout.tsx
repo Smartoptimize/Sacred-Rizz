@@ -52,8 +52,7 @@ const desktopBottomNavItems = [
 ];
 
 const desktopMoreMenuItems = [
-  { href: "/tarot", label: "Tarot Reading", icon: Wand2, color: "text-purple-400" },
-  { href: "/divination", label: "Crystal Ball", icon: Eye, color: "text-cyan-400" },
+  { href: "/cosmic-events", label: "Events", icon: Calendar, color: "text-[#F04D98]" },
   { href: "/moments", label: "Moments", icon: Heart, color: "text-pink-400" },
   { href: "/mentorship", label: "Mentorship", icon: GraduationCap, color: "text-amber-400" },
   { href: "/messages", label: "Messages", icon: MessageCircle, color: "text-blue-400" },
