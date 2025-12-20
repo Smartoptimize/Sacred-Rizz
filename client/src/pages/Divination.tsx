@@ -23,6 +23,13 @@ const DIVINATION_TOOLS = [
     color: "from-purple-600 to-indigo-600",
   },
   {
+    id: "love_cards",
+    name: "Love Card Reading",
+    emoji: "💕",
+    description: "Special deck for matters of the heart",
+    color: "from-[#F04D98] to-pink-600",
+  },
+  {
     id: "iching",
     name: "I Ching Oracle",
     emoji: "☯️",
