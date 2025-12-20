@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass
+  Sparkles, Mic, Trophy, Users, Activity, Crown, LogOut, User, Zap, Award, Settings, GraduationCap, Star, Calendar, MessageCircle, Heart, Menu, Wand2, Eye, Compass, Video, Bot, ChevronDown
 } from "lucide-react";
 import {
   Sheet,
@@ -140,54 +140,91 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               );
             })}
             
+            {/* Speed Date Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden px-3 py-2 rounded-xl transition-all cursor-pointer bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-purple-500/30 hover:border-purple-400/50"
+                <Button
+                  variant="ghost"
+                  className="relative overflow-hidden px-4 py-2 rounded-xl bg-gradient-to-r from-[#F04D98]/30 to-rose-600/30 border border-[#F04D98]/40 hover:border-[#F04D98]/60 hover:bg-[#F04D98]/20"
+                  data-testid="nav-speed-dates-menu"
+                >
+                  <Heart className="h-4 w-4 text-[#F04D98] mr-2" />
+                  <span className="text-sm font-medium text-white">Speed Date</span>
+                  <ChevronDown className="h-3 w-3 text-white/70 ml-1" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-72 bg-[#151320] border-[#F04D98]/20" align="center">
+                <Link href="/score">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-ai">
+                    <Bot className="h-5 w-5 mr-3 text-purple-400" />
+                    <div className="flex flex-col">
+                      <span className="text-white font-medium">Practice with Saphira</span>
+                      <span className="text-xs text-gray-400">AI-powered warm-up session</span>
+                    </div>
+                  </DropdownMenuItem>
+                </Link>
+                <DropdownMenuSeparator className="bg-white/10" />
+                <Link href="/speed-dates">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-live">
+                    <Video className="h-5 w-5 mr-3 text-[#F04D98]" />
+                    <div className="flex flex-col">
+                      <span className="text-white font-medium">Match with Someone</span>
+                      <span className="text-xs text-gray-400">Live video date with a real person</span>
+                    </div>
+                  </DropdownMenuItem>
+                </Link>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Explore Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="relative overflow-hidden px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-600/20"
                   data-testid="nav-explore-menu"
                 >
-                  <div className="relative z-10 flex items-center gap-2">
-                    <Compass className="h-4 w-4 text-purple-400" />
-                    <span className="text-sm font-medium text-white">Explore</span>
-                  </div>
-                </motion.div>
+                  <Compass className="h-4 w-4 text-purple-400 mr-2" />
+                  <span className="text-sm font-medium text-white">Explore</span>
+                  <ChevronDown className="h-3 w-3 text-white/70 ml-1" />
+                </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+              <DropdownMenuContent className="w-56 bg-[#151320] border-purple-500/20" align="center">
+                <div className="px-2 py-1.5 text-xs font-semibold text-purple-400 uppercase tracking-wide">Mystic Tools</div>
                 <Link href="/tarot">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-tarot">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-tarot">
                     <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
                     <span className="text-white">Tarot Reading</span>
                   </DropdownMenuItem>
                 </Link>
                 <Link href="/divination">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-divination">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-divination">
                     <Eye className="h-4 w-4 mr-2 text-cyan-400" />
                     <span className="text-white">Crystal Ball</span>
                   </DropdownMenuItem>
                 </Link>
                 <Link href="/spiritual">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-spiritual">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-spiritual">
                     <Compass className="h-4 w-4 mr-2 text-emerald-400" />
                     <span className="text-white">Spiritual Guide</span>
                   </DropdownMenuItem>
                 </Link>
                 <DropdownMenuSeparator className="bg-white/10" />
+                <div className="px-2 py-1.5 text-xs font-semibold text-pink-400 uppercase tracking-wide">Community</div>
                 <Link href="/clubs">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-clubs">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-clubs-explore">
                     <Users className="h-4 w-4 mr-2 text-purple-400" />
                     <span className="text-white">Inner Circles</span>
                   </DropdownMenuItem>
                 </Link>
                 <Link href="/moments">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-moments">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-moments">
                     <Heart className="h-4 w-4 mr-2 text-pink-400" />
                     <span className="text-white">Moments</span>
                   </DropdownMenuItem>
                 </Link>
                 <Link href="/mentorship">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="nav-mentorship">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-mentorship">
                     <GraduationCap className="h-4 w-4 mr-2 text-amber-400" />
                     <span className="text-white">Mentorship</span>
                   </DropdownMenuItem>
@@ -199,32 +236,6 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <>
-                <Link href="/score" data-testid="nav-practice" className="hidden md:flex">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border border-[#F04D98]/30"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Mic className="h-4 w-4 text-[#F04D98]" />
-                      <span className="text-sm font-medium text-white">Practice</span>
-                    </div>
-                  </motion.div>
-                </Link>
-                
-                <Link href="/course" data-testid="nav-course" className="hidden md:flex">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative overflow-hidden px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-600/20 border border-amber-500/30"
-                  >
-                    <div className="flex items-center gap-2">
-                      <GraduationCap className="h-4 w-4 text-amber-400" />
-                      <span className="text-sm font-medium text-white">Course</span>
-                    </div>
-                  </motion.div>
-                </Link>
-
                 <NotificationCenter />
                 
                 <Link href="/premium" data-testid="nav-premium" className="hidden md:flex">
