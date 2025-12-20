@@ -2196,6 +2196,13 @@ export const watchRooms = pgTable("watch_rooms", {
   startedAt: timestamp("started_at"),
   completedAt: timestamp("completed_at"),
   createdAt: timestamp("created_at").defaultNow(),
+  // Event-related fields (when room is created as a scheduled event)
+  isEvent: boolean("is_event").default(false),
+  visibility: varchar("visibility").default("private"), // public, private
+  scheduledAt: timestamp("scheduled_at"),
+  description: text("description"),
+  capacity: integer("capacity").default(2), // max participants allowed
+  rsvpCount: integer("rsvp_count").default(0),
 });
 
 export const watchRoomParticipants = pgTable("watch_room_participants", {
@@ -2203,6 +2210,7 @@ export const watchRoomParticipants = pgTable("watch_room_participants", {
   roomId: integer("room_id").notNull().references(() => watchRooms.id),
   userId: varchar("user_id").notNull().references(() => users.id),
   role: varchar("role").default("guest"), // host, guest
+  rsvpStatus: varchar("rsvp_status").default("confirmed"), // pending, confirmed, cancelled (for events)
   reactionCount: integer("reaction_count").default(0),
   pollVotes: integer("poll_votes").default(0),
   joinedAt: timestamp("joined_at").defaultNow(),
