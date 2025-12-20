@@ -60,6 +60,35 @@ The coach portal enables professional dating coaches to manage their practice th
 
 **API Routes:** All under `/api/coach/*` with authentication required
 
+### Speed Date Video Platform
+Live video speed dating with intelligent personality-based matching:
+
+**Compatibility Matching Engine** (`server/engine/compatibilityMatcher.ts`):
+- **MBTI Compatibility**: Scores personality type pairings (e.g., INFJ-ENFP high compatibility)
+- **Enneagram Growth Pairs**: Matches types that support each other's growth
+- **Love Language Reciprocity**: Scores matching or complementary love languages
+- **Zodiac Sun Sign**: Element-based compatibility (fire-air, earth-water)
+- **Moon Sign Alignment**: Emotional wavelength matching
+- **Elemental Chemistry**: Dominant element compatibility scoring
+
+**Weighted Scoring Formula:**
+- Overall = (Astro × 40%) + (Personality × 60%)
+- Astro Score = Sun (40%) + Moon (35%) + Element (25%)
+- Personality Score = MBTI (40%) + Enneagram (30%) + Love Languages (30%)
+
+**WebRTC Video Calling**:
+- Real-time peer-to-peer video via WebRTC
+- WebSocket signaling for offer/answer/ICE candidate exchange
+- Room-based architecture with session codes
+- Controls: mute/unmute, camera on/off, end call
+
+**Key Files:**
+- `server/engine/compatibilityMatcher.ts`: Matching algorithm
+- `client/src/hooks/useWebRTC.ts`: WebRTC React hook
+- `client/src/pages/SpeedDates.tsx`: Video speed date UI
+
+**API Routes:** `/api/speed-dates/queue/join`, `/api/speed-dates/compatibility/:userId`
+
 ### Authentication Flow
 Replit OIDC authentication is used. Users authenticate via Replit's OAuth flow, sessions are stored in PostgreSQL, and the `isAuthenticated` middleware protects API routes. User data is upserted on first login.
 
