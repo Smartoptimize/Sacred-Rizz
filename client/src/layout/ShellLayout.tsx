@@ -145,52 +145,50 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="relative overflow-hidden px-4 py-2 rounded-xl bg-gradient-to-r from-[#F04D98]/30 to-rose-600/30 border border-[#F04D98]/40 hover:border-[#F04D98]/60 hover:bg-[#F04D98]/20"
+                  className="px-3 py-2 rounded-lg bg-gradient-to-r from-[#F04D98] to-rose-500 text-white font-medium hover:opacity-90 border-0"
                   data-testid="nav-speed-dates-menu"
                 >
-                  <Heart className="h-4 w-4 text-[#F04D98] mr-2" />
-                  <span className="text-sm font-medium text-white">Speed Date</span>
-                  <ChevronDown className="h-3 w-3 text-white/70 ml-1" />
+                  <Heart className="h-4 w-4 mr-2" />
+                  Speed Date
+                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-72 bg-[#151320] border-[#F04D98]/20" align="center">
+              <DropdownMenuContent className="w-64 bg-[#151320] border-[#F04D98]/30" align="center">
                 <Link href="/score">
                   <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-ai">
                     <Bot className="h-5 w-5 mr-3 text-purple-400" />
                     <div className="flex flex-col">
                       <span className="text-white font-medium">Practice with Saphira</span>
-                      <span className="text-xs text-gray-400">AI-powered warm-up session</span>
+                      <span className="text-xs text-gray-400">AI warm-up session</span>
                     </div>
                   </DropdownMenuItem>
                 </Link>
-                <DropdownMenuSeparator className="bg-white/10" />
                 <Link href="/speed-dates">
                   <DropdownMenuItem className="cursor-pointer hover:bg-[#F04D98]/10 focus:bg-[#F04D98]/10 py-3" data-testid="nav-speed-date-live">
                     <Video className="h-5 w-5 mr-3 text-[#F04D98]" />
                     <div className="flex flex-col">
                       <span className="text-white font-medium">Match with Someone</span>
-                      <span className="text-xs text-gray-400">Live video date with a real person</span>
+                      <span className="text-xs text-gray-400">Live video with a real person</span>
                     </div>
                   </DropdownMenuItem>
                 </Link>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Explore Dropdown */}
+            {/* Mystic Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="relative overflow-hidden px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-600/20"
-                  data-testid="nav-explore-menu"
+                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 hover:border-purple-400/30"
+                  data-testid="nav-mystic-menu"
                 >
-                  <Compass className="h-4 w-4 text-purple-400 mr-2" />
-                  <span className="text-sm font-medium text-white">Explore</span>
-                  <ChevronDown className="h-3 w-3 text-white/70 ml-1" />
+                  <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
+                  Mystic
+                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-[#151320] border-purple-500/20" align="center">
-                <div className="px-2 py-1.5 text-xs font-semibold text-purple-400 uppercase tracking-wide">Mystic Tools</div>
+              <DropdownMenuContent className="w-48 bg-[#151320] border-purple-500/20" align="center">
                 <Link href="/tarot">
                   <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-tarot">
                     <Wand2 className="h-4 w-4 mr-2 text-purple-400" />
@@ -209,24 +207,45 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     <span className="text-white">Spiritual Guide</span>
                   </DropdownMenuItem>
                 </Link>
-                <DropdownMenuSeparator className="bg-white/10" />
-                <div className="px-2 py-1.5 text-xs font-semibold text-pink-400 uppercase tracking-wide">Community</div>
-                <Link href="/clubs">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-clubs-explore">
-                    <Users className="h-4 w-4 mr-2 text-purple-400" />
-                    <span className="text-white">Inner Circles</span>
+                <Link href="/cosmic-identity">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-cosmic">
+                    <Star className="h-4 w-4 mr-2 text-amber-400" />
+                    <span className="text-white">Cosmic Identity</span>
                   </DropdownMenuItem>
                 </Link>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Community Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white font-medium border border-white/10 hover:border-pink-400/30"
+                  data-testid="nav-community-menu"
+                >
+                  <Users className="h-4 w-4 mr-2 text-pink-400" />
+                  Community
+                  <ChevronDown className="h-3 w-3 ml-1 opacity-70" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-48 bg-[#151320] border-pink-500/20" align="center">
                 <Link href="/moments">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-moments">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-moments">
                     <Heart className="h-4 w-4 mr-2 text-pink-400" />
                     <span className="text-white">Moments</span>
                   </DropdownMenuItem>
                 </Link>
                 <Link href="/mentorship">
-                  <DropdownMenuItem className="cursor-pointer hover:bg-purple-600/10 focus:bg-purple-600/10" data-testid="nav-mentorship">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-mentorship">
                     <GraduationCap className="h-4 w-4 mr-2 text-amber-400" />
                     <span className="text-white">Mentorship</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/messages">
+                  <DropdownMenuItem className="cursor-pointer hover:bg-pink-600/10 focus:bg-pink-600/10" data-testid="nav-messages">
+                    <MessageCircle className="h-4 w-4 mr-2 text-blue-400" />
+                    <span className="text-white">Messages</span>
                   </DropdownMenuItem>
                 </Link>
               </DropdownMenuContent>
