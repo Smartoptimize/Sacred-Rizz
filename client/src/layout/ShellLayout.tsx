@@ -49,7 +49,6 @@ const desktopBottomNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
-  { href: "/divination", label: "Guidance", icon: Compass },
 ];
 
 const desktopMoreMenuItems = [
@@ -66,7 +65,6 @@ const mobileNavItems = [
   { href: "/cosmic-identity", label: "Cosmic", icon: Star },
   { href: "/score", label: "Practice", icon: Mic },
   { href: "/speed-dates", label: "Dates", icon: Heart },
-  { href: "/divination", label: "Guidance", icon: Compass },
   { href: "menu", label: "More", icon: Menu, isMenu: true },
 ];
 
