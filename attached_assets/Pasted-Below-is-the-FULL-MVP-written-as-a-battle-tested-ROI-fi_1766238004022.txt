@@ -1,0 +1,469 @@
+Below is the FULL MVP, written as a battle-tested, ROI-first MVP spec.
+This is intentionally tight. If it’s not here, it does not get built.
+
+
+---
+
+MVP SPEC — WatchVote
+
+One-Line Description
+
+Turn any YouTube video into a live group experience where phones control reactions and voting and the TV shows the results in real time.
+
+
+---
+
+STEP 1: CORE JOB-TO-BE-DONE
+
+When I’m watching a video with other people (in person or remote),
+I want an easy way for everyone to react and vote live from their phones,
+so I can make watching together more fun, social, and interactive.
+
+Primary pain:
+
+> Watching together is passive and awkward — only one person controls the experience.
+
+
+
+
+---
+
+STEP 2: MVP PROMISE (TIME-TO-VALUE)
+
+> In under 30 seconds, a host can start a WatchVote room and a group can react and vote live on their phones, with results instantly visible on the main screen — no accounts required.
+
+
+
+This promise is the scope boundary.
+
+
+---
+
+STEP 3: SINGLE SUCCESS MOMENT
+
+The success moment happens when:
+
+A user taps a reaction or vote on their phone
+
+The result appears instantly on the shared screen
+
+Other people react and laugh / respond
+
+
+If that moment doesn’t feel immediate and satisfying, the MVP fails.
+
+
+---
+
+STEP 4: MVP STORY MAP (ANTI-OVERBUILD)
+
+🟦 BLUE CARDS (Outcome Areas)
+
+1. Room Creation
+
+
+2. Viewer Join
+
+
+3. Live Interaction
+
+
+4. TV Display
+
+
+5. Monetization Hook
+
+
+6. Tracking & Stability
+
+
+
+
+---
+
+🟨 YELLOW CARDS + USER STORIES
+
+1. ROOM CREATION
+
+Capabilities
+
+Create a room
+
+Attach a YouTube video
+
+
+User Stories
+
+As a host, I want to paste a YouTube link so everyone watches the same thing
+
+As a host, I want a QR code or room code so others can join instantly
+
+
+Acceptance Criteria
+
+Room created in < 5 seconds
+
+QR + short code generated automatically
+
+Video loads reliably
+
+
+✅ IN MVP
+
+
+---
+
+2. VIEWER JOIN
+
+Capabilities
+
+Join room without login
+
+Auto-connect to live session
+
+
+User Stories
+
+As a viewer, I want to join with one tap so I don’t lose the moment
+
+
+Acceptance Criteria
+
+No account required
+
+Join time < 3 seconds
+
+Works on mobile browsers
+
+
+✅ IN MVP
+
+
+---
+
+3. LIVE INTERACTION (CORE VALUE)
+
+Capabilities
+
+Emoji reactions
+
+One active poll at a time
+
+
+Reactions
+
+👍 👎 😂 😬 🔥 (fixed set)
+
+
+Polls
+
+Yes / No
+
+1–5 rating
+
+Binary opinion (“Cringe / Iconic”)
+
+
+User Stories
+
+As a viewer, I want to tap reactions and see them instantly
+
+As a host, I want to start a poll everyone can vote on
+
+
+Acceptance Criteria
+
+Reaction latency < 300ms
+
+Poll results update in real time
+
+Only one poll active at a time
+
+Voting closes manually or after timer
+
+
+✅ IN MVP
+
+
+---
+
+4. TV / MAIN SCREEN DISPLAY
+
+Capabilities
+
+Video playback
+
+Reaction overlays
+
+Poll result visualization
+
+
+User Stories
+
+As a group, we want to see reactions and votes without covering the video
+
+
+Acceptance Criteria
+
+Reactions float and fade
+
+Poll results visible but unobtrusive
+
+Works on laptop + TV browser
+
+
+✅ IN MVP
+
+
+---
+
+5. MONETIZATION HOOK (MINIMAL)
+
+Capabilities
+
+Free vs paid limits
+
+
+Rules
+
+Free: reactions + 1 poll per session
+
+Paid: unlimited polls + watermark removed
+
+
+User Stories
+
+As a host, I want more polls if this is fun
+
+As a business, I want a reason to charge
+
+
+Acceptance Criteria
+
+Limit enforced reliably
+
+Upgrade CTA shown only when limit hit
+
+
+✅ IN MVP
+(Payment can be Stripe Checkout link, not full billing system)
+
+
+---
+
+6. TRACKING & STABILITY
+
+Capabilities
+
+Session analytics
+
+Basic error handling
+
+
+Tracked Metrics
+
+Rooms created
+
+Avg participants per room
+
+Reactions per user
+
+Polls started
+
+Repeat hosts
+
+
+Acceptance Criteria
+
+Data logged per session
+
+App does not crash under 20–50 concurrent users
+
+
+✅ IN MVP
+
+
+---
+
+STEP 5: MVP CUTLINE (CRITICAL)
+
+🚫 EXPLICITLY OUT
+
+Accounts / profiles
+
+Chat
+
+Multiple videos per room
+
+Games, trivia, bingo
+
+Creator dashboards
+
+Moderation tools
+
+Replays
+
+AI anything
+
+
+If it doesn’t support watch → react → vote → see result, it’s out.
+
+
+---
+
+STEP 6: THIN SLICE WORKFLOW (END-TO-END)
+
+1. Host opens app
+
+
+2. Pastes YouTube link
+
+
+3. QR appears on TV
+
+
+4. Viewers join on phones
+
+
+5. Reactions start flying
+
+
+6. Host launches a poll
+
+
+7. Results update live
+
+
+8. Limit hit → optional upgrade
+
+
+
+One continuous flow. No branches.
+
+
+---
+
+STEP 7: MONETIZATION (REVENUE AS A FEATURE)
+
+Model
+
+Free + one paid unlock
+
+
+Pricing (example)
+
+$5 per event
+or
+
+$9/month for unlimited sessions
+
+
+Why this works
+
+Clear value moment before paywall
+
+Hosts feel the limit at the right time
+
+No complex plans
+
+
+
+---
+
+STEP 8: GO / ITERATE / KILL METRICS (30 DAYS)
+
+You decide fast.
+
+GO if:
+
+≥40% of rooms have 5+ participants
+
+Avg ≥10 reactions per user
+
+≥25% of hosts create a second room
+
+
+ITERATE if:
+
+Usage strong but retention weak
+
+
+KILL if:
+
+People try once and don’t reuse
+
+
+No vanity metrics. Only behavior.
+
+
+---
+
+STEP 9: BUILD ORDER (DISCIPLINE)
+
+1. Room + YouTube embed
+
+
+2. Join flow (QR + code)
+
+
+3. Real-time reactions (WebSockets)
+
+
+4. Single poll system
+
+
+5. TV overlay UI
+
+
+6. Limits + upgrade link
+
+
+7. Analytics
+
+
+8. Error handling
+
+
+
+Stop. Ship. Test.
+
+
+---
+
+Why This MVP Is Dangerous (in a good way)
+
+Solves a real social friction
+
+Feels fun instantly
+
+Works everywhere
+
+Expands into:
+
+Bars
+
+Dates
+
+Classrooms
+
+Creator watch parties
+
+Games later
+
+
+
+
+---
+
+If you want next:
+
+Replit exact tech stack
+
+WebSocket event schema
+
+Landing page copy
+
+Or a bar-first variant
+
+
+Say which one.
