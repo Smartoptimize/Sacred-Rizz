@@ -404,7 +404,7 @@ export default function Spiritual() {
               <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
               <div className="relative">
                 <div className="text-3xl mb-2">🔮</div>
-                <h3 className="text-sm font-semibold text-white">Crystal Ball</h3>
+                <h3 className="text-sm font-semibold text-white">Mystic Tools</h3>
                 <p className="text-white/60 text-xs">Palm & I Ching</p>
               </div>
               <ChevronRight className="absolute bottom-3 right-3 w-4 h-4 text-white/40" />

@@ -111,7 +111,7 @@ export default function CosmicIdentity() {
   
   useEffect(() => {
     const newTab = params.get("tab");
-    if (newTab && ["birth", "astro", "human-design", "personality", "palm"].includes(newTab)) {
+    if (newTab && ["birth", "astro", "human-design", "personality", "palm", "love-cards"].includes(newTab)) {
       setActiveTab(newTab);
     }
   }, [searchString]);
@@ -328,8 +328,33 @@ export default function CosmicIdentity() {
         </div>
       </motion.div>
 
+      {/* Love Cards Quick Access */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-6"
+      >
+        <div 
+          onClick={() => setActiveTab("love-cards")}
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#F04D98] to-pink-600 p-5 cursor-pointer hover:opacity-90 transition-opacity"
+          data-testid="quick-love-cards"
+        >
+          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="relative flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">💕</div>
+              <div>
+                <h3 className="text-lg font-semibold text-white">Love Cards Reading</h3>
+                <p className="text-white/80 text-sm">Discover your romantic energy with a special card deck</p>
+              </div>
+            </div>
+            <ChevronRight className="w-6 h-6 text-white/60" />
+          </div>
+        </div>
+      </motion.div>
+
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1 sm:grid sm:grid-cols-5">
+        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1 sm:grid sm:grid-cols-6">
           <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Calendar className="w-4 h-4 mr-1" />
             Birth
@@ -349,6 +374,10 @@ export default function CosmicIdentity() {
           <TabsTrigger value="palm" data-testid="tab-palm" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Hand className="w-4 h-4 mr-1" />
             Palm
+          </TabsTrigger>
+          <TabsTrigger value="love-cards" data-testid="tab-love-cards" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
+            <Heart className="w-4 h-4 mr-1" />
+            Love Cards
           </TabsTrigger>
         </TabsList>
 
@@ -699,6 +728,53 @@ export default function CosmicIdentity() {
                 <div className="text-xl mb-1">🌟</div>
                 <div className="text-xs text-gray-400">Life Line</div>
                 <div className="text-sm text-white">Vitality & Path</div>
+              </div>
+            </div>
+          </ProfileCard>
+        </TabsContent>
+
+        <TabsContent value="love-cards" className="space-y-6">
+          <ProfileCard title="Love Cards Reading" icon={Heart}>
+            <p className="text-gray-400 text-sm mb-4">
+              Draw from a special deck designed to reveal insights about your romantic energy, 
+              relationship patterns, and love potential.
+            </p>
+            
+            <div className="bg-gradient-to-br from-[#F04D98]/30 to-pink-600/20 rounded-xl p-5 mb-4">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-[#F04D98] to-pink-600 flex items-center justify-center text-3xl">
+                  💕
+                </div>
+                <div>
+                  <h4 className="text-white font-semibold mb-1">Romance Energy Reading</h4>
+                  <p className="text-gray-400 text-sm">Discover your current love vibration and what the cards reveal about your romantic path.</p>
+                </div>
+              </div>
+              <Button
+                className="w-full bg-gradient-to-r from-[#F04D98] to-pink-600 hover:from-[#d4427f] hover:to-pink-500"
+                data-testid="button-love-cards-reading"
+                onClick={() => window.location.href = '/divination?tool=love_cards'}
+              >
+                <Heart className="w-4 h-4 mr-2" />
+                Draw Love Cards (+15 XP)
+              </Button>
+            </div>
+            
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">💖</div>
+                <div className="text-xs text-gray-400">Self-Love</div>
+                <div className="text-sm text-white">Inner Worth</div>
+              </div>
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">💑</div>
+                <div className="text-xs text-gray-400">Partnership</div>
+                <div className="text-sm text-white">Connection</div>
+              </div>
+              <div className="bg-white/5 rounded-xl p-3">
+                <div className="text-xl mb-1">✨</div>
+                <div className="text-xs text-gray-400">Destiny</div>
+                <div className="text-sm text-white">Love Path</div>
               </div>
             </div>
           </ProfileCard>

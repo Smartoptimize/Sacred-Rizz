@@ -36,13 +36,6 @@ const DIVINATION_TOOLS = [
     description: "Ancient Chinese wisdom for love",
     color: "from-emerald-600 to-teal-600",
   },
-  {
-    id: "love_cards",
-    name: "Love Cards",
-    emoji: "💕",
-    description: "Special deck for romance readings",
-    color: "from-[#F04D98] to-pink-600",
-  },
 ];
 
 function DivinationCard({ tool, onClick }: { tool: typeof DIVINATION_TOOLS[0]; onClick?: () => void }) {
