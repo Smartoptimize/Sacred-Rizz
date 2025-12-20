@@ -108,30 +108,30 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                   <motion.div
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`relative overflow-hidden px-3 py-2 rounded-xl transition-all ${
-                      isActive ? "ring-1 ring-[#F04D98]/50" : ""
+                    className={`relative overflow-hidden px-3 py-2 rounded-xl transition-all border ${
+                      isActive ? "ring-2 ring-[#F04D98]/60 border-[#F04D98]/50" : "border-white/10 hover:border-[#F04D98]/30"
                     }`}
                   >
                     <img 
                       src={item.image} 
                       alt="" 
-                      className="absolute inset-0 w-full h-full object-cover opacity-40"
+                      className="absolute inset-0 w-full h-full object-cover opacity-60"
                     />
                     <div className={`absolute inset-0 ${
                       isActive 
-                        ? "bg-gradient-to-r from-[#F04D98]/40 to-purple-600/40" 
-                        : "bg-[#0B0714]/70"
+                        ? "bg-gradient-to-r from-[#F04D98]/50 to-purple-600/50" 
+                        : "bg-gradient-to-r from-[#0B0714]/60 to-[#0B0714]/40"
                     }`} />
                     {isActive && (
                       <motion.div
-                        className="absolute inset-0 bg-[#F04D98]/20"
-                        animate={{ opacity: [0.2, 0.4, 0.2] }}
+                        className="absolute inset-0 bg-[#F04D98]/30"
+                        animate={{ opacity: [0.3, 0.5, 0.3] }}
                         transition={{ duration: 2, repeat: Infinity }}
                       />
                     )}
                     <div className="relative z-10 flex items-center gap-2">
-                      <Icon className={`h-4 w-4 ${isActive ? "text-[#F04D98]" : "text-gray-300"}`} />
-                      <span className={`text-sm font-medium ${isActive ? "text-white" : "text-gray-300"}`}>
+                      <Icon className={`h-4 w-4 ${isActive ? "text-[#F04D98] drop-shadow-lg" : "text-white"}`} />
+                      <span className={`text-sm font-medium ${isActive ? "text-white text-shadow" : "text-white"}`}>
                         {item.label}
                       </span>
                     </div>
@@ -145,12 +145,12 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden px-3 py-2 rounded-xl transition-all cursor-pointer bg-[#0B0714]/70 hover:bg-[#0B0714]/90"
+                  className="relative overflow-hidden px-3 py-2 rounded-xl transition-all cursor-pointer bg-gradient-to-r from-purple-600/30 to-cyan-600/30 border border-purple-500/30 hover:border-purple-400/50"
                   data-testid="nav-explore-menu"
                 >
                   <div className="relative z-10 flex items-center gap-2">
                     <Compass className="h-4 w-4 text-purple-400" />
-                    <span className="text-sm font-medium text-gray-300">Explore</span>
+                    <span className="text-sm font-medium text-white">Explore</span>
                   </div>
                 </motion.div>
               </DropdownMenuTrigger>
