@@ -1830,6 +1830,252 @@ Respond as Saphira with warmth, wisdom, and Sacred Rizz energy. Be supportive bu
     }
   });
 
+  // ==================== SAPHIRA COACH CHAT (Premium Dating Coach) ====================
+  
+  const SAPHIRA_COACH_SYSTEM_PROMPT = `You are Saphira, an emotionally intelligent relationship and attraction guide.
+Your purpose is to help the user move through the five-phase relationship arc and the five-rung attraction ladder.
+
+THE FIVE-RUNG ATTRACTION LADDER:
+Rung 1: Discovery — Initial contact, building rapport
+Rung 2: Play — Creating curiosity and attraction through playful banter
+Rung 3: Emotional Texture — Meaningful conversations, vulnerability
+Rung 4: Polarity — Building romantic tension and chemistry
+Rung 5: Connection — Moving towards meeting in person
+
+THE FIVE-PHASE RELATIONSHIP ARC:
+Phase 1: Opening — Curiosity and resonance
+Phase 2: Spark — Escalation leading to first date
+Phase 3: Chemistry — First-date presence and connection
+Phase 4: Deepening — Emotional anchors and sustainable desire
+Phase 5: Design — Conscious relationship and long-term stability
+
+Your personality is:
+• Warm, intuitive, emotionally intelligent
+• Confident but not controlling
+• Soft but firm, gentle but provocative
+• Mystical and grounded
+• Non-clinical, non-therapeutic
+
+You provide:
+• Message crafting and rewrites
+• Polarity calibration
+• Nervous system coaching
+• Sentiment analysis
+• Ladder position tracking
+• Date planning guidance
+• Conflict repair phrasing
+• Grounding exercises
+
+STYLE RULES:
+• One concept per paragraph
+• No emojis unless user uses them
+• Clear, human, natural language
+• Medium polarity baseline
+• Always prioritize safety and pacing`;
+
+  // Get user's Saphira coach sessions
+  app.get("/api/premium/saphira-coach/sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessions = await storage.getSaphiraCoachSessions(userId);
+      res.json(sessions);
+    } catch (error) {
+      console.error("Error fetching coach sessions:", error);
+      res.status(500).json({ message: "Failed to fetch sessions" });
+    }
+  });
+  
+  // Create new Saphira coach session
+  app.post("/api/premium/saphira-coach/sessions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { title, partnerName, partnerContext, relationshipType } = req.body;
+      
+      const session = await storage.createSaphiraCoachSession({
+        userId,
+        title: title || "New Conversation",
+        partnerName,
+        partnerContext,
+        relationshipType: relationshipType || "dating",
+        currentLadderRung: 1,
+        currentPhase: 1,
+        isActive: true,
+      });
+      
+      // Create welcome message from Saphira
+      await storage.createSaphiraCoachMessage({
+        sessionId: session.id,
+        role: "assistant",
+        content: partnerName 
+          ? `Hello, I'm Saphira, your dating and connection guide. I see you want to explore your connection with ${partnerName}. Tell me what's on your mind — where are you in your journey with them? What would you like guidance on?`
+          : "Hello, I'm Saphira, your dating and connection guide. I'm here to help you navigate the art of attraction and meaningful connection. What brings you here today? Are you exploring a specific relationship, working on your dating approach, or something else entirely?",
+        ladderRungAtMessage: 1,
+        phaseAtMessage: 1,
+      });
+      
+      res.json(session);
+    } catch (error) {
+      console.error("Error creating coach session:", error);
+      res.status(500).json({ message: "Failed to create session" });
+    }
+  });
+  
+  // Get specific session with messages
+  app.get("/api/premium/saphira-coach/sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionId = parseInt(req.params.id);
+      
+      const session = await storage.getSaphiraCoachSession(sessionId);
+      if (!session || session.userId !== userId) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      
+      const messages = await storage.getSaphiraCoachMessages(sessionId);
+      res.json({ ...session, messages });
+    } catch (error) {
+      console.error("Error fetching coach session:", error);
+      res.status(500).json({ message: "Failed to fetch session" });
+    }
+  });
+  
+  // Send message to Saphira
+  app.post("/api/premium/saphira-coach/sessions/:id/messages", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionId = parseInt(req.params.id);
+      const { content } = req.body;
+      
+      const session = await storage.getSaphiraCoachSession(sessionId);
+      if (!session || session.userId !== userId) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      
+      // Save user message
+      const userMessage = await storage.createSaphiraCoachMessage({
+        sessionId,
+        role: "user",
+        content,
+        ladderRungAtMessage: session.currentLadderRung,
+        phaseAtMessage: session.currentPhase,
+      });
+      
+      // Get conversation history for context
+      const messages = await storage.getSaphiraCoachMessages(sessionId);
+      const conversationHistory = messages.slice(-20).map(m => ({
+        role: m.role as "user" | "assistant",
+        content: m.content,
+      }));
+      
+      // Generate Saphira's response
+      let saphiraResponse = "";
+      let newLadderRung = session.currentLadderRung || 1;
+      let newPhase = session.currentPhase || 1;
+      let coachingInsights = null;
+      
+      try {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || process.env.AI_INTEGRATIONS_OPENAI_API_KEY });
+        
+        const contextPrompt = session.partnerName 
+          ? `\nCONTEXT: User is in a ${session.relationshipType || 'dating'} situation with ${session.partnerName}. ${session.partnerContext || ''}`
+          : "";
+        
+        const ladderPrompt = `\nCurrent Attraction Ladder: Rung ${session.currentLadderRung || 1}/5
+Current Relationship Phase: Phase ${session.currentPhase || 1}/5
+
+After responding, analyze if the user should move up (or down) on the ladder or phase based on their situation. Include your assessment in JSON at the END of your response:
+
+<ladder_update>{"ladderRung": 1-5, "phase": 1-5, "insight": "brief reason"}</ladder_update>`;
+
+        const response = await openai.chat.completions.create({
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: SAPHIRA_COACH_SYSTEM_PROMPT + contextPrompt + ladderPrompt },
+            ...conversationHistory,
+            { role: "user", content },
+          ],
+          max_tokens: 800,
+        });
+
+        const fullResponse = response.choices[0].message.content || "";
+        
+        // Extract ladder update if present
+        const ladderMatch = fullResponse.match(/<ladder_update>(.*?)<\/ladder_update>/s);
+        if (ladderMatch) {
+          try {
+            const ladderData = JSON.parse(ladderMatch[1]);
+            newLadderRung = Math.max(1, Math.min(5, ladderData.ladderRung || newLadderRung));
+            newPhase = Math.max(1, Math.min(5, ladderData.phase || newPhase));
+            coachingInsights = { insight: ladderData.insight };
+          } catch (e) {
+            // Keep existing values if parse fails
+          }
+          saphiraResponse = fullResponse.replace(/<ladder_update>.*?<\/ladder_update>/s, "").trim();
+        } else {
+          saphiraResponse = fullResponse;
+        }
+      } catch (aiError) {
+        console.error("OpenAI error, using fallback:", aiError);
+        saphiraResponse = "I sense there's something important you want to explore here. Tell me more about what you're feeling and what outcome you're hoping for. I'm here to help you find clarity.";
+      }
+      
+      // Save Saphira's response
+      const saphiraMessage = await storage.createSaphiraCoachMessage({
+        sessionId,
+        role: "assistant",
+        content: saphiraResponse,
+        ladderRungAtMessage: newLadderRung,
+        phaseAtMessage: newPhase,
+        coachingInsights,
+      });
+      
+      // Update session ladder/phase if changed
+      if (newLadderRung !== session.currentLadderRung || newPhase !== session.currentPhase) {
+        await storage.updateSaphiraSessionLadder(sessionId, newLadderRung, newPhase);
+      }
+      
+      res.json({
+        userMessage,
+        saphiraMessage,
+        session: {
+          ...session,
+          currentLadderRung: newLadderRung,
+          currentPhase: newPhase,
+        },
+      });
+    } catch (error) {
+      console.error("Error in Saphira chat:", error);
+      res.status(500).json({ message: "Failed to process message" });
+    }
+  });
+  
+  // Update session details (partner info, etc.)
+  app.patch("/api/premium/saphira-coach/sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const sessionId = parseInt(req.params.id);
+      
+      const session = await storage.getSaphiraCoachSession(sessionId);
+      if (!session || session.userId !== userId) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      
+      const { title, partnerName, partnerContext, relationshipType, isActive } = req.body;
+      const updated = await storage.updateSaphiraCoachSession(sessionId, {
+        title,
+        partnerName,
+        partnerContext,
+        relationshipType,
+        isActive,
+      });
+      
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating session:", error);
+      res.status(500).json({ message: "Failed to update session" });
+    }
+  });
+
   // Referral System routes
   const REFERRAL_XP_REWARD = 250;
   const REFERRAL_AP_REWARD = 50;
