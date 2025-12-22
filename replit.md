@@ -21,9 +21,16 @@ The app serves as a "middle ground" for shy people to build confidence through A
 - **Graduation Criteria**: Pass AI practice levels to unlock human speed dating
 
 ### Stage 3: Speed Date with Real Humans
-- **Personality Matching**: MBTI, Enneagram, Love Languages, Zodiac-based pairing
+- **Personality Matching (KEY FEATURE)**: Intelligent pairing based on completed profiles:
+  - **MBTI Compatibility**: 16 personality types scored for relationship potential
+  - **Enneagram Growth Pairs**: Types matched for mutual growth support
+  - **Love Languages**: Reciprocity scoring (giving vs receiving preferences)
+  - **Zodiac Sun Sign**: Element-based chemistry (fire-air, earth-water)
+  - **Moon Sign Alignment**: Emotional wavelength matching
+  - **Elemental Dominance**: Overall cosmic chemistry scoring
+- **Weighted Matching Formula**: Astro (40%) + Personality (60%) = Overall compatibility %
 - **Live Video Speed Dates**: WebRTC video calls with matched users
-- **Profile-Based Matching**: Users matched based on their completed profiles
+- **Profile Completion Required**: Users must complete personality assessments to unlock matching
 
 ### Stage 4: Online Dates
 - **Watch Together**: Synchronized YouTube viewing with video chat overlay
