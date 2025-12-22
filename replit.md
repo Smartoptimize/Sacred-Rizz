@@ -11,12 +11,13 @@ The app serves as a "middle ground" for shy people to build confidence through A
 
 ### Stage 1: Learn (Foundation)
 - **Lessons & Tips**: Educational content on connection skills
-- **Rizz Mastery Course**: 5-level progressive voice training (Listener → Flirt → Confidant → Alchemist → King/Priestess)
-- **Saphira Coach Chat**: Text-based AI coaching with attraction ladder tracking
+- **Rizz Mastery Course** ⭐ PREMIUM: 5-level progressive voice training (Listener → Flirt → Confidant → Alchemist → King/Priestess)
+- **Saphira Coach Chat** ⭐ PREMIUM: Text-based AI coaching with attraction ladder tracking
 
 ### Stage 2: Practice with AI (Safe Space)
 - **AI Speed Dating**: Practice conversations with different AI personalities and voices
 - **Voice Practice Sessions**: Get scored on confidence, warmth, playfulness, courage, presence
+- **Unlimited Sessions** ⭐ PREMIUM: No limits on AI practice sessions
 - **Graduation Criteria**: Pass AI practice levels to unlock human speed dating
 
 ### Stage 3: Speed Date with Real Humans
@@ -34,12 +35,22 @@ The app serves as a "middle ground" for shy people to build confidence through A
 - **Date Planning**: Coordinate real-world meetups
 - **Continued Training**: Keep practicing between dates
 
+### Premium Features Summary (⭐)
+| Feature | Description |
+|---------|-------------|
+| Saphira Coach Chat | Direct AI dating coach with attraction ladder & relationship phase tracking |
+| Rizz Mastery Course | 5-level voice training: Listener → Flirt → Confidant → Alchemist → King/Priestess |
+| Text Message Muse | Screenshot analysis with AI reply suggestions and conversation ladder |
+| Date Evaluator | Post-date AI analysis and personalized coaching |
+| Unlimited Voice Sessions | No daily caps on AI practice sessions |
+
 ### Key Files for Each Stage:
 - **Learn**: `client/src/pages/Course.tsx`, `SaphiraCoach.tsx`
 - **AI Practice**: Vapi integration, `useVapi.ts` hook
 - **Human Speed Dates**: `client/src/pages/SpeedDates.tsx`, `server/engine/compatibilityMatcher.ts`
 - **Online Dates**: `client/src/pages/WatchTogether.tsx`, `CosmicEvents.tsx`
 - **Events**: `client/src/pages/CosmicEvents.tsx`
+- **Premium Features**: `client/src/pages/Premium.tsx`, `TextMuse.tsx`, `DateEvaluator.tsx`
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
