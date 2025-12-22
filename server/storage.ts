@@ -3494,6 +3494,11 @@ export class DatabaseStorage implements IStorage {
       .set(updateData)
       .where(eq(saphiraCoachSessions.id, sessionId));
   }
+  
+  async deleteSaphiraCoachSession(sessionId: number): Promise<void> {
+    await db.delete(saphiraCoachMessages).where(eq(saphiraCoachMessages.sessionId, sessionId));
+    await db.delete(saphiraCoachSessions).where(eq(saphiraCoachSessions.id, sessionId));
+  }
 }
 
 export const storage = new DatabaseStorage();

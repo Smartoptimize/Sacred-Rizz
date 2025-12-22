@@ -1873,10 +1873,21 @@ STYLE RULES:
 • Medium polarity baseline
 • Always prioritize safety and pacing`;
 
+  // Premium tier check helper for Saphira coach routes
+  const checkPremiumTier = async (userId: string): Promise<boolean> => {
+    const user = await storage.getUser(userId);
+    return user?.tier === "premium" || user?.tier === "monthly" || user?.tier === "yearly";
+  };
+  
   // Get user's Saphira coach sessions
   app.get("/api/premium/saphira-coach/sessions", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
       const sessions = await storage.getSaphiraCoachSessions(userId);
       res.json(sessions);
     } catch (error) {
@@ -1889,6 +1900,11 @@ STYLE RULES:
   app.post("/api/premium/saphira-coach/sessions", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
       const { title, partnerName, partnerContext, relationshipType } = req.body;
       
       const session = await storage.createSaphiraCoachSession({
@@ -1924,6 +1940,11 @@ STYLE RULES:
   app.get("/api/premium/saphira-coach/sessions/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
       const sessionId = parseInt(req.params.id);
       
       const session = await storage.getSaphiraCoachSession(sessionId);
@@ -1943,6 +1964,11 @@ STYLE RULES:
   app.post("/api/premium/saphira-coach/sessions/:id/messages", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
       const sessionId = parseInt(req.params.id);
       const { content } = req.body;
       
@@ -2053,6 +2079,11 @@ After responding, analyze if the user should move up (or down) on the ladder or 
   app.patch("/api/premium/saphira-coach/sessions/:id", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
       const sessionId = parseInt(req.params.id);
       
       const session = await storage.getSaphiraCoachSession(sessionId);
@@ -2073,6 +2104,30 @@ After responding, analyze if the user should move up (or down) on the ladder or 
     } catch (error) {
       console.error("Error updating session:", error);
       res.status(500).json({ message: "Failed to update session" });
+    }
+  });
+  
+  // Delete session
+  app.delete("/api/premium/saphira-coach/sessions/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      if (!await checkPremiumTier(userId)) {
+        return res.status(403).json({ message: "Premium subscription required" });
+      }
+      
+      const sessionId = parseInt(req.params.id);
+      
+      const session = await storage.getSaphiraCoachSession(sessionId);
+      if (!session || session.userId !== userId) {
+        return res.status(404).json({ message: "Session not found" });
+      }
+      
+      await storage.deleteSaphiraCoachSession(sessionId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting session:", error);
+      res.status(500).json({ message: "Failed to delete session" });
     }
   });
 

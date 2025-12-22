@@ -35,6 +35,7 @@ import Spiritual from "./pages/Spiritual";
 import Pricing from "./pages/Pricing";
 import Course from "./pages/Course";
 import WatchTogether from "./pages/WatchTogether";
+import SaphiraCoach from "./pages/SaphiraCoach";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -58,6 +59,7 @@ function AuthenticatedRoutes() {
         <Route path="/gamification" component={Gamification} />
         <Route path="/settings" component={Settings} />
         <Route path="/premium/text-muse" component={TextMuse} />
+        <Route path="/premium/saphira-coach" component={SaphiraCoach} />
         <Route path="/premium/date-evaluator" component={DateEvaluator} />
         <Route path="/coach" component={CoachPortal} />
         <Route path="/coach/join/:token" component={CoachPortal} />

@@ -30,6 +30,14 @@ interface PremiumFeature {
 
 const premiumFeatures: PremiumFeature[] = [
   {
+    id: "saphira_coach",
+    title: "Saphira Coach Chat",
+    description: "Your personal AI dating coach. Chat directly with Saphira about your dating journey, relationships, and attraction. She tracks your progress through the 5-rung attraction ladder and 5-phase relationship arc.",
+    icon: Sparkles,
+    image: mirrorImage,
+    highlights: ["Direct AI Coaching", "Attraction Ladder Tracking", "Relationship Arc Guidance", "Conversation History"],
+  },
+  {
     id: "text_muse",
     title: "Text Message Muse",
     description: "Upload screenshots of your conversations. Saphira analyzes sentiment, reads between the lines, and crafts the perfect reply to climb the conversation ladder toward a date.",
@@ -147,6 +155,33 @@ export default function Premium() {
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+          <Link href="/premium/saphira-coach" data-testid="link-saphira-coach-top">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse sm:col-span-2"
+              style={{ borderRadius: '16px' }}
+            >
+              <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
+              <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                    <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Saphira Coach Chat</h3>
+                    <p className="text-white/70 text-xs sm:text-sm italic-whisper">Direct AI coaching with attraction ladder tracking</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="hidden sm:inline-block px-3 py-1 bg-[#F04D98]/20 border border-[#F04D98]/50 rounded-full text-[#F04D98] text-xs font-medium">NEW</span>
+                  <ArrowRight className="h-6 w-6 text-[#F04D98]" />
+                </div>
+              </div>
+            </motion.div>
+          </Link>
+
           <Link href="/premium/text-muse" data-testid="link-text-muse-top">
             <motion.div
               whileHover={{ scale: 1.02 }}
