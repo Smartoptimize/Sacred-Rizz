@@ -20,6 +20,8 @@ import {
   textMessages,
   dateEvaluations,
   dateEvalMessages,
+  saphiraCoachSessions,
+  saphiraCoachMessages,
   referrals,
   coaches,
   coachClients,
@@ -130,6 +132,10 @@ import {
   type InsertDateEvaluation,
   type DateEvalMessage,
   type InsertDateEvalMessage,
+  type SaphiraCoachSession,
+  type InsertSaphiraCoachSession,
+  type SaphiraCoachMessage,
+  type InsertSaphiraCoachMessage,
   type Referral,
   type InsertReferral,
   type Coach,
@@ -3423,6 +3429,70 @@ export class DatabaseStorage implements IStorage {
         eq(watchRoomParticipants.userId, userId)
       ));
     return !!participant;
+  }
+  
+  // ==================== SAPHIRA COACH CHAT ====================
+  
+  async getSaphiraCoachSessions(userId: string): Promise<SaphiraCoachSession[]> {
+    return db.select().from(saphiraCoachSessions)
+      .where(and(
+        eq(saphiraCoachSessions.userId, userId),
+        eq(saphiraCoachSessions.isActive, true)
+      ))
+      .orderBy(desc(saphiraCoachSessions.lastActiveAt));
+  }
+  
+  async getSaphiraCoachSession(sessionId: number): Promise<SaphiraCoachSession | undefined> {
+    const [session] = await db.select().from(saphiraCoachSessions)
+      .where(eq(saphiraCoachSessions.id, sessionId));
+    return session;
+  }
+  
+  async createSaphiraCoachSession(data: InsertSaphiraCoachSession): Promise<SaphiraCoachSession> {
+    const [session] = await db.insert(saphiraCoachSessions)
+      .values(data)
+      .returning();
+    return session;
+  }
+  
+  async updateSaphiraCoachSession(sessionId: number, data: Partial<InsertSaphiraCoachSession>): Promise<SaphiraCoachSession> {
+    const [session] = await db.update(saphiraCoachSessions)
+      .set({ ...data, lastActiveAt: new Date() })
+      .where(eq(saphiraCoachSessions.id, sessionId))
+      .returning();
+    return session;
+  }
+  
+  async getSaphiraCoachMessages(sessionId: number): Promise<SaphiraCoachMessage[]> {
+    return db.select().from(saphiraCoachMessages)
+      .where(eq(saphiraCoachMessages.sessionId, sessionId))
+      .orderBy(saphiraCoachMessages.createdAt);
+  }
+  
+  async createSaphiraCoachMessage(data: InsertSaphiraCoachMessage): Promise<SaphiraCoachMessage> {
+    const [message] = await db.insert(saphiraCoachMessages)
+      .values(data)
+      .returning();
+    
+    // Update session last active time
+    await db.update(saphiraCoachSessions)
+      .set({ lastActiveAt: new Date() })
+      .where(eq(saphiraCoachSessions.id, data.sessionId));
+    
+    return message;
+  }
+  
+  async updateSaphiraSessionLadder(sessionId: number, ladderRung: number, phase?: number): Promise<void> {
+    const updateData: Partial<typeof saphiraCoachSessions.$inferInsert> = {
+      currentLadderRung: ladderRung,
+      lastActiveAt: new Date(),
+    };
+    if (phase !== undefined) {
+      updateData.currentPhase = phase;
+    }
+    await db.update(saphiraCoachSessions)
+      .set(updateData)
+      .where(eq(saphiraCoachSessions.id, sessionId));
   }
 }
 

@@ -501,6 +501,58 @@ export const dateEvalMessages = pgTable("date_eval_messages", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// ==========================================
+// SAPHIRA COACH CHAT (Premium Dating Coach)
+// ==========================================
+
+// Saphira Coach Sessions - Direct chat with Saphira as dating coach
+export const saphiraCoachSessions = pgTable("saphira_coach_sessions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  title: varchar("title").default("New Conversation"),
+  // Attraction Ladder tracking (1-5)
+  currentLadderRung: integer("current_ladder_rung").default(1),
+  // Relationship Phase tracking (1-5)
+  currentPhase: integer("current_phase").default(1),
+  // Context about who they're dating
+  partnerName: varchar("partner_name"),
+  partnerContext: text("partner_context"),
+  // Relationship dynamics
+  relationshipType: varchar("relationship_type").default("dating"), // dating, committed, situationship, exploring
+  lastActiveAt: timestamp("last_active_at").defaultNow(),
+  isActive: boolean("is_active").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Saphira Coach Messages - Individual messages in the chat
+export const saphiraCoachMessages = pgTable("saphira_coach_messages", {
+  id: serial("id").primaryKey(),
+  sessionId: integer("session_id").notNull().references(() => saphiraCoachSessions.id),
+  role: varchar("role").notNull(), // user, assistant
+  content: text("content").notNull(),
+  // Saphira's analysis metadata
+  ladderRungAtMessage: integer("ladder_rung_at_message"),
+  phaseAtMessage: integer("phase_at_message"),
+  sentimentAnalysis: jsonb("sentiment_analysis"),
+  coachingInsights: jsonb("coaching_insights"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const saphiraCoachSessionsRelations = relations(saphiraCoachSessions, ({ one, many }) => ({
+  user: one(users, {
+    fields: [saphiraCoachSessions.userId],
+    references: [users.id],
+  }),
+  messages: many(saphiraCoachMessages),
+}));
+
+export const saphiraCoachMessagesRelations = relations(saphiraCoachMessages, ({ one }) => ({
+  session: one(saphiraCoachSessions, {
+    fields: [saphiraCoachMessages.sessionId],
+    references: [saphiraCoachSessions.id],
+  }),
+}));
+
 // Referrals - Track referral relationships
 export const referrals = pgTable("referrals", {
   id: serial("id").primaryKey(),
@@ -1000,6 +1052,8 @@ export const insertTextConversationSchema = createInsertSchema(textConversations
 export const insertTextMessageSchema = createInsertSchema(textMessages).omit({ id: true, createdAt: true });
 export const insertDateEvaluationSchema = createInsertSchema(dateEvaluations).omit({ id: true, createdAt: true });
 export const insertDateEvalMessageSchema = createInsertSchema(dateEvalMessages).omit({ id: true, createdAt: true });
+export const insertSaphiraCoachSessionSchema = createInsertSchema(saphiraCoachSessions).omit({ id: true, createdAt: true, lastActiveAt: true });
+export const insertSaphiraCoachMessageSchema = createInsertSchema(saphiraCoachMessages).omit({ id: true, createdAt: true });
 
 // ============================================
 // COMMUNITY ENGAGEMENT SYSTEM
@@ -2384,6 +2438,10 @@ export type DateEvaluation = typeof dateEvaluations.$inferSelect;
 export type InsertDateEvaluation = z.infer<typeof insertDateEvaluationSchema>;
 export type DateEvalMessage = typeof dateEvalMessages.$inferSelect;
 export type InsertDateEvalMessage = z.infer<typeof insertDateEvalMessageSchema>;
+export type SaphiraCoachSession = typeof saphiraCoachSessions.$inferSelect;
+export type InsertSaphiraCoachSession = z.infer<typeof insertSaphiraCoachSessionSchema>;
+export type SaphiraCoachMessage = typeof saphiraCoachMessages.$inferSelect;
+export type InsertSaphiraCoachMessage = z.infer<typeof insertSaphiraCoachMessageSchema>;
 export type Referral = typeof referrals.$inferSelect;
 export type InsertReferral = z.infer<typeof insertReferralSchema>;
 export type Coach = typeof coaches.$inferSelect;
