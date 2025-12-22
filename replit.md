@@ -5,6 +5,42 @@ Sacred Rizz is a gamified social platform designed to help users improve their "
 
 The project also includes a B2B dating coach portal for professionals to manage clients, a speed-dating video platform with personality-based matching, and a premium AI coach chatbot for text-based guidance. The ultimate ambition is to transform how individuals connect in the real world by leveraging AI-driven practice and a supportive community.
 
+## User Journey Structure (Vision)
+
+The app serves as a "middle ground" for shy people to build confidence through AI practice before real human interactions:
+
+### Stage 1: Learn (Foundation)
+- **Lessons & Tips**: Educational content on connection skills
+- **Rizz Mastery Course**: 5-level progressive voice training (Listener → Flirt → Confidant → Alchemist → King/Priestess)
+- **Saphira Coach Chat**: Text-based AI coaching with attraction ladder tracking
+
+### Stage 2: Practice with AI (Safe Space)
+- **AI Speed Dating**: Practice conversations with different AI personalities and voices
+- **Voice Practice Sessions**: Get scored on confidence, warmth, playfulness, courage, presence
+- **Graduation Criteria**: Pass AI practice levels to unlock human speed dating
+
+### Stage 3: Speed Date with Real Humans
+- **Personality Matching**: MBTI, Enneagram, Love Languages, Zodiac-based pairing
+- **Live Video Speed Dates**: WebRTC video calls with matched users
+- **Profile-Based Matching**: Users matched based on their completed profiles
+
+### Stage 4: Online Dates
+- **Watch Together**: Synchronized YouTube viewing with video chat overlay
+- **Video Call (FaceTime-style)**: Direct video calling without media sharing
+- **Scheduled Dates**: Calendar-based date scheduling
+
+### Stage 5: Real World
+- **Cosmic Events**: In-person event scheduling and discovery
+- **Date Planning**: Coordinate real-world meetups
+- **Continued Training**: Keep practicing between dates
+
+### Key Files for Each Stage:
+- **Learn**: `client/src/pages/Course.tsx`, `SaphiraCoach.tsx`
+- **AI Practice**: Vapi integration, `useVapi.ts` hook
+- **Human Speed Dates**: `client/src/pages/SpeedDates.tsx`, `server/engine/compatibilityMatcher.ts`
+- **Online Dates**: `client/src/pages/WatchTogether.tsx`, `CosmicEvents.tsx`
+- **Events**: `client/src/pages/CosmicEvents.tsx`
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 
