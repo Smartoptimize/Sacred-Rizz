@@ -9,6 +9,11 @@ import Achievements from "./pages/Achievements";
 import Premium from "./pages/Premium";
 import AdminDashboard from "./pages/AdminDashboard";
 import Onboarding from "./pages/Onboarding";
+import SaphiraOnboarding from "./pages/SaphiraOnboarding";
+import JourneyPersonality from "./pages/JourneyPersonality";
+import JourneyPractice from "./pages/JourneyPractice";
+import JourneyHub from "./pages/JourneyHub";
+import ProfileReveal from "./pages/ProfileReveal";
 import SessionReplay from "./pages/SessionReplay";
 import Leaderboard from "./pages/Leaderboard";
 import Feed from "./pages/Feed";
@@ -51,6 +56,11 @@ function AuthenticatedRoutes() {
         <Route path="/premium" component={Premium} />
         <Route path="/admin" component={AdminDashboard} />
         <Route path="/onboarding" component={Onboarding} />
+        <Route path="/journey" component={JourneyHub} />
+        <Route path="/journey/welcome" component={SaphiraOnboarding} />
+        <Route path="/journey/personality" component={JourneyPersonality} />
+        <Route path="/journey/practice" component={JourneyPractice} />
+        <Route path="/journey/reveal" component={ProfileReveal} />
         <Route path="/replay" component={SessionReplay} />
         <Route path="/leaderboard" component={Leaderboard} />
         <Route path="/feed" component={Feed} />

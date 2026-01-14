@@ -268,6 +268,95 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
     }
   });
 
+  // Saphira Onboarding - Complete conversational onboarding
+  app.post("/api/onboarding/complete", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { displayName, challenge, goal, status, connectionStyle } = req.body;
+      
+      const user = await storage.updateUser(userId, {
+        firstName: displayName,
+        onboardingChallenge: challenge,
+        onboardingGoal: goal,
+        onboardingStatus: status,
+        connectionStyle: connectionStyle,
+        onboardingCompleted: true,
+        journeyStage: "personality",
+      });
+      
+      res.json({ success: true, user, nextStep: "/journey/personality" });
+    } catch (error) {
+      console.error("Error completing onboarding:", error);
+      res.status(500).json({ message: "Failed to complete onboarding" });
+    }
+  });
+
+  // Get user's journey stage
+  app.get("/api/journey/stage", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      res.json({
+        stage: user.journeyStage || "onboarding",
+        onboardingCompleted: user.onboardingCompleted || false,
+        personalityCompleted: !!(user.mbtiType && user.enneagramType),
+        practiceSessionsCompleted: user.totalSessions || 0,
+        canAccessHumanDates: (user.totalSessions || 0) >= 3,
+      });
+    } catch (error) {
+      console.error("Error fetching journey stage:", error);
+      res.status(500).json({ message: "Failed to fetch journey stage" });
+    }
+  });
+
+  // Save personality assessment results
+  app.post("/api/personality/save", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { type, answers } = req.body;
+      
+      let updateData: Record<string, any> = {};
+      
+      if (type === "mbti" && answers.length === 4) {
+        const mbtiType = answers.join("");
+        updateData.mbtiType = mbtiType;
+      } else if (type === "enneagram" && answers.length >= 1) {
+        updateData.enneagramType = answers[0];
+      } else if (type === "love_language" && answers.length >= 2) {
+        updateData.loveLanguageReceive = answers[0];
+        updateData.loveLanguageGive = answers[1];
+      }
+      
+      const user = await storage.updateUser(userId, updateData);
+      res.json({ success: true, user });
+    } catch (error) {
+      console.error("Error saving personality:", error);
+      res.status(500).json({ message: "Failed to save personality" });
+    }
+  });
+
+  // Complete personality stage
+  app.post("/api/journey/complete-personality", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      const user = await storage.updateUser(userId, {
+        personalityCompleted: true,
+        journeyStage: "practice",
+      });
+      
+      res.json({ success: true, user, nextStep: "/journey/practice" });
+    } catch (error) {
+      console.error("Error completing personality stage:", error);
+      res.status(500).json({ message: "Failed to complete personality stage" });
+    }
+  });
+
   // Trait unlock status endpoint
   app.get("/api/traits/unlocked", isAuthenticated, async (req: any, res) => {
     try {

@@ -28,10 +28,10 @@ import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighti
 import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 
 const navItems = [
+  { href: "/journey", label: "Journey", icon: Compass },
   { href: "/feed", label: "Feed", icon: Activity },
   { href: "/leaderboard", label: "Ranks", icon: Trophy },
   { href: "/clubs", label: "Circles", icon: Users },
-  { href: "/discover", label: "Discover", icon: Compass },
   { href: "/cosmic-events", label: "Events", icon: Calendar },
 ];
 
@@ -47,7 +47,7 @@ const desktopBottomNavItems = [
 const desktopMoreMenuItems = [
   { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400", isPro: true },
   { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", isPro: true },
-  { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", isPro: true },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", isPro: true },
 ];
 
@@ -62,9 +62,10 @@ const mobileNavItems = [
 
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
+  { href: "/journey", label: "My Journey", icon: Compass, color: "text-[#F04D98]", category: "Journey" },
   { href: "/course", label: "Rizz Course", icon: Award, color: "text-amber-400", category: "Pro", isPro: true },
   { href: "/spiritual", label: "Daily Habits", icon: Sun, color: "text-amber-400", category: "Pro", isPro: true },
-  { href: "/text-muse", label: "Text Muse", icon: MessageCircle, color: "text-purple-400", category: "Pro", isPro: true },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", category: "Pro", isPro: true },
   { href: "/date-evaluator", label: "Date Evaluator", icon: Star, color: "text-amber-400", category: "Pro", isPro: true },
 ];
 

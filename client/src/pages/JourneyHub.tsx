@@ -1,0 +1,204 @@
+import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { Link, useLocation } from "wouter";
+import { 
+  Sparkles, MessageCircle, Users, Heart, Video, Calendar, 
+  Check, Lock, ChevronRight, Star, Mic
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+
+interface JourneyStage {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ElementType;
+  href: string;
+  status: "completed" | "current" | "locked";
+  requirement?: string;
+}
+
+export default function JourneyHub() {
+  const { user } = useAuth();
+  const [, setLocation] = useLocation();
+
+  const { data: journeyData } = useQuery({
+    queryKey: ["/api/journey/stage"],
+    enabled: !!user,
+  });
+
+  const stages: JourneyStage[] = [
+    {
+      id: "welcome",
+      title: "Meet Saphira",
+      description: "Get to know your guide and build your profile",
+      icon: Sparkles,
+      href: "/journey/welcome",
+      status: journeyData?.onboardingCompleted ? "completed" : "current",
+    },
+    {
+      id: "personality",
+      title: "Discover Yourself",
+      description: "Complete your personality assessments",
+      icon: Star,
+      href: "/journey/personality",
+      status: journeyData?.personalityCompleted ? "completed" : 
+              journeyData?.onboardingCompleted ? "current" : "locked",
+      requirement: "Complete Meet Saphira",
+    },
+    {
+      id: "practice",
+      title: "Practice Arena",
+      description: "Train with AI speed dates and get scored",
+      icon: Mic,
+      href: "/journey/practice",
+      status: (journeyData?.practiceSessionsCompleted || 0) >= 3 ? "completed" :
+              journeyData?.personalityCompleted ? "current" : "locked",
+      requirement: "Complete personality assessments",
+    },
+    {
+      id: "speed-dates",
+      title: "Real Speed Dates",
+      description: "Meet real people matched to your personality",
+      icon: Heart,
+      href: "/speed-dates",
+      status: journeyData?.canAccessHumanDates ? "current" : "locked",
+      requirement: "Complete 3 practice sessions",
+    },
+    {
+      id: "watch-party",
+      title: "Watch Together",
+      description: "Share movies and deepen your connection",
+      icon: Video,
+      href: "/watch",
+      status: "locked",
+      requirement: "Connect with someone from speed dates",
+    },
+    {
+      id: "events",
+      title: "Cosmic Events",
+      description: "Meet in person at curated events",
+      icon: Calendar,
+      href: "/cosmic-events",
+      status: "locked",
+      requirement: "Complete a Watch Together session",
+    },
+  ];
+
+  const currentStage = stages.find(s => s.status === "current") || stages[0];
+
+  return (
+    <div className="min-h-screen p-4 sm:p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="max-w-2xl mx-auto"
+      >
+        <div className="text-center mb-8">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+            <Sparkles className="h-8 w-8 text-white" />
+          </div>
+          <h1 className="text-3xl font-display font-bold text-white mb-2" data-testid="text-title">
+            Your Journey
+          </h1>
+          <p className="text-gray-400">
+            Follow Saphira's path from practice to real connection
+          </p>
+        </div>
+
+        <div className="mb-8">
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border border-[#F04D98]/30 p-6"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+                <currentStage.icon className="h-7 w-7 text-white" />
+              </div>
+              <div className="flex-1">
+                <p className="text-xs text-[#F04D98] font-medium uppercase tracking-wider mb-1">
+                  Continue Your Journey
+                </p>
+                <h2 className="text-xl font-display font-bold text-white mb-1">
+                  {currentStage.title}
+                </h2>
+                <p className="text-sm text-gray-400">{currentStage.description}</p>
+              </div>
+            </div>
+            <Link href={currentStage.href}>
+              <Button 
+                className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90"
+                data-testid="button-continue-journey"
+              >
+                Continue <ChevronRight className="h-4 w-4 ml-1" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wider">
+            All Stages
+          </h3>
+          {stages.map((stage, idx) => (
+            <motion.div
+              key={stage.id}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: idx * 0.05 }}
+            >
+              {stage.status === "locked" ? (
+                <div className="luxury-card p-4 opacity-50 cursor-not-allowed">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center">
+                      <Lock className="h-5 w-5 text-gray-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-medium text-gray-400">{stage.title}</h3>
+                      <p className="text-xs text-gray-500">{stage.requirement}</p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link href={stage.href}>
+                  <div 
+                    className={`luxury-card p-4 cursor-pointer transition-all hover:border-[#F04D98]/50 ${
+                      stage.status === "current" ? "border-[#F04D98]/30" : ""
+                    }`}
+                    data-testid={`card-stage-${stage.id}`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                        stage.status === "completed" 
+                          ? "bg-green-500/20" 
+                          : "bg-gradient-to-br from-[#F04D98] to-purple-600"
+                      }`}>
+                        {stage.status === "completed" ? (
+                          <Check className="h-5 w-5 text-green-400" />
+                        ) : (
+                          <stage.icon className="h-5 w-5 text-white" />
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-medium text-white">{stage.title}</h3>
+                          {stage.status === "current" && (
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-[#F04D98]/20 text-[#F04D98]">
+                              Current
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm text-gray-400">{stage.description}</p>
+                      </div>
+                      <ChevronRight className="h-5 w-5 text-gray-500" />
+                    </div>
+                  </div>
+                </Link>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </div>
+  );
+}

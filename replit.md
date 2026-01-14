@@ -5,59 +5,71 @@ Sacred Rizz is a gamified social platform designed to help users improve their "
 
 The project also includes a B2B dating coach portal for professionals to manage clients, a speed-dating video platform with personality-based matching, and a premium AI coach chatbot for text-based guidance. The ultimate ambition is to transform how individuals connect in the real world by leveraging AI-driven practice and a supportive community.
 
-## User Journey Structure (Vision)
+## User Journey Structure (Saphira-Guided Linear Journey)
 
-The app serves as a "middle ground" for shy people to build confidence through AI practice before real human interactions:
+The app serves as a "middle ground" for shy people to build confidence through AI practice before real human interactions. **Saphira guides users through a linear journey with pre-activity coaching at every transition.**
 
-### Stage 1: Learn (Foundation)
-- **Lessons & Tips**: Educational content on connection skills
-- **Rizz Mastery Course** ⭐ PREMIUM: 5-level progressive voice training (Listener → Flirt → Confidant → Alchemist → King/Priestess)
-- **Saphira Coach Chat** ⭐ PREMIUM: Text-based AI coaching with attraction ladder tracking
+### Stage 1: Meet Saphira (Onboarding)
+- **Conversational Onboarding** (`SaphiraOnboarding.tsx`): Natural conversation that builds user profile
+- Saphira asks about challenges, goals, dating status, and connection style
+- No forms - all profile data collected through chat
 
-### Stage 2: Practice with AI (Safe Space)
-- **AI Speed Dating**: Practice conversations with different AI personalities and voices
-- **Voice Practice Sessions**: Get scored on confidence, warmth, playfulness, courage, presence
-- **Unlimited Sessions** ⭐ PREMIUM: No limits on AI practice sessions
-- **Graduation Criteria**: Pass AI practice levels to unlock human speed dating
+### Stage 2: Discover Yourself (Personality)
+- **Gamified Personality Assessments** (`JourneyPersonality.tsx`): Interactive games not boring forms
+  - **MBTI (Mind Style)**: 4 questions determine personality type
+  - **Enneagram (Core Drive)**: Identifies core motivation
+  - **Love Language**: How you give and receive love
+- **Cosmic Profile Reveal** (`ProfileReveal.tsx`): Dramatic reveal of user's personality constellation
+- Social sharing prompts with referral incentives
 
-### Stage 3: Speed Date with Real Humans
-- **Personality Matching (KEY FEATURE)**: Intelligent pairing based on completed profiles:
-  - **MBTI Compatibility**: 16 personality types scored for relationship potential
-  - **Enneagram Growth Pairs**: Types matched for mutual growth support
-  - **Love Languages**: Reciprocity scoring (giving vs receiving preferences)
-  - **Zodiac Sun Sign**: Element-based chemistry (fire-air, earth-water)
-  - **Moon Sign Alignment**: Emotional wavelength matching
-  - **Elemental Dominance**: Overall cosmic chemistry scoring
-- **Weighted Matching Formula**: Astro (40%) + Personality (60%) = Overall compatibility %
+### Stage 3: Practice Arena (AI Training)
+- **Pre-Coaching**: Saphira provides tips before each session (`PreDateCoaching.tsx`)
+- **AI Speed Date Practice** (`JourneyPractice.tsx`): Practice with AI, get scored
+- **Graduation Gate**: Complete 3 AI sessions to unlock human speed dates
+- Voice scoring on: confidence, warmth, playfulness, courage, presence
+
+### Stage 4: Real Speed Dates (Human Matching)
+- **Pre-Date Coaching**: Saphira provides match-specific tips before each date
+- **Personality Matching Engine** (`server/engine/compatibilityMatcher.ts`):
+  - MBTI Compatibility (16 types)
+  - Enneagram Growth Pairs
+  - Love Language Reciprocity
+  - Zodiac/Moon Sign Chemistry
 - **Live Video Speed Dates**: WebRTC video calls with matched users
-- **Profile Completion Required**: Users must complete personality assessments to unlock matching
+- **Post-Date Flow**: Mutual interest → chat unlock → next steps
 
-### Stage 4: Online Dates
-- **Watch Together**: Synchronized YouTube viewing with video chat overlay
-- **Video Call (FaceTime-style)**: Direct video calling without media sharing
-- **Scheduled Dates**: Calendar-based date scheduling
+### Stage 5: Watch Together Dates
+- **Pre-Watch Party Coaching**: Conversation tips for shared viewing
+- **Synchronized Viewing** (`WatchTogether.tsx`): Watch videos together with video chat overlay
 
-### Stage 5: Real World
-- **Cosmic Events**: In-person event scheduling and discovery
-- **Date Planning**: Coordinate real-world meetups
-- **Continued Training**: Keep practicing between dates
+### Stage 6: Cosmic Events (Real World)
+- **Pre-Event Coaching**: Clothes, posture, body language guidance
+- **In-Person Events** (`CosmicEvents.tsx`): Event scheduling and discovery
+- **Real Date Coaching**: Intensive pre-date and post-date debrief with Saphira
 
 ### Premium Features Summary (⭐)
 | Feature | Description |
 |---------|-------------|
 | Saphira Coach Chat | Direct AI dating coach with attraction ladder & relationship phase tracking |
 | Rizz Mastery Course | 5-level voice training: Listener → Flirt → Confidant → Alchemist → King/Priestess |
-| Text Message Muse | Screenshot analysis with AI reply suggestions and conversation ladder |
 | Date Evaluator | Post-date AI analysis and personalized coaching |
 | Unlimited Voice Sessions | No daily caps on AI practice sessions |
 
-### Key Files for Each Stage:
-- **Learn**: `client/src/pages/Course.tsx`, `SaphiraCoach.tsx`
-- **AI Practice**: Vapi integration, `useVapi.ts` hook
-- **Human Speed Dates**: `client/src/pages/SpeedDates.tsx`, `server/engine/compatibilityMatcher.ts`
-- **Online Dates**: `client/src/pages/WatchTogether.tsx`, `CosmicEvents.tsx`
+### Key Journey Files:
+- **Onboarding**: `client/src/pages/SaphiraOnboarding.tsx`
+- **Personality**: `client/src/pages/JourneyPersonality.tsx`
+- **Profile Reveal**: `client/src/pages/ProfileReveal.tsx`
+- **Practice Arena**: `client/src/pages/JourneyPractice.tsx`
+- **Journey Hub**: `client/src/pages/JourneyHub.tsx`
+- **Pre-Coaching**: `client/src/components/PreDateCoaching.tsx`
+- **Human Speed Dates**: `client/src/pages/SpeedDates.tsx`
+- **Watch Together**: `client/src/pages/WatchTogether.tsx`
 - **Events**: `client/src/pages/CosmicEvents.tsx`
-- **Premium Features**: `client/src/pages/Premium.tsx`, `TextMuse.tsx`, `DateEvaluator.tsx`
+
+### Journey Tracking Schema Fields (users table):
+- `onboardingCompleted`, `journeyStage`, `personalityCompleted`
+- `mbtiType`, `enneagramType`, `loveLanguageReceive`, `loveLanguageGive`
+- `onboardingChallenge`, `onboardingGoal`, `connectionStyle`
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
