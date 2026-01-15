@@ -458,7 +458,7 @@ export default function RizzScore() {
                 transition={{ duration: 2, repeat: Infinity }}
               >
                 <Avatar className="h-32 w-32 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30">
-                  <AvatarImage src={saphiraAvatar} />
+                  <AvatarImage src={saphiraAvatar} className="object-cover" />
                   <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-3xl">
                     <Sparkles className="h-12 w-12" />
                   </AvatarFallback>
@@ -682,7 +682,7 @@ export default function RizzScore() {
             {/* Saphira Avatar */}
             <div className="relative inline-block mb-6">
               <Avatar className="h-40 w-40 border-4 border-[#F04D98]/50 shadow-xl shadow-[#F04D98]/20">
-                <AvatarImage src={saphiraAvatar} />
+                <AvatarImage src={saphiraAvatar} className="object-cover" />
                 <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
                   <Sparkles className="h-16 w-16" />
                 </AvatarFallback>
