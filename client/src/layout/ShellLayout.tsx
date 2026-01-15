@@ -18,6 +18,7 @@ import { ParticleField, EmberGlow } from "@/components/ParticleField";
 import { CursorGlow, AuroraBackground } from "@/components/LuxuryAnimations";
 import NotificationCenter from "@/components/NotificationCenter";
 import { useWebSocket } from "@/hooks/useWebSocket";
+import { useCall } from "@/context/CallContext";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
@@ -72,6 +73,7 @@ const mobileMenuItems = [
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated } = useAuth();
   const [location] = useLocation();
+  const { isCallActive } = useCall();
   
   // Initialize WebSocket connection for real-time updates across all pages
   useWebSocket();
@@ -314,7 +316,8 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
         </motion.div>
       </main>
 
-      {/* Desktop Bottom Navigation */}
+      {/* Desktop Bottom Navigation - Hidden during calls */}
+      {!isCallActive && (
       <nav className="fixed bottom-0 left-0 right-0 z-50 hidden md:block">
         <div className="bg-[#110B1A]/95 backdrop-blur-xl border-t border-white/10 px-6 py-3">
           <div className="max-w-7xl mx-auto flex justify-center items-center gap-2">
@@ -344,8 +347,10 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       </nav>
+      )}
 
-      {/* Mobile Bottom Navigation - Matches Desktop */}
+      {/* Mobile Bottom Navigation - Hidden during calls */}
+      {!isCallActive && (
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-safe-area">
         <div className="glass-premium border-t border-[#F04D98]/20 px-2 pt-2 pb-1">
           <div className="flex justify-around items-center">
@@ -391,6 +396,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
       </nav>
+      )}
     </div>
   );
 }

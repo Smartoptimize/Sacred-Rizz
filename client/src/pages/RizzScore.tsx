@@ -12,6 +12,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 import { useSoundscape } from "@/hooks/useSoundscape";
 import { useVapi } from "@/hooks/useVapi";
+import { useCall } from "@/context/CallContext";
 import { MorphingBlob, PulsingRing, GlowingOrb } from "@/components/ParticleField";
 import { GlassCard, BreathingGlow, LiquidBackground } from "@/components/LuxuryAnimations";
 import MicPermissionModal from "@/components/MicPermissionModal";
@@ -214,6 +215,7 @@ export default function RizzScore() {
   const { playWhisper, playHeartbeat, playSuccess, playAchievement } = useSoundscape();
   
   useSEO('/score');
+  const { setCallActive } = useCall();
   
   const { 
     status: vapiStatus, 
@@ -230,6 +232,12 @@ export default function RizzScore() {
     transcripts,
     sessionStartTime,
   } = useVapi();
+
+  useEffect(() => {
+    const isActive = vapiStatus === "connected" || vapiStatus === "listening" || vapiStatus === "speaking" || vapiStatus === "connecting";
+    setCallActive(isActive);
+    return () => setCallActive(false);
+  }, [vapiStatus, setCallActive]);
 
   useEffect(() => {
     if (sessionState === "starting") {

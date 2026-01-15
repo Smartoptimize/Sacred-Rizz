@@ -1,5 +1,6 @@
 import { Switch, Route } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import { CallProvider } from "@/context/CallContext";
 import ShellLayout from "./layout/ShellLayout";
 import Landing from "./pages/Landing";
 import Home from "./pages/Home";
@@ -131,9 +132,9 @@ export default function App() {
   }
 
   return (
-    <>
+    <CallProvider>
       {isAuthenticated ? <AuthenticatedRoutes /> : <PublicRoutes />}
       <InstallPrompt />
-    </>
+    </CallProvider>
   );
 }

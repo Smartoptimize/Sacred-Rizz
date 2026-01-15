@@ -67,16 +67,14 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.use("/api/speed-dates", speedDatesRouter);
 
   // Vapi token endpoint for voice AI
-  // type=practice uses VAPI_PRACTICE_ASSISTANT_ID (speed date with Saphira)
-  // type=course uses VAPI_ASSISTANT_ID (rizz scoring for course)
+  // Uses VAPI_ASSISTANT_ID for all voice interactions with Saphira
   app.get("/api/vapi/token", (req, res) => {
     const publicKey = process.env.VAPI_PUBLIC_KEY;
     const type = req.query.type as string || "practice";
     
-    // Select the appropriate assistant based on context
-    const assistantId = type === "course" 
-      ? process.env.VAPI_ASSISTANT_ID  // Rizz Course scoring agent
-      : process.env.VAPI_PRACTICE_ASSISTANT_ID;  // Practice speed date agent
+    // Use VAPI_ASSISTANT_ID for all voice interactions (practice and course)
+    // Falls back to VAPI_PRACTICE_ASSISTANT_ID if set separately
+    const assistantId = process.env.VAPI_ASSISTANT_ID || process.env.VAPI_PRACTICE_ASSISTANT_ID;
     
     if (!publicKey) {
       return res.status(200).json({ 
