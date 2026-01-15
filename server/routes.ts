@@ -232,10 +232,20 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
       
       const user = await storage.getUser(userId);
       if (user) {
+        const newTotalSessions = (user.totalSessions || 0) + 1;
+        const currentAvgScore = user.avgScore || 0;
+        // Calculate new running average: ((oldAvg * oldCount) + newScore) / newCount
+        const newAvgScore = Math.round(
+          ((currentAvgScore * (user.totalSessions || 0)) + overallScore) / newTotalSessions
+        );
+        const newHighestScore = Math.max(user.highestScore || 0, overallScore);
+        
         await storage.updateUser(userId, {
           xp: (user.xp || 0) + xpEarned,
           ap: (user.ap || 0) + apEarned,
-          totalSessions: (user.totalSessions || 0) + 1,
+          totalSessions: newTotalSessions,
+          avgScore: newAvgScore,
+          highestScore: newHighestScore,
         });
       }
       
