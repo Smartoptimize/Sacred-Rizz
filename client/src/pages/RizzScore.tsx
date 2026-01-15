@@ -300,9 +300,15 @@ export default function RizzScore() {
     },
   });
 
-  const handleStartClick = () => {
+  const handleStartClick = async () => {
     if (useRealVoice) {
-      setShowMicModal(true);
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        startSession();
+      } catch {
+        setShowMicModal(true);
+      }
     } else {
       startSession();
     }
