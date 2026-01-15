@@ -18,7 +18,7 @@ const TIERS = [
     color: "from-gray-500 to-gray-600",
     features: [
       "3 AI practice sessions/day",
-      "Basic Rizz Score tracking",
+      "Basic Connection Score tracking",
       "View Leaderboard",
       "Join 1 Club",
       "Daily Horoscope",

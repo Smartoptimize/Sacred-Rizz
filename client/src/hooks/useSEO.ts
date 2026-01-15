@@ -26,7 +26,7 @@ const PAGE_SEO: Record<string, SEOConfig> = {
   '/leaderboard': {
     title: 'Rizz Leaderboard',
     description: 'See who has the highest charisma scores. Compete with others and climb the Sacred Rizz leaderboard.',
-    keywords: ['leaderboard', 'charisma ranking', 'rizz scores', 'competition'],
+    keywords: ['leaderboard', 'charisma ranking', 'connection scores', 'competition'],
   },
   '/feed': {
     title: 'Social Feed',

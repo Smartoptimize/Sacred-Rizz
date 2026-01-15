@@ -791,7 +791,7 @@ export default function RizzScore() {
               >
                 <span className="text-5xl font-bold text-white">{result.score}</span>
               </motion.div>
-              <h2 className="text-2xl font-bold text-white mb-2">Sacred Rizz Score</h2>
+              <h2 className="text-2xl font-bold text-white mb-2">Connection Score</h2>
               <p className="text-gray-400 italic">"{result.feedback}"</p>
             </div>
 

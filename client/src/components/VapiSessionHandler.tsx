@@ -67,7 +67,7 @@ export default function VapiSessionHandler({ email }: VapiSessionHandlerProps) {
       });
 
       const data = await res.json();
-      alert(`Your Sacred Rizz Score: ${data.finalScore}`);
+      alert(`Your Connection Score: ${data.finalScore}`);
     };
   }, [email, sessionId]);
 

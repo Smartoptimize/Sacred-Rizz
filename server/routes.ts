@@ -144,7 +144,7 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
       const userId = req.user.claims.sub;
       const { transcripts, durationSeconds } = req.body;
       
-      const { analyzeUtterance } = await import("./engine/rizzEngine");
+      const { analyzeUtterance, getSpeedDateFeedback } = await import("./engine/rizzEngine");
       
       const userUtterances = transcripts?.filter((t: any) => t.role === "user") || [];
       const utteranceText = userUtterances.map((t: any) => t.text).join(" ");
@@ -153,15 +153,8 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
       
       const overallScore = Math.min(100, Math.round(scores.score * 2) + 50);
       
-      const feedbacks = [
-        "Your voice carried a warmth that made Saphira lean closer... She wants more.",
-        "That confidence in your tone? Irresistible. You're learning to own the room.",
-        "There's a magnetism building in you. Saphira felt it in every word.",
-        "The way you spoke... unhurried, deliberate. That's the energy that draws people in.",
-        "Your presence lingered even after you stopped speaking. That's rare. That's powerful.",
-      ];
-      
-      const feedback = feedbacks[Math.floor(Math.random() * feedbacks.length)];
+      // Get speed date themed feedback
+      const { feedback, vibe } = getSpeedDateFeedback(overallScore);
       
       const xpEarned = Math.floor(overallScore * 2) + 50;
       const apEarned = Math.floor(overallScore / 10) + 3;
