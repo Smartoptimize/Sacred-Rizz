@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   User, Trophy, Flame, Zap, Star, Users, Edit2, Check, X,
   Calendar, Target, TrendingUp, Twitter, Instagram, Youtube, Link2, Share2, ExternalLink,
-  Brain, Heart, Play, RefreshCw, Loader2, Sparkles, MapPin, Clock, Hand
+  Brain, Heart, Play, RefreshCw, Loader2, Sparkles, MapPin, Clock, Hand, Camera
 } from "lucide-react";
+import { CameraCapture } from "@/components/CameraCapture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -242,12 +243,48 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   const [editUsername, setEditUsername] = useState("");
   const [editBio, setEditBio] = useState("");
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
   
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");
   const [birthCity, setBirthCity] = useState("");
   const [birthCountry, setBirthCountry] = useState("");
   const [activeQuiz, setActiveQuiz] = useState<"mbti" | "enneagram" | "love_languages" | null>(null);
+
+  const handlePhotoCapture = async (imageBlob: Blob) => {
+    setIsUploadingPhoto(true);
+    try {
+      const urlRes = await fetch("/api/profile/photo", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!urlRes.ok) throw new Error("Failed to get upload URL");
+      const { uploadURL, objectPath } = await urlRes.json();
+
+      await fetch(uploadURL, {
+        method: "PUT",
+        body: imageBlob,
+        headers: { "Content-Type": "image/jpeg" },
+      });
+
+      const confirmRes = await fetch("/api/profile/photo/confirm", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ objectPath }),
+      });
+      if (!confirmRes.ok) throw new Error("Failed to save photo");
+
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({ title: "Photo updated!", description: "Your profile photo has been saved." });
+    } catch (error) {
+      console.error("Photo upload error:", error);
+      toast({ title: "Upload failed", description: "Please try again.", variant: "destructive" });
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
 
   const { data: profile, isLoading } = useQuery<ProfileData>({
     queryKey: ["/api/profile", profileUserId],

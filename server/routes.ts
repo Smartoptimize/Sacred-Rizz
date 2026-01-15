@@ -59,12 +59,60 @@ function broadcast(data: any, excludeUserId?: string) {
 }
 
 import speedDatesRouter from "./routes/speedDates";
+import { registerObjectStorageRoutes, ObjectStorageService } from "./replit_integrations/object_storage";
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   await setupAuth(app);
 
+  // Object Storage Routes
+  registerObjectStorageRoutes(app);
+
   // Speed Dating Routes
   app.use("/api/speed-dates", speedDatesRouter);
+  
+  // Profile photo upload endpoint
+  const objectStorageService = new ObjectStorageService();
+  
+  app.post("/api/profile/photo", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      const objectPath = objectStorageService.normalizeObjectEntityPath(uploadURL);
+      
+      res.json({ uploadURL, objectPath });
+    } catch (error) {
+      console.error("Error generating profile photo upload URL:", error);
+      res.status(500).json({ message: "Failed to generate upload URL" });
+    }
+  });
+  
+  app.post("/api/profile/photo/confirm", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { objectPath } = req.body;
+      
+      if (!objectPath) {
+        return res.status(400).json({ message: "Missing objectPath" });
+      }
+      
+      // Set ACL policy for the uploaded photo (public visibility)
+      await objectStorageService.trySetObjectEntityAclPolicy(objectPath, {
+        owner: userId,
+        visibility: "public",
+      });
+      
+      // Update user's profile image URL
+      await storage.updateUser(userId, {
+        profileImageUrl: objectPath,
+      });
+      
+      const user = await storage.getUser(userId);
+      res.json({ user, objectPath });
+    } catch (error) {
+      console.error("Error confirming profile photo:", error);
+      res.status(500).json({ message: "Failed to save profile photo" });
+    }
+  });
 
   // Vapi token endpoint for voice AI
   // Uses VAPI_ASSISTANT_ID for all voice interactions with Saphira
