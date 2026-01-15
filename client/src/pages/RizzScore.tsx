@@ -530,28 +530,7 @@ export default function RizzScore() {
             ))}
           </motion.div>
 
-          {/* Live Transcript */}
-          {(transcript || saphiraResponse) && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="glass-card p-4 max-w-xl w-full text-center mb-4"
-            >
-              {saphiraResponse && (
-                <div className="mb-2">
-                  <span className="text-[#F04D98] text-xs">Saphira:</span>
-                  <p className="text-white text-sm italic">{saphiraResponse}</p>
-                </div>
-              )}
-              {transcript && (
-                <div>
-                  <span className="text-purple-400 text-xs">You:</span>
-                  <p className="text-gray-300 text-sm">{transcript}</p>
-                </div>
-              )}
-            </motion.div>
-          )}
-
+          
           {/* Conversation Prompt */}
           <motion.div
             key={currentPromptIndex}
