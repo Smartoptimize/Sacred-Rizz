@@ -451,12 +451,12 @@ export default function RizzScore() {
         </div>
 
         {/* Main Content */}
-        <div className="flex flex-col items-center justify-center min-h-screen p-4 pt-24 pb-32">
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 pt-20 pb-28">
           {/* Saphira Avatar */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="text-center mb-8"
+            className="text-center mb-4"
           >
             <div className="relative inline-block">
               <motion.div
@@ -496,8 +496,8 @@ export default function RizzScore() {
                 transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
               />
             </div>
-            <h2 className="text-2xl font-display text-white mt-4">Saphira</h2>
-            <div className="flex items-center justify-center gap-2 mt-2">
+            <h2 className="text-xl font-display text-white mt-3">Saphira</h2>
+            <div className="flex items-center justify-center gap-2 mt-1">
               <span className="text-gray-400 text-sm">Your AI Muse</span>
               <span className="text-[#F04D98] text-sm flex items-center gap-1">
                 <Heart className="h-3 w-3 fill-current" />
@@ -508,7 +508,7 @@ export default function RizzScore() {
 
           {/* Voice Activity Visualizer */}
           <motion.div 
-            className="flex items-center justify-center gap-1 mb-6 h-12"
+            className="flex items-center justify-center gap-1 mb-4 h-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
@@ -518,8 +518,8 @@ export default function RizzScore() {
                 className="w-1.5 bg-gradient-to-t from-[#F04D98] to-purple-400 rounded-full"
                 animate={{ 
                   height: vapiStatus === "speaking" || vapiStatus === "listening" 
-                    ? [8, 24 + Math.random() * 24, 8] 
-                    : 8 
+                    ? [6, 20 + Math.random() * 16, 6] 
+                    : 6 
                 }}
                 transition={{ 
                   duration: 0.3 + Math.random() * 0.3, 
@@ -530,49 +530,30 @@ export default function RizzScore() {
             ))}
           </motion.div>
 
-          
           {/* Conversation Prompt */}
           <motion.div
             key={currentPromptIndex}
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="glass-card p-6 max-w-xl w-full text-center mb-8"
+            className="glass-card p-5 max-w-sm w-full text-center"
           >
-            <div className="text-[#F04D98] text-sm mb-2 flex items-center justify-center gap-2">
-              <MessageCircle className="h-4 w-4" />
+            <div className="text-[#F04D98] text-xs mb-2 flex items-center justify-center gap-2">
+              <MessageCircle className="h-3 w-3" />
               Conversation Starter
             </div>
-            <p className="text-white text-lg">
+            <p className="text-white text-base">
               {currentPrompt}
             </p>
             <Button
               variant="ghost"
               size="sm"
-              className="mt-4 text-gray-400 hover:text-white"
+              className="mt-3 text-gray-400 hover:text-white text-xs"
               onClick={() => setCurrentPromptIndex(prev => (prev + 1) % CONVERSATION_PROMPTS.length)}
               data-testid="button-next-prompt"
             >
               Next Topic →
             </Button>
           </motion.div>
-
-          {/* Trait Meters */}
-          <div className="grid grid-cols-5 gap-2 max-w-md w-full mb-4">
-            {["Confidence", "Warmth", "Playful", "Courage", "Presence"].map((trait, i) => (
-              <div key={trait} className="text-center">
-                <motion.div
-                  className="h-12 bg-white/10 rounded-lg relative overflow-hidden"
-                >
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#F04D98] to-purple-400"
-                    animate={{ height: ["30%", "80%", "50%", "90%", "60%"] }}
-                    transition={{ duration: 2, repeat: Infinity, delay: i * 0.1 }}
-                  />
-                </motion.div>
-                <p className="text-[10px] text-gray-500 mt-1">{trait}</p>
-              </div>
-            ))}
-          </div>
 
           {/* Floating Hearts */}
           <AnimatePresence>
