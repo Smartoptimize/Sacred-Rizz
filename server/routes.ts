@@ -95,6 +95,11 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         return res.status(400).json({ message: "Missing objectPath" });
       }
       
+      // Security: Validate objectPath is from our object storage (starts with /objects/)
+      if (!objectPath.startsWith('/objects/') && !objectPath.startsWith('objects/')) {
+        return res.status(400).json({ message: "Invalid object path" });
+      }
+      
       // Set ACL policy for the uploaded photo (public visibility)
       await objectStorageService.trySetObjectEntityAclPolicy(objectPath, {
         owner: userId,
@@ -115,13 +120,13 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // Vapi token endpoint for voice AI
-  // Uses VAPI_ASSISTANT_ID for all voice interactions with Saphira
+  // Uses VAPIspeeddate for speed date voice interactions with Saphira
   app.get("/api/vapi/token", (req, res) => {
     const publicKey = process.env.VAPI_PUBLIC_KEY;
     const type = req.query.type as string || "practice";
     
-    // Use VAPI_ASSISTANT_ID for the Saphira Speed Date assistant
-    const assistantId = process.env.VAPI_ASSISTANT_ID;
+    // Use VAPIspeeddate for the Saphira Speed Date assistant
+    const assistantId = process.env.VAPIspeeddate;
     
     console.log("[Vapi Token] Requested type:", type, "Assistant ID:", assistantId ? assistantId.substring(0, 8) + "..." : "not set");
     

@@ -449,13 +449,28 @@ export default function Profile() {
           <motion.div
             animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
             transition={{ duration: 2.5, repeat: Infinity }}
+            className="relative"
           >
             <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-[#F04D98]/50">
-            <AvatarImage src={user.profileImageUrl || undefined} />
-            <AvatarFallback className="bg-[#F04D98] text-white text-2xl sm:text-3xl">
-              {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+              <AvatarImage src={user.profileImageUrl ? (user.profileImageUrl.startsWith('/objects/') ? user.profileImageUrl : user.profileImageUrl) : undefined} />
+              <AvatarFallback className="bg-[#F04D98] text-white text-2xl sm:text-3xl">
+                {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            {isOwnProfile && (
+              <CameraCapture
+                onCapture={handlePhotoCapture}
+                isUploading={isUploadingPhoto}
+                trigger={
+                  <button
+                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-r from-[#F04D98] to-purple-600 flex items-center justify-center border-2 border-[#0B0714] hover:scale-110 transition-transform cursor-pointer"
+                    data-testid="button-change-photo"
+                  >
+                    <Camera className="w-4 h-4 text-white" />
+                  </button>
+                }
+              />
+            )}
           </motion.div>
 
           <div className="flex-1 text-center md:text-left">
