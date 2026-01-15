@@ -75,6 +75,11 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
       return;
     }
 
+    console.log("[Vapi] Starting call with config:", {
+      publicKey: configRef.current.publicKey.substring(0, 8) + "...",
+      assistantId: configRef.current.assistantConfig?.assistantId || "inline config"
+    });
+
     setStatus("connecting");
     setError(null);
     setTranscript("");

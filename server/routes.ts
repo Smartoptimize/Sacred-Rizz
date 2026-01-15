@@ -72,9 +72,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const publicKey = process.env.VAPI_PUBLIC_KEY;
     const type = req.query.type as string || "practice";
     
-    // Use VAPI_ASSISTANT_ID for all voice interactions (practice and course)
-    // Falls back to VAPI_PRACTICE_ASSISTANT_ID if set separately
-    const assistantId = process.env.VAPI_ASSISTANT_ID || process.env.VAPI_PRACTICE_ASSISTANT_ID;
+    // Use VAPI_ASSISTANT_ID for the Saphira Speed Date assistant
+    const assistantId = process.env.VAPI_ASSISTANT_ID;
+    
+    console.log("[Vapi Token] Requested type:", type, "Assistant ID:", assistantId ? assistantId.substring(0, 8) + "..." : "not set");
     
     if (!publicKey) {
       return res.status(200).json({ 
@@ -84,6 +85,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
     }
     
+    // Always use the assistant ID if configured
     const assistantConfig = assistantId ? { assistantId } : {
       transcriber: {
         provider: "deepgram",
