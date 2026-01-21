@@ -1,0 +1,10 @@
+Date,Month,Project,Category,Vendor,Description,Quantity,Unit,Unit Cost,Total Cost,Payment Method,Paid By,Reimbursable?,Payout To,Status,Receipt Link,Notes
+2026-01-15,Jan 2026,Sacred Rizz,Development,Replit,Agent development credits,1500,credits,0.01,15.00,Subscription,SmartOptimize,No,-,Paid,-,Effort-based pricing for AI agent work
+2026-01-15,Jan 2026,Sacred Rizz,Hosting,Replit,Monthly hosting/publishing,1,month,25.00,25.00,Subscription,SmartOptimize,No,-,Paid,-,Core plan - database and deployment included
+2026-01-15,Jan 2026,Sacred Rizz,Database,Replit,PostgreSQL database,1,month,0.00,0.00,Subscription,SmartOptimize,No,-,Paid,-,Included in Replit plan
+2026-01-15,Jan 2026,Sacred Rizz,Storage,Replit,Object storage (profile photos),1,month,0.00,0.00,Subscription,SmartOptimize,No,-,Paid,-,Included in Replit plan
+2026-01-15,Jan 2026,Sacred Rizz,Voice AI,Vapi,Speed date practice voice calls,100,minutes,0.10,10.00,Credit Card,SmartOptimize,No,-,Paid,-,VAPIspeeddate assistant - testing phase
+2026-01-15,Jan 2026,Sacred Rizz,AI Services,OpenAI,GPT-4o-mini for Saphira chat,500000,tokens,0.00000015,0.08,Credit Card,SmartOptimize,No,-,Paid,-,Text-based coaching chat
+2026-01-15,Jan 2026,Sacred Rizz,Payment Processing,Stripe,Transaction fees,0,transactions,0.00,0.00,Per Transaction,SmartOptimize,No,-,Pending,-,2.9% + $0.30 per transaction when live
+2026-01-15,Jan 2026,Sacred Rizz,Voice Clone,Vapi/ElevenLabs,Saphira voice model setup,1,setup,0.00,0.00,In-Kind,Myndy,No,-,Completed,-,Myndy voice contribution - 50% equity value
+2026-01-15,Jan 2026,Sacred Rizz,Creative,Myndy Wadsworth,Brand direction and creative,1,month,0.00,0.00,In-Kind,Myndy,No,-,Ongoing,-,Myndy contribution - 50% equity value
