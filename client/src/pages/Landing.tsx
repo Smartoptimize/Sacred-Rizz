@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Mic, Brain, Trophy, Unlock, Star, Moon, Target, Users, ArrowRight } from "lucide-react";
+import { Sparkles, Mic, Brain, Trophy, Unlock, Star, Moon, Target, Users, ArrowRight, Route, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
@@ -183,7 +183,44 @@ export default function Landing() {
             </motion.div>
           </section>
 
-          {/* EXPERIENCE FLOW */}
+          {/* YOUR JOURNEY */}
+          <section aria-labelledby="journey-heading">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="mb-12 sm:mb-20"
+            >
+              <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
+                <Route className="w-5 sm:w-6 h-5 sm:h-6 text-[#F04D98]" aria-hidden="true" />
+                <h2 id="journey-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold">
+                  Your Journey to Connection
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-8 max-w-2xl mx-auto">
+                A guided path from private AI practice to real human connection. Each stage unlocks when you're ready.
+              </p>
+              
+              <div className="relative max-w-3xl mx-auto">
+                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#F04D98]/50 via-purple-500/50 to-amber-500/50 hidden sm:block" />
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <JourneyStep number={1} title="Meet Saphira" description="Your AI guide introduces herself" side="left" />
+                  <JourneyStep number={2} title="Discover Yourself" description="Personality games reveal your style" side="right" />
+                  <JourneyStep number={3} title="AI Speed Dates" description="Practice conversations, get scored" side="left" />
+                  <JourneyStep number={4} title="Live Speed Dating" description="Real 1-on-1 video dates" side="right" />
+                  <JourneyStep number={5} title="Watch Party Prep" description="Saphira's tips for group viewing" side="left" />
+                  <JourneyStep number={6} title="Watch Together" description="Shared viewing with new friends" side="right" />
+                  <JourneyStep number={7} title="Group Event Prep" description="Confidence for in-person gatherings" side="left" />
+                  <JourneyStep number={8} title="Group Event" description="Meet people face-to-face" side="right" />
+                  <JourneyStep number={9} title="Real Date Prep" description="Intensive coaching before the big moment" side="left" />
+                  <JourneyStep number={10} title="Real Date" description="You've arrived. Go connect." side="right" />
+                </div>
+              </div>
+            </motion.div>
+          </section>
+
+          {/* GAMIFICATION */}
           <section aria-labelledby="experience-heading">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -194,18 +231,23 @@ export default function Landing() {
               <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 to-[#0B0714]/80" />
               <div className="relative z-10 p-6 sm:p-10 md:p-16">
-                <h2 id="experience-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold mb-6 sm:mb-8 text-center">
-                  Inside Sacred Rizz
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6 max-w-2xl mx-auto">
-                  <MetricItem label="XP & Levels" description="Reflect courage and consistency" />
-                  <MetricItem label="Streaks" description="Reward showing up, not winning" />
-                  <MetricItem label="Sessions Completed" description="Track real practice" />
-                  <MetricItem label="Scores" description="Show presence over time" />
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Zap className="w-5 sm:w-6 h-5 sm:h-6 text-amber-400" aria-hidden="true" />
+                  <h2 id="experience-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold text-center">
+                    Level Up Your Confidence
+                  </h2>
+                </div>
+                <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-8">
+                  Every practice session earns XP. Every milestone unlocks achievements.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                  <MetricItem label="XP System" description="Earn points for showing up" />
+                  <MetricItem label="Levels" description="Progress from Novice to Master" />
+                  <MetricItem label="Streaks" description="Daily practice builds momentum" />
+                  <MetricItem label="Achievements" description="Unlock badges for milestones" />
                 </div>
                 <div className="text-center mt-6 sm:mt-8">
-                  <p className="text-sm sm:text-base text-gray-500">No fake metrics. No empty gamification.</p>
-                  <p className="text-sm sm:text-base text-gray-400 mt-2">Everything points back to one thing: <span className="text-white">Did you show up?</span></p>
+                  <p className="text-sm sm:text-base text-gray-400">Compete on leaderboards or just focus on your own growth.</p>
                 </div>
               </div>
             </motion.div>
@@ -357,6 +399,21 @@ function MetricItem({ label, description }: { label: string; description: string
     <article className="text-center p-3 sm:p-4 bg-white/5 rounded-xl">
       <div className="text-sm sm:text-lg font-semibold text-white mb-1">{label}</div>
       <div className="text-xs sm:text-sm text-gray-400">{description}</div>
+    </article>
+  );
+}
+
+function JourneyStep({ number, title, description, side }: { number: number; title: string; description: string; side: "left" | "right" }) {
+  const isLeft = side === "left";
+  return (
+    <article className={`flex items-center gap-3 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl ${isLeft ? "sm:text-right sm:flex-row-reverse" : ""}`}>
+      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center flex-shrink-0 text-white font-bold text-sm sm:text-base">
+        {number}
+      </div>
+      <div className="flex-1">
+        <h3 className="font-semibold text-white text-sm sm:text-base">{title}</h3>
+        <p className="text-xs sm:text-sm text-gray-400">{description}</p>
+      </div>
     </article>
   );
 }
