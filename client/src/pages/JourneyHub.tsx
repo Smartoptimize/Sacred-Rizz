@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   Sparkles, MessageCircle, Users, Heart, Video, Calendar, 
-  Check, Lock, ChevronRight, Star, Mic, Target
+  Check, Lock, ChevronRight, Star, Mic, Target, Headphones
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -66,13 +66,22 @@ export default function JourneyHub() {
       requirement: "Complete 3 AI practice sessions",
     },
     {
+      id: "watch-practice",
+      title: "Watch Party Practice",
+      description: "Master conversation and listening for groups",
+      icon: Headphones,
+      href: "/journey/watch-practice",
+      status: "locked",
+      requirement: "Complete a live speed date",
+    },
+    {
       id: "watch-party",
       title: "Watch Together",
       description: "Learn to thrive in group settings",
       icon: Video,
       href: "/watch",
       status: "locked",
-      requirement: "Connect with someone from speed dates",
+      requirement: "Complete Watch Party Practice",
     },
     {
       id: "readiness",

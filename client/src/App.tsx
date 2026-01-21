@@ -43,6 +43,7 @@ import Course from "./pages/Course";
 import WatchTogether from "./pages/WatchTogether";
 import SaphiraCoach from "./pages/SaphiraCoach";
 import RealWorldReadiness from "./pages/RealWorldReadiness";
+import WatchPartyPractice from "./pages/WatchPartyPractice";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -64,6 +65,7 @@ function AuthenticatedRoutes() {
         <Route path="/journey/practice" component={JourneyPractice} />
         <Route path="/journey/reveal" component={ProfileReveal} />
         <Route path="/journey/readiness" component={RealWorldReadiness} />
+        <Route path="/journey/watch-practice" component={WatchPartyPractice} />
         <Route path="/replay" component={SessionReplay} />
         <Route path="/leaderboard" component={Leaderboard} />
         <Route path="/feed" component={Feed} />
