@@ -42,6 +42,7 @@ import Pricing from "./pages/Pricing";
 import Course from "./pages/Course";
 import WatchTogether from "./pages/WatchTogether";
 import SaphiraCoach from "./pages/SaphiraCoach";
+import RealWorldReadiness from "./pages/RealWorldReadiness";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -62,6 +63,7 @@ function AuthenticatedRoutes() {
         <Route path="/journey/personality" component={JourneyPersonality} />
         <Route path="/journey/practice" component={JourneyPractice} />
         <Route path="/journey/reveal" component={ProfileReveal} />
+        <Route path="/journey/readiness" component={RealWorldReadiness} />
         <Route path="/replay" component={SessionReplay} />
         <Route path="/leaderboard" component={Leaderboard} />
         <Route path="/feed" component={Feed} />

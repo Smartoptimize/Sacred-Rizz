@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   Sparkles, MessageCircle, Users, Heart, Video, Calendar, 
-  Check, Lock, ChevronRight, Star, Mic
+  Check, Lock, ChevronRight, Star, Mic, Target
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -48,8 +48,8 @@ export default function JourneyHub() {
     },
     {
       id: "practice",
-      title: "Practice Arena",
-      description: "Train with AI speed dates and get scored",
+      title: "AI Speed Dates",
+      description: "Build confidence in a safe, private space",
       icon: Mic,
       href: "/journey/practice",
       status: (journeyData?.practiceSessionsCompleted || 0) >= 3 ? "completed" :
@@ -58,30 +58,39 @@ export default function JourneyHub() {
     },
     {
       id: "speed-dates",
-      title: "Real Speed Dates",
-      description: "Meet real people matched to your personality",
+      title: "Live Speed Dating",
+      description: "Practice with real people—without the pressure",
       icon: Heart,
       href: "/speed-dates",
       status: journeyData?.canAccessHumanDates ? "current" : "locked",
-      requirement: "Complete 3 practice sessions",
+      requirement: "Complete 3 AI practice sessions",
     },
     {
       id: "watch-party",
       title: "Watch Together",
-      description: "Share movies and deepen your connection",
+      description: "Learn to thrive in group settings",
       icon: Video,
       href: "/watch",
       status: "locked",
       requirement: "Connect with someone from speed dates",
     },
     {
+      id: "readiness",
+      title: "Real-World Readiness",
+      description: "Prepare for in-person social life",
+      icon: Target,
+      href: "/journey/readiness",
+      status: "locked",
+      requirement: "Complete a Watch Together session",
+    },
+    {
       id: "events",
       title: "Cosmic Events",
-      description: "Meet in person at curated events",
+      description: "In-person dates and events",
       icon: Calendar,
       href: "/cosmic-events",
       status: "locked",
-      requirement: "Complete a Watch Together session",
+      requirement: "Complete Real-World Readiness",
     },
   ];
 
