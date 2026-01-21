@@ -10,7 +10,6 @@ import {
   Check,
   ChevronRight,
   Sparkles,
-  Clock,
   Star,
   Trophy,
   MessageCircle,
@@ -34,6 +33,19 @@ export default function GroupEvent() {
   const [showCheckin, setShowCheckin] = useState(false);
   const [reflection, setReflection] = useState<Partial<EventReflection>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const completeStage = useMutation({
+    mutationFn: async (xpAmount: number) => {
+      return apiRequest("POST", "/api/journey/complete-stage", {
+        stage: "group-event",
+        xpReward: xpAmount,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/journey/stage"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
 
   const sampleEvents = [
     {
@@ -67,6 +79,7 @@ export default function GroupEvent() {
   };
 
   const handleSubmitReflection = () => {
+    completeStage.mutate(150);
     setSubmitted(true);
   };
 

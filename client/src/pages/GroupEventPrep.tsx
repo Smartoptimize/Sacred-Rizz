@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -17,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
+import { apiRequest } from "@/lib/queryClient";
 
 interface CoachingModule {
   id: string;
@@ -30,8 +32,24 @@ interface CoachingModule {
 
 export default function GroupEventPrep() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [activeModule, setActiveModule] = useState<string | null>(null);
   const [completedModules, setCompletedModules] = useState<Set<string>>(new Set());
+  const [stageSaved, setStageSaved] = useState(false);
+
+  const completeStage = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/journey/complete-stage", {
+        stage: "group-event-prep",
+        xpReward: 50,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/journey/stage"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setStageSaved(true);
+    },
+  });
 
   const modules: CoachingModule[] = [
     {
@@ -165,6 +183,12 @@ export default function GroupEventPrep() {
   const completedCount = completedModules.size;
   const progress = (completedCount / modules.length) * 100;
   const allCompleted = completedCount === modules.length;
+
+  useEffect(() => {
+    if (allCompleted && !stageSaved && !completeStage.isPending) {
+      completeStage.mutate();
+    }
+  }, [allCompleted, stageSaved]);
 
   const handleCompleteModule = (moduleId: string) => {
     setCompletedModules((prev) => new Set(Array.from(prev).concat(moduleId)));

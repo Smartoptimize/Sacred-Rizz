@@ -23,10 +23,30 @@ export default function JourneyHub() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
 
-  const { data: journeyData } = useQuery({
+  const { data: journeyData } = useQuery<{
+    onboardingCompleted?: boolean;
+    personalityCompleted?: boolean;
+    practiceSessionsCompleted?: number;
+    canAccessHumanDates?: boolean;
+    watchPrepCompleted?: boolean;
+    watchTogetherCompleted?: boolean;
+    groupEventPrepCompleted?: boolean;
+    groupEventCompleted?: boolean;
+    datePrepCompleted?: boolean;
+    realDateCompleted?: boolean;
+  }>({
     queryKey: ["/api/journey/stage"],
     enabled: !!user,
   });
+
+  const getStatus = (
+    isCompleted: boolean | undefined,
+    previousCompleted: boolean | undefined
+  ): "completed" | "current" | "locked" => {
+    if (isCompleted) return "completed";
+    if (previousCompleted) return "current";
+    return "locked";
+  };
 
   const stages: JourneyStage[] = [
     {
@@ -43,8 +63,7 @@ export default function JourneyHub() {
       description: "Complete your personality assessments",
       icon: Star,
       href: "/journey/personality",
-      status: journeyData?.personalityCompleted ? "completed" : 
-              journeyData?.onboardingCompleted ? "current" : "locked",
+      status: getStatus(journeyData?.personalityCompleted, journeyData?.onboardingCompleted),
       requirement: "Complete Meet Saphira",
     },
     {
@@ -63,7 +82,8 @@ export default function JourneyHub() {
       description: "Practice with real people—without the pressure",
       icon: Heart,
       href: "/speed-dates",
-      status: journeyData?.canAccessHumanDates ? "current" : "locked",
+      status: journeyData?.watchPrepCompleted ? "completed" :
+              journeyData?.canAccessHumanDates ? "current" : "locked",
       requirement: "Complete 3 AI practice sessions",
     },
     {
@@ -72,7 +92,7 @@ export default function JourneyHub() {
       description: "Saphira's tips for group watch behavior",
       icon: Headphones,
       href: "/journey/watch-prep",
-      status: "locked",
+      status: getStatus(journeyData?.watchPrepCompleted, journeyData?.canAccessHumanDates),
       requirement: "Complete a live speed date",
     },
     {
@@ -81,7 +101,7 @@ export default function JourneyHub() {
       description: "Share movies with your group",
       icon: Video,
       href: "/watch",
-      status: "locked",
+      status: getStatus(journeyData?.watchTogetherCompleted, journeyData?.watchPrepCompleted),
       requirement: "Complete Watch Party Prep",
     },
     {
@@ -90,7 +110,7 @@ export default function JourneyHub() {
       description: "Prepare for in-person group settings",
       icon: Target,
       href: "/journey/group-event-prep",
-      status: "locked",
+      status: getStatus(journeyData?.groupEventPrepCompleted, journeyData?.watchTogetherCompleted),
       requirement: "Complete a Watch Together session",
     },
     {
@@ -99,7 +119,7 @@ export default function JourneyHub() {
       description: "Attend an in-person group gathering",
       icon: PartyPopper,
       href: "/journey/group-event",
-      status: "locked",
+      status: getStatus(journeyData?.groupEventCompleted, journeyData?.groupEventPrepCompleted),
       requirement: "Complete Group Event Prep",
     },
     {
@@ -108,7 +128,7 @@ export default function JourneyHub() {
       description: "Saphira prepares you for your date",
       icon: HeartHandshake,
       href: "/journey/date-prep",
-      status: "locked",
+      status: getStatus(journeyData?.datePrepCompleted, journeyData?.groupEventCompleted),
       requirement: "Attend a Group Event",
     },
     {
@@ -117,7 +137,7 @@ export default function JourneyHub() {
       description: "Your in-person 1-on-1 date",
       icon: MapPin,
       href: "/journey/real-date",
-      status: "locked",
+      status: getStatus(journeyData?.realDateCompleted, journeyData?.datePrepCompleted),
       requirement: "Complete Real Date Prep",
     },
   ];

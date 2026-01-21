@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -33,8 +33,24 @@ interface PracticeModule {
 
 export default function WatchPartyPractice() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [activeModule, setActiveModule] = useState<string | null>(null);
   const [completedModules, setCompletedModules] = useState<Set<string>>(new Set());
+  const [stageSaved, setStageSaved] = useState(false);
+
+  const completeStage = useMutation({
+    mutationFn: async () => {
+      return apiRequest("POST", "/api/journey/complete-stage", {
+        stage: "watch-prep",
+        xpReward: 50,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/journey/stage"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setStageSaved(true);
+    },
+  });
 
   const modules: PracticeModule[] = [
     {
@@ -142,6 +158,12 @@ export default function WatchPartyPractice() {
   const completedCount = completedModules.size;
   const progress = (completedCount / modules.length) * 100;
   const allCompleted = completedCount === modules.length;
+
+  useEffect(() => {
+    if (allCompleted && !stageSaved && !completeStage.isPending) {
+      completeStage.mutate();
+    }
+  }, [allCompleted, stageSaved]);
 
   const handleCompleteModule = (moduleId: string) => {
     setCompletedModules((prev) => new Set(Array.from(prev).concat(moduleId)));

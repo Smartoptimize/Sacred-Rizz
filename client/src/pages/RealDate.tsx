@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { apiRequest } from "@/lib/queryClient";
 import {
   MapPin,
   Heart,
@@ -30,15 +32,32 @@ interface DateReflection {
 
 export default function RealDate() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [showCheckin, setShowCheckin] = useState(false);
   const [reflection, setReflection] = useState<Partial<DateReflection>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const completeStage = useMutation({
+    mutationFn: async (xpAmount: number) => {
+      return apiRequest("POST", "/api/journey/complete-stage", {
+        stage: "real-date",
+        xpReward: xpAmount,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/journey/stage"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+    },
+  });
 
   const handleCheckin = () => {
     setShowCheckin(true);
   };
 
   const handleSubmitReflection = () => {
+    const xpEarned = reflection.howItWent === "amazing" ? 300 : 
+                     reflection.howItWent === "good" ? 250 : 200;
+    completeStage.mutate(xpEarned);
     setSubmitted(true);
   };
 

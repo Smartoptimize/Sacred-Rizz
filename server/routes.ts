@@ -383,6 +383,12 @@ You're simulating a speed date - keep it fun, light, and flirty!`,
         personalityCompleted: !!(user.mbtiType && user.enneagramType),
         practiceSessionsCompleted: user.totalSessions || 0,
         canAccessHumanDates: (user.totalSessions || 0) >= 3,
+        watchPrepCompleted: user.watchPrepCompleted || false,
+        watchTogetherCompleted: user.watchTogetherCompleted || false,
+        groupEventPrepCompleted: user.groupEventPrepCompleted || false,
+        groupEventCompleted: user.groupEventCompleted || false,
+        datePrepCompleted: user.datePrepCompleted || false,
+        realDateCompleted: user.realDateCompleted || false,
       });
     } catch (error) {
       console.error("Error fetching journey stage:", error);
@@ -430,6 +436,69 @@ You're simulating a speed date - keep it fun, light, and flirty!`,
     } catch (error) {
       console.error("Error completing personality stage:", error);
       res.status(500).json({ message: "Failed to complete personality stage" });
+    }
+  });
+
+  // Complete a journey stage
+  app.post("/api/journey/complete-stage", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { stage, xpReward } = req.body;
+      
+      const validStages = [
+        "watch-prep", "watch-together", 
+        "group-event-prep", "group-event",
+        "date-prep", "real-date"
+      ];
+      
+      if (!validStages.includes(stage)) {
+        return res.status(400).json({ message: "Invalid stage" });
+      }
+      
+      const fieldMap: Record<string, string> = {
+        "watch-prep": "watchPrepCompleted",
+        "watch-together": "watchTogetherCompleted",
+        "group-event-prep": "groupEventPrepCompleted",
+        "group-event": "groupEventCompleted",
+        "date-prep": "datePrepCompleted",
+        "real-date": "realDateCompleted",
+      };
+      
+      const stageMap: Record<string, string> = {
+        "watch-prep": "watch-together",
+        "watch-together": "group-event-prep",
+        "group-event-prep": "group-event",
+        "group-event": "date-prep",
+        "date-prep": "real-date",
+        "real-date": "complete",
+      };
+      
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      const updateData: Record<string, any> = {
+        [fieldMap[stage]]: true,
+        journeyStage: stageMap[stage],
+      };
+      
+      // Add XP if provided
+      if (xpReward && typeof xpReward === "number") {
+        updateData.xp = (user.xp || 0) + xpReward;
+      }
+      
+      const updatedUser = await storage.updateUser(userId, updateData);
+      
+      res.json({ 
+        success: true, 
+        user: updatedUser, 
+        xpEarned: xpReward || 0,
+        nextStage: stageMap[stage] 
+      });
+    } catch (error) {
+      console.error("Error completing journey stage:", error);
+      res.status(500).json({ message: "Failed to complete stage" });
     }
   });
 

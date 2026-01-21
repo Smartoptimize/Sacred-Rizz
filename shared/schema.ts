@@ -87,6 +87,12 @@ export const users = pgTable("users", {
   zodiacSign: varchar("zodiac_sign"),
   moonSign: varchar("moon_sign"),
   personalityCompleted: boolean("personality_completed").default(false),
+  watchPrepCompleted: boolean("watch_prep_completed").default(false),
+  watchTogetherCompleted: boolean("watch_together_completed").default(false),
+  groupEventPrepCompleted: boolean("group_event_prep_completed").default(false),
+  groupEventCompleted: boolean("group_event_completed").default(false),
+  datePrepCompleted: boolean("date_prep_completed").default(false),
+  realDateCompleted: boolean("real_date_completed").default(false),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
