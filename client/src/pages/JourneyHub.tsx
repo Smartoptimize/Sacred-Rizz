@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   Sparkles, MessageCircle, Users, Heart, Video, Calendar, 
-  Check, Lock, ChevronRight, Star, Mic, Target, Headphones
+  Check, Lock, ChevronRight, Star, Mic, Target, Headphones, 
+  PartyPopper, MapPin, HeartHandshake
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -66,40 +67,58 @@ export default function JourneyHub() {
       requirement: "Complete 3 AI practice sessions",
     },
     {
-      id: "watch-practice",
-      title: "Watch Party Practice",
-      description: "Master conversation and listening for groups",
+      id: "watch-prep",
+      title: "Watch Party Prep",
+      description: "Saphira's tips for group watch behavior",
       icon: Headphones,
-      href: "/journey/watch-practice",
+      href: "/journey/watch-prep",
       status: "locked",
       requirement: "Complete a live speed date",
     },
     {
       id: "watch-party",
       title: "Watch Together",
-      description: "Learn to thrive in group settings",
+      description: "Share movies with your group",
       icon: Video,
       href: "/watch",
       status: "locked",
-      requirement: "Complete Watch Party Practice",
+      requirement: "Complete Watch Party Prep",
     },
     {
-      id: "readiness",
-      title: "Real-World Readiness",
-      description: "Prepare for in-person social life",
+      id: "group-event-prep",
+      title: "Group Event Prep",
+      description: "Prepare for in-person group settings",
       icon: Target,
-      href: "/journey/readiness",
+      href: "/journey/group-event-prep",
       status: "locked",
       requirement: "Complete a Watch Together session",
     },
     {
-      id: "events",
-      title: "Cosmic Events",
-      description: "In-person dates and events",
-      icon: Calendar,
-      href: "/cosmic-events",
+      id: "group-event",
+      title: "Group Event",
+      description: "Attend an in-person group gathering",
+      icon: PartyPopper,
+      href: "/journey/group-event",
       status: "locked",
-      requirement: "Complete Real-World Readiness",
+      requirement: "Complete Group Event Prep",
+    },
+    {
+      id: "date-prep",
+      title: "Real Date Prep",
+      description: "Saphira prepares you for your date",
+      icon: HeartHandshake,
+      href: "/journey/date-prep",
+      status: "locked",
+      requirement: "Attend a Group Event",
+    },
+    {
+      id: "real-date",
+      title: "Real Date",
+      description: "Your in-person 1-on-1 date",
+      icon: MapPin,
+      href: "/journey/real-date",
+      status: "locked",
+      requirement: "Complete Real Date Prep",
     },
   ];
 

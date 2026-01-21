@@ -162,10 +162,10 @@ export default function WatchPartyPractice() {
             <MessageCircle className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">
-            Watch Party Practice
+            Watch Party Prep
           </h1>
           <p className="text-muted-foreground">
-            Master conversation and listening for group settings with Saphira
+            Saphira's tips for group watch behavior
           </p>
         </div>
 
@@ -174,8 +174,8 @@ export default function WatchPartyPractice() {
             <div className="flex items-center gap-3 mb-3">
               <Sparkles className="h-5 w-5 text-blue-400" />
               <p className="text-sm">
-                Watch parties are about <strong>connection through shared experience</strong>.
-                These skills focus on listening, timing, and authentic engagement—not appearance.
+                Get ready for your Watch Together session. These tips focus on 
+                conversation, listening, and authentic engagement in group video settings.
               </p>
             </div>
             <div className="flex items-center justify-between mb-2">
@@ -188,7 +188,7 @@ export default function WatchPartyPractice() {
             {allCompleted && (
               <p className="text-sm text-blue-400 mt-2 flex items-center gap-1">
                 <Check className="h-4 w-4" />
-                You're ready for Watch Together!
+                You're ready for your Watch Party!
               </p>
             )}
           </CardContent>
