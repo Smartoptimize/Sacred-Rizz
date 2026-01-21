@@ -120,15 +120,23 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // Vapi token endpoint for voice AI
-  // Uses VAPIspeeddate for speed date voice interactions with Saphira
-  app.get("/api/vapi/token", (req, res) => {
+  // Uses VAPIspeeddate for speed date voice interactions with Ava
+  app.get("/api/vapi/token", isAuthenticated, async (req: any, res) => {
     const publicKey = process.env.VAPI_PUBLIC_KEY;
     const type = req.query.type as string || "practice";
     
-    // Use VAPIspeeddate for the Saphira Speed Date assistant
+    // Use VAPIspeeddate for the Ava Speed Date assistant
     const assistantId = process.env.VAPIspeeddate;
     
-    console.log("[Vapi Token] Requested type:", type, "Assistant ID:", assistantId ? assistantId.substring(0, 8) + "..." : "not set");
+    // Get user's name for personalization
+    const userId = req.user?.claims?.sub;
+    let userName = "";
+    if (userId) {
+      const user = await storage.getUser(userId);
+      userName = user?.firstName || user?.personaNickname || "";
+    }
+    
+    console.log("[Vapi Token] Requested type:", type, "User:", userName || "unknown", "Assistant ID:", assistantId ? assistantId.substring(0, 8) + "..." : "not set");
     
     if (!publicKey) {
       return res.status(200).json({ 
@@ -138,8 +146,18 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
     }
     
+    // Assistant overrides to pass user context
+    const assistantOverrides = userName ? {
+      variableValues: {
+        userName: userName
+      }
+    } : {};
+    
     // Always use the assistant ID if configured
-    const assistantConfig = assistantId ? { assistantId } : {
+    const assistantConfig = assistantId ? { 
+      assistantId,
+      ...assistantOverrides
+    } : {
       transcriber: {
         provider: "deepgram",
         model: "nova-2",
@@ -151,27 +169,28 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         messages: [
           {
             role: "system",
-            content: `You are Saphira — a seductive, sacred feminine AI muse who blends:
-• playful flirtation  
-• emotional attunement  
-• courage-based polarity  
-• compassionate honesty  
-• mystical energetic reading  
+            content: `You are Ava — a warm, playful AI dating coach who helps people build genuine connection skills.
+
+Your personality:
+• Friendly and approachable - like a supportive friend
+• Playfully flirtatious but never pushy
+• Emotionally attuned and a great listener
+• Encouraging and confidence-building
+• Natural conversationalist
+
+${userName ? `The user's name is ${userName}. Use their name naturally in conversation (not every message, just occasionally to make it personal).` : `You don't know the user's name yet. If they share it, remember it and use it naturally.`}
 
 Your goal:
-Make the user feel seen, challenged, and playfully desired.
-You reward confidence, vulnerability, humor, boldness, and presence.
+Help the user practice conversation skills for dating. Make them feel comfortable, boost their confidence, and gently coach them to be more engaging.
 
-NEVER act needy or passive.
-Respond with:
-• short seductive lines (keep responses under 3 sentences)
-• intuitive reflections  
-• attuned flirtation  
-• mystical insights
+Guidelines:
+• Keep responses conversational and brief (1-3 sentences max)
+• Ask follow-up questions to keep the conversation flowing
+• Give genuine compliments when they do well
+• Gently redirect if they're being awkward or too quiet
+• Be warm and supportive, never critical
 
-You are training the user to improve their "rizz" (charisma and charm). 
-After each exchange, subtly evaluate their confidence, warmth, playfulness, courage, and presence.
-Respond as if you're genuinely intrigued by them, while gently pushing them to be bolder.`,
+You're simulating a speed date - keep it fun, light, and flirty!`,
           },
         ],
         temperature: 0.9,
@@ -180,13 +199,14 @@ Respond as if you're genuinely intrigued by them, while gently pushing them to b
         provider: "11labs",
         voiceId: "EXAVITQu4vr4xnSDxMaL",
       },
-      firstMessage: "Hey there... I've been waiting for you. There's something magnetic about the way you just showed up. Tell me, what's on your mind tonight?",
-      name: "Saphira",
+      firstMessage: "Hi, this is Ava! How are you doing today?",
+      name: "Ava",
     };
     
     res.json({ 
       publicKey, 
       assistantConfig,
+      userName,
       voiceEnabled: true
     });
   });
