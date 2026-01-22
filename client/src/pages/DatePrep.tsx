@@ -21,6 +21,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import SaphiraCheckIn from "@/components/SaphiraCheckIn";
 
 interface CoachingModule {
   id: string;
@@ -241,6 +242,12 @@ export default function DatePrep() {
             This is it—your real in-person date. You've been preparing for this moment.
           </p>
         </div>
+
+        <SaphiraCheckIn 
+          intent="real-date-prep"
+          title="Pre-Date Check-in with Saphira"
+          description="Get personalized coaching from Saphira before your date."
+        />
 
         <Card className="mb-6 bg-gradient-to-r from-rose-500/10 to-pink-500/10 border-rose-500/20">
           <CardContent className="p-4">

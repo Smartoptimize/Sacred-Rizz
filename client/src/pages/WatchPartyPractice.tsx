@@ -20,6 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import SaphiraCheckIn from "@/components/SaphiraCheckIn";
 
 interface PracticeModule {
   id: string;
@@ -190,6 +191,12 @@ export default function WatchPartyPractice() {
             Saphira's tips for group watch behavior
           </p>
         </div>
+
+        <SaphiraCheckIn 
+          intent="watch-party-prep"
+          title="Pre-Watch Party Check-in"
+          description="Talk with Saphira about your upcoming watch party for personalized tips."
+        />
 
         <Card className="mb-6 bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border-blue-500/20">
           <CardContent className="p-4">

@@ -19,6 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
+import SaphiraCheckIn from "@/components/SaphiraCheckIn";
 
 interface CoachingModule {
   id: string;
@@ -218,6 +219,12 @@ export default function GroupEventPrep() {
             This is for group events—not dates. Focus on socializing and making friends.
           </p>
         </div>
+
+        <SaphiraCheckIn 
+          intent="group-event-prep"
+          title="Pre-Event Check-in"
+          description="Talk with Saphira about the event you're attending for personalized advice."
+        />
 
         <Card className="mb-6 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border-orange-500/20">
           <CardContent className="p-4">
