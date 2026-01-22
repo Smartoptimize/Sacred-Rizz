@@ -123,20 +123,38 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Uses VAPIspeeddate for speed date voice interactions with Ava
   app.get("/api/vapi/token", isAuthenticated, async (req: any, res) => {
     const publicKey = process.env.VAPI_PUBLIC_KEY;
-    const type = req.query.type as string || "practice";
+    const intent = req.query.intent as string || "speed-date-practice";
     
-    // Use VAPIspeeddate for the Ava Speed Date assistant
-    const assistantId = process.env.VAPIspeeddate;
+    const { getAssistantIdForIntent, getAssistantForUserState, getNumericStage, isValidIntent } = await import("@shared/vapiConfig");
     
-    // Get user's name for personalization
     const userId = req.user?.claims?.sub;
     let userName = "";
+    let user: any = null;
     if (userId) {
-      const user = await storage.getUser(userId);
+      user = await storage.getUser(userId);
       userName = user?.firstName || user?.personaNickname || "";
     }
     
-    console.log("[Vapi Token] Requested type:", type, "User:", userName || "unknown", "Assistant ID:", assistantId ? assistantId.substring(0, 8) + "..." : "not set");
+    let assistantId: string;
+    if (intent === "auto" && user) {
+      assistantId = getAssistantForUserState({
+        onboardingCompleted: user.onboardingCompleted,
+        personalityCompleted: user.personalityCompleted,
+        journeyStage: user.journeyStage,
+        watchPrepCompleted: user.watchPrepCompleted,
+        watchTogetherCompleted: user.watchTogetherCompleted,
+        groupEventPrepCompleted: user.groupEventPrepCompleted,
+        groupEventCompleted: user.groupEventCompleted,
+        datePrepCompleted: user.datePrepCompleted,
+      });
+    } else if (isValidIntent(intent)) {
+      assistantId = getAssistantIdForIntent(intent);
+    } else {
+      return res.status(400).json({ error: `Invalid intent: ${intent}` });
+    }
+    
+    const numericStage = getNumericStage(user?.journeyStage);
+    console.log("[Vapi Token] Intent:", intent, "User:", userName || "unknown", "Stage:", numericStage, "Assistant ID:", assistantId.substring(0, 8) + "...");
     
     if (!publicKey) {
       return res.status(200).json({ 
@@ -146,69 +164,56 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       });
     }
     
-    // Assistant overrides to pass user context
-    const assistantOverrides = userName ? {
-      variableValues: {
-        userName: userName
-      }
-    } : {};
-    
-    // Always use the assistant ID if configured
-    const assistantConfig = assistantId ? { 
+    const assistantConfig = { 
       assistantId,
-      ...assistantOverrides
-    } : {
-      transcriber: {
-        provider: "deepgram",
-        model: "nova-2",
-        language: "en-US",
-      },
-      model: {
-        provider: "openai",
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content: `You are Ava — a warm, playful AI dating coach who helps people build genuine connection skills.
-
-Your personality:
-• Friendly and approachable - like a supportive friend
-• Playfully flirtatious but never pushy
-• Emotionally attuned and a great listener
-• Encouraging and confidence-building
-• Natural conversationalist
-
-${userName ? `The user's name is ${userName}. Use their name naturally in conversation (not every message, just occasionally to make it personal).` : `You don't know the user's name yet. If they share it, remember it and use it naturally.`}
-
-Your goal:
-Help the user practice conversation skills for dating. Make them feel comfortable, boost their confidence, and gently coach them to be more engaging.
-
-Guidelines:
-• Keep responses conversational and brief (1-3 sentences max)
-• Ask follow-up questions to keep the conversation flowing
-• Give genuine compliments when they do well
-• Gently redirect if they're being awkward or too quiet
-• Be warm and supportive, never critical
-
-You're simulating a speed date - keep it fun, light, and flirty!`,
-          },
-        ],
-        temperature: 0.9,
-      },
-      voice: {
-        provider: "11labs",
-        voiceId: "EXAVITQu4vr4xnSDxMaL",
-      },
-      firstMessage: "Hi, this is Ava! How are you doing today?",
-      name: "Ava",
+      variableValues: {
+        userName: userName,
+        previousStage: String(numericStage),
+      }
     };
     
     res.json({ 
       publicKey, 
       assistantConfig,
       userName,
-      voiceEnabled: true
+      voiceEnabled: true,
+      intent
     });
+  });
+
+  // Fetch Vapi call data including structured outputs
+  app.get("/api/vapi/call/:callId", isAuthenticated, async (req: any, res) => {
+    try {
+      const { callId } = req.params;
+      const apiKey = process.env.VAPI_API_KEY;
+      
+      if (!apiKey) {
+        return res.status(400).json({ error: "VAPI_API_KEY not configured" });
+      }
+      
+      const response = await fetch(`https://api.vapi.ai/call/${callId}`, {
+        headers: { "Authorization": `Bearer ${apiKey}` }
+      });
+      
+      if (!response.ok) {
+        return res.status(response.status).json({ error: "Failed to fetch call data" });
+      }
+      
+      const callData = await response.json();
+      
+      res.json({
+        id: callData.id,
+        status: callData.status,
+        endedReason: callData.endedReason,
+        duration: callData.duration,
+        structuredData: callData.artifact?.structuredData || null,
+        transcript: callData.artifact?.transcript || null,
+        messages: callData.artifact?.messages || [],
+      });
+    } catch (error: any) {
+      console.error("[Vapi Call] Error fetching call:", error);
+      res.status(500).json({ error: error.message });
+    }
   });
 
   // Score a voice conversation

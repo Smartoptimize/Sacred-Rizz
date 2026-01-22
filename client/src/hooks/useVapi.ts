@@ -30,9 +30,22 @@ interface UseVapiResult {
   toggleMute: () => void;
   transcripts: Transcript[];
   sessionStartTime: number | null;
+  callId: string | null;
 }
 
-export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult {
+export type SaphiraIntent =
+  | "onboarding"
+  | "personality"
+  | "speed-date-practice"
+  | "speed-date-prep"
+  | "speed-date-debrief"
+  | "watch-party-prep"
+  | "group-event-prep"
+  | "real-date-prep"
+  | "real-date-debrief"
+  | "auto";
+
+export function useVapi(intent: SaphiraIntent = "speed-date-practice"): UseVapiResult {
   const [status, setStatus] = useState<VapiStatus>("idle");
   const [transcript, setTranscript] = useState("");
   const [saphiraResponse, setSaphiraResponse] = useState("");
@@ -43,11 +56,12 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
   const [needsSetup, setNeedsSetup] = useState(false);
   const [transcripts, setTranscripts] = useState<Transcript[]>([]);
   const [sessionStartTime, setSessionStartTime] = useState<number | null>(null);
+  const [callId, setCallId] = useState<string | null>(null);
   const vapiRef = useRef<Vapi | null>(null);
   const configRef = useRef<any>(null);
 
   useEffect(() => {
-    fetch(`/api/vapi/token?type=${type}`)
+    fetch(`/api/vapi/token?intent=${intent}`)
       .then(res => res.json())
       .then(data => {
         setVoiceEnabled(data.voiceEnabled === true);
@@ -58,7 +72,7 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
         setVoiceEnabled(false);
         setNeedsSetup(true);
       });
-  }, [type]);
+  }, [intent]);
 
   useEffect(() => {
     return () => {
@@ -86,6 +100,7 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
     setSaphiraResponse("");
     setTranscripts([]);
     setSessionStartTime(Date.now());
+    setCallId(null);
 
     try {
       const vapi = new Vapi(configRef.current.publicKey);
@@ -94,6 +109,8 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
       vapi.on("call-start", () => {
         console.log("[Vapi] Call started");
         setStatus("connected");
+        const id = (vapi as any).call?.id;
+        if (id) setCallId(id);
       });
 
       vapi.on("call-end", () => {
@@ -184,5 +201,6 @@ export function useVapi(type: "practice" | "course" = "practice"): UseVapiResult
     toggleMute,
     transcripts,
     sessionStartTime,
+    callId,
   };
 }
