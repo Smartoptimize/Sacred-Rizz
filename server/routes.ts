@@ -582,6 +582,92 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  // Pattern reading routes (The Pattern-style cosmic insights)
+  app.get("/api/pattern/reading", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      const user = userId ? await storage.getUser(userId) : null;
+      
+      const { getPersonalReading, getDailyCosmicEnergy } = await import("./engine/patternEngine");
+      
+      let element = null;
+      let sunSign = user?.zodiacSign || null;
+      let moonSign = user?.moonSign || null;
+      
+      if (sunSign) {
+        const elementMap: Record<string, string> = {
+          aries: "fire", leo: "fire", sagittarius: "fire",
+          taurus: "earth", virgo: "earth", capricorn: "earth",
+          gemini: "air", libra: "air", aquarius: "air",
+          cancer: "water", scorpio: "water", pisces: "water",
+        };
+        element = elementMap[sunSign.toLowerCase()] || null;
+      }
+      
+      const reading = getPersonalReading(element, sunSign, moonSign);
+      const dailyEnergy = getDailyCosmicEnergy();
+      
+      res.json({ ...reading, dailyEnergy });
+    } catch (error: any) {
+      console.error("[Pattern Reading] Error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/pattern/bond/:matchUserId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      const { matchUserId } = req.params;
+      
+      const user = await storage.getUser(userId);
+      const matchUser = await storage.getUser(matchUserId);
+      
+      if (!user || !matchUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      const { getBondReport } = await import("./engine/patternEngine");
+      const { calculateCompatibility } = await import("./engine/compatibilityMatcher");
+      
+      const compatibility = await calculateCompatibility(userId, matchUserId);
+      
+      const elementMap: Record<string, string> = {
+        aries: "fire", leo: "fire", sagittarius: "fire",
+        taurus: "earth", virgo: "earth", capricorn: "earth",
+        gemini: "air", libra: "air", aquarius: "air",
+        cancer: "water", scorpio: "water", pisces: "water",
+      };
+      
+      const getElement = (sign: string | null) => sign ? elementMap[sign.toLowerCase()] || null : null;
+      
+      const report = getBondReport(
+        {
+          sunSign: user.zodiacSign,
+          moonSign: user.moonSign,
+          element: getElement(user.zodiacSign),
+          mbtiType: user.mbtiType,
+          enneagramType: user.enneagramType,
+        },
+        {
+          sunSign: matchUser.zodiacSign,
+          moonSign: matchUser.moonSign,
+          element: getElement(matchUser.zodiacSign),
+          mbtiType: matchUser.mbtiType,
+          enneagramType: matchUser.enneagramType,
+        },
+        compatibility?.overallScore || 50
+      );
+      
+      res.json({
+        ...report,
+        matchName: matchUser.firstName || matchUser.personaNickname || "Your Match",
+      });
+    } catch (error: any) {
+      console.error("[Bond Report] Error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   // Leaderboard routes
   app.get("/api/leaderboard/:period", async (req, res) => {
     try {

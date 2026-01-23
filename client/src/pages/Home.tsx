@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useAuth } from "@/hooks/useAuth";
 import { useSEO } from "@/hooks/useSEO";
+import PatternReading from "@/components/PatternReading";
 import type { User } from "@shared/schema";
 
 export default function Home() {
@@ -126,6 +127,15 @@ export default function Home() {
             </Link>
           </CardContent>
         </Card>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="mb-8"
+      >
+        <PatternReading />
       </motion.div>
 
       <div className="grid sm:grid-cols-2 gap-4 mb-8">
