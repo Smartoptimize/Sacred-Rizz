@@ -53,7 +53,7 @@ const rarityColors: Record<string, string> = {
   rare: "from-blue-400 to-indigo-600",
   epic: "from-purple-400 to-violet-600",
   legendary: "from-amber-400 via-orange-500 to-red-500",
-  mythic: "from-pink-500 via-rose-400 to-amber-400",
+  mythic: "from-indigo-500 via-indigo-400 to-amber-400",
 };
 
 const rarityBadgeColors: Record<string, string> = {
@@ -62,7 +62,7 @@ const rarityBadgeColors: Record<string, string> = {
   rare: "bg-blue-500/20 text-blue-300 border-blue-500/30",
   epic: "bg-purple-500/20 text-purple-300 border-purple-500/30",
   legendary: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-  mythic: "bg-pink-500/20 text-pink-300 border-pink-500/30",
+  mythic: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30",
 };
 
 const powerUpIcons: Record<string, React.ReactNode> = {
@@ -242,7 +242,7 @@ function AuraCard({
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
             <span className="flex items-center gap-1">
-              <Star className="w-4 h-4 text-pink-500" />
+              <Star className="w-4 h-4 text-indigo-500" />
               {aura.cost} AP
             </span>
           </div>
@@ -393,7 +393,7 @@ export default function PowerUps() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-500 via-indigo-500 to-amber-500 bg-clip-text text-transparent"
           >
             Power-Ups & Auras
           </motion.h1>

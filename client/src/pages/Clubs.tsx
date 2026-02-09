@@ -74,7 +74,7 @@ function ClubChat({
                 >
                   <Avatar className="h-8 w-8 border border-white/20 flex-shrink-0">
                     <AvatarImage src={msg.user?.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-purple-500 text-white text-xs">
+                    <AvatarFallback className="bg-indigo-500 text-white text-xs">
                       {(msg.user?.firstName?.[0] || "?").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -84,7 +84,7 @@ function ClubChat({
                     </p>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white' 
+                        ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white' 
                         : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
@@ -113,7 +113,7 @@ function ClubChat({
           <Button 
             onClick={handleSend}
             disabled={!newMessage.trim() || isLoading}
-            className="bg-pink-500 hover:bg-pink-600 rounded-xl"
+            className="bg-indigo-500 hover:bg-indigo-600 rounded-xl"
             data-testid="button-send-club-message"
           >
             <Send className="h-4 w-4" />
@@ -215,7 +215,7 @@ function ClubDetailView({
           <TabsList className="w-full bg-white/5 border-b border-white/10 rounded-none p-0 h-auto">
             <TabsTrigger 
               value="chat" 
-              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-pink-400"
+              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-indigo-400"
               data-testid="tab-club-chat"
             >
               <MessageCircle className="h-4 w-4 mr-2" />
@@ -223,7 +223,7 @@ function ClubDetailView({
             </TabsTrigger>
             <TabsTrigger 
               value="members" 
-              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-pink-400"
+              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-indigo-400"
               data-testid="tab-club-members"
             >
               <Users className="h-4 w-4 mr-2" />
@@ -231,7 +231,7 @@ function ClubDetailView({
             </TabsTrigger>
             <TabsTrigger 
               value="events" 
-              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-pink-400"
+              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-indigo-400"
               data-testid="tab-club-events"
             >
               <Calendar className="h-4 w-4 mr-2" />
@@ -239,7 +239,7 @@ function ClubDetailView({
             </TabsTrigger>
             <TabsTrigger 
               value="leaderboard" 
-              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-pink-400"
+              className="flex-1 py-3 rounded-none data-[state=active]:bg-white/10 data-[state=active]:text-indigo-400"
               data-testid="tab-club-leaderboard"
             >
               <Trophy className="h-4 w-4 mr-2" />
@@ -265,7 +265,7 @@ function ClubDetailView({
                 >
                   <Avatar className="h-10 w-10 border border-white/20">
                     <AvatarImage src={member.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-purple-500 text-white">
+                    <AvatarFallback className="bg-indigo-500 text-white">
                       {(member.firstName?.[0] || "?").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -279,7 +279,7 @@ function ClubDetailView({
                     {member.id === club.ownerId && (
                       <Crown className="h-4 w-4 text-yellow-400" />
                     )}
-                    <span className="text-xs text-purple-400 bg-purple-500/20 px-2 py-1 rounded-full">
+                    <span className="text-xs text-indigo-400 bg-indigo-500/20 px-2 py-1 rounded-full">
                       Lvl {member.level || 1}
                     </span>
                   </div>
@@ -339,7 +339,7 @@ function ClubDetailView({
                     </div>
                     <Avatar className="h-8 w-8 border border-white/20">
                       <AvatarImage src={member.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-purple-500 text-white text-xs">
+                      <AvatarFallback className="bg-indigo-500 text-white text-xs">
                         {(member.firstName?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -456,7 +456,7 @@ export default function Clubs() {
         {isAuthenticated && (
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button data-testid="button-create-club" className="bg-[#F04D98] hover:bg-[#d4427f]">
+              <Button data-testid="button-create-club" className="bg-[#6366F1] hover:bg-[#4338CA]">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Club
               </Button>
@@ -484,7 +484,7 @@ export default function Clubs() {
                   data-testid="button-submit-club"
                   onClick={() => createMutation.mutate()}
                   disabled={!newClubName || createMutation.isPending}
-                  className="w-full bg-[#F04D98] hover:bg-[#d4427f]"
+                  className="w-full bg-[#6366F1] hover:bg-[#4338CA]"
                 >
                   {createMutation.isPending ? "Creating..." : "Create Club"}
                 </Button>
@@ -499,7 +499,7 @@ export default function Clubs() {
           <motion.div 
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-2 text-rose-400"
+            className="flex items-center gap-2 text-indigo-400"
           >
             <Users className="h-6 w-6 animate-bounce" />
             <span className="italic">Finding your people...</span>
@@ -557,7 +557,7 @@ export default function Clubs() {
                         e.stopPropagation();
                         setSelectedClub(club);
                       }}
-                      className="bg-purple-500 hover:bg-purple-600"
+                      className="bg-indigo-500 hover:bg-indigo-600"
                     >
                       Enter
                     </Button>
@@ -570,7 +570,7 @@ export default function Clubs() {
                         joinMutation.mutate(club.id);
                       }}
                       disabled={joinMutation.isPending}
-                      className="bg-[#F04D98] hover:bg-[#d4427f]"
+                      className="bg-[#6366F1] hover:bg-[#4338CA]"
                     >
                       Join
                     </Button>

@@ -177,7 +177,7 @@ export default function SaphiraOnboarding() {
       <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full">
         <div className="p-4 text-center border-b border-gray-800/30">
           <div className="flex items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <span className="text-lg font-display font-bold text-white">Saphira</span>
@@ -197,16 +197,16 @@ export default function SaphiraOnboarding() {
                 <div
                   className={`max-w-[85%] p-4 rounded-2xl ${
                     message.role === "user"
-                      ? "bg-[#F04D98] text-white rounded-br-md"
+                      ? "bg-[#6366F1] text-white rounded-br-md"
                       : "bg-gray-800/80 text-white rounded-bl-md border border-gray-700/50"
                   }`}
                 >
                   {message.role === "saphira" && (
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
                         <Sparkles className="h-3 w-3 text-white" />
                       </div>
-                      <span className="text-xs font-medium text-[#F04D98]">Saphira</span>
+                      <span className="text-xs font-medium text-[#6366F1]">Saphira</span>
                     </div>
                   )}
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
@@ -220,7 +220,7 @@ export default function SaphiraOnboarding() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.1 }}
                           onClick={() => handleUserResponse(option)}
-                          className="w-full text-left p-3 rounded-xl bg-gray-700/50 hover:bg-[#F04D98]/20 border border-gray-600/50 hover:border-[#F04D98]/50 transition-all text-sm"
+                          className="w-full text-left p-3 rounded-xl bg-gray-700/50 hover:bg-[#6366F1]/20 border border-gray-600/50 hover:border-[#6366F1]/50 transition-all text-sm"
                           data-testid={`option-${idx}`}
                         >
                           {option}
@@ -239,7 +239,7 @@ export default function SaphiraOnboarding() {
               animate={{ opacity: 1 }}
               className="flex items-center gap-2 text-gray-400"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-white" />
               </div>
               <div className="flex gap-1">
@@ -258,7 +258,7 @@ export default function SaphiraOnboarding() {
             <Button
               onClick={handleContinue}
               disabled={saveProfileMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {saveProfileMutation.isPending ? (
@@ -290,7 +290,7 @@ export default function SaphiraOnboarding() {
               <Button
                 onClick={() => userInput.trim() && handleUserResponse(userInput.trim())}
                 disabled={!userInput.trim()}
-                className="bg-[#F04D98] hover:bg-[#F04D98]/90 self-end"
+                className="bg-[#6366F1] hover:bg-[#6366F1]/90 self-end"
                 data-testid="button-send"
               >
                 <Send className="h-5 w-5" />

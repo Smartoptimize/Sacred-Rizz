@@ -44,7 +44,7 @@ export default function SaphiraCheckIn({
 
   if (needsSetup || !voiceEnabled) {
     return (
-      <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30 mb-6">
+      <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 mb-6">
         <CardContent className="p-6 text-center">
           <Sparkles className="w-8 h-8 text-purple-400 mx-auto mb-3" />
           <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
@@ -81,14 +81,14 @@ export default function SaphiraCheckIn({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30 mb-6 overflow-hidden">
+    <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 mb-6 overflow-hidden">
       <CardContent className="p-6">
         <div className="flex items-center gap-3 mb-4">
           <div className="relative">
             <motion.div
               animate={isActive ? { scale: [1, 1.2, 1] } : {}}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center"
             >
               <Sparkles className="w-6 h-6 text-white" />
             </motion.div>
@@ -124,7 +124,7 @@ export default function SaphiraCheckIn({
               <Volume2 className="w-4 h-4 text-purple-400" />
               <div className="flex-1 h-2 bg-purple-900/50 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
+                  className="h-full bg-gradient-to-r from-purple-500 to-indigo-500"
                   animate={{ width: `${Math.min(volumeLevel * 100, 100)}%` }}
                   transition={{ duration: 0.1 }}
                 />
@@ -150,7 +150,7 @@ export default function SaphiraCheckIn({
             <Button
               onClick={startCall}
               disabled={status === "connecting"}
-              className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
+              className="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500"
               data-testid="button-start-saphira-call"
             >
               <Phone className="w-4 h-4 mr-2" />

@@ -51,9 +51,9 @@ interface Mentorship {
 
 const specialtyColors: Record<string, string> = {
   confidence: "from-amber-500 to-orange-500",
-  conversation: "from-pink-500 to-rose-500",
+  conversation: "from-indigo-500 to-indigo-500",
   authenticity: "from-purple-500 to-indigo-500",
-  dating: "from-red-500 to-pink-500",
+  dating: "from-red-500 to-indigo-500",
   charisma: "from-cyan-500 to-blue-500",
   presence: "from-green-500 to-emerald-500",
 };
@@ -67,7 +67,7 @@ function MentorCard({
   onConnect: () => void;
   isConnecting: boolean;
 }) {
-  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-purple-500 to-pink-500";
+  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-purple-500 to-indigo-500";
 
   return (
     <motion.div
@@ -317,7 +317,7 @@ export default function Mentorship() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-500 bg-clip-text text-transparent"
           >
             Mentorship
           </motion.h1>
@@ -430,7 +430,7 @@ export default function Mentorship() {
                       </p>
                       <Button
                         onClick={() => setActiveTab("find")}
-                        className="bg-gradient-to-r from-purple-500 to-pink-500"
+                        className="bg-gradient-to-r from-purple-500 to-indigo-500"
                       >
                         Find a Mentor
                       </Button>
@@ -447,7 +447,7 @@ export default function Mentorship() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-pink-500 to-purple-500"
+                      className="bg-gradient-to-r from-indigo-500 to-purple-500"
                     >
                       Sign In
                     </Button>

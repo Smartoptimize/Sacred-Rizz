@@ -39,7 +39,7 @@ interface RizzMoment {
 
 const momentTypeIcons: Record<string, { icon: React.ReactNode; gradient: string }> = {
   high_score: { icon: <Trophy className="w-6 h-6" />, gradient: "from-amber-500 via-orange-500 to-red-500" },
-  streak_milestone: { icon: <Flame className="w-6 h-6" />, gradient: "from-pink-500 via-rose-500 to-red-500" },
+  streak_milestone: { icon: <Flame className="w-6 h-6" />, gradient: "from-indigo-500 via-indigo-500 to-red-500" },
   level_up: { icon: <Zap className="w-6 h-6" />, gradient: "from-purple-500 via-violet-500 to-indigo-500" },
   achievement: { icon: <Award className="w-6 h-6" />, gradient: "from-cyan-500 via-blue-500 to-indigo-500" },
   perfect_session: { icon: <Star className="w-6 h-6" />, gradient: "from-yellow-400 via-amber-500 to-orange-500" },
@@ -88,7 +88,7 @@ function MomentCard({
                 </AvatarFallback>
               </Avatar>
               {moment.user.equippedAura && (
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center">
                   <Sparkles className="w-3 h-3 text-white" />
                 </div>
               )}
@@ -198,7 +198,7 @@ function CreateMomentCard({ onSuccess }: { onSuccess: () => void }) {
         animate={{ opacity: 1, scale: 1 }}
       >
         <Card 
-          className="bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-dashed border-2 border-purple-500/30 cursor-pointer hover:border-purple-500/50 transition-colors"
+          className="bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border-dashed border-2 border-purple-500/30 cursor-pointer hover:border-purple-500/50 transition-colors"
           onClick={() => setIsCreating(true)}
         >
           <CardContent className="p-8 text-center">
@@ -295,7 +295,7 @@ export default function Moments() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent"
           >
             Rizz Moments
           </motion.h1>
@@ -358,7 +358,7 @@ export default function Moments() {
                     {user && (
                       <Button
                         onClick={() => setActiveTab("my-moments")}
-                        className="bg-gradient-to-r from-pink-500 to-purple-500"
+                        className="bg-gradient-to-r from-indigo-500 to-purple-500"
                       >
                         Create Your First Moment
                       </Button>
@@ -413,7 +413,7 @@ export default function Moments() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-pink-500 to-purple-500"
+                      className="bg-gradient-to-r from-indigo-500 to-purple-500"
                     >
                       Sign In
                     </Button>

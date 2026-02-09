@@ -46,7 +46,7 @@ function MicrophoneHelpDialog() {
     <Dialog>
       <DialogTrigger asChild>
         <button 
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#F04D98] transition-colors"
+          className="flex items-center gap-2 text-sm text-gray-400 hover:text-[#6366F1] transition-colors"
           data-testid="button-mic-help"
         >
           <HelpCircle className="h-4 w-4" />
@@ -56,7 +56,7 @@ function MicrophoneHelpDialog() {
       <DialogContent className="bg-[#151320] border-white/10 max-w-lg max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-white text-xl font-display flex items-center gap-2">
-            <Mic className="h-5 w-5 text-[#F04D98]" />
+            <Mic className="h-5 w-5 text-[#6366F1]" />
             Allow Microphone Access
           </DialogTitle>
         </DialogHeader>
@@ -66,7 +66,7 @@ function MicrophoneHelpDialog() {
             <Button
               variant={activeTab === "mobile" ? "default" : "outline"}
               onClick={() => setActiveTab("mobile")}
-              className={`flex-1 ${activeTab === "mobile" ? "bg-[#F04D98]" : "border-white/20"}`}
+              className={`flex-1 ${activeTab === "mobile" ? "bg-[#6366F1]" : "border-white/20"}`}
               style={{ borderRadius: '12px' }}
             >
               <Smartphone className="h-4 w-4 mr-2" />
@@ -75,7 +75,7 @@ function MicrophoneHelpDialog() {
             <Button
               variant={activeTab === "desktop" ? "default" : "outline"}
               onClick={() => setActiveTab("desktop")}
-              className={`flex-1 ${activeTab === "desktop" ? "bg-[#F04D98]" : "border-white/20"}`}
+              className={`flex-1 ${activeTab === "desktop" ? "bg-[#6366F1]" : "border-white/20"}`}
               style={{ borderRadius: '12px' }}
             >
               <Monitor className="h-4 w-4 mr-2" />
@@ -94,44 +94,44 @@ function MicrophoneHelpDialog() {
               >
                 <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                   <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">1</div>
+                    <div className="w-6 h-6 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">1</div>
                     When the Browser Asks
                   </h3>
                   <p className="text-gray-400 text-sm leading-relaxed">
-                    When you tap "Call Saphira", your browser will show a popup asking for microphone permission. Tap <span className="text-[#F04D98] font-medium">"Allow"</span> to let Saphira hear your voice.
+                    When you tap "Call Saphira", your browser will show a popup asking for microphone permission. Tap <span className="text-[#6366F1] font-medium">"Allow"</span> to let Saphira hear your voice.
                   </p>
                 </div>
                 
                 <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                   <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">2</div>
+                    <div className="w-6 h-6 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">2</div>
                     If You Accidentally Blocked It
                   </h3>
                   <div className="text-gray-400 text-sm space-y-3">
                     <div>
                       <p className="font-medium text-white/80 mb-1">On iPhone (Safari):</p>
-                      <p>Go to <span className="text-[#F04D98]">Settings → Safari → Camera & Microphone Access</span> and make sure it's enabled. Then reload this page.</p>
+                      <p>Go to <span className="text-[#6366F1]">Settings → Safari → Camera & Microphone Access</span> and make sure it's enabled. Then reload this page.</p>
                     </div>
                     <div>
                       <p className="font-medium text-white/80 mb-1">On Android (Chrome):</p>
-                      <p>Tap the <span className="text-[#F04D98]">lock icon</span> in the address bar → Permissions → Microphone → Allow. Then reload the page.</p>
+                      <p>Tap the <span className="text-[#6366F1]">lock icon</span> in the address bar → Permissions → Microphone → Allow. Then reload the page.</p>
                     </div>
                   </div>
                 </div>
                 
                 <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                   <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#F04D98] flex items-center justify-center text-xs font-bold">3</div>
+                    <div className="w-6 h-6 rounded-full bg-[#6366F1] flex items-center justify-center text-xs font-bold">3</div>
                     Check Your Phone Settings
                   </h3>
                   <div className="text-gray-400 text-sm space-y-3">
                     <div>
                       <p className="font-medium text-white/80 mb-1">iPhone:</p>
-                      <p>Go to <span className="text-[#F04D98]">Settings → Safari</span> (or Chrome) → <span className="text-[#F04D98]">Microphone</span> and toggle it on.</p>
+                      <p>Go to <span className="text-[#6366F1]">Settings → Safari</span> (or Chrome) → <span className="text-[#6366F1]">Microphone</span> and toggle it on.</p>
                     </div>
                     <div>
                       <p className="font-medium text-white/80 mb-1">Android:</p>
-                      <p>Go to <span className="text-[#F04D98]">Settings → Apps → Chrome</span> (or your browser) → <span className="text-[#F04D98]">Permissions → Microphone → Allow</span>.</p>
+                      <p>Go to <span className="text-[#6366F1]">Settings → Apps → Chrome</span> (or your browser) → <span className="text-[#6366F1]">Permissions → Microphone → Allow</span>.</p>
                     </div>
                   </div>
                 </div>
@@ -148,26 +148,26 @@ function MicrophoneHelpDialog() {
               >
                 <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                   <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                    <Chrome className="h-5 w-5 text-[#F04D98]" />
+                    <Chrome className="h-5 w-5 text-[#6366F1]" />
                     Chrome / Brave / Edge
                   </h3>
                   <div className="text-gray-400 text-sm space-y-2">
-                    <p>1. Click the <span className="text-[#F04D98]">lock icon</span> in the address bar</p>
-                    <p>2. Find <span className="text-[#F04D98]">Microphone</span> in the permissions</p>
-                    <p>3. Change it to <span className="text-[#F04D98]">Allow</span></p>
+                    <p>1. Click the <span className="text-[#6366F1]">lock icon</span> in the address bar</p>
+                    <p>2. Find <span className="text-[#6366F1]">Microphone</span> in the permissions</p>
+                    <p>3. Change it to <span className="text-[#6366F1]">Allow</span></p>
                     <p>4. Refresh the page</p>
                   </div>
                 </div>
                 
                 <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                   <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                    <Settings className="h-5 w-5 text-[#F04D98]" />
+                    <Settings className="h-5 w-5 text-[#6366F1]" />
                     Safari (Mac)
                   </h3>
                   <div className="text-gray-400 text-sm space-y-2">
-                    <p>1. Click <span className="text-[#F04D98]">Safari</span> in the menu bar</p>
-                    <p>2. Select <span className="text-[#F04D98]">Settings for This Website</span></p>
-                    <p>3. Set Microphone to <span className="text-[#F04D98]">Allow</span></p>
+                    <p>1. Click <span className="text-[#6366F1]">Safari</span> in the menu bar</p>
+                    <p>2. Select <span className="text-[#6366F1]">Settings for This Website</span></p>
+                    <p>3. Set Microphone to <span className="text-[#6366F1]">Allow</span></p>
                     <p>4. Refresh the page</p>
                   </div>
                 </div>
@@ -175,9 +175,9 @@ function MicrophoneHelpDialog() {
             )}
           </AnimatePresence>
           
-          <div className="mt-6 p-4 bg-[#F04D98]/10 rounded-xl border border-[#F04D98]/20">
+          <div className="mt-6 p-4 bg-[#6366F1]/10 rounded-xl border border-[#6366F1]/20">
             <p className="text-sm text-white/80 flex items-start gap-2">
-              <Lock className="h-4 w-4 text-[#F04D98] mt-0.5 flex-shrink-0" />
+              <Lock className="h-4 w-4 text-[#6366F1] mt-0.5 flex-shrink-0" />
               <span>Your voice is processed securely and never stored. Saphira only listens during active sessions.</span>
             </p>
           </div>
@@ -442,7 +442,7 @@ export default function RizzScore() {
             </div>
             <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#F04D98] to-purple-500"
+                className="h-full bg-gradient-to-r from-[#6366F1] to-indigo-500"
                 animate={{ width: ["0%", "100%"] }}
                 transition={{ duration: 180, ease: "linear" }}
               />
@@ -463,9 +463,9 @@ export default function RizzScore() {
                 animate={{ scale: [1, 1.05, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <Avatar className="h-32 w-32 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30">
+                <Avatar className="h-32 w-32 border-4 border-[#6366F1] shadow-lg shadow-[#6366F1]/30">
                   <AvatarImage src={saphiraAvatar} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-3xl">
+                  <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-blue-600 text-white text-3xl">
                     <Sparkles className="h-12 w-12" />
                   </AvatarFallback>
                 </Avatar>
@@ -473,7 +473,7 @@ export default function RizzScore() {
               {/* Voice activity indicator */}
               <motion.div
                 className={`absolute -bottom-2 -right-2 rounded-full p-2 ${
-                  vapiStatus === "speaking" ? "bg-[#F04D98]" : "bg-green-500"
+                  vapiStatus === "speaking" ? "bg-[#6366F1]" : "bg-green-500"
                 }`}
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: vapiStatus === "speaking" ? 0.3 : 2, repeat: Infinity }}
@@ -486,12 +486,12 @@ export default function RizzScore() {
               </motion.div>
               {/* Pulsing rings */}
               <motion.div
-                className="absolute inset-0 rounded-full border-2 border-[#F04D98]"
+                className="absolute inset-0 rounded-full border-2 border-[#6366F1]"
                 animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               />
               <motion.div
-                className="absolute inset-0 rounded-full border-2 border-[#F04D98]"
+                className="absolute inset-0 rounded-full border-2 border-[#6366F1]"
                 animate={{ scale: [1, 1.6], opacity: [0.4, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
               />
@@ -499,7 +499,7 @@ export default function RizzScore() {
             <h2 className="text-xl font-display text-white mt-3">Saphira</h2>
             <div className="flex items-center justify-center gap-2 mt-1">
               <span className="text-gray-400 text-sm">Your AI Muse</span>
-              <span className="text-[#F04D98] text-sm flex items-center gap-1">
+              <span className="text-[#6366F1] text-sm flex items-center gap-1">
                 <Heart className="h-3 w-3 fill-current" />
                 Listening
               </span>
@@ -515,7 +515,7 @@ export default function RizzScore() {
             {[...Array(7)].map((_, i) => (
               <motion.div
                 key={i}
-                className="w-1.5 bg-gradient-to-t from-[#F04D98] to-purple-400 rounded-full"
+                className="w-1.5 bg-gradient-to-t from-[#6366F1] to-indigo-400 rounded-full"
                 animate={{ 
                   height: vapiStatus === "speaking" || vapiStatus === "listening" 
                     ? [6, 20 + Math.random() * 16, 6] 
@@ -537,7 +537,7 @@ export default function RizzScore() {
             animate={{ y: 0, opacity: 1 }}
             className="glass-card p-5 max-w-sm w-full text-center"
           >
-            <div className="text-[#F04D98] text-xs mb-2 flex items-center justify-center gap-2">
+            <div className="text-[#6366F1] text-xs mb-2 flex items-center justify-center gap-2">
               <MessageCircle className="h-3 w-3" />
               Conversation Starter
             </div>
@@ -560,7 +560,7 @@ export default function RizzScore() {
             {[...Array(5)].map((_, i) => (
               <motion.div
                 key={`heart-${i}`}
-                className="absolute text-[#F04D98]/20 pointer-events-none"
+                className="absolute text-[#6366F1]/20 pointer-events-none"
                 initial={{ x: Math.random() * 100 - 50, y: 100, opacity: 0 }}
                 animate={{ 
                   y: -200, 
@@ -611,7 +611,7 @@ export default function RizzScore() {
             <motion.div
               className={`p-4 rounded-full transition-all ${
                 vapiStatus === "speaking" 
-                  ? 'bg-[#F04D98]/20 text-[#F04D98]' 
+                  ? 'bg-[#6366F1]/20 text-[#6366F1]' 
                   : 'bg-gray-800 text-gray-400'
               }`}
             >
@@ -647,19 +647,19 @@ export default function RizzScore() {
           >
             {/* Saphira Avatar */}
             <div className="relative inline-block mb-6">
-              <Avatar className="h-40 w-40 border-4 border-[#F04D98]/50 shadow-xl shadow-[#F04D98]/20">
+              <Avatar className="h-40 w-40 border-4 border-[#6366F1]/50 shadow-xl shadow-[#6366F1]/20">
                 <AvatarImage src={saphiraAvatar} className="object-cover" />
-                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
+                <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-blue-600 text-white">
                   <Sparkles className="h-16 w-16" />
                 </AvatarFallback>
               </Avatar>
-              <div className="absolute -inset-4 rounded-full border border-[#F04D98]/20" />
+              <div className="absolute -inset-4 rounded-full border border-[#6366F1]/20" />
             </div>
 
             <h1 className="text-4xl font-display font-semibold mb-2 text-white">
               Practice with Saphira
             </h1>
-            <p className="text-[#F04D98] font-medium mb-4">Your AI Dating Coach</p>
+            <p className="text-[#6366F1] font-medium mb-4">Your AI Dating Coach</p>
             <p className="text-gray-400 mb-8 text-sm">
               Have a real voice conversation with Saphira. She'll listen, respond, and score your charm 
               based on confidence, warmth, playfulness, courage, and presence.
@@ -668,7 +668,7 @@ export default function RizzScore() {
             {/* Features */}
             <div className="glass-card p-4 mb-8 text-left">
               <div className="space-y-3">
-                <div className="flex items-start gap-3 text-rose-300/90">
+                <div className="flex items-start gap-3 text-indigo-300/90">
                   <Phone className="h-5 w-5 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">Voice call experience — talk naturally like a real date</span>
                 </div>
@@ -676,7 +676,7 @@ export default function RizzScore() {
                   <Zap className="h-5 w-5 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">Get scored on 5 dimensions — higher scores unlock live dates</span>
                 </div>
-                <div className="flex items-start gap-3 text-purple-300/90">
+                <div className="flex items-start gap-3 text-indigo-300/90">
                   <Heart className="h-5 w-5 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">No judgment — Saphira coaches, not criticizes</span>
                 </div>
@@ -733,8 +733,8 @@ export default function RizzScore() {
             transition={{ duration: 1.5, repeat: Infinity }}
             className="relative inline-block mb-8"
           >
-            <Avatar className="h-32 w-32 border-4 border-[#F04D98]/50">
-              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
+            <Avatar className="h-32 w-32 border-4 border-[#6366F1]/50">
+              <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-blue-600 text-white">
                 <Phone className="h-12 w-12" />
               </AvatarFallback>
             </Avatar>
@@ -763,7 +763,7 @@ export default function RizzScore() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="w-24 h-24 mx-auto mb-8 rounded-full border-4 border-[#F04D98] border-t-transparent"
+            className="w-24 h-24 mx-auto mb-8 rounded-full border-4 border-[#6366F1] border-t-transparent"
           />
           <p className="text-xl text-white mb-2">Analyzing your call...</p>
           <p className="text-gray-400">Saphira is scoring your rizz</p>
@@ -787,7 +787,7 @@ export default function RizzScore() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", bounce: 0.5 }}
-                className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center shadow-xl shadow-[#F04D98]/30"
+                className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center shadow-xl shadow-[#6366F1]/30"
               >
                 <span className="text-5xl font-bold text-white">{result.score}</span>
               </motion.div>
@@ -801,7 +801,7 @@ export default function RizzScore() {
                 Trait Breakdown
               </h3>
               <div className="space-y-4">
-                <TraitBar label="Confidence" value={result.confidence} color="#F04D98" />
+                <TraitBar label="Confidence" value={result.confidence} color="#6366F1" />
                 <TraitBar label="Warmth" value={result.warmth} color="#8B5CF6" />
                 <TraitBar label="Playfulness" value={result.playfulness} color="#3B82F6" />
                 <TraitBar label="Courage" value={result.courage} color="#F59E0B" />
@@ -816,8 +816,8 @@ export default function RizzScore() {
                 <p className="text-xs text-gray-500">XP Earned</p>
               </div>
               <div className="glass-card p-4 text-center">
-                <Star className="h-6 w-6 text-[#F04D98] mx-auto mb-2" />
-                <p className="text-2xl font-bold text-[#F04D98]">+{result.apEarned}</p>
+                <Star className="h-6 w-6 text-[#6366F1] mx-auto mb-2" />
+                <p className="text-2xl font-bold text-[#6366F1]">+{result.apEarned}</p>
                 <p className="text-xs text-gray-500">AP Earned</p>
               </div>
             </div>
@@ -839,12 +839,12 @@ export default function RizzScore() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/50 rounded-xl p-4 mb-6"
+                className="bg-gradient-to-r from-indigo-500/20 to-indigo-500/20 border border-indigo-500/50 rounded-xl p-4 mb-6"
               >
-                <p className="text-sm font-semibold text-purple-300 mb-2">Achievements Unlocked!</p>
+                <p className="text-sm font-semibold text-indigo-300 mb-2">Achievements Unlocked!</p>
                 <div className="flex gap-2 flex-wrap">
                   {result.achievements.map(a => (
-                    <span key={a} className="bg-purple-500/30 px-3 py-1 rounded-full text-xs text-purple-200">
+                    <span key={a} className="bg-indigo-500/30 px-3 py-1 rounded-full text-xs text-purple-200">
                       {a.replace("_", " ")}
                     </span>
                   ))}
@@ -875,7 +875,7 @@ export default function RizzScore() {
             <Link href="/moments">
               <Button
                 data-testid="button-share-moment"
-                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#F04D98]/90 hover:to-purple-600/90"
+                className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#6366F1]/90 hover:to-blue-600/90"
               >
                 <Share2 className="mr-2 h-4 w-4" />
                 Share This Moment

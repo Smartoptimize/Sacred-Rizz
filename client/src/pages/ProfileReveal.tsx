@@ -151,7 +151,7 @@ export default function ProfileReveal() {
               exit={{ opacity: 0, scale: 1.2 }}
               className="text-center"
             >
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
                 <Sparkles className="h-10 w-10 text-white animate-pulse" />
               </div>
               <p className="text-xl text-gray-300 font-light italic">
@@ -167,7 +167,7 @@ export default function ProfileReveal() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center max-w-md"
             >
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
                 <Sparkles className="h-8 w-8 text-white" />
               </div>
               <motion.p
@@ -185,10 +185,10 @@ export default function ProfileReveal() {
                 className="mb-6"
               >
                 <div className="luxury-card p-6 text-center">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#F04D98]/20 flex items-center justify-center">
-                    <Compass className="h-7 w-7 text-[#F04D98]" />
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#6366F1]/20 flex items-center justify-center">
+                    <Compass className="h-7 w-7 text-[#6366F1]" />
                   </div>
-                  <p className="text-sm text-[#F04D98] font-medium mb-1">{mbti}</p>
+                  <p className="text-sm text-[#6366F1] font-medium mb-1">{mbti}</p>
                   <h3 className="text-2xl font-display font-bold text-white mb-2">
                     {mbtiInfo.title}
                   </h3>
@@ -202,12 +202,12 @@ export default function ProfileReveal() {
                 className="grid grid-cols-2 gap-4"
               >
                 <div className="luxury-card p-4">
-                  <Star className="h-5 w-5 text-purple-400 mx-auto mb-2" />
+                  <Star className="h-5 w-5 text-indigo-400 mx-auto mb-2" />
                   <p className="text-xs text-gray-500 mb-1">Core Drive</p>
                   <p className="text-sm font-medium text-white">{enneagramInfo.title}</p>
                 </div>
                 <div className="luxury-card p-4">
-                  <Heart className="h-5 w-5 text-rose-400 mx-auto mb-2" />
+                  <Heart className="h-5 w-5 text-indigo-400 mx-auto mb-2" />
                   <p className="text-xs text-gray-500 mb-1">Love Language</p>
                   <p className="text-sm font-medium text-white">{loveReceiveInfo.title}</p>
                 </div>
@@ -226,7 +226,7 @@ export default function ProfileReveal() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", bounce: 0.5 }}
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center"
               >
                 <Star className="h-10 w-10 text-white" />
               </motion.div>
@@ -241,8 +241,8 @@ export default function ProfileReveal() {
               <div className="space-y-4 mb-8">
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[#F04D98]/20 flex items-center justify-center">
-                      <Compass className="h-6 w-6 text-[#F04D98]" />
+                    <div className="w-12 h-12 rounded-full bg-[#6366F1]/20 flex items-center justify-center">
+                      <Compass className="h-6 w-6 text-[#6366F1]" />
                     </div>
                     <div className="flex-1 text-left">
                       <p className="text-xs text-gray-500">Mind Style</p>
@@ -253,8 +253,8 @@ export default function ProfileReveal() {
 
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
-                      <Star className="h-6 w-6 text-purple-400" />
+                    <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                      <Star className="h-6 w-6 text-indigo-400" />
                     </div>
                     <div className="flex-1 text-left">
                       <p className="text-xs text-gray-500">Core Drive</p>
@@ -265,8 +265,8 @@ export default function ProfileReveal() {
 
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-                      <Heart className="h-6 w-6 text-rose-400" />
+                    <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                      <Heart className="h-6 w-6 text-indigo-400" />
                     </div>
                     <div className="flex-1 text-left">
                       <p className="text-xs text-gray-500">Love Language</p>
@@ -297,7 +297,7 @@ export default function ProfileReveal() {
 
               <Button
                 onClick={() => setLocation("/journey/practice")}
-                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6"
+                className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90 py-6"
                 data-testid="button-continue"
               >
                 Continue to Practice

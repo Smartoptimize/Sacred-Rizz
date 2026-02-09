@@ -166,7 +166,7 @@ export default function Premium() {
               <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
               <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center shadow-lg shadow-[#6366F1]/30">
                     <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                   </div>
                   <div>
@@ -175,8 +175,8 @@ export default function Premium() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline-block px-3 py-1 bg-[#F04D98]/20 border border-[#F04D98]/50 rounded-full text-[#F04D98] text-xs font-medium">NEW</span>
-                  <ArrowRight className="h-6 w-6 text-[#F04D98]" />
+                  <span className="hidden sm:inline-block px-3 py-1 bg-[#6366F1]/20 border border-[#6366F1]/50 rounded-full text-[#6366F1] text-xs font-medium">NEW</span>
+                  <ArrowRight className="h-6 w-6 text-[#6366F1]" />
                 </div>
               </div>
             </motion.div>
@@ -196,7 +196,7 @@ export default function Premium() {
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Text Message Muse</h3>
                   <p className="text-white/70 text-xs sm:text-sm italic-whisper">AI-powered text game coach</p>
                 </div>
-                <ArrowRight className="h-6 w-6 text-[#F04D98]" />
+                <ArrowRight className="h-6 w-6 text-[#6366F1]" />
               </div>
             </motion.div>
           </Link>
@@ -215,7 +215,7 @@ export default function Premium() {
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Date Evaluator</h3>
                   <p className="text-white/70 text-xs sm:text-sm italic-whisper">Post-date coaching with Saphira</p>
                 </div>
-                <ArrowRight className="h-6 w-6 text-purple-400" />
+                <ArrowRight className="h-6 w-6 text-indigo-400" />
               </div>
             </motion.div>
           </Link>
@@ -228,11 +228,11 @@ export default function Premium() {
             className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse sm:col-span-2"
             style={{ borderRadius: '16px' }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-900/90 via-[#F04D98]/40 to-amber-900/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/90 via-[#6366F1]/40 to-amber-900/80" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/60 via-transparent to-[#0B0714]/60" />
             <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-[#6366F1] to-blue-600 flex items-center justify-center shadow-lg shadow-[#6366F1]/30">
                   <GraduationCap className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                 </div>
                 <div>
@@ -294,10 +294,10 @@ export default function Premium() {
                 animate={{ opacity: [0.3, 0.6, 0.3] }}
                 transition={{ duration: 2.5, repeat: Infinity }}
               />
-              <div className="absolute inset-0 border border-white/10 rounded-3xl group-hover:border-[#F04D98]/50 transition-colors" />
+              <div className="absolute inset-0 border border-white/10 rounded-3xl group-hover:border-[#6366F1]/50 transition-colors" />
               
               <div className="relative z-10 p-6 h-full min-h-[400px] flex flex-col">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center mb-4 shadow-lg shadow-[#F04D98]/30">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center mb-4 shadow-lg shadow-[#6366F1]/30">
                   <feature.icon className="h-7 w-7 text-white" />
                 </div>
                 
@@ -307,7 +307,7 @@ export default function Premium() {
                 <div className="space-y-2">
                   {feature.highlights.map((highlight, i) => (
                     <div key={i} className="flex items-center gap-2 text-sm">
-                      <Check className="h-4 w-4 text-[#F04D98]" />
+                      <Check className="h-4 w-4 text-[#6366F1]" />
                       <span className="text-white/80">{highlight}</span>
                     </div>
                   ))}
@@ -390,9 +390,9 @@ export default function Premium() {
                     <ArrowRight className="h-8 w-8 text-white" />
                   </motion.div>
                 ) : (
-                  <div className="flex items-center gap-2 bg-purple-500/20 px-4 py-2 rounded-full">
-                    <Lock className="h-5 w-5 text-purple-400" />
-                    <span className="text-purple-400 font-medium">Premium</span>
+                  <div className="flex items-center gap-2 bg-indigo-500/20 px-4 py-2 rounded-full">
+                    <Lock className="h-5 w-5 text-indigo-400" />
+                    <span className="text-indigo-400 font-medium">Premium</span>
                   </div>
                 )}
               </div>
@@ -421,7 +421,7 @@ export default function Premium() {
                   onClick={() => setSelectedTier(tier.id)}
                   className={`relative overflow-hidden cursor-pointer p-6 transition-all ${
                     selectedTier === tier.id 
-                      ? "ring-2 ring-[#F04D98] shadow-xl shadow-[#F04D98]/20" 
+                      ? "ring-2 ring-[#6366F1] shadow-xl shadow-[#6366F1]/20" 
                       : "border border-white/10 hover:border-white/20"
                   }`}
                   style={{ borderRadius: '24px' }}
@@ -455,7 +455,7 @@ export default function Premium() {
                     <div className="space-y-3">
                       {tier.features.map((feature, i) => (
                         <div key={i} className="flex items-center gap-2 text-sm">
-                          <Check className="h-4 w-4 text-[#F04D98]" />
+                          <Check className="h-4 w-4 text-[#6366F1]" />
                           <span className="text-white/80">{feature}</span>
                         </div>
                       ))}
@@ -474,7 +474,7 @@ export default function Premium() {
                 data-testid="button-subscribe"
                 onClick={() => checkoutMutation.mutate(selectedTier)}
                 disabled={checkoutMutation.isPending || !isAuthenticated}
-                className="px-12 py-6 text-lg bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700 shadow-xl shadow-[#F04D98]/30"
+                className="px-12 py-6 text-lg bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700 shadow-xl shadow-[#6366F1]/30"
                 style={{ borderRadius: '20px' }}
               >
                 {checkoutMutation.isPending ? (
@@ -508,7 +508,7 @@ export default function Premium() {
           <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 to-[#0B0714]/60" />
           <div className="relative z-10 text-center max-w-2xl mx-auto">
-            <Sparkles className="h-10 w-10 mx-auto mb-4 text-[#F04D98]" />
+            <Sparkles className="h-10 w-10 mx-auto mb-4 text-[#6366F1]" />
             <h3 className="text-xl font-display font-bold text-white mb-3">
               "The Amara Collective changed everything for me"
             </h3>
@@ -516,7 +516,7 @@ export default function Premium() {
               "I went from nervous texts to confident conversations. The Text Muse helped me secure 3 dates in my first week. 
               Saphira's date analysis helped me understand patterns I never noticed before."
             </p>
-            <p className="text-[#F04D98] font-medium">— Alex, Member since 2024</p>
+            <p className="text-[#6366F1] font-medium">— Alex, Member since 2024</p>
           </div>
         </motion.div>
       </div>

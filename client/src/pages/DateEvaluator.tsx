@@ -136,7 +136,7 @@ export default function DateEvaluator() {
         <Heart className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to access the Date Evaluator</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#F04D98]">Sign In</Button>
+          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
         </a>
       </div>
     );
@@ -150,13 +150,13 @@ export default function DateEvaluator() {
           animate={{ opacity: 1, scale: 1 }}
           className="luxury-card p-8"
         >
-          <Heart className="h-16 w-16 mx-auto mb-4 text-[#F04D98]" />
+          <Heart className="h-16 w-16 mx-auto mb-4 text-[#6366F1]" />
           <h2 className="text-2xl font-display font-bold text-white mb-2">Premium Feature</h2>
           <p className="text-gray-400 mb-6 italic-whisper">
             The Date Evaluator is an exclusive feature for Amara Collective members.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+            <Button className="bg-gradient-to-r from-[#6366F1] to-blue-600">
               Join the Collective
             </Button>
           </Link>
@@ -245,7 +245,7 @@ export default function DateEvaluator() {
                         onClick={() => setNewDate({ ...newDate, dateType: type })}
                         className={`text-xs ${
                           newDate.dateType === type
-                            ? "bg-[#F04D98]/20 border-[#F04D98]/50 text-[#F04D98]"
+                            ? "bg-[#6366F1]/20 border-[#6366F1]/50 text-[#6366F1]"
                             : "bg-white/5 border-white/10"
                         }`}
                       >
@@ -326,7 +326,7 @@ export default function DateEvaluator() {
                   data-testid="button-submit-evaluation"
                   onClick={() => createEvaluationMutation.mutate(newDate)}
                   disabled={!newDate.dateWith || createEvaluationMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600"
                 >
                   {createEvaluationMutation.isPending ? (
                     <Sparkles className="h-5 w-5 animate-spin" />
@@ -352,7 +352,7 @@ export default function DateEvaluator() {
                 data-testid="button-new-evaluation"
                 size="sm"
                 onClick={() => setShowNewEvaluation(true)}
-                className="bg-[#F04D98] hover:bg-[#d4427f]"
+                className="bg-[#6366F1] hover:bg-[#4338CA]"
               >
                 <Plus className="h-4 w-4" />
               </Button>
@@ -376,7 +376,7 @@ export default function DateEvaluator() {
                     data-testid={`evaluation-${evaluation.id}`}
                     className={`p-3 rounded-xl cursor-pointer transition-all ${
                       selectedEvaluation === evaluation.id
-                        ? "bg-[#F04D98]/20 border border-[#F04D98]/50"
+                        ? "bg-[#6366F1]/20 border border-[#6366F1]/50"
                         : "bg-white/5 border border-white/10 hover:bg-white/10"
                     }`}
                   >
@@ -435,34 +435,34 @@ export default function DateEvaluator() {
 
                 <div className="grid grid-cols-3 gap-4 mb-4">
                   <div className="text-center p-3 bg-white/5 rounded-xl">
-                    <div className="text-xl font-bold text-[#F04D98]">{currentEvaluation.connectionRating}</div>
+                    <div className="text-xl font-bold text-[#6366F1]">{currentEvaluation.connectionRating}</div>
                     <div className="text-xs text-gray-400">Connection</div>
                   </div>
                   <div className="text-center p-3 bg-white/5 rounded-xl">
-                    <div className="text-xl font-bold text-purple-400">{currentEvaluation.conversationRating}</div>
+                    <div className="text-xl font-bold text-indigo-400">{currentEvaluation.conversationRating}</div>
                     <div className="text-xs text-gray-400">Conversation</div>
                   </div>
                   <div className="text-center p-3 bg-white/5 rounded-xl">
-                    <div className="text-xl font-bold text-pink-400">{currentEvaluation.chemistryRating}</div>
+                    <div className="text-xl font-bold text-indigo-400">{currentEvaluation.chemistryRating}</div>
                     <div className="text-xs text-gray-400">Chemistry</div>
                   </div>
                 </div>
 
                 {currentEvaluation.saphiraAnalysis && (
-                  <div className="p-4 bg-[#F04D98]/10 rounded-xl border border-[#F04D98]/30 mb-4">
+                  <div className="p-4 bg-[#6366F1]/10 rounded-xl border border-[#6366F1]/30 mb-4">
                     <div className="flex items-center gap-2 mb-2">
-                      <Sparkles className="h-5 w-5 text-[#F04D98]" />
-                      <span className="font-medium text-[#F04D98]">Saphira's Analysis</span>
+                      <Sparkles className="h-5 w-5 text-[#6366F1]" />
+                      <span className="font-medium text-[#6366F1]">Saphira's Analysis</span>
                     </div>
                     <p className="text-white/80 text-sm italic-whisper">{currentEvaluation.saphiraAnalysis}</p>
                   </div>
                 )}
 
                 {currentEvaluation.saphiraAdvice && (
-                  <div className="p-4 bg-purple-500/10 rounded-xl border border-purple-500/30">
+                  <div className="p-4 bg-indigo-500/10 rounded-xl border border-indigo-500/30">
                     <div className="flex items-center gap-2 mb-2">
-                      <Target className="h-5 w-5 text-purple-400" />
-                      <span className="font-medium text-purple-400">Advice for Next Time</span>
+                      <Target className="h-5 w-5 text-indigo-400" />
+                      <span className="font-medium text-indigo-400">Advice for Next Time</span>
                     </div>
                     <p className="text-white/80 text-sm">{currentEvaluation.saphiraAdvice}</p>
                   </div>
@@ -471,7 +471,7 @@ export default function DateEvaluator() {
 
               <div className="luxury-card p-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <MessageCircle className="h-5 w-5 text-[#F04D98]" />
+                  <MessageCircle className="h-5 w-5 text-[#6366F1]" />
                   <h4 className="font-display font-semibold text-white">Chat with Saphira</h4>
                 </div>
 
@@ -488,7 +488,7 @@ export default function DateEvaluator() {
                         animate={{ opacity: 1, y: 0 }}
                         className={`p-3 rounded-xl ${
                           msg.role === "user"
-                            ? "bg-[#F04D98]/10 border border-[#F04D98]/30 ml-8"
+                            ? "bg-[#6366F1]/10 border border-[#6366F1]/30 ml-8"
                             : "bg-white/5 border border-white/10 mr-8"
                         }`}
                       >
@@ -517,7 +517,7 @@ export default function DateEvaluator() {
                       content: chatMessage
                     })}
                     disabled={!chatMessage || sendChatMutation.isPending}
-                    className="bg-[#F04D98] hover:bg-[#d4427f] self-end"
+                    className="bg-[#6366F1] hover:bg-[#4338CA] self-end"
                   >
                     {sendChatMutation.isPending ? (
                       <Sparkles className="h-5 w-5 animate-spin" />
@@ -530,7 +530,7 @@ export default function DateEvaluator() {
             </div>
           ) : (
             <div className="luxury-card p-8 text-center">
-              <Sparkles className="h-8 w-8 mx-auto mb-4 text-[#F04D98] animate-spin" />
+              <Sparkles className="h-8 w-8 mx-auto mb-4 text-[#6366F1] animate-spin" />
               <p className="text-gray-400">Loading evaluation...</p>
             </div>
           )}

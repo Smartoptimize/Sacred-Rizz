@@ -82,7 +82,7 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-8"
       >
-        <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+        <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
           <Sparkles className="h-10 w-10 text-white" />
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-bold mb-2">
@@ -99,11 +99,11 @@ export default function Home() {
         transition={{ delay: 0.1 }}
         className="mb-8"
       >
-        <Card className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 border-[#F04D98]/30">
+        <Card className="bg-gradient-to-r from-[#6366F1]/10 to-blue-600/10 border-[#6366F1]/30">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
-                <Compass className="h-6 w-6 text-[#F04D98]" />
+                <Compass className="h-6 w-6 text-[#6366F1]" />
                 <div>
                   <h2 className="font-semibold text-lg">Your Journey</h2>
                   <p className="text-sm text-muted-foreground">
@@ -112,7 +112,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-2xl font-bold text-[#F04D98]">{Math.round(progress)}%</p>
+                <p className="text-2xl font-bold text-[#6366F1]">{Math.round(progress)}%</p>
                 <p className="text-xs text-muted-foreground">Complete</p>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function Home() {
             <Progress value={progress} className="h-3 mb-4" />
             
             <Link href="/journey">
-              <Button className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90" data-testid="button-continue-journey">
+              <Button className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90" data-testid="button-continue-journey">
                 Continue Your Journey
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -157,11 +157,11 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 rounded-lg bg-muted/30">
-                  <p className="text-2xl font-bold text-[#F04D98]">{user?.xp || 0}</p>
+                  <p className="text-2xl font-bold text-[#6366F1]">{user?.xp || 0}</p>
                   <p className="text-xs text-muted-foreground">XP</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
-                  <p className="text-2xl font-bold text-purple-400">Lv.{user?.level || 1}</p>
+                  <p className="text-2xl font-bold text-indigo-400">Lv.{user?.level || 1}</p>
                   <p className="text-xs text-muted-foreground">Level</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
@@ -186,15 +186,15 @@ export default function Home() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
-                    <Trophy className="h-5 w-5 text-purple-400" />
+                  <div className="w-10 h-10 rounded-full bg-indigo-500/20 flex items-center justify-center">
+                    <Trophy className="h-5 w-5 text-indigo-400" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Community</h3>
                     <p className="text-sm text-muted-foreground">Top performers today</p>
                   </div>
                 </div>
-                <Link href="/leaderboard" className="text-sm text-[#F04D98] hover:underline">
+                <Link href="/leaderboard" className="text-sm text-[#6366F1] hover:underline">
                   View All
                 </Link>
               </div>
@@ -218,14 +218,14 @@ export default function Home() {
                       }`}>{i + 1}</span>
                       <Avatar className="h-7 w-7">
                         <AvatarImage src={u.profileImageUrl || undefined} />
-                        <AvatarFallback className="bg-[#F04D98] text-white text-xs">
+                        <AvatarFallback className="bg-[#6366F1] text-white text-xs">
                           {(u.firstName?.[0] || "?").toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <span className="flex-1 text-sm font-medium truncate">
                         {u.username || u.firstName || "Anonymous"}
                       </span>
-                      <span className="text-[#F04D98] font-bold">{u.highestScore}</span>
+                      <span className="text-[#6366F1] font-bold">{u.highestScore}</span>
                     </div>
                   ))}
                 </div>

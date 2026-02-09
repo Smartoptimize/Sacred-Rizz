@@ -36,7 +36,7 @@ function UserCard({
 
   const getLevelColor = (level: number) => {
     if (level >= 50) return "from-yellow-400 to-amber-600";
-    if (level >= 25) return "from-pink-400 to-rose-600";
+    if (level >= 25) return "from-indigo-400 to-indigo-600";
     if (level >= 10) return "from-purple-400 to-violet-600";
     return "from-blue-400 to-indigo-600";
   };
@@ -67,7 +67,7 @@ function UserCard({
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.02 }}
       data-testid={`card-user-${user.id}`}
-      className="bg-gradient-to-br from-white/10 to-white/5 border border-white/15 rounded-2xl p-4 cursor-pointer transition-all hover:border-pink-500/30"
+      className="bg-gradient-to-br from-white/10 to-white/5 border border-white/15 rounded-2xl p-4 cursor-pointer transition-all hover:border-indigo-500/30"
       onClick={() => setLocation(`/profile/${user.id}`)}
     >
       <div className="flex items-start gap-4">
@@ -92,7 +92,7 @@ function UserCard({
               {user.username || user.firstName || "Anonymous"}
             </h3>
             {suggestion?.reason && (
-              <Badge variant="secondary" className="text-xs bg-pink-500/20 text-pink-300 border-none">
+              <Badge variant="secondary" className="text-xs bg-indigo-500/20 text-indigo-300 border-none">
                 {getSuggestionLabel(suggestion.reason)}
               </Badge>
             )}
@@ -131,7 +131,7 @@ function UserCard({
             className={`rounded-xl transition-all ${
               isFollowing 
                 ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' 
-                : 'bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700'
+                : 'bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700'
             }`}
             data-testid={`button-follow-${user.id}`}
           >
@@ -282,7 +282,7 @@ export default function Discover() {
           data-testid="button-mode-trending"
           variant={mode === "trending" ? "default" : "outline"}
           onClick={() => { setMode("trending"); setSearchQuery(""); }}
-          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-pink-500 to-purple-600" : "bg-white/5 border-white/20"}`}
+          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-indigo-500 to-purple-600" : "bg-white/5 border-white/20"}`}
         >
           <TrendingUp className="h-4 w-4 mr-1" />
           Trending
@@ -292,7 +292,7 @@ export default function Discover() {
             data-testid="button-mode-suggested"
             variant={mode === "suggested" ? "default" : "outline"}
             onClick={() => { setMode("suggested"); setSearchQuery(""); }}
-            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-pink-500 to-purple-600" : "bg-white/5 border-white/20"}`}
+            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-indigo-500 to-purple-600" : "bg-white/5 border-white/20"}`}
           >
             <Sparkles className="h-4 w-4 mr-1" />
             For You
@@ -305,7 +305,7 @@ export default function Discover() {
           <motion.div 
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-2 text-rose-400"
+            className="flex items-center gap-2 text-indigo-400"
           >
             <Users className="h-6 w-6 animate-pulse" />
             <span className="italic">Discovering charmers...</span>

@@ -28,7 +28,7 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
     <motion.div
       whileHover={{ scale: 1.02 }}
       className={`relative overflow-hidden rounded-xl border p-4 ${
-        owned ? "bg-gradient-to-br from-purple-900/30 to-[#F04D98]/30 border-purple-500/50" : "bg-white/5 border-white/10"
+        owned ? "bg-gradient-to-br from-indigo-900/30 to-[#6366F1]/30 border-indigo-500/50" : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-start justify-between">
@@ -52,7 +52,7 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
       </div>
       <p className="text-sm text-gray-300 mt-3">{crystal.properties}</p>
       {crystal.loveBoost && (
-        <div className="mt-2 text-xs text-[#F04D98]">
+        <div className="mt-2 text-xs text-[#6366F1]">
           <Heart className="w-3 h-3 inline mr-1" />
           +{crystal.loveBoost}% love energy
         </div>
@@ -66,7 +66,7 @@ function AffirmationCard({ affirmation, onComplete }: { affirmation: any; onComp
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6 border border-[#F04D98]/30"
+      className="bg-gradient-to-br from-[#6366F1]/20 to-blue-600/20 rounded-xl p-6 border border-[#6366F1]/30"
     >
       <div className="text-center">
         <div className="text-4xl mb-4">✨</div>
@@ -77,7 +77,7 @@ function AffirmationCard({ affirmation, onComplete }: { affirmation: any; onComp
         {onComplete && (
           <Button
             onClick={onComplete}
-            className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600"
+            className="w-full mt-4 bg-gradient-to-r from-[#6366F1] to-blue-600"
             data-testid="button-speak-affirmation"
           >
             <Sparkles className="w-4 h-4 mr-2" />
@@ -101,7 +101,7 @@ function RitualCard({ ritual, userRitual, onStart, onComplete }: {
   return (
     <div className={`rounded-xl border p-5 ${
       isCompleted ? "bg-green-900/20 border-green-500/30" :
-      isActive ? "bg-[#F04D98]/10 border-[#F04D98]/50" :
+      isActive ? "bg-[#6366F1]/10 border-[#6366F1]/50" :
       "bg-white/5 border-white/10"
     }`}>
       <div className="flex items-start justify-between mb-3">
@@ -118,7 +118,7 @@ function RitualCard({ ritual, userRitual, onStart, onComplete }: {
         </div>
         <Badge className={`${
           isCompleted ? "bg-green-500/20 text-green-400" :
-          isActive ? "bg-[#F04D98]/20 text-[#F04D98]" :
+          isActive ? "bg-[#6366F1]/20 text-[#6366F1]" :
           "bg-white/10 text-gray-400"
         }`}>
           {isCompleted ? "Completed" : isActive ? "In Progress" : `+${ritual.xpReward} XP`}
@@ -161,18 +161,18 @@ function ArchetypeCard({ archetype, isPrimary, onDiscover }: {
       whileHover={{ scale: 1.02 }}
       className={`rounded-xl border p-5 ${
         isPrimary 
-          ? "bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 border-[#F04D98]/50" 
+          ? "bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 border-[#6366F1]/50" 
           : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-600 to-[#F04D98] flex items-center justify-center text-3xl">
+        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-indigo-600 to-[#6366F1] flex items-center justify-center text-3xl">
           {archetype.emoji}
         </div>
         <div>
           <h4 className="font-semibold text-white text-lg">{archetype.name}</h4>
           {isPrimary && (
-            <Badge className="bg-[#F04D98]/20 text-[#F04D98] mt-1">Your Primary</Badge>
+            <Badge className="bg-[#6366F1]/20 text-[#6366F1] mt-1">Your Primary</Badge>
           )}
         </div>
       </div>
@@ -214,13 +214,13 @@ export default function Spiritual() {
   
   if (!isPremium) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900/20 to-gray-900 flex items-center justify-center p-4">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md w-full text-center"
         >
-          <div className="bg-gradient-to-br from-amber-500/20 to-purple-600/20 rounded-2xl p-8 border border-amber-500/30">
+          <div className="bg-gradient-to-br from-amber-500/20 to-blue-600/20 rounded-2xl p-8 border border-amber-500/30">
             <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
               <Crown className="w-8 h-8 text-white" />
             </div>
@@ -379,7 +379,7 @@ export default function Spiritual() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl mb-8"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/50 via-[#6366F1]/30 to-amber-900/50" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
             <Sun className="w-6 h-6 text-amber-400" />
@@ -423,7 +423,7 @@ export default function Spiritual() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   selectedCategory === cat.id
-                    ? "bg-[#F04D98] text-white"
+                    ? "bg-[#6366F1] text-white"
                     : "bg-white/5 text-gray-400 hover:bg-white/10"
                 }`}
                 data-testid={`category-${cat.id}`}
@@ -524,7 +524,7 @@ export default function Spiritual() {
 
         <TabsContent value="archetypes" className="space-y-6">
           {userArchetype && (
-            <Card className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border-[#F04D98]/30">
+            <Card className="bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 border-[#6366F1]/30">
               <CardHeader>
                 <CardTitle className="text-white">Your Primary Archetype</CardTitle>
               </CardHeader>

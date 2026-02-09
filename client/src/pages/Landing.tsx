@@ -19,8 +19,8 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 md:w-96 h-64 md:h-96 bg-[#F04D98]/10 rounded-full blur-[80px] md:blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 md:w-96 h-64 md:h-96 bg-purple-600/10 rounded-full blur-[80px] md:blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-64 md:w-96 h-64 md:h-96 bg-[#6366F1]/10 rounded-full blur-[80px] md:blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 md:w-96 h-64 md:h-96 bg-indigo-600/10 rounded-full blur-[80px] md:blur-[120px]" />
       </div>
 
       <header className="relative z-10 px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center" role="banner">
@@ -32,16 +32,16 @@ export default function Landing() {
             animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 3, repeat: Infinity }}
           >
-            <Sparkles className="h-6 sm:h-8 w-6 sm:w-8 text-[#F04D98]" aria-hidden="true" />
+            <Sparkles className="h-6 sm:h-8 w-6 sm:w-8 text-[#6366F1]" aria-hidden="true" />
           </motion.div>
-          <span className="text-xl sm:text-2xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
+          <span className="text-xl sm:text-2xl font-display font-bold bg-gradient-to-r from-[#6366F1] via-indigo-400 to-amber-400 bg-clip-text text-transparent">
             Sacred Rizz
           </span>
         </motion.div>
         <a href="/api/login" aria-label="Enter Sacred Rizz">
           <Button 
             data-testid="button-login"
-            className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-4 sm:px-6 text-sm sm:text-base touch-manipulation"
+            className="bg-[#6366F1] hover:bg-[#4338CA] text-white px-4 sm:px-6 text-sm sm:text-base touch-manipulation"
             style={{ borderRadius: '20px' }}
           >
             Enter
@@ -61,7 +61,7 @@ export default function Landing() {
           >
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 sm:mb-6 leading-tight hero-text">
               Confidence Is Trained{" "}
-              <span className="bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#6366F1] via-indigo-400 to-amber-400 bg-clip-text text-transparent">
                 in the Dark.
               </span>
             </h1>
@@ -81,7 +81,7 @@ export default function Landing() {
                 <Button 
                   data-testid="button-get-started"
                   size="lg" 
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
+                  className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-500 text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
                   style={{ borderRadius: '28px' }}
                 >
                   Enter Sacred Rizz
@@ -192,7 +192,7 @@ export default function Landing() {
               className="mb-12 sm:mb-20"
             >
               <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-                <Route className="w-5 sm:w-6 h-5 sm:h-6 text-[#F04D98]" aria-hidden="true" />
+                <Route className="w-5 sm:w-6 h-5 sm:h-6 text-[#6366F1]" aria-hidden="true" />
                 <h2 id="journey-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold">
                   Your Journey to Connection
                 </h2>
@@ -202,7 +202,7 @@ export default function Landing() {
               </p>
               
               <div className="relative max-w-3xl mx-auto">
-                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#F04D98]/50 via-purple-500/50 to-amber-500/50 hidden sm:block" />
+                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#6366F1]/50 via-indigo-500/50 to-amber-500/50 hidden sm:block" />
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <JourneyStep number={1} title="Meet Saphira" description="Your AI guide introduces herself" side="left" />
@@ -262,7 +262,7 @@ export default function Landing() {
               className="mb-12 sm:mb-20 text-center"
             >
               <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-                <Moon className="w-4 sm:w-5 h-4 sm:h-5 text-purple-400" aria-hidden="true" />
+                <Moon className="w-4 sm:w-5 h-4 sm:h-5 text-indigo-400" aria-hidden="true" />
                 <h2 id="mystical-heading" className="text-lg sm:text-xl font-display font-semibold">Meaning Without Distraction</h2>
               </div>
               <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto px-2">
@@ -355,7 +355,7 @@ export default function Landing() {
                     <Button 
                       data-testid="button-enter-final"
                       size="lg" 
-                      className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
+                      className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-500 text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
                       style={{ borderRadius: '32px' }}
                     >
                       Enter Sacred Rizz
@@ -383,8 +383,8 @@ export default function Landing() {
 function FeatureItem({ icon: Icon, title, description }: { icon: any; title: string; description: string }) {
   return (
     <article className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl">
-      <div className="w-8 sm:w-10 h-8 sm:h-10 rounded-lg bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 flex items-center justify-center flex-shrink-0">
-        <Icon className="w-4 sm:w-5 h-4 sm:h-5 text-[#F04D98]" aria-hidden="true" />
+      <div className="w-8 sm:w-10 h-8 sm:h-10 rounded-lg bg-gradient-to-br from-[#6366F1]/20 to-blue-600/20 flex items-center justify-center flex-shrink-0">
+        <Icon className="w-4 sm:w-5 h-4 sm:h-5 text-[#6366F1]" aria-hidden="true" />
       </div>
       <div>
         <h3 className="font-semibold text-white mb-1 text-sm sm:text-base">{title}</h3>
@@ -407,7 +407,7 @@ function JourneyStep({ number, title, description, side }: { number: number; tit
   const isLeft = side === "left";
   return (
     <article className={`flex items-center gap-3 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl ${isLeft ? "sm:text-right sm:flex-row-reverse" : ""}`}>
-      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center flex-shrink-0 text-white font-bold text-sm sm:text-base">
+      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center flex-shrink-0 text-white font-bold text-sm sm:text-base">
         {number}
       </div>
       <div className="flex-1">

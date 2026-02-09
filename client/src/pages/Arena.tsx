@@ -130,7 +130,7 @@ export default function Arena() {
         <Swords className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to enter the Rizz Arena</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#F04D98]">Sign In</Button>
+          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
         </a>
       </div>
     );
@@ -182,7 +182,7 @@ export default function Arena() {
           </div>
           <div className="hidden sm:flex gap-4">
             <div className="text-center luxury-card p-3 backdrop-blur-sm bg-black/30">
-              <div className="text-2xl font-bold text-[#F04D98]">{activeDuels.length}</div>
+              <div className="text-2xl font-bold text-[#6366F1]">{activeDuels.length}</div>
               <div className="text-xs text-white/60">Live Duels</div>
             </div>
             <div className="text-center luxury-card p-3 backdrop-blur-sm bg-black/30">
@@ -199,7 +199,7 @@ export default function Arena() {
           className="luxury-card p-3 text-center"
           whileHover={{ scale: 1.02 }}
         >
-          <Swords className="h-5 w-5 mx-auto mb-1 text-[#F04D98]" />
+          <Swords className="h-5 w-5 mx-auto mb-1 text-[#6366F1]" />
           <div className="text-lg font-bold text-white">{duelStats?.totalDuels || 0}</div>
           <div className="text-xs text-white/60">Total Duels</div>
         </motion.div>
@@ -239,7 +239,7 @@ export default function Arena() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="luxury-card p-6 border-2 border-[#F04D98] glow-pulse"
+                className="luxury-card p-6 border-2 border-[#6366F1] glow-pulse"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -277,7 +277,7 @@ export default function Arena() {
                 <DuelCard duel={duel} isParticipant />
                 <Button
                   onClick={() => readyUpMutation.mutate(duel.id)}
-                  className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-amber-500 hover:opacity-90"
+                  className="w-full mt-4 bg-gradient-to-r from-[#6366F1] to-amber-500 hover:opacity-90"
                   disabled={
                     (duel.player1Id === user?.id && duel.player1Ready) ||
                     (duel.player2Id === user?.id && duel.player2Ready)
@@ -301,7 +301,7 @@ export default function Arena() {
               animate={{ opacity: 1 }}
             >
               <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <Target className="h-5 w-5 text-[#F04D98]" />
+                <Target className="h-5 w-5 text-[#6366F1]" />
                 Enter the Arena
               </h2>
 
@@ -311,7 +311,7 @@ export default function Arena() {
                   onClick={() => setSelectedMatchType("ranked")}
                   className={`p-4 rounded-xl border-2 transition-all ${
                     selectedMatchType === "ranked" 
-                      ? "border-[#F04D98] bg-[#F04D98]/20" 
+                      ? "border-[#6366F1] bg-[#6366F1]/20" 
                       : "border-white/10 hover:border-white/30"
                   }`}
                   whileHover={{ scale: 1.02 }}
@@ -326,14 +326,14 @@ export default function Arena() {
                   onClick={() => setSelectedMatchType("casual")}
                   className={`p-4 rounded-xl border-2 transition-all ${
                     selectedMatchType === "casual" 
-                      ? "border-[#F04D98] bg-[#F04D98]/20" 
+                      ? "border-[#6366F1] bg-[#6366F1]/20" 
                       : "border-white/10 hover:border-white/30"
                   }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   data-testid="button-match-type-casual"
                 >
-                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-purple-400" />
+                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-indigo-400" />
                   <div className="text-white font-semibold">Casual</div>
                   <div className="text-xs text-white/60">Practice mode</div>
                 </motion.button>
@@ -349,7 +349,7 @@ export default function Arena() {
                       onClick={() => setSelectedStakes(amount)}
                       className={`flex-1 py-2 rounded-lg transition-all ${
                         selectedStakes === amount
-                          ? "bg-gradient-to-r from-[#F04D98] to-amber-500 text-white font-bold"
+                          ? "bg-gradient-to-r from-[#6366F1] to-amber-500 text-white font-bold"
                           : "bg-white/5 text-white/60 hover:bg-white/10"
                       }`}
                       whileHover={{ scale: 1.05 }}
@@ -370,7 +370,7 @@ export default function Arena() {
                   animate={{ opacity: 1 }}
                 >
                   <motion.div
-                    className="w-16 h-16 mx-auto mb-4 border-4 border-[#F04D98] border-t-transparent rounded-full"
+                    className="w-16 h-16 mx-auto mb-4 border-4 border-[#6366F1] border-t-transparent rounded-full"
                     animate={{ rotate: 360 }}
                     transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                   />
@@ -393,7 +393,7 @@ export default function Arena() {
                   <Button
                     onClick={() => findMatchMutation.mutate()}
                     disabled={findMatchMutation.isPending || (user?.ap || 0) < selectedStakes}
-                    className="w-full py-6 text-lg bg-gradient-to-r from-[#F04D98] to-amber-500 hover:opacity-90 glow-pulse"
+                    className="w-full py-6 text-lg bg-gradient-to-r from-[#6366F1] to-amber-500 hover:opacity-90 glow-pulse"
                     data-testid="button-find-match"
                   >
                     <Swords className="h-6 w-6 mr-2" />
@@ -409,7 +409,7 @@ export default function Arena() {
           {/* Live Duels to Spectate */}
           <div className="luxury-card p-6">
             <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-              <Eye className="h-5 w-5 text-purple-400" />
+              <Eye className="h-5 w-5 text-indigo-400" />
               Live Duels
               <span className="ml-auto text-sm text-white/60">{activeDuels.length} active</span>
             </h2>
@@ -458,7 +458,7 @@ export default function Arena() {
                     </div>
                     <Avatar className="h-8 w-8">
                       <AvatarImage src={duelist.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-amber-500">
+                      <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-amber-500">
                         {duelist.firstName?.[0] || duelist.username?.[0] || "?"}
                       </AvatarFallback>
                     </Avatar>
@@ -480,7 +480,7 @@ export default function Arena() {
           </div>
 
           {/* Rewards Info */}
-          <div className="luxury-card p-6 bg-gradient-to-br from-amber-500/10 to-[#F04D98]/10 border border-amber-500/20">
+          <div className="luxury-card p-6 bg-gradient-to-br from-amber-500/10 to-[#6366F1]/10 border border-amber-500/20">
             <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
               <Zap className="h-5 w-5 text-amber-400" />
               Duel Rewards
@@ -500,7 +500,7 @@ export default function Arena() {
               </div>
               <div className="flex justify-between text-white/80">
                 <span>Perfect Victory</span>
-                <span className="text-[#F04D98]">+500 XP</span>
+                <span className="text-[#6366F1]">+500 XP</span>
               </div>
             </div>
           </div>
@@ -508,24 +508,24 @@ export default function Arena() {
           {/* Arena Rules */}
           <div className="luxury-card p-6">
             <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Shield className="h-5 w-5 text-purple-400" />
+              <Shield className="h-5 w-5 text-indigo-400" />
               Arena Rules
             </h3>
             <ul className="space-y-2 text-sm text-white/70">
               <li className="flex items-start gap-2">
-                <span className="text-[#F04D98]">•</span>
+                <span className="text-[#6366F1]">•</span>
                 3 rounds per duel
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#F04D98]">•</span>
+                <span className="text-[#6366F1]">•</span>
                 AI judges each response
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#F04D98]">•</span>
+                <span className="text-[#6366F1]">•</span>
                 Spectators can vote for bonus AP
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#F04D98]">•</span>
+                <span className="text-[#6366F1]">•</span>
                 Winner takes the AP stakes
               </li>
             </ul>
@@ -544,7 +544,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
   return (
     <motion.div
       className={`relative p-4 rounded-xl ${
-        isParticipant ? "bg-gradient-to-r from-[#F04D98]/20 to-amber-500/20" : "bg-white/5"
+        isParticipant ? "bg-gradient-to-r from-[#6366F1]/20 to-amber-500/20" : "bg-white/5"
       }`}
       whileHover={{ scale: isSpectator ? 1.02 : 1 }}
     >
@@ -552,9 +552,9 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         {/* Player 1 */}
         <div className="flex items-center gap-3 flex-1">
           <div className="relative">
-            <Avatar className="h-12 w-12 ring-2 ring-[#F04D98]">
+            <Avatar className="h-12 w-12 ring-2 ring-[#6366F1]">
               <AvatarImage src={duel.player1?.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600">
+              <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-indigo-600">
                 {duel.player1?.firstName?.[0] || "?"}
               </AvatarFallback>
             </Avatar>
@@ -576,7 +576,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         <div className="text-center px-4">
           {duel.status === "active" || duel.status === "completed" ? (
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold text-[#F04D98]">{duel.player1Score}</span>
+              <span className="text-2xl font-bold text-[#6366F1]">{duel.player1Score}</span>
               <span className="text-white/50">vs</span>
               <span className="text-2xl font-bold text-amber-400">{duel.player2Score}</span>
             </div>
@@ -584,7 +584,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
             <div className="relative">
               <Swords className="h-8 w-8 text-white/30" />
               <motion.div
-                className="absolute inset-0 text-[#F04D98]"
+                className="absolute inset-0 text-[#6366F1]"
                 animate={{ opacity: [0.3, 1, 0.3] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               >
@@ -646,7 +646,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         <Button
           size="sm"
           variant="outline"
-          className="w-full mt-3 border-purple-500/50 text-purple-400 hover:bg-purple-500/20"
+          className="w-full mt-3 border-indigo-500/50 text-indigo-400 hover:bg-indigo-500/20"
           data-testid={`button-spectate-${duel.id}`}
         >
           <Eye className="h-4 w-4 mr-2" />

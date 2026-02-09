@@ -398,15 +398,15 @@ export default function GroupEventPrep() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <Card className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 border-[#F04D98]/30">
+            <Card className="bg-gradient-to-r from-[#6366F1]/10 to-blue-600/10 border-[#6366F1]/30">
               <CardContent className="p-6 text-center">
-                <Sparkles className="h-8 w-8 text-[#F04D98] mx-auto mb-3" />
+                <Sparkles className="h-8 w-8 text-[#6366F1] mx-auto mb-3" />
                 <h3 className="text-lg font-bold mb-2">You're Ready!</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Time to attend a group event and put these skills into practice.
                 </p>
                 <Link href="/journey/group-event">
-                  <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+                  <Button className="bg-gradient-to-r from-[#6366F1] to-blue-600">
                     Find a Group Event
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>

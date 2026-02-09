@@ -105,7 +105,7 @@ export default function Gamification() {
         <motion.div 
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex items-center gap-2 text-rose-400"
+          className="flex items-center gap-2 text-indigo-400"
         >
           <Sparkles className="h-6 w-6 animate-bounce" />
           <span className="italic">Preparing your temptations...</span>
@@ -189,7 +189,7 @@ export default function Gamification() {
           <div className="flex items-center justify-between mb-3 sm:mb-4">
             <div className="flex items-center gap-2 sm:gap-3">
               <motion.div 
-                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#F04D98] flex items-center justify-center text-lg sm:text-2xl font-bold glow-pulse"
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#6366F1] flex items-center justify-center text-lg sm:text-2xl font-bold glow-pulse"
                 animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
@@ -205,13 +205,13 @@ export default function Gamification() {
             </div>
             <div className="text-right">
               <p className="text-xs sm:text-sm text-gray-400">Total XP</p>
-              <p className="text-lg sm:text-xl font-bold text-[#F04D98]">{gameStatus.totalXp.toLocaleString()}</p>
+              <p className="text-lg sm:text-xl font-bold text-[#6366F1]">{gameStatus.totalXp.toLocaleString()}</p>
             </div>
           </div>
           <div className="space-y-2">
             <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-gray-400">Progress to Level {gameStatus.level + 1}</span>
-              <span className="text-[#F04D98]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
+              <span className="text-[#6366F1]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
             </div>
             <Progress value={xpProgress} className="h-2 sm:h-3 bg-white/10" />
           </div>
@@ -259,7 +259,7 @@ export default function Gamification() {
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold flex items-center gap-2">
-              <Gift className="h-5 w-5 text-[#F04D98]" />
+              <Gift className="h-5 w-5 text-[#6366F1]" />
               Daily Reward
             </h3>
             <span className="text-sm text-gray-400">Day {gameStatus.dailyBonusDay + 1} of 7</span>
@@ -271,7 +271,7 @@ export default function Gamification() {
                 key={day}
                 className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                   day <= gameStatus.dailyBonusDay
-                    ? "bg-[#F04D98] text-white"
+                    ? "bg-[#6366F1] text-white"
                     : day === gameStatus.dailyBonusDay + 1 && gameStatus.dailyBonusAvailable
                     ? "bg-yellow-500 text-black animate-pulse"
                     : "bg-white/10 text-gray-400"
@@ -286,7 +286,7 @@ export default function Gamification() {
             data-testid="button-claim-daily"
             onClick={() => claimDailyMutation.mutate()}
             disabled={!gameStatus.dailyBonusAvailable || claimDailyMutation.isPending}
-            className={`w-full ${gameStatus.dailyBonusAvailable ? "bg-[#F04D98]" : "bg-gray-600"}`}
+            className={`w-full ${gameStatus.dailyBonusAvailable ? "bg-[#6366F1]" : "bg-gray-600"}`}
           >
             {claimDailyMutation.isPending ? "Claiming..." : gameStatus.dailyBonusAvailable ? "Claim Reward!" : "Already Claimed Today"}
           </Button>
@@ -300,13 +300,13 @@ export default function Gamification() {
           className="bg-white/5 border border-white/10 rounded-2xl p-6"
         >
           <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
-            <TrendingUp className="h-5 w-5 text-purple-400" />
+            <TrendingUp className="h-5 w-5 text-indigo-400" />
             Combo Multiplier
           </h3>
           
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-4xl font-bold text-purple-400">{gameStatus.currentCombo}x</p>
+              <p className="text-4xl font-bold text-indigo-400">{gameStatus.currentCombo}x</p>
               <p className="text-sm text-gray-400">Current Combo</p>
             </div>
             <div className="text-right">
@@ -320,7 +320,7 @@ export default function Gamification() {
               <div
                 key={threshold}
                 className={`text-center p-2 rounded ${
-                  gameStatus.currentCombo >= threshold ? "bg-purple-500/30" : "bg-white/5"
+                  gameStatus.currentCombo >= threshold ? "bg-indigo-500/30" : "bg-white/5"
                 }`}
               >
                 <p className="text-sm font-bold">{threshold}x</p>
@@ -361,7 +361,7 @@ export default function Gamification() {
               </div>
               <div className="flex items-center gap-4">
                 <div className="text-right">
-                  <p className="text-sm text-[#F04D98]">+{quest.xpReward} XP</p>
+                  <p className="text-sm text-[#6366F1]">+{quest.xpReward} XP</p>
                   <p className="text-xs text-yellow-400">+{quest.apReward} AP</p>
                 </div>
                 {quest.completed && !quest.claimed ? (
@@ -415,7 +415,7 @@ export default function Gamification() {
               <p className="text-xs text-gray-400 italic-whisper">XP Earned</p>
             </div>
             <div className="luxury-card p-4 text-center">
-              <p className="text-3xl font-display font-bold text-purple-400">{referralStats?.totalApEarned || 0}</p>
+              <p className="text-3xl font-display font-bold text-indigo-400">{referralStats?.totalApEarned || 0}</p>
               <p className="text-xs text-gray-400 italic-whisper">AP Earned</p>
             </div>
           </div>

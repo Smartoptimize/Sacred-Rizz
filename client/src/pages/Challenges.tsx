@@ -77,7 +77,7 @@ export default function Challenges() {
         <Swords className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to challenge other charmers</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#F04D98]">Sign In</Button>
+          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
         </a>
       </div>
     );
@@ -131,7 +131,7 @@ export default function Challenges() {
             data-testid="button-search-opponent"
             onClick={() => searchMutation.mutate(searchQuery)}
             disabled={!searchQuery || searchMutation.isPending}
-            className="bg-[#F04D98] hover:bg-[#d4427f]"
+            className="bg-[#6366F1] hover:bg-[#4338CA]"
           >
             <Search className="h-4 w-4" />
           </Button>
@@ -148,7 +148,7 @@ export default function Challenges() {
               >
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={u.profileImageUrl || undefined} />
-                  <AvatarFallback className="bg-[#F04D98]">{(u.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
+                  <AvatarFallback className="bg-[#6366F1]">{(u.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="text-white font-semibold">{u.username || u.firstName}</p>
@@ -161,10 +161,10 @@ export default function Challenges() {
 
         {selectedOpponent && (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-4 bg-[#F04D98]/20 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-[#6366F1]/20 rounded-lg">
               <Avatar className="h-12 w-12">
                 <AvatarImage src={selectedOpponent.profileImageUrl || undefined} />
-                <AvatarFallback className="bg-[#F04D98]">{(selectedOpponent.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
+                <AvatarFallback className="bg-[#6366F1]">{(selectedOpponent.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <p className="text-white font-semibold">{selectedOpponent.username || selectedOpponent.firstName}</p>
@@ -191,7 +191,7 @@ export default function Challenges() {
               data-testid="button-send-challenge"
               onClick={() => createMutation.mutate()}
               disabled={createMutation.isPending}
-              className="w-full bg-[#F04D98] hover:bg-[#d4427f]"
+              className="w-full bg-[#6366F1] hover:bg-[#4338CA]"
             >
               <Swords className="h-4 w-4 mr-2" />
               {createMutation.isPending ? "Sending..." : "Send Challenge"}
@@ -270,7 +270,7 @@ export default function Challenges() {
       {completed.length > 0 && (
         <div>
           <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-purple-400" />
+            <Trophy className="h-5 w-5 text-indigo-400" />
             Completed Duels
           </h2>
           <div className="space-y-3">

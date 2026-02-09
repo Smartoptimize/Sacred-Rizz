@@ -40,7 +40,7 @@ const desktopBottomNavItems = [
 ];
 
 const desktopMoreMenuItems = [
-  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", isPro: true },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-indigo-400", isPro: true },
 ];
 
 const mobileNavItems = [
@@ -50,8 +50,8 @@ const mobileNavItems = [
 
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
-  { href: "/journey", label: "My Journey", icon: Compass, color: "text-[#F04D98]", category: "Journey" },
-  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", category: "Pro", isPro: true },
+  { href: "/journey", label: "My Journey", icon: Compass, color: "text-[#6366F1]", category: "Journey" },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-indigo-400", category: "Pro", isPro: true },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -78,7 +78,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 size="sm"
                 className={`px-2 md:px-3 py-1.5 md:py-2 rounded-xl font-semibold transition-all shadow-lg ${
                   location === "/" 
-                    ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                    ? "bg-gradient-to-r from-[#6366F1] to-blue-600 text-white border-2 border-[#6366F1]/60 shadow-[#6366F1]/30" 
                     : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                 }`}
               >
@@ -86,7 +86,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 <span className="hidden sm:inline ml-1">Home</span>
               </Button>
             </Link>
-            <span className="text-xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-amber-400 bg-clip-text text-transparent hidden md:inline">
+            <span className="text-xl font-display font-bold bg-gradient-to-r from-[#6366F1] via-indigo-400 to-amber-400 bg-clip-text text-transparent hidden md:inline">
               Sacred Rizz
             </span>
           </div>
@@ -107,7 +107,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     size="sm"
                     className={`p-2 rounded-lg transition-all ${
                       isActive 
-                        ? "bg-[#F04D98]/20 text-[#F04D98]" 
+                        ? "bg-[#6366F1]/20 text-[#6366F1]" 
                         : "text-gray-400 hover:text-white hover:bg-white/10"
                     }`}
                   >
@@ -133,7 +133,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     variant="ghost"
                     className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        ? "bg-gradient-to-r from-[#6366F1] to-blue-600 text-white border-2 border-[#6366F1]/60 shadow-[#6366F1]/30" 
                         : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >
@@ -166,9 +166,9 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
                       <Link href="/profile">
                         <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-pro-profile">
-                          <Avatar className="h-6 w-6 mr-2 border border-[#F04D98]/50">
+                          <Avatar className="h-6 w-6 mr-2 border border-[#6366F1]/50">
                             <AvatarImage src={user?.profileImageUrl || undefined} />
-                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-xs font-bold">
+                            <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-blue-600 text-white text-xs font-bold">
                               {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -231,9 +231,9 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
                       <Link href="/profile">
                         <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-pro-profile">
-                          <Avatar className="h-6 w-6 mr-2 border border-[#F04D98]/50">
+                          <Avatar className="h-6 w-6 mr-2 border border-[#6366F1]/50">
                             <AvatarImage src={user?.profileImageUrl || undefined} />
-                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-xs font-bold">
+                            <AvatarFallback className="bg-gradient-to-br from-[#6366F1] to-blue-600 text-white text-xs font-bold">
                               {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -281,7 +281,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               </>
             ) : (
               <a href="/api/login">
-                <Button data-testid="button-login" className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 text-white font-medium">
+                <Button data-testid="button-login" className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-500 text-white font-medium">
                   Sign In
                 </Button>
               </a>
@@ -318,7 +318,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     variant="ghost"
                     className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        ? "bg-gradient-to-r from-[#6366F1] to-blue-600 text-white border-2 border-[#6366F1]/60 shadow-[#6366F1]/30" 
                         : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >
@@ -336,7 +336,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
       {/* Mobile Bottom Navigation - Hidden during calls */}
       {!isCallActive && (
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-safe-area">
-        <div className="glass-premium border-t border-[#F04D98]/20 px-2 pt-2 pb-1">
+        <div className="glass-premium border-t border-[#6366F1]/20 px-2 pt-2 pb-1">
           <div className="flex justify-around items-center">
             {mobileNavItems.map((item) => {
               const Icon = item.icon;
@@ -351,7 +351,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 >
                   <motion.div 
                     className={`flex flex-col items-center py-2 px-1 rounded-2xl transition-all mobile-touch-target ${
-                      isActive ? "bg-[#F04D98]/20" : ""
+                      isActive ? "bg-[#6366F1]/20" : ""
                     }`}
                     whileTap={{ scale: 0.9 }}
                   >
@@ -360,17 +360,17 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                       animate={isActive ? { scale: [1, 1.05, 1] } : {}}
                       transition={{ duration: 2, repeat: Infinity }}
                     >
-                      <Icon className={`h-5 w-5 ${isActive ? "text-[#F04D98]" : "text-gray-400"}`} />
+                      <Icon className={`h-5 w-5 ${isActive ? "text-[#6366F1]" : "text-gray-400"}`} />
                       {isActive && (
                         <motion.div
-                          className="absolute inset-0 rounded-xl bg-[#F04D98]/30 blur-md"
+                          className="absolute inset-0 rounded-xl bg-[#6366F1]/30 blur-md"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: [0.3, 0.6, 0.3] }}
                           transition={{ duration: 2, repeat: Infinity }}
                         />
                       )}
                     </motion.div>
-                    <span className={`text-xs mt-1 font-medium ${isActive ? "text-[#F04D98]" : "text-gray-500"}`}>
+                    <span className={`text-xs mt-1 font-medium ${isActive ? "text-[#6366F1]" : "text-gray-500"}`}>
                       {item.label}
                     </span>
                   </motion.div>

@@ -79,7 +79,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-[#F04D98] border-t-transparent"
+                className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-[#6366F1] border-t-transparent"
               />
               <p className="text-gray-300">Checking microphone access...</p>
             </div>
@@ -111,7 +111,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
                 <Button
                   variant={activeTab === "mobile" ? "default" : "outline"}
                   onClick={() => setActiveTab("mobile")}
-                  className={`flex-1 ${activeTab === "mobile" ? "bg-[#F04D98]" : "border-white/20"}`}
+                  className={`flex-1 ${activeTab === "mobile" ? "bg-[#6366F1]" : "border-white/20"}`}
                   style={{ borderRadius: '12px' }}
                 >
                   <Smartphone className="h-4 w-4 mr-2" />
@@ -120,7 +120,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
                 <Button
                   variant={activeTab === "desktop" ? "default" : "outline"}
                   onClick={() => setActiveTab("desktop")}
-                  className={`flex-1 ${activeTab === "desktop" ? "bg-[#F04D98]" : "border-white/20"}`}
+                  className={`flex-1 ${activeTab === "desktop" ? "bg-[#6366F1]" : "border-white/20"}`}
                   style={{ borderRadius: '12px' }}
                 >
                   <Monitor className="h-4 w-4 mr-2" />
@@ -144,7 +144,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               
               <Button
                 onClick={() => window.location.reload()}
-                className="mt-4 bg-[#F04D98] hover:bg-[#d4427f]"
+                className="mt-4 bg-[#6366F1] hover:bg-[#4338CA]"
                 data-testid="button-reload-page"
               >
                 Reload Page
@@ -157,7 +157,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               <motion.div
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center"
               >
                 <Mic className="h-10 w-10 text-white" />
               </motion.div>
@@ -169,7 +169,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               
               <Button
                 onClick={requestMicrophoneAccess}
-                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700 py-6"
+                className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700 py-6"
                 style={{ borderRadius: '16px' }}
                 data-testid="button-allow-microphone"
               >

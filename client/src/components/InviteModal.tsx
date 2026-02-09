@@ -184,7 +184,7 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
 
           <Button
             onClick={shareReferral}
-            className="w-full glow-pulse bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
+            className="w-full glow-pulse bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500"
             data-testid="button-share-referral"
           >
             <Share2 className="w-4 h-4 mr-2" />

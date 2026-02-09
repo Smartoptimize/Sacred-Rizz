@@ -62,7 +62,7 @@ function ThreadList({
           <Button
             onClick={onNewMessage}
             size="sm"
-            className="bg-pink-500 hover:bg-pink-600"
+            className="bg-indigo-500 hover:bg-indigo-600"
             data-testid="button-new-message"
           >
             <Users className="h-4 w-4 mr-1" />
@@ -117,12 +117,12 @@ function ThreadList({
                   <div className="relative">
                     <Avatar className="h-12 w-12 border-2 border-white/20">
                       <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
                         {(thread.otherUser.firstName?.[0] || thread.otherUser.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     {thread.unreadCount > 0 && (
-                      <div className="absolute -top-1 -right-1 h-5 w-5 bg-pink-500 rounded-full flex items-center justify-center text-xs text-white font-bold">
+                      <div className="absolute -top-1 -right-1 h-5 w-5 bg-indigo-500 rounded-full flex items-center justify-center text-xs text-white font-bold">
                         {thread.unreadCount}
                       </div>
                     )}
@@ -198,7 +198,7 @@ function ChatView({
         
         <Avatar className="h-10 w-10 border border-white/20">
           <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-          <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+          <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
             {(thread.otherUser.firstName?.[0] || "?").toUpperCase()}
           </AvatarFallback>
         </Avatar>
@@ -239,7 +239,7 @@ function ChatView({
           </div>
         ) : messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
-            <Sparkles className="h-12 w-12 text-pink-500/50 mb-4" />
+            <Sparkles className="h-12 w-12 text-indigo-500/50 mb-4" />
             <p className="text-white/60 font-medium">Start the conversation</p>
             <p className="text-white/40 text-sm mt-1">Say something rizzy!</p>
           </div>
@@ -265,7 +265,7 @@ function ChatView({
                   <div className={`max-w-[70%] ${isOwn ? 'text-right' : ''}`}>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white' 
+                        ? 'bg-gradient-to-r from-indigo-500 to-purple-600 text-white' 
                         : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
@@ -300,7 +300,7 @@ function ChatView({
           <Button 
             onClick={handleSend}
             disabled={!newMessage.trim() || isSending}
-            className="bg-pink-500 hover:bg-pink-600 rounded-xl flex-shrink-0"
+            className="bg-indigo-500 hover:bg-indigo-600 rounded-xl flex-shrink-0"
             data-testid="button-send-dm"
           >
             <Send className="h-4 w-4" />
@@ -390,7 +390,7 @@ function NewMessageModal({
                   >
                     <Avatar className="h-10 w-10 border border-white/20">
                       <AvatarImage src={u.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
                         {(u.firstName?.[0] || u.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -468,7 +468,7 @@ export default function Messages() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#0B0714]">
         <div className="text-center">
-          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-pink-500/50" />
+          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-indigo-500/50" />
           <p className="text-white/60">Please log in to access messages</p>
         </div>
       </div>
@@ -529,7 +529,7 @@ export default function Messages() {
               <p className="text-white/30 text-sm mt-1">Or start a new message</p>
               <Button
                 onClick={() => setShowNewMessage(true)}
-                className="mt-4 bg-pink-500 hover:bg-pink-600"
+                className="mt-4 bg-indigo-500 hover:bg-indigo-600"
               >
                 <Heart className="h-4 w-4 mr-2" />
                 New Message

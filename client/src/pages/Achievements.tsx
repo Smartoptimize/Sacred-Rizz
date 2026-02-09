@@ -40,7 +40,7 @@ const RARITY_COLORS: Record<string, { bg: string; border: string; text: string; 
   common: { bg: "from-gray-600/30 to-gray-700/30", border: "border-gray-500/50", text: "text-gray-300", glow: "" },
   uncommon: { bg: "from-green-600/30 to-green-700/30", border: "border-green-500/50", text: "text-green-400", glow: "shadow-green-500/20" },
   rare: { bg: "from-blue-600/30 to-blue-700/30", border: "border-blue-500/50", text: "text-blue-400", glow: "shadow-blue-500/30" },
-  epic: { bg: "from-purple-600/30 to-purple-700/30", border: "border-purple-500/50", text: "text-purple-400", glow: "shadow-purple-500/40" },
+  epic: { bg: "from-indigo-600/30 to-indigo-700/30", border: "border-indigo-500/50", text: "text-indigo-400", glow: "shadow-indigo-500/40" },
   legendary: { bg: "from-amber-500/30 to-yellow-600/30", border: "border-yellow-500/50", text: "text-yellow-400", glow: "shadow-yellow-500/50" },
 };
 
@@ -88,7 +88,7 @@ export default function Achievements() {
         <motion.div 
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex items-center gap-2 text-rose-400"
+          className="flex items-center gap-2 text-indigo-400"
         >
           <Trophy className="h-6 w-6 animate-bounce" />
           <span className="italic">Unveiling your trophies...</span>
@@ -142,7 +142,7 @@ export default function Achievements() {
             <p className="text-xs sm:text-sm text-gray-400">Unlocked</p>
           </div>
           <div className="text-right">
-            <p className="text-xl sm:text-2xl font-bold text-[#F04D98] text-glow-strong">{Math.round(progress)}%</p>
+            <p className="text-xl sm:text-2xl font-bold text-[#6366F1] text-glow-strong">{Math.round(progress)}%</p>
             <p className="text-xs sm:text-sm text-gray-400">Complete</p>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function Achievements() {
             <div className="w-2 h-2 rounded-full bg-blue-400" /> Rare
           </span>
           <span className="flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full bg-purple-400" /> Epic
+            <div className="w-2 h-2 rounded-full bg-indigo-400" /> Epic
           </span>
           <span className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-full bg-yellow-400" /> Legendary

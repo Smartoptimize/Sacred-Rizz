@@ -147,14 +147,14 @@ export function MorphingBlob({ className = "" }: { className?: string }) {
             <motion.stop
               offset="0%"
               animate={{
-                stopColor: ['#F04D98', '#FFB74D', '#C6714E', '#F04D98'],
+                stopColor: ['#6366F1', '#FFB74D', '#C6714E', '#6366F1'],
               }}
               transition={{ duration: 8, repeat: Infinity }}
             />
             <motion.stop
               offset="100%"
               animate={{
-                stopColor: ['#8B5CF6', '#F04D98', '#FFB74D', '#8B5CF6'],
+                stopColor: ['#8B5CF6', '#6366F1', '#FFB74D', '#8B5CF6'],
               }}
               transition={{ duration: 8, repeat: Infinity }}
             />
@@ -262,7 +262,7 @@ export function PulsingRing({ className = "", size = 200 }: { className?: string
   );
 }
 
-export function GlowingOrb({ className = "", color = "#F04D98" }: { className?: string; color?: string }) {
+export function GlowingOrb({ className = "", color = "#6366F1" }: { className?: string; color?: string }) {
   return (
     <motion.div
       className={`relative ${className}`}

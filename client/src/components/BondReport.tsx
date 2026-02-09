@@ -24,7 +24,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
     ? "text-green-400" 
     : report.overallCompatibility >= 50 
     ? "text-amber-400" 
-    : "text-rose-400";
+    : "text-indigo-400";
 
   return (
     <motion.div
@@ -32,11 +32,11 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-rose-900/30 to-purple-900/30 border-rose-500/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-indigo-900/30 to-purple-900/30 border-indigo-500/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Heart className="w-5 h-5 text-rose-400" />
+              <Heart className="w-5 h-5 text-indigo-400" />
               <h3 className="text-lg font-semibold text-white">Your Bond with {partnerName}</h3>
             </div>
             <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">

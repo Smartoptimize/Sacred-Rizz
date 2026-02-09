@@ -50,7 +50,7 @@ const challengeThemes: Record<string, { icon: React.ReactNode; gradient: string;
   },
   most_sessions: { 
     icon: <Flame className="w-6 h-6" />, 
-    gradient: "from-pink-500 via-rose-500 to-red-500",
+    gradient: "from-indigo-500 via-indigo-500 to-red-500",
     description: "Complete the most practice sessions"
   },
   best_streak: { 
@@ -156,7 +156,7 @@ function ActiveChallengeCard({
             <span className="font-medium">{challenge.xpReward} XP</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg backdrop-blur-sm">
-            <Star className="w-4 h-4 text-pink-500" />
+            <Star className="w-4 h-4 text-indigo-500" />
             <span className="font-medium">{challenge.apReward} AP</span>
           </div>
           {challenge.badgeReward && (

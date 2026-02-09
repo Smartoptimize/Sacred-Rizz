@@ -76,10 +76,10 @@ export default function PatternReading() {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="bg-gradient-to-br from-rose-900/20 to-pink-900/20 border-rose-500/20">
+        <Card className="bg-gradient-to-br from-indigo-900/20 to-indigo-900/20 border-indigo-500/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Heart className="w-4 h-4 text-rose-400" />
+              <Heart className="w-4 h-4 text-indigo-400" />
               <span className="text-sm font-medium text-white">Growth Edge</span>
             </div>
             <p className="text-sm text-gray-300">{reading.growthEdge}</p>

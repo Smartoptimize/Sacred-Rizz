@@ -144,7 +144,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
       ) : (
         <Button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+          className="bg-gradient-to-r from-[#6366F1] to-blue-600"
           data-testid="button-open-camera"
         >
           <Camera className="w-4 h-4 mr-2" />
@@ -156,7 +156,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
         <DialogContent className="sm:max-w-md bg-[#1a1a2e] border-white/10">
           <DialogHeader>
             <DialogTitle className="text-white flex items-center gap-2">
-              <Camera className="w-5 h-5 text-[#F04D98]" />
+              <Camera className="w-5 h-5 text-[#6366F1]" />
               Take Your Photo
             </DialogTitle>
           </DialogHeader>
@@ -218,7 +218,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={confirmPhoto}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  className="bg-gradient-to-r from-[#6366F1] to-blue-600"
                   disabled={isUploading}
                   data-testid="button-confirm-photo"
                 >
@@ -242,7 +242,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={capturePhoto}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 px-8"
+                  className="bg-gradient-to-r from-[#6366F1] to-blue-600 px-8"
                   disabled={!stream}
                   data-testid="button-capture-photo"
                 >

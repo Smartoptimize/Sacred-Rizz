@@ -39,7 +39,7 @@ const TIERS = [
     priceLabel: "$9.99/month",
     description: "Unlock your full potential",
     icon: Zap,
-    color: "from-[#F04D98] to-purple-600",
+    color: "from-[#6366F1] to-blue-600",
     popular: true,
     features: [
       "15 AI practice sessions/day",
@@ -150,7 +150,7 @@ export default function Pricing() {
           className="text-center mb-12"
         >
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="w-8 h-8 text-[#F04D98]" />
+            <Sparkles className="w-8 h-8 text-[#6366F1]" />
             <h1 className="text-3xl sm:text-4xl font-bold font-display text-glow-strong">
               Choose Your Path
             </h1>
@@ -177,13 +177,13 @@ export default function Pricing() {
                 transition={{ delay: index * 0.1 }}
                 className={`relative rounded-2xl border ${
                   tier.popular
-                    ? "border-[#F04D98] bg-gradient-to-b from-[#F04D98]/10 to-transparent"
+                    ? "border-[#6366F1] bg-gradient-to-b from-[#6366F1]/10 to-transparent"
                     : "border-white/10 bg-white/5"
                 } p-6 flex flex-col`}
                 data-testid={`pricing-card-${tier.id}`}
               >
                 {tier.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-0">
+                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#6366F1] to-blue-600 text-white border-0">
                     Most Popular
                   </Badge>
                 )}
@@ -224,7 +224,7 @@ export default function Pricing() {
                   disabled={isCurrentTier || checkoutMutation.isPending}
                   className={`w-full ${
                     tier.popular
-                      ? "bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                      ? "bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
                       : tier.id === "premium"
                       ? "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
                       : "bg-white/10 hover:bg-white/20"

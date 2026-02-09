@@ -115,7 +115,7 @@ export default function Leaderboard() {
           <motion.div 
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-2 text-rose-400"
+            className="flex items-center gap-2 text-indigo-400"
           >
             <Flame className="h-6 w-6 animate-bounce" />
             <span className="italic">Revealing who captivates...</span>
@@ -151,7 +151,7 @@ export default function Leaderboard() {
                 
                 <Avatar className="h-12 w-12 border-2 border-white/20">
                   <AvatarImage src={user.profileImageUrl || undefined} />
-                  <AvatarFallback className="bg-[#F04D98] text-white">
+                  <AvatarFallback className="bg-[#6366F1] text-white">
                     {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -166,7 +166,7 @@ export default function Leaderboard() {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-2xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+                  <p className="text-2xl font-bold bg-gradient-to-r from-[#6366F1] to-indigo-400 bg-clip-text text-transparent">
                     {user.highestScore}
                   </p>
                   <p className="text-xs text-gray-500">Highest Score</p>
