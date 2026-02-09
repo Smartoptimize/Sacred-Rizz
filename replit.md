@@ -143,6 +143,7 @@ Preferred communication style: Simple, everyday language.
 - **OpenAI API**: Saphira's AI responses.
 - **Stripe**: Payment processing for premium features.
 - **Vapi**: Voice AI platform.
+- **Agora.io**: Real-time video calling for speed dates and watch parties. Server-side token generation via `server/agora-token.ts`, client hook `client/src/hooks/useAgora.ts`. Credentials: `SACREDRIZZ_AGORA_APP_ID`, `SACREDRIZZ_AGORA_APP_CERTIFICATE`.
 - **Replit OIDC**: Authentication.
 
 ### Database

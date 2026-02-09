@@ -23,6 +23,16 @@ import { seedAchievements } from "./engine/achievementEngine";
 const connectedClients = new Map<string, WebSocket>();
 const speedDateRooms = new Map<string, Set<string>>(); // roomId -> Set of userIds
 
+function hashString(str: string): number {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash |= 0;
+  }
+  return hash;
+}
+
 function generateSaphiraResponse(userMessage: string): string {
   const lowercaseMessage = userMessage.toLowerCase();
   
@@ -579,6 +589,26 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     } catch (error) {
       console.error("Error fetching score:", error);
       res.status(500).json({ message: "Failed to fetch score" });
+    }
+  });
+
+  // Agora token generation
+  app.post("/api/agora/token", isAuthenticated, async (req: any, res) => {
+    try {
+      const { channelName } = req.body;
+      if (!channelName) {
+        return res.status(400).json({ error: "channelName is required" });
+      }
+
+      const userId = req.user?.claims?.sub;
+      const { generateAgoraToken, generateUidFromUserId } = await import("./agora-token");
+      const uid = generateUidFromUserId(userId || "anonymous");
+      const result = generateAgoraToken(channelName, uid);
+
+      res.json(result);
+    } catch (error: any) {
+      console.error("[Agora Token] Error:", error);
+      res.status(500).json({ error: error.message });
     }
   });
 

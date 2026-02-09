@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import type { User as UserType } from "@shared/schema";
-import { useWebRTC } from "@/hooks/useWebRTC";
+import { useAgora } from "@/hooks/useAgora";
 
 type SessionStatus = "waiting" | "matched" | "warmup" | "live" | "feedback" | "completed" | "cancelled";
 
@@ -99,8 +99,8 @@ export default function SpeedDates() {
   const [activeSession, setActiveSession] = useState<SpeedDateSession | null>(null);
   
   // Video refs
-  const localVideoRef = useRef<HTMLVideoElement>(null);
-  const remoteVideoRef = useRef<HTMLVideoElement>(null);
+  const localVideoRef = useRef<HTMLDivElement>(null);
+  const remoteVideoRef = useRef<HTMLDivElement>(null);
 
   // Check readiness status for live dating
   const { data: readiness } = useQuery<ReadinessStatus>({
@@ -199,41 +199,45 @@ export default function SpeedDates() {
         setActiveSession(data);
       }
       setShowFeedback(true);
-      webrtc.disconnect();
+      agora.disconnect();
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
     },
   });
 
-  // WebRTC for video calls
-  const roomId = mySession?.status === "live" ? mySession.sessionCode : null;
-  const webrtc = useWebRTC(roomId);
+  // Agora for video calls
+  const channelName = mySession?.status === "live" ? mySession.sessionCode : null;
+  const agora = useAgora(channelName);
   
   // Connect to video room when session goes live
   useEffect(() => {
     if (mySession?.status === "live" && mySession.sessionCode) {
-      webrtc.connectToRoom();
+      agora.connectToRoom();
     }
     return () => {
       if (mySession?.status !== "live") {
-        webrtc.disconnect();
+        agora.disconnect();
       }
     };
   }, [mySession?.status, mySession?.sessionCode]);
   
-  // Attach local stream to video element
+  // Attach local Agora video track to element
   useEffect(() => {
-    if (localVideoRef.current && webrtc.localStream) {
-      localVideoRef.current.srcObject = webrtc.localStream;
+    if (localVideoRef.current && agora.localVideoTrack) {
+      agora.localVideoTrack.play(localVideoRef.current);
     }
-  }, [webrtc.localStream]);
+  }, [agora.localVideoTrack]);
   
-  // Attach remote stream to video element
+  // Attach remote Agora video track to element
+  const remoteVideoTrack = agora.remoteUsers.length > 0 ? agora.remoteUsers[0].videoTrack : null;
   useEffect(() => {
-    if (remoteVideoRef.current && webrtc.remoteStream) {
-      remoteVideoRef.current.srcObject = webrtc.remoteStream;
+    if (remoteVideoRef.current && remoteVideoTrack) {
+      remoteVideoTrack.play(remoteVideoRef.current);
     }
-  }, [webrtc.remoteStream]);
+    return () => {
+      remoteVideoTrack?.stop();
+    };
+  }, [remoteVideoTrack]);
 
   // Timer effect for active dates
   useEffect(() => {
@@ -448,12 +452,10 @@ export default function SpeedDates() {
           >
             {/* Remote Video (Main) */}
             <div className="relative aspect-[4/3] bg-gray-900 rounded-2xl overflow-hidden border-2 border-[#6366F1]/30 shadow-xl shadow-[#6366F1]/20">
-              {webrtc.remoteStream ? (
-                <video
+              {remoteVideoTrack ? (
+                <div
                   ref={remoteVideoRef}
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover"
+                  className="w-full h-full"
                   data-testid="video-remote"
                 />
               ) : (
@@ -465,7 +467,7 @@ export default function SpeedDates() {
                     </AvatarFallback>
                   </Avatar>
                   <p className="text-gray-400 text-sm">
-                    {webrtc.connectionState === "connecting" ? "Connecting video..." : "Waiting for video..."}
+                    {agora.connectionState === "connecting" ? "Connecting video..." : "Waiting for video..."}
                   </p>
                 </div>
               )}
@@ -487,23 +489,20 @@ export default function SpeedDates() {
               {/* Connection status */}
               <div className="absolute top-4 right-4">
                 <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full ${
-                  webrtc.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
+                  agora.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
                 }`}>
-                  <div className={`w-2 h-2 rounded-full ${webrtc.isConnected ? 'bg-green-500' : 'bg-yellow-500 animate-pulse'}`} />
-                  <span className="text-xs font-medium">{webrtc.isConnected ? 'Connected' : 'Connecting...'}</span>
+                  <div className={`w-2 h-2 rounded-full ${agora.isConnected ? 'bg-green-500' : 'bg-yellow-500 animate-pulse'}`} />
+                  <span className="text-xs font-medium">{agora.isConnected ? 'Connected' : 'Connecting...'}</span>
                 </div>
               </div>
             </div>
             
             {/* Local Video (Picture-in-Picture) */}
             <div className="absolute bottom-4 right-4 w-32 h-24 bg-gray-800 rounded-xl overflow-hidden border-2 border-gray-600 shadow-lg">
-              {webrtc.localStream ? (
-                <video
+              {agora.localVideoTrack ? (
+                <div
                   ref={localVideoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="w-full h-full object-cover"
+                  className="w-full h-full"
                   data-testid="video-local"
                 />
               ) : (
@@ -514,12 +513,12 @@ export default function SpeedDates() {
               
               {/* Mute/Video status indicators */}
               <div className="absolute bottom-1 right-1 flex gap-1">
-                {!webrtc.isAudioEnabled && (
+                {!agora.isAudioEnabled && (
                   <div className="bg-red-500/80 rounded-full p-1">
                     <MicOff className="h-3 w-3 text-white" />
                   </div>
                 )}
-                {!webrtc.isVideoEnabled && (
+                {!agora.isVideoEnabled && (
                   <div className="bg-red-500/80 rounded-full p-1">
                     <VideoOff className="h-3 w-3 text-white" />
                   </div>
@@ -585,27 +584,27 @@ export default function SpeedDates() {
             <div className="flex items-center justify-center gap-3 mb-4">
               <motion.button
                 whileTap={{ scale: 0.9 }}
-                onClick={webrtc.toggleAudio}
+                onClick={agora.toggleAudio}
                 className={`p-3 rounded-full transition-all ${
-                  webrtc.isAudioEnabled 
+                  agora.isAudioEnabled 
                     ? 'bg-gray-700 text-white hover:bg-gray-600' 
                     : 'bg-red-500 text-white'
                 }`}
                 data-testid="button-toggle-audio"
               >
-                {webrtc.isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
+                {agora.isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.9 }}
-                onClick={webrtc.toggleVideo}
+                onClick={agora.toggleVideo}
                 className={`p-3 rounded-full transition-all ${
-                  webrtc.isVideoEnabled 
+                  agora.isVideoEnabled 
                     ? 'bg-gray-700 text-white hover:bg-gray-600' 
                     : 'bg-red-500 text-white'
                 }`}
                 data-testid="button-toggle-video"
               >
-                {webrtc.isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+                {agora.isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
               </motion.button>
             </div>
             
@@ -615,7 +614,7 @@ export default function SpeedDates() {
                 variant="outline"
                 className="flex-1 border-red-500/50 text-red-400 hover:bg-red-500/10 hover:border-red-500"
                 onClick={() => {
-                  webrtc.disconnect();
+                  agora.disconnect();
                   mySession && endSessionMutation.mutate(mySession.id);
                 }}
                 data-testid="button-end-date"
