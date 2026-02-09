@@ -71,6 +71,18 @@ The app serves as a "middle ground" for shy people to build confidence through A
 - `mbtiType`, `enneagramType`, `loveLanguageReceive`, `loveLanguageGive`
 - `onboardingChallenge`, `onboardingGoal`, `connectionStyle`
 
+## Design System
+- **Color Palette**: Masculine/gender-neutral theme
+  - Primary: Electric Indigo `#6366F1` (confident, bold)
+  - Gradients: `from-[#6366F1] to-blue-600` (primary CTAs)
+  - Accents: Indigo scale (`indigo-400` through `indigo-900`)
+  - Warm accent: Gold/Amber `#F59E0B`
+  - Text gradient: White → Light Blue `#93C5FD` → Gold `#F59E0B`
+  - Deep backgrounds: Navy `#0F172A`
+  - Steel text: `#94A3B8`
+  - CSS utility classes maintained (card-seductive, btn-luxury, etc.) with updated colors
+  - NO pink, rose, blush, or merlot colors anywhere in the app
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 
