@@ -5616,6 +5616,31 @@ After responding, analyze if the user should move up (or down) on the ladder or 
     }
   });
 
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, message } = req.body;
+      if (!name || !email || !message) {
+        return res.status(400).json({ message: "Name, email, and message are required" });
+      }
+
+      const webhookUrl = "https://services.leadconnectorhq.com/hooks/3jGwBVufOqizhqa3lgGj/webhook-trigger/e02c4659-7905-40e9-9473-f585c6c08160";
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, source: "sacred-rizz-contact-form", timestamp: new Date().toISOString() }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Webhook responded with status ${response.status}`);
+      }
+
+      res.json({ success: true, message: "Your message has been sent successfully" });
+    } catch (error) {
+      console.error("Error sending contact form to webhook:", error);
+      res.status(500).json({ message: "Failed to send message. Please try again later." });
+    }
+  });
+
   // WebSocket server for real-time updates
   const wss = new WebSocketServer({ server: httpServer, path: "/ws" });
 

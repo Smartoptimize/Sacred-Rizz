@@ -1,7 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Mic, Brain, Trophy, Unlock, Star, Moon, Target, Users, ArrowRight, Route, Zap } from "lucide-react";
+import { Sparkles, Mic, Brain, Trophy, Unlock, Star, Moon, Target, Users, ArrowRight, Route, Zap, Mail, Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
@@ -329,6 +332,9 @@ export default function Landing() {
             </motion.div>
           </section>
 
+          {/* CONTACT US */}
+          <ContactForm />
+
           {/* FINAL CTA */}
           <section aria-labelledby="cta-heading">
             <motion.div
@@ -400,6 +406,134 @@ function MetricItem({ label, description }: { label: string; description: string
       <div className="text-sm sm:text-lg font-semibold text-white mb-1">{label}</div>
       <div className="text-xs sm:text-sm text-gray-400">{description}</div>
     </article>
+  );
+}
+
+function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name || !email || !message) return;
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.message || "Failed to send message");
+      }
+
+      setIsSubmitted(true);
+      setName("");
+      setEmail("");
+      setMessage("");
+      toast({ title: "Message sent!", description: "We'll get back to you soon." });
+    } catch (error: any) {
+      toast({ title: "Error", description: error.message || "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section aria-labelledby="contact-heading" className="mb-12 sm:mb-20">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.85 }}
+      >
+        <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
+          <Mail className="w-5 sm:w-6 h-5 sm:h-6 text-[#6366F1]" aria-hidden="true" />
+          <h2 id="contact-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold">
+            Contact Us
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-8 max-w-xl mx-auto">
+          Have a question or want to learn more? Reach out and we'll get back to you.
+        </p>
+
+        {isSubmitted ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="max-w-md mx-auto text-center p-8 bg-white/5 border border-white/10 rounded-2xl"
+          >
+            <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-white mb-2">Message Sent!</h3>
+            <p className="text-gray-400 mb-4">Thank you for reaching out. We'll get back to you soon.</p>
+            <Button
+              data-testid="button-send-another"
+              variant="outline"
+              onClick={() => setIsSubmitted(false)}
+              className="border-white/20 text-white hover:bg-white/10"
+            >
+              Send Another Message
+            </Button>
+          </motion.div>
+        ) : (
+          <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-4">
+            <div>
+              <Input
+                data-testid="input-contact-name"
+                placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 rounded-xl"
+              />
+            </div>
+            <div>
+              <Input
+                data-testid="input-contact-email"
+                type="email"
+                placeholder="Your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 rounded-xl"
+              />
+            </div>
+            <div>
+              <Textarea
+                data-testid="input-contact-message"
+                placeholder="Your message"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+                rows={4}
+                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 rounded-xl resize-none"
+              />
+            </div>
+            <Button
+              data-testid="button-contact-submit"
+              type="submit"
+              disabled={isSubmitting || !name || !email || !message}
+              className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-500 text-white py-5 font-semibold rounded-xl"
+            >
+              {isSubmitting ? (
+                "Sending..."
+              ) : (
+                <>
+                  Send Message
+                  <Send className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+          </form>
+        )}
+      </motion.div>
+    </section>
   );
 }
 
