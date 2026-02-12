@@ -97,6 +97,8 @@ import {
   watchRoomReactions,
   watchRoomPolls,
   watchRoomPollVotes,
+  userEnneagramProfiles,
+  compatibilityResults,
   type User,
   type UpsertUser,
   type RizzScore,
@@ -384,6 +386,11 @@ export interface IStorage {
   upsertCompatibilityScore(data: InsertUserCompatibilityScore): Promise<UserCompatibilityScore>;
   getTopCompatibleUsers(userId: string, limit?: number): Promise<(UserCompatibilityScore & { user: User })[]>;
   getUsersWithCompleteProfiles(excludeUserId: string, limit?: number): Promise<User[]>;
+
+  getUserEnneagramProfile(userId: string): Promise<any | undefined>;
+  upsertUserEnneagramProfile(userId: string, data: any): Promise<any>;
+  getCompatibilityResult(userAId: string, userBId: string): Promise<any | undefined>;
+  saveCompatibilityResult(data: any): Promise<any>;
   
   // Cosmic Events Methods
   getEvents(city?: string, category?: string, limit?: number): Promise<CosmicEvent[]>;
@@ -1262,6 +1269,50 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(users.profileComplete, true), sql`${users.id} != ${excludeUserId}`))
       .orderBy(desc(users.lastActive))
       .limit(limit);
+  }
+
+  async getUserEnneagramProfile(userId: string): Promise<any | undefined> {
+    const [profile] = await db.select().from(userEnneagramProfiles).where(eq(userEnneagramProfiles.userId, userId));
+    return profile;
+  }
+
+  async upsertUserEnneagramProfile(userId: string, data: any): Promise<any> {
+    const [result] = await db
+      .insert(userEnneagramProfiles)
+      .values({ ...data, userId })
+      .onConflictDoUpdate({
+        target: userEnneagramProfiles.userId,
+        set: { ...data },
+      })
+      .returning();
+    return result;
+  }
+
+  async getCompatibilityResult(userAId: string, userBId: string): Promise<any | undefined> {
+    const [result] = await db.select()
+      .from(compatibilityResults)
+      .where(
+        or(
+          and(eq(compatibilityResults.userAId, userAId), eq(compatibilityResults.userBId, userBId)),
+          and(eq(compatibilityResults.userAId, userBId), eq(compatibilityResults.userBId, userAId))
+        )
+      );
+    return result;
+  }
+
+  async saveCompatibilityResult(data: any): Promise<any> {
+    const existing = await this.getCompatibilityResult(data.userAId, data.userBId);
+    if (existing) {
+      const [result] = await db.update(compatibilityResults)
+        .set({ ...data, lastCalculatedAt: new Date() })
+        .where(eq(compatibilityResults.id, existing.id))
+        .returning();
+      return result;
+    }
+    const [result] = await db.insert(compatibilityResults)
+      .values(data)
+      .returning();
+    return result;
   }
 
   // ===== COSMIC EVENTS METHODS =====

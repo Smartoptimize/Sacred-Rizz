@@ -1839,6 +1839,152 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     }
   });
 
+  app.get("/api/compatibility/synthesized/:userId", isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const targetUserId = req.params.userId;
+      const forceRecalculate = req.query.force === "true";
+
+      if (!forceRecalculate) {
+        const cached = await storage.getCompatibilityResult(currentUserId, targetUserId);
+        if (cached && cached.lastCalculatedAt) {
+          const ageMs = Date.now() - new Date(cached.lastCalculatedAt).getTime();
+          if (ageMs < 24 * 60 * 60 * 1000) {
+            return res.json(cached.synthesizedOutput);
+          }
+        }
+      }
+
+      const { synthesizeCompatibility } = await import("./engine/compatibilitySynthesizer");
+
+      const [astroA, astroB, hdA, hdB, enneagramA, enneagramB] = await Promise.all([
+        storage.getUserAstroProfile(currentUserId),
+        storage.getUserAstroProfile(targetUserId),
+        storage.getUserHumanDesign(currentUserId),
+        storage.getUserHumanDesign(targetUserId),
+        storage.getUserEnneagramProfile(currentUserId),
+        storage.getUserEnneagramProfile(targetUserId),
+      ]);
+
+      const inputs: any = {
+        userAId: currentUserId,
+        userBId: targetUserId,
+      };
+
+      if (astroA && astroB && astroA.sunSign && astroB.sunSign) {
+        const [birthDataA, birthDataB] = await Promise.all([
+          storage.getUserBirthData(currentUserId),
+          storage.getUserBirthData(targetUserId),
+        ]);
+        inputs.tropical = {
+          profileA: {
+            sun: astroA.sunSign, moon: astroA.moonSign, rising: astroA.risingSign,
+            venus: astroA.venusSign, mars: astroA.marsSign, mercury: astroA.mercurySign,
+            jupiter: astroA.jupiterSign, saturn: astroA.saturnSign,
+            aspects: astroA.aspects || [],
+            houses: astroA.houses || {},
+          },
+          profileB: {
+            sun: astroB.sunSign, moon: astroB.moonSign, rising: astroB.risingSign,
+            venus: astroB.venusSign, mars: astroB.marsSign, mercury: astroB.mercurySign,
+            jupiter: astroB.jupiterSign, saturn: astroB.saturnSign,
+            aspects: astroB.aspects || [],
+            houses: astroB.houses || {},
+          },
+          confidenceA: {
+            time_known: !!birthDataA?.birthTime,
+            place_precision: birthDataA?.birthCity ? "high" as const : "low" as const,
+            moon_certainty: "certain" as const,
+          },
+          confidenceB: {
+            time_known: !!birthDataB?.birthTime,
+            place_precision: birthDataB?.birthCity ? "high" as const : "low" as const,
+            moon_certainty: "certain" as const,
+          },
+        };
+      }
+
+      if (enneagramA && enneagramB && enneagramA.coreType && enneagramB.coreType) {
+        const normalizeWing = (core: number, wing: string | null) => {
+          if (!wing) return null;
+          if (wing.includes("w")) return wing;
+          return `${core}w${wing}`;
+        };
+        inputs.enneagram = {
+          profileA: {
+            core_type: enneagramA.coreType,
+            wing: normalizeWing(enneagramA.coreType, enneagramA.wing),
+            instinct_stack: enneagramA.instinctStack,
+            average_health_level: enneagramA.averageHealthLevel,
+            typing_method: enneagramA.typingMethod || "self_report",
+            certainty: (enneagramA.certainty || 50) / 100,
+          },
+          profileB: {
+            core_type: enneagramB.coreType,
+            wing: normalizeWing(enneagramB.coreType, enneagramB.wing),
+            instinct_stack: enneagramB.instinctStack,
+            average_health_level: enneagramB.averageHealthLevel,
+            typing_method: enneagramB.typingMethod || "self_report",
+            certainty: (enneagramB.certainty || 50) / 100,
+          },
+        };
+      }
+
+      if (hdA && hdB && hdA.type && hdB.type) {
+        const centersA = hdA.centers as any || {};
+        const centersB = hdB.centers as any || {};
+        inputs.humanDesign = {
+          profileA: {
+            type: hdA.type,
+            strategy: hdA.strategy || "respond",
+            authority: hdA.authority || "sacral",
+            defined_centers: Object.entries(centersA).filter(([, v]) => v === "defined").map(([k]) => k),
+            undefined_centers: Object.entries(centersA).filter(([, v]) => v !== "defined").map(([k]) => k),
+            gates: (hdA.gates as number[]) || [],
+            channels: (hdA.channels as string[]) || [],
+          },
+          profileB: {
+            type: hdB.type,
+            strategy: hdB.strategy || "respond",
+            authority: hdB.authority || "sacral",
+            defined_centers: Object.entries(centersB).filter(([, v]) => v === "defined").map(([k]) => k),
+            undefined_centers: Object.entries(centersB).filter(([, v]) => v !== "defined").map(([k]) => k),
+            gates: (hdB.gates as number[]) || [],
+            channels: (hdB.channels as string[]) || [],
+          },
+        };
+      }
+
+      const result = synthesizeCompatibility(inputs);
+
+      await storage.saveCompatibilityResult({
+        userAId: currentUserId,
+        userBId: targetUserId,
+        overallScore: result.scores.overall,
+        emotionalSafety: result.scores.emotional_safety,
+        attractionDesire: result.scores.attraction_desire,
+        communicationFlow: result.scores.communication_flow,
+        longTermStability: result.scores.long_term_stability,
+        growthPotential: result.scores.growth_potential,
+        confidenceScore: result.confidence.score,
+        confidenceLevel: result.confidence.level,
+        tropicalResult: result.engine_results.tropical || null,
+        enneagramResult: result.engine_results.enneagram || null,
+        humanDesignResult: result.engine_results.human_design || null,
+        synthesizedOutput: result,
+        enginesUsed: result.confidence.engines_available,
+        enginesMissing: result.confidence.engines_missing,
+        weights: result.weights,
+        flags: result.flags,
+      });
+
+      res.json(result);
+    } catch (error) {
+      console.error("Error computing synthesized compatibility:", error);
+      res.status(500).json({ message: "Failed to compute compatibility" });
+    }
+  });
+
   // Stripe checkout route
   app.post("/api/stripe/checkout", isAuthenticated, async (req: any, res) => {
     try {

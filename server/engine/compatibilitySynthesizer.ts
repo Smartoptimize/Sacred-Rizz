@@ -52,15 +52,21 @@ export function synthesizeCompatibility(inputs: SynthesizerInputs): SynthesizedO
   let humanDesignResult: HumanDesignEngineOutput | undefined;
 
   if (inputs.tropical) {
-    const confidenceInputs: TropicalConfidenceInputs = inputs.tropical.confidenceA ?? {
-      time_known: false,
-      place_precision: "medium",
-      moon_certainty: "certain",
+    const confA = inputs.tropical.confidenceA ?? { time_known: false, place_precision: "medium" as const, moon_certainty: "certain" as const };
+    const confB = inputs.tropical.confidenceB ?? { time_known: false, place_precision: "medium" as const, moon_certainty: "certain" as const };
+    const precisionOrder = { low: 0, medium: 1, high: 2 } as const;
+    const moonOrder = { uncertain: 0, estimated: 1, certain: 2 } as const;
+    const mergedConfidence: TropicalConfidenceInputs = {
+      time_known: confA.time_known && confB.time_known,
+      place_precision: precisionOrder[confA.place_precision] <= precisionOrder[confB.place_precision]
+        ? confA.place_precision : confB.place_precision,
+      moon_certainty: moonOrder[confA.moon_certainty] <= moonOrder[confB.moon_certainty]
+        ? confA.moon_certainty : confB.moon_certainty,
     };
     tropicalResult = computeTropicalCompatibility(
       inputs.userAId, inputs.userBId,
       inputs.tropical.profileA, inputs.tropical.profileB,
-      confidenceInputs,
+      mergedConfidence,
     );
   }
 
