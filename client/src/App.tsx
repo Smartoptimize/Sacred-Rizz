@@ -47,6 +47,7 @@ import GroupEventPrep from "./pages/GroupEventPrep";
 import GroupEvent from "./pages/GroupEvent";
 import DatePrep from "./pages/DatePrep";
 import RealDate from "./pages/RealDate";
+import CompatibilityResults from "./pages/CompatibilityResults";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -87,6 +88,7 @@ function AuthenticatedRoutes() {
         <Route path="/cosmic-identity" component={CosmicIdentity} />
         <Route path="/cosmic-events" component={CosmicEvents} />
         <Route path="/discover" component={Discover} />
+        <Route path="/compatibility/:userId" component={CompatibilityResults} />
         <Route path="/messages" component={Messages} />
         <Route path="/arena" component={Arena} />
         <Route path="/weekly-challenges" component={WeeklyChallenges} />
