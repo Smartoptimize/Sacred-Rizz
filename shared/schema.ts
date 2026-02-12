@@ -927,6 +927,8 @@ export const userAstroProfiles = pgTable("user_astro_profiles", {
   venusSign: varchar("venus_sign"),
   marsSign: varchar("mars_sign"),
   mercurySign: varchar("mercury_sign"),
+  jupiterSign: varchar("jupiter_sign"),
+  saturnSign: varchar("saturn_sign"),
   dominantElement: varchar("dominant_element"),
   dominantModality: varchar("dominant_modality"),
   astroArchetype: varchar("astro_archetype"),
@@ -934,6 +936,8 @@ export const userAstroProfiles = pgTable("user_astro_profiles", {
   loveCardSuit: varchar("love_card_suit"),
   loveCardMeaning: text("love_card_meaning"),
   fullChart: jsonb("full_chart"),
+  aspects: jsonb("aspects"),
+  houses: jsonb("houses"),
   lastCalculatedAt: timestamp("last_calculated_at"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -951,6 +955,8 @@ export const userHumanDesign = pgTable("user_human_design", {
   signature: varchar("signature"),
   incarnationCross: varchar("incarnation_cross"),
   channels: jsonb("channels"),
+  gates: jsonb("gates"),
+  centers: jsonb("centers"),
   lastCalculatedAt: timestamp("last_calculated_at"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -968,7 +974,7 @@ export const userPersonalityDimensions = pgTable("user_personality_dimensions", 
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Compatibility Scores - cached pairwise calculations
+// Compatibility Scores - cached pairwise calculations (legacy simple scoring)
 export const userCompatibilityScores = pgTable("user_compatibility_scores", {
   id: serial("id").primaryKey(),
   userAId: varchar("user_a_id").notNull().references(() => users.id),
@@ -979,6 +985,45 @@ export const userCompatibilityScores = pgTable("user_compatibility_scores", {
   personalityScore: integer("personality_score"),
   breakdown: jsonb("breakdown"),
   lastCalculatedAt: timestamp("last_calculated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Compatibility Results - full three-engine synthesized output with JSONB explainability
+export const compatibilityResults = pgTable("compatibility_results", {
+  id: serial("id").primaryKey(),
+  userAId: varchar("user_a_id").notNull().references(() => users.id),
+  userBId: varchar("user_b_id").notNull().references(() => users.id),
+  overallScore: integer("overall_score").notNull(),
+  emotionalSafety: integer("emotional_safety").notNull(),
+  attractionDesire: integer("attraction_desire").notNull(),
+  communicationFlow: integer("communication_flow").notNull(),
+  longTermStability: integer("long_term_stability").notNull(),
+  growthPotential: integer("growth_potential").notNull(),
+  confidenceScore: integer("confidence_score").notNull(),
+  confidenceLevel: varchar("confidence_level").notNull(),
+  tropicalResult: jsonb("tropical_result"),
+  enneagramResult: jsonb("enneagram_result"),
+  humanDesignResult: jsonb("human_design_result"),
+  synthesizedOutput: jsonb("synthesized_output").notNull(),
+  enginesUsed: text("engines_used").array().notNull(),
+  enginesMissing: text("engines_missing").array(),
+  weights: jsonb("weights").notNull(),
+  flags: jsonb("flags"),
+  lastCalculatedAt: timestamp("last_calculated_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Enneagram Profiles - detailed Enneagram typing for compatibility engine
+export const userEnneagramProfiles = pgTable("user_enneagram_profiles", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id).unique(),
+  coreType: integer("core_type").notNull(),
+  wing: varchar("wing"),
+  instinctStack: text("instinct_stack").array(),
+  averageHealthLevel: integer("average_health_level"),
+  typingMethod: varchar("typing_method").notNull().default("self_report"),
+  certainty: integer("certainty").notNull().default(50),
+  lastUpdatedAt: timestamp("last_updated_at").defaultNow(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -1056,6 +1101,8 @@ export const insertUserAstroProfileSchema = createInsertSchema(userAstroProfiles
 export const insertUserHumanDesignSchema = createInsertSchema(userHumanDesign).omit({ id: true, createdAt: true });
 export const insertUserPersonalityDimensionSchema = createInsertSchema(userPersonalityDimensions).omit({ id: true, createdAt: true });
 export const insertUserCompatibilityScoreSchema = createInsertSchema(userCompatibilityScores).omit({ id: true, createdAt: true });
+export const insertCompatibilityResultSchema = createInsertSchema(compatibilityResults).omit({ id: true, createdAt: true });
+export const insertUserEnneagramProfileSchema = createInsertSchema(userEnneagramProfiles).omit({ id: true, createdAt: true });
 
 export const insertClubSchema = createInsertSchema(clubs).omit({ id: true, createdAt: true });
 export const insertClubMemberSchema = createInsertSchema(clubMembers).omit({ id: true, joinedAt: true });
@@ -2489,6 +2536,10 @@ export type UserPersonalityDimension = typeof userPersonalityDimensions.$inferSe
 export type InsertUserPersonalityDimension = z.infer<typeof insertUserPersonalityDimensionSchema>;
 export type UserCompatibilityScore = typeof userCompatibilityScores.$inferSelect;
 export type InsertUserCompatibilityScore = z.infer<typeof insertUserCompatibilityScoreSchema>;
+export type CompatibilityResult = typeof compatibilityResults.$inferSelect;
+export type InsertCompatibilityResult = z.infer<typeof insertCompatibilityResultSchema>;
+export type UserEnneagramProfile = typeof userEnneagramProfiles.$inferSelect;
+export type InsertUserEnneagramProfile = z.infer<typeof insertUserEnneagramProfileSchema>;
 export type CosmicEvent = typeof cosmicEvents.$inferSelect;
 export type InsertCosmicEvent = z.infer<typeof insertCosmicEventSchema>;
 export type UserEventPreferences = typeof userEventPreferences.$inferSelect;
