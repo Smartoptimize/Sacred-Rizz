@@ -1,9 +1,10 @@
-import { useEffect, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useState, useRef, useCallback } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import {
   Sparkles, Mic, Brain, Trophy, ArrowRight, Shield, CheckCircle,
   Star, Zap, Lock, Clock, Users, Target, Mail, Send, X,
-  ChevronDown, Play, Volume2, Award, TrendingUp, Heart
+  ChevronDown, Play, Volume2, Award, TrendingUp, Heart,
+  ChevronLeft, ChevronRight, Maximize2, Minimize2, Image
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +28,140 @@ function AnimatedSection({ children, className = "", delay = 0 }: { children: Re
     >
       {children}
     </motion.div>
+  );
+}
+
+const TOTAL_SLIDES = 13;
+const SLIDE_TITLES = [
+  "The AI Architect of Modern Attraction",
+  "From Infinite Swiping to Intentional Evolution",
+  "The Sacred Rizz Approach",
+  "Saphira: Your AI Dating Coach",
+  "The Practice Arena: Social Skills Flight Simulator",
+  "The Connection Engine: Compatibility Science",
+  "Tropical Astrology: Planetary Chemistry",
+  "Enneagram: Growth Pairs & Core Drives",
+  "Human Design: Energy Mechanics",
+  "The Unified Compatibility Score",
+  "Speed Dating: From Practice to Real Dates",
+  "Your Journey: From Inner Work to Connection",
+  "From Inner Work to Cosmic Connection",
+];
+
+function SlideViewer() {
+  const [current, setCurrent] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+
+  const next = useCallback(() => setCurrent(c => Math.min(c + 1, TOTAL_SLIDES - 1)), []);
+  const prev = useCallback(() => setCurrent(c => Math.max(c - 1, 0)), []);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
+      else if (e.key === "Escape") setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [next, prev]);
+
+  const toggleFullscreen = () => {
+    if (!isFullscreen && containerRef.current) {
+      containerRef.current.requestFullscreen?.();
+      setIsFullscreen(true);
+    } else {
+      document.exitFullscreen?.();
+      setIsFullscreen(false);
+    }
+  };
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
+  const slideNum = (current + 1).toString().padStart(2, "0");
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0A0A0F] flex flex-col h-full' : ''}`}
+      data-testid="slide-deck-viewer"
+      onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touchStart === null) return;
+        const diff = touchStart - e.changedTouches[0].clientX;
+        if (diff > 50) next();
+        else if (diff < -50) prev();
+        setTouchStart(null);
+      }}
+    >
+      <div className={`relative ${isFullscreen ? 'flex-1 flex items-center justify-center bg-black' : ''}`}>
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current}
+            src={`/media/slides/slide-${slideNum}.png`}
+            alt={SLIDE_TITLES[current] || `Slide ${current + 1}`}
+            className={`w-full ${isFullscreen ? 'max-h-[calc(100vh-80px)] object-contain' : 'object-cover'}`}
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -30 }}
+            transition={{ duration: 0.3 }}
+            loading="lazy"
+            data-testid={`slide-image-${current}`}
+          />
+        </AnimatePresence>
+
+        <button
+          onClick={prev}
+          disabled={current === 0}
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1A1A2E]/80 backdrop-blur-sm border border-[#C5A55A]/30 flex items-center justify-center text-[#C5A55A] hover:bg-[#C5A55A]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+          data-testid="button-slide-prev"
+        >
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
+        <button
+          onClick={next}
+          disabled={current === TOTAL_SLIDES - 1}
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1A1A2E]/80 backdrop-blur-sm border border-[#C5A55A]/30 flex items-center justify-center text-[#C5A55A] hover:bg-[#C5A55A]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+          data-testid="button-slide-next"
+        >
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+        </button>
+      </div>
+
+      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0A0A0F]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0F0F1A]'}`}>
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="text-[#C5A55A] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
+          <span className="text-gray-400 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="hidden sm:flex gap-1">
+            {Array.from({ length: TOTAL_SLIDES }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-white/20 hover:bg-white/40'}`}
+                data-testid={`slide-dot-${i}`}
+              />
+            ))}
+          </div>
+          <button
+            onClick={toggleFullscreen}
+            className="ml-2 p-2 rounded-lg hover:bg-white/10 text-gray-400 hover:text-[#C5A55A] transition-colors"
+            data-testid="button-slide-fullscreen"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -328,6 +463,123 @@ export default function Landing() {
                 </AnimatedSection>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════
+            SECTION 4B: EXPLAINER VIDEO
+        ════════════════════════════════════════════ */}
+        <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-explainer-video">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#0F0F1A] to-[#0A0A0F]" />
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+            <AnimatedSection>
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A55A]/10 border border-[#C5A55A]/20 text-[#C5A55A] text-sm font-medium mb-4">
+                  <Play className="w-3.5 h-3.5" />
+                  Watch the Vision
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-video-heading">
+                  See How{" "}
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-amber-400 bg-clip-text text-transparent">
+                    Sacred Rizz
+                  </span>{" "}
+                  Works
+                </h2>
+                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                  From AI-powered voice practice to real human connection — watch how our system transforms dating confidence.
+                </p>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.1}>
+              <div className="relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/20 shadow-2xl shadow-[#C5A55A]/5">
+                <video
+                  controls
+                  preload="metadata"
+                  poster="/media/slides/slide-01.png"
+                  className="w-full aspect-video bg-black"
+                  data-testid="video-explainer"
+                >
+                  <source src="/media/explainer.mp4" type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════
+            SECTION 4C: CONNECTION ENGINE SLIDE DECK
+        ════════════════════════════════════════════ */}
+        <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-slide-deck">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+            <AnimatedSection>
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A55A]/10 border border-[#C5A55A]/20 text-[#C5A55A] text-sm font-medium mb-4">
+                  <Image className="w-3.5 h-3.5" />
+                  The Connection Engine
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-slides-heading">
+                  The Science Behind{" "}
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-amber-400 bg-clip-text text-transparent">
+                    Real Connection
+                  </span>
+                </h2>
+                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                  Explore how Sacred Rizz synthesizes AI, psychometrics, and esoteric wisdom to create deeper human connections.
+                </p>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.1}>
+              <SlideViewer />
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.2}>
+              <p className="text-center text-sm text-gray-500 mt-4">
+                Use arrow keys or swipe to navigate. Click expand for full-screen viewing.
+              </p>
+            </AnimatedSection>
+          </div>
+        </section>
+
+        {/* ════════════════════════════════════════════
+            SECTION 4D: INFOGRAPHIC
+        ════════════════════════════════════════════ */}
+        <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-infographic">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#0F0F1A] to-[#0A0A0F]" />
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
+            <AnimatedSection>
+              <div className="text-center mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20 text-[#6366F1] text-sm font-medium mb-4">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  Your Journey Map
+                </div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-infographic-heading">
+                  From{" "}
+                  <span className="text-gray-400">Inner Work</span>{" "}
+                  to{" "}
+                  <span className="bg-gradient-to-r from-[#6366F1] to-amber-400 bg-clip-text text-transparent">
+                    Cosmic Connection
+                  </span>
+                </h2>
+                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                  The complete Sacred Rizz system at a glance — every stage, every tool, every milestone on your path to genuine confidence.
+                </p>
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.1}>
+              <div className="rounded-2xl overflow-hidden border-2 border-[#C5A55A]/20 shadow-2xl shadow-[#C5A55A]/5 bg-[#F5F0E8]">
+                <img
+                  src="/media/infographic.png"
+                  alt="Sacred Rizz Journey Infographic — complete system overview from inner work to cosmic connection"
+                  className="w-full h-auto"
+                  loading="lazy"
+                  data-testid="img-infographic"
+                />
+              </div>
+            </AnimatedSection>
           </div>
         </section>
 
