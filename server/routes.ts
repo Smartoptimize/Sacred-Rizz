@@ -1041,8 +1041,8 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         creatorId: userId,
         title,
         description,
-        startTime: startTime ? new Date(startTime) : null,
-        endTime: endTime ? new Date(endTime) : null,
+        startTime: new Date(startTime || Date.now()),
+        endTime: endTime ? new Date(endTime) : undefined,
       });
       
       res.json(event);
@@ -3968,7 +3968,7 @@ After responding, analyze if the user should move up (or down) on the ladder or 
         momentType: momentType || "high_score",
         title: title || `Epic Moment`,
         caption,
-        score: score?.overallScore || null,
+        score: score?.score || null,
         isPublic: true,
       });
       
@@ -5809,14 +5809,15 @@ After responding, analyze if the user should move up (or down) on the ladder or 
         // Speed date room join
         if (data.type === "join_speed_date_room" && data.roomId && userId) {
           currentRoomId = data.roomId;
+          const roomId = currentRoomId!;
           
-          if (!speedDateRooms.has(currentRoomId)) {
-            speedDateRooms.set(currentRoomId, new Set());
+          if (!speedDateRooms.has(roomId)) {
+            speedDateRooms.set(roomId, new Set());
           }
-          speedDateRooms.get(currentRoomId)!.add(userId);
+          speedDateRooms.get(roomId)!.add(userId);
           
           // Notify others in the room that a new user joined
-          const roomUsers = speedDateRooms.get(currentRoomId)!;
+          const roomUsers = speedDateRooms.get(roomId)!;
           roomUsers.forEach(otherUserId => {
             if (otherUserId !== userId) {
               const otherWs = connectedClients.get(otherUserId);

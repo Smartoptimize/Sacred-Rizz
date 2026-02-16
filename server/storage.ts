@@ -1562,7 +1562,7 @@ export class DatabaseStorage implements IStorage {
         ...thread,
         otherUser,
         lastMessage: lastMsg[0]?.content,
-        lastMessageAt: lastMsg[0]?.createdAt || undefined,
+        lastMessageAt: lastMsg[0]?.createdAt ?? undefined,
         unreadCount: unreadResult[0]?.count || 0,
       });
     }
@@ -2036,7 +2036,7 @@ export class DatabaseStorage implements IStorage {
   
   async getMentorProfiles(limit = 50): Promise<(MentorProfile & { user: User })[]> {
     const profiles = await db.select().from(mentorProfiles)
-      .where(eq(mentorProfiles.isActive, true))
+      .where(eq(mentorProfiles.isAcceptingMentees, true))
       .orderBy(desc(mentorProfiles.rating))
       .limit(limit);
     
@@ -2120,41 +2120,40 @@ export class DatabaseStorage implements IStorage {
     
     const user = await this.getUser(userId);
     if (!user) throw new Error("User not found");
-    if ((user.ap || 0) < (powerUp.cost || 0)) throw new Error("Insufficient AP");
+    if ((user.ap || 0) < (powerUp.apCost || 0)) throw new Error("Insufficient AP");
     
     await db.update(users)
-      .set({ ap: sql`${users.ap} - ${powerUp.cost}` })
+      .set({ ap: sql`${users.ap} - ${powerUp.apCost || 0}` })
       .where(eq(users.id, userId));
     
-    const existing = await db.select().from(userPowerUps)
-      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+    const existing = await db.select().from(userInventory)
+      .where(and(eq(userInventory.userId, userId), eq(userInventory.itemCode, powerUp.code), eq(userInventory.itemType, "power_up")));
     
     if (existing.length > 0) {
-      await db.update(userPowerUps)
-        .set({ quantity: sql`${userPowerUps.quantity} + 1` })
-        .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+      await db.update(userInventory)
+        .set({ quantity: sql`${userInventory.quantity} + 1` })
+        .where(eq(userInventory.id, existing[0].id));
     } else {
-      await db.insert(userPowerUps).values({ userId, powerUpId, quantity: 1 });
+      await db.insert(userInventory).values({ userId, itemType: "power_up", itemCode: powerUp.code, quantity: 1 });
     }
   }
 
   async usePowerUp(userId: string, powerUpId: number): Promise<void> {
-    const existing = await db.select().from(userPowerUps)
-      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+    const powerUp = await this.getPowerUp(powerUpId);
+    if (!powerUp) throw new Error("Power-up not found");
+
+    const existing = await db.select().from(userInventory)
+      .where(and(eq(userInventory.userId, userId), eq(userInventory.itemCode, powerUp.code), eq(userInventory.itemType, "power_up")));
     
     if (existing.length === 0 || (existing[0].quantity || 0) < 1) {
       throw new Error("You don't have this power-up");
     }
     
-    const powerUp = await this.getPowerUp(powerUpId);
-    if (!powerUp) throw new Error("Power-up not found");
-    
-    await db.update(userPowerUps)
+    await db.update(userInventory)
       .set({ 
-        quantity: sql`${userPowerUps.quantity} - 1`,
-        lastUsed: new Date(),
+        quantity: sql`${userInventory.quantity} - 1`,
       })
-      .where(and(eq(userPowerUps.userId, userId), eq(userPowerUps.powerUpId, powerUpId)));
+      .where(eq(userInventory.id, existing[0].id));
   }
 
   async getAuras(): Promise<Aura[]> {
@@ -2196,14 +2195,14 @@ export class DatabaseStorage implements IStorage {
     
     const user = await this.getUser(userId);
     if (!user) throw new Error("User not found");
-    if ((user.ap || 0) < (aura.cost || 0)) throw new Error("Insufficient AP");
+    if ((user.ap || 0) < (aura.apCost || 0)) throw new Error("Insufficient AP");
     
     const existing = await db.select().from(userAuras)
       .where(and(eq(userAuras.userId, userId), eq(userAuras.auraId, auraId)));
     if (existing.length > 0) throw new Error("You already own this aura");
     
     await db.update(users)
-      .set({ ap: sql`${users.ap} - ${aura.cost}` })
+      .set({ ap: sql`${users.ap} - ${aura.apCost || 0}` })
       .where(eq(users.id, userId));
     
     await db.insert(userAuras).values({ userId, auraId, isEquipped: false });
@@ -2530,7 +2529,7 @@ export class DatabaseStorage implements IStorage {
 
     if (!boost) throw new Error("No boost available");
 
-    if (boost.quantity > 1) {
+    if ((boost.quantity ?? 0) > 1) {
       await db.update(speedDateBoosts)
         .set({ quantity: sql`${speedDateBoosts.quantity} - 1` })
         .where(eq(speedDateBoosts.id, boost.id));

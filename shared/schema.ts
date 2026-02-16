@@ -2488,6 +2488,7 @@ export type Muse = typeof muses.$inferSelect;
 export type Quest = typeof quests.$inferSelect;
 export type UserQuest = typeof userQuests.$inferSelect;
 export type PowerUp = typeof powerUps.$inferSelect;
+export type InsertPowerUp = z.infer<typeof insertPowerUpSchema>;
 export type UserPowerUp = typeof userPowerUps.$inferSelect;
 export type Title = typeof titles.$inferSelect;
 export type UserTitle = typeof userTitles.$inferSelect;
