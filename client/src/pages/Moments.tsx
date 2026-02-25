@@ -38,9 +38,9 @@ interface RizzMoment {
 }
 
 const momentTypeIcons: Record<string, { icon: React.ReactNode; gradient: string }> = {
-  high_score: { icon: <Trophy className="w-6 h-6" />, gradient: "from-#A97142 via-orange-500 to-red-500" },
-  streak_milestone: { icon: <Flame className="w-6 h-6" />, gradient: "from-[#8B0000] via-[#8B0000] to-red-500" },
-  level_up: { icon: <Zap className="w-6 h-6" />, gradient: "from-#8B0000 via-#8B0000 to-[#8B0000]" },
+  high_score: { icon: <Trophy className="w-6 h-6" />, gradient: "from-[#A97142] via-orange-500 to-[#8B0000]" },
+  streak_milestone: { icon: <Flame className="w-6 h-6" />, gradient: "from-[#8B0000] via-[#8B0000] to-[#8B0000]" },
+  level_up: { icon: <Zap className="w-6 h-6" />, gradient: "from-[#8B0000] via-#8B0000 to-[#8B0000]" },
   achievement: { icon: <Award className="w-6 h-6" />, gradient: "from-cyan-500 via-#8B0000 to-[#8B0000]" },
   perfect_session: { icon: <Star className="w-6 h-6" />, gradient: "from-yellow-400 via-#A97142 to-orange-500" },
 };
@@ -88,7 +88,7 @@ function MomentCard({
                 </AvatarFallback>
               </Avatar>
               {moment.user.equippedAura && (
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-#8B0000 to-[#8B0000] flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-[#8B0000] to-[#8B0000] flex items-center justify-center">
                   <Sparkles className="w-3 h-3 text-white" />
                 </div>
               )}
@@ -198,7 +198,7 @@ function CreateMomentCard({ onSuccess }: { onSuccess: () => void }) {
         animate={{ opacity: 1, scale: 1 }}
       >
         <Card 
-          className="bg-gradient-to-br from-#8B0000/20 to-[#8B0000]/20 border-dashed border-2 border-#8B0000/30 cursor-pointer hover:border-#8B0000/50 transition-colors"
+          className="bg-gradient-to-br from-[#8B0000]/20 to-[#8B0000]/20 border-dashed border-2 border-[#8B0000]/30 cursor-pointer hover:border-[#8B0000]/50 transition-colors"
           onClick={() => setIsCreating(true)}
         >
           <CardContent className="p-8 text-center">
@@ -230,7 +230,7 @@ function CreateMomentCard({ onSuccess }: { onSuccess: () => void }) {
               <Button
                 key={mt.type}
                 variant="outline"
-                className="h-auto py-4 flex flex-col gap-2 border-white/10 hover:border-#8B0000/50 hover:bg-#8B0000/10"
+                className="h-auto py-4 flex flex-col gap-2 border-white/10 hover:border-[#8B0000]/50 hover:bg-[#8B0000]/10"
                 onClick={() => createMutation.mutate({ momentType: mt.type, title: mt.label })}
                 disabled={createMutation.isPending}
                 data-testid={`button-create-moment-${mt.type}`}
@@ -358,7 +358,7 @@ export default function Moments() {
                     {user && (
                       <Button
                         onClick={() => setActiveTab("my-moments")}
-                        className="bg-gradient-to-r from-[#8B0000] to-#8B0000"
+                        className="bg-gradient-to-r from-[#8B0000] to-[#8B0000]"
                       >
                         Create Your First Moment
                       </Button>
@@ -413,7 +413,7 @@ export default function Moments() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-[#8B0000] to-#8B0000"
+                      className="bg-gradient-to-r from-[#8B0000] to-[#8B0000]"
                     >
                       Sign In
                     </Button>

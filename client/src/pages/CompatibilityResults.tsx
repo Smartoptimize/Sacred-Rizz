@@ -111,7 +111,7 @@ function OverallScoreRing({ score, confidence }: { score: number; confidence: { 
           {getScoreLabel(score)}
         </Badge>
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <div className={`w-2 h-2 rounded-full ${confidence.level === "high" ? "bg-green-500" : confidence.level === "medium" ? "bg-yellow-500" : "bg-red-500"}`} />
+          <div className={`w-2 h-2 rounded-full ${confidence.level === "high" ? "bg-green-500" : confidence.level === "medium" ? "bg-[#CD7F32]" : "bg-[#8B0000]"}`} />
           <span data-testid="text-confidence">{confidence.score}% confidence ({confidence.level})</span>
         </div>
       </motion.div>
@@ -213,7 +213,7 @@ function EngineCard({ engine, title, icon, data }: {
                   <div className="space-y-2">
                     {data.explainability.top_factors.slice(0, 5).map((factor: any, i: number) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
-                        <span className={factor.impact > 0 ? "text-green-400" : "text-red-400"}>
+                        <span className={factor.impact > 0 ? "text-green-400" : "text-[#DC143C]"}>
                           {factor.impact > 0 ? "+" : ""}{factor.impact.toFixed(1)}
                         </span>
                         <span className="text-slate-300">{factor.label}</span>
@@ -232,9 +232,9 @@ function EngineCard({ engine, title, icon, data }: {
 
 function FlagCard({ flag }: { flag: any }) {
   const severityColors: Record<string, string> = {
-    warning: "text-#CD7F32 bg-#A97142/10 border-#A97142/30",
+    warning: "text-#CD7F32 bg-[#A97142]/10 border-[#A97142]/30",
     caution: "text-orange-400 bg-orange-500/10 border-orange-500/30",
-    info: "text-#CD7F32 bg-#8B0000/10 border-#8B0000/30",
+    info: "text-#CD7F32 bg-[#8B0000]/10 border-[#8B0000]/30",
   };
   const colorClass = severityColors[flag.severity] || severityColors.info;
 
@@ -319,7 +319,7 @@ export default function CompatibilityResults() {
     <div className="min-h-screen bg-[#0F172A] pb-24">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#8B0000]/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-#8B0000/10 rounded-full blur-[96px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-[#8B0000]/10 rounded-full blur-[96px]" />
       </div>
 
       <div className="relative max-w-2xl mx-auto px-4 pt-6">
@@ -350,11 +350,11 @@ export default function CompatibilityResults() {
           className="text-center mb-8"
         >
           <div className="flex items-center justify-center gap-4 mb-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center text-white font-bold text-lg">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center text-white font-bold text-lg">
               {(currentUser as any)?.firstName?.[0] || "Y"}
             </div>
             <Zap className="w-5 h-5 text-[#F59E0B]" />
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F59E0B] to-orange-600 flex items-center justify-center text-white font-bold text-lg">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#8B0000] flex items-center justify-center text-white font-bold text-lg">
               {(targetUser as any)?.firstName?.[0] || "?"}
             </div>
           </div>
@@ -439,7 +439,7 @@ export default function CompatibilityResults() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="p-3 rounded-lg bg-#A97142/5 border border-#A97142/20"
+                      className="p-3 rounded-lg bg-[#A97142]/5 border border-[#A97142]/20"
                       data-testid={`challenge-${i}`}
                     >
                       <p className="text-sm text-white">{c.label}</p>
@@ -462,7 +462,7 @@ export default function CompatibilityResults() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="p-3 rounded-lg bg-#8B0000/5 border border-#8B0000/20"
+                      className="p-3 rounded-lg bg-[#8B0000]/5 border border-[#8B0000]/20"
                       data-testid={`suggestion-${i}`}
                     >
                       <p className="text-sm text-white">{s.label}</p>
@@ -479,7 +479,7 @@ export default function CompatibilityResults() {
                 <div className="space-y-1">
                   {explainability.top_factors.slice(0, 10).map((f: any, i: number) => (
                     <div key={i} className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white/5 transition-colors" data-testid={`factor-${i}`}>
-                      <span className={`text-xs font-mono w-10 text-right ${f.impact > 0 ? "text-green-400" : "text-red-400"}`}>
+                      <span className={`text-xs font-mono w-10 text-right ${f.impact > 0 ? "text-green-400" : "text-[#DC143C]"}`}>
                         {f.impact > 0 ? "+" : ""}{typeof f.impact === "number" ? f.impact.toFixed(1) : f.impact}
                       </span>
                       <span className="text-sm text-slate-300 flex-1">{f.label}</span>

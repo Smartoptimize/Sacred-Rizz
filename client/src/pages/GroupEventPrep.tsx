@@ -206,7 +206,7 @@ export default function GroupEventPrep() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-#8C5E32 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-[#8C5E32] flex items-center justify-center">
             <Users className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">
@@ -226,7 +226,7 @@ export default function GroupEventPrep() {
           description="Talk with Saphira about the event you're attending for personalized advice."
         />
 
-        <Card className="mb-6 bg-gradient-to-r from-orange-500/10 to-#A97142/10 border-orange-500/20">
+        <Card className="mb-6 bg-gradient-to-r from-orange-500/10 to-[#A97142]/10 border-orange-500/20">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium">Your Progress</span>
@@ -263,7 +263,7 @@ export default function GroupEventPrep() {
                   </button>
 
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-#8C5E32 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-[#8C5E32] flex items-center justify-center">
                       <activeModuleData.icon className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -312,7 +312,7 @@ export default function GroupEventPrep() {
 
                   <Button
                     onClick={() => handleCompleteModule(activeModuleData.id)}
-                    className="w-full bg-gradient-to-r from-orange-500 to-#8C5E32"
+                    className="w-full bg-gradient-to-r from-orange-500 to-[#8C5E32]"
                     disabled={completedModules.has(activeModuleData.id)}
                     data-testid={`complete-module-${activeModuleData.id}`}
                   >
@@ -361,7 +361,7 @@ export default function GroupEventPrep() {
                             className={`w-12 h-12 rounded-full flex items-center justify-center ${
                               isCompleted
                                 ? "bg-orange-500"
-                                : "bg-gradient-to-br from-orange-500/20 to-#8C5E32/20"
+                                : "bg-gradient-to-br from-orange-500/20 to-[#8C5E32]/20"
                             }`}
                           >
                             {isCompleted ? (
@@ -398,7 +398,7 @@ export default function GroupEventPrep() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <Card className="bg-gradient-to-r from-[#8B0000]/10 to-#DC143C/10 border-[#8B0000]/30">
+            <Card className="bg-gradient-to-r from-[#8B0000]/10 to-[#DC143C]/10 border-[#8B0000]/30">
               <CardContent className="p-6 text-center">
                 <Sparkles className="h-8 w-8 text-[#8B0000] mx-auto mb-3" />
                 <h3 className="text-lg font-bold mb-2">You're Ready!</h3>
@@ -406,7 +406,7 @@ export default function GroupEventPrep() {
                   Time to attend a group event and put these skills into practice.
                 </p>
                 <Link href="/journey/group-event">
-                  <Button className="bg-gradient-to-r from-[#8B0000] to-#DC143C">
+                  <Button className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]">
                     Find a Group Event
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>

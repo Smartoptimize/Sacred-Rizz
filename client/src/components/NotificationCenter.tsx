@@ -77,16 +77,16 @@ function NotificationItem({
           {notification.actor ? (
             <Avatar className="h-10 w-10 border border-white/20">
               <AvatarImage src={notification.actor.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-#6B0000 text-white">
+              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
                 {(notification.actor.firstName?.[0] || "?").toUpperCase()}
               </AvatarFallback>
             </Avatar>
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B0000] to-#6B0000 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center">
               {getIcon(notification.type)}
             </div>
           )}
-          <div className="absolute -bottom-1 -right-1 p-1 rounded-full bg-gray-900 border border-white/20">
+          <div className="absolute -bottom-1 -right-1 p-1 rounded-full bg-[#0A0505] border border-white/20">
             {getIcon(notification.type)}
           </div>
         </div>

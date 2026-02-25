@@ -458,8 +458,43 @@ body {
 }
 
 @theme inline {
+  --radius: 0.625rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --background: #0A0505;
+  --foreground: #F5F0EB;
+  --card: #120808;
+  --card-foreground: #F5F0EB;
+  --popover: #120808;
+  --popover-foreground: #F5F0EB;
+  --primary: #8B0000;
+  --primary-foreground: #FFFFFF;
+  --primary-border: rgba(205, 127, 50, 0.3);
+  --secondary: #1a0b0c;
+  --secondary-foreground: #F5F0EB;
+  --muted: #1a0b0c;
+  --muted-foreground: #A97142;
+  --accent: #1a0b0c;
+  --accent-foreground: #F5F0EB;
+  --destructive: #DC143C;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(205, 127, 50, 0.2);
+  --input: rgba(205, 127, 50, 0.15);
+  --ring: #8B0000;
+  --chart-1: #8B0000;
+  --chart-2: #CD7F32;
+  --chart-3: #DC143C;
+  --chart-4: #A97142;
+  --chart-5: #8C5E32;
+  --sidebar-background: #0A0505;
+  --sidebar-foreground: #F5F0EB;
+  --sidebar-primary: #8B0000;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1a0b0c;
+  --sidebar-accent-foreground: #F5F0EB;
+  --sidebar-border: rgba(205, 127, 50, 0.2);
+  --sidebar-ring: #8B0000;
 }

@@ -74,8 +74,8 @@ export default function Challenges() {
   if (!isAuthenticated) {
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
-        <Swords className="h-16 w-16 mx-auto mb-4 text-gray-500" />
-        <p className="text-gray-400">Sign in to challenge other charmers</p>
+        <Swords className="h-16 w-16 mx-auto mb-4 text-[#A97142]/60" />
+        <p className="text-[#A97142]/80">Sign in to challenge other charmers</p>
         <a href="/api/login">
           <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
@@ -152,7 +152,7 @@ export default function Challenges() {
                 </Avatar>
                 <div>
                   <p className="text-white font-semibold">{u.username || u.firstName}</p>
-                  <p className="text-sm text-gray-400">Level {u.level}</p>
+                  <p className="text-sm text-[#A97142]/80">Level {u.level}</p>
                 </div>
               </div>
             ))}
@@ -168,7 +168,7 @@ export default function Challenges() {
               </Avatar>
               <div className="flex-1">
                 <p className="text-white font-semibold">{selectedOpponent.username || selectedOpponent.firstName}</p>
-                <p className="text-sm text-gray-400">Level {selectedOpponent.level} • {selectedOpponent.highestScore} Best Score</p>
+                <p className="text-sm text-[#A97142]/80">Level {selectedOpponent.level} • {selectedOpponent.highestScore} Best Score</p>
               </div>
               <Button variant="ghost" size="sm" onClick={() => setSelectedOpponent(null)}>
                 <XCircle className="h-5 w-5" />
@@ -176,7 +176,7 @@ export default function Challenges() {
             </div>
 
             <div className="flex items-center gap-4">
-              <label className="text-gray-400">Stakes (AP):</label>
+              <label className="text-[#A97142]/80">Stakes (AP):</label>
               <Input
                 data-testid="input-stakes"
                 type="number"
@@ -217,7 +217,7 @@ export default function Challenges() {
               >
                 <div>
                   <p className="text-white font-semibold">Challenge from User #{challenge.challengerId}</p>
-                  <p className="text-sm text-gray-400">Stakes: {challenge.stakes} AP</p>
+                  <p className="text-sm text-[#A97142]/80">Stakes: {challenge.stakes} AP</p>
                 </div>
                 <div className="flex gap-2">
                   <Button
@@ -234,7 +234,7 @@ export default function Challenges() {
                     size="sm"
                     variant="outline"
                     onClick={() => declineMutation.mutate(challenge.id)}
-                    className="border-red-500 text-red-500 hover:bg-red-500/20"
+                    className="border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/20"
                   >
                     <XCircle className="h-4 w-4 mr-1" />
                     Decline
@@ -260,7 +260,7 @@ export default function Challenges() {
                 className="bg-[#8B0000]/10 border border-[#8B0000]/30 rounded-xl p-4"
               >
                 <p className="text-white">Awaiting response from User #{challenge.challengedId}</p>
-                <p className="text-sm text-gray-400">Stakes: {challenge.stakes} AP</p>
+                <p className="text-sm text-[#A97142]/80">Stakes: {challenge.stakes} AP</p>
               </div>
             ))}
           </div>
@@ -283,7 +283,7 @@ export default function Challenges() {
                 <p className="text-white">
                   {challenge.winnerId === user?.id ? "You won!" : "You lost"} against User #{challenge.winnerId === user?.id ? challenge.challengedId : challenge.challengerId}
                 </p>
-                <p className="text-sm text-gray-400">Stakes: {challenge.stakes} AP</p>
+                <p className="text-sm text-[#A97142]/80">Stakes: {challenge.stakes} AP</p>
               </div>
             ))}
           </div>

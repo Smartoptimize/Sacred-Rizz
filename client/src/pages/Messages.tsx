@@ -117,7 +117,7 @@ function ThreadList({
                   <div className="relative">
                     <Avatar className="h-12 w-12 border-2 border-white/20">
                       <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-#6B0000 text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
                         {(thread.otherUser.firstName?.[0] || thread.otherUser.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -198,7 +198,7 @@ function ChatView({
         
         <Avatar className="h-10 w-10 border border-white/20">
           <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-          <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-#6B0000 text-white">
+          <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
             {(thread.otherUser.firstName?.[0] || "?").toUpperCase()}
           </AvatarFallback>
         </Avatar>
@@ -257,7 +257,7 @@ function ChatView({
                   {!isOwn && (
                     <Avatar className="h-8 w-8 border border-white/20 flex-shrink-0">
                       <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-#8B0000 text-white text-xs">
+                      <AvatarFallback className="bg-[#8B0000] text-white text-xs">
                         {(thread.otherUser.firstName?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -265,7 +265,7 @@ function ChatView({
                   <div className={`max-w-[70%] ${isOwn ? 'text-right' : ''}`}>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-[#8B0000] to-#6B0000 text-white' 
+                        ? 'bg-gradient-to-r from-[#8B0000] to-[#6B0000] text-white' 
                         : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
@@ -390,7 +390,7 @@ function NewMessageModal({
                   >
                     <Avatar className="h-10 w-10 border border-white/20">
                       <AvatarImage src={u.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-#6B0000 text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
                         {(u.firstName?.[0] || u.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>

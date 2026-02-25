@@ -49,7 +49,7 @@ const mobileNavItems = [
 ];
 
 const mobileMenuItems = [
-  { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
+  { href: "/profile", label: "My Profile", icon: User, color: "text-[#A97142]", category: "Account" },
   { href: "/journey", label: "My Journey", icon: Compass, color: "text-[#8B0000]", category: "Journey" },
   { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-[#CD7F32]", category: "Pro", isPro: true },
 ];

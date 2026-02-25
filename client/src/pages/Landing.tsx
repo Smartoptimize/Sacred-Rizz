@@ -138,7 +138,7 @@ function SlideViewer() {
       <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0A0505]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0A0505]'}`}>
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[#C5A55A] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
-          <span className="text-gray-400 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
+          <span className="text-[#A97142]/80 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -154,7 +154,7 @@ function SlideViewer() {
           </div>
           <button
             onClick={toggleFullscreen}
-            className="ml-2 p-2 rounded-lg hover:bg-white/10 text-gray-400 hover:text-[#C5A55A] transition-colors"
+            className="ml-2 p-2 rounded-lg hover:bg-white/10 text-[#A97142]/80 hover:text-[#C5A55A] transition-colors"
             data-testid="button-slide-fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -180,7 +180,7 @@ export default function Landing() {
     <div className="min-h-screen bg-[#0A0505] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#8B0000]/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-red-900/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#2A0202]/5 rounded-full blur-[120px]" />
       </div>
 
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0505]/80 backdrop-blur-xl border-b border-white/5">
@@ -241,7 +241,7 @@ export default function Landing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-lg sm:text-xl text-gray-400 mb-4 max-w-2xl leading-relaxed"
+                className="text-lg sm:text-xl text-[#A97142]/80 mb-4 max-w-2xl leading-relaxed"
                 data-testid="text-hero-subheadline"
               >
                 Sacred Rizz is a private AI training system that eliminates approach anxiety and builds
@@ -267,13 +267,13 @@ export default function Landing() {
                   <Button
                     data-testid="button-hero-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25 hover:shadow-red-900/40 transition-all"
+                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25 hover:shadow-red-900/40 transition-all"
                   >
                     Start Training Free
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </a>
-                <div className="flex items-center gap-2 text-sm text-gray-500">
+                <div className="flex items-center gap-2 text-sm text-[#A97142]/60">
                   <Shield className="w-4 h-4" />
                   No credit card. No public profile. 100% private.
                 </div>
@@ -283,12 +283,12 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mt-10 flex items-center gap-6 text-sm text-gray-500"
+                className="mt-10 flex items-center gap-6 text-sm text-[#A97142]/60"
               >
                 <div className="flex items-center gap-2" data-testid="text-social-proof-users">
                   <div className="flex -space-x-2">
                     {[1,2,3,4,5].map(i => (
-                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-red-400 to-red-800 border-2 border-[#0A0505] flex items-center justify-center text-[10px] font-bold text-white">
+                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-[#DC143C] to-[#3D0808] border-2 border-[#0A0505] flex items-center justify-center text-[10px] font-bold text-white">
                         {String.fromCharCode(64 + i)}
                       </div>
                     ))}
@@ -316,11 +316,11 @@ export default function Landing() {
 
             <AnimatedSection delay={0.1}>
               <div className="max-w-2xl mx-auto space-y-6 text-center mb-12">
-                <p className="text-lg text-gray-400 leading-relaxed">
+                <p className="text-lg text-[#A97142]/80 leading-relaxed">
                   You see someone you're attracted to. Your mind goes blank. Your heart races.
                   You think of something to say — but it's too late. The moment passes.
                 </p>
-                <p className="text-lg text-gray-400 leading-relaxed">
+                <p className="text-lg text-[#A97142]/80 leading-relaxed">
                   Or maybe you do approach, but you're so in your head that
                   the conversation feels forced, awkward, like you're performing instead of connecting.
                 </p>
@@ -335,9 +335,9 @@ export default function Landing() {
                   { text: "You've read the advice, watched the videos — but nothing changes in the moment", icon: Play },
                   { text: "You avoid situations where you might get rejected, then feel frustrated with yourself", icon: Shield },
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-red-500/5 border border-red-500/10">
-                    <item.icon className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm sm:text-base text-gray-300">{item.text}</p>
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-[#8B0000]/5 border border-[#8B0000]/10">
+                    <item.icon className="w-5 h-5 text-[#DC143C] flex-shrink-0 mt-0.5" />
+                    <p className="text-sm sm:text-base text-[#A97142]">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -345,7 +345,7 @@ export default function Landing() {
 
             <AnimatedSection delay={0.3}>
               <p className="text-center text-xl sm:text-2xl font-semibold mt-12 text-white">
-                The problem isn't <span className="italic text-gray-400">you.</span>{" "}
+                The problem isn't <span className="italic text-[#A97142]/80">you.</span>{" "}
                 The problem is you've never had a place to{" "}
                 <span className="text-[#8B0000]">practice.</span>
               </p>
@@ -363,11 +363,11 @@ export default function Landing() {
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-4" data-testid="text-solution-heading">
                 What if you could practice{" "}
-                <span className="bg-gradient-to-r from-[#8B0000] to-red-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
                   without the pressure?
                 </span>
               </h2>
-              <p className="text-lg text-gray-400 text-center max-w-2xl mx-auto mb-12">
+              <p className="text-lg text-[#A97142]/80 text-center max-w-2xl mx-auto mb-12">
                 Athletes train before the game. Musicians rehearse before the concert.
                 Why would dating be any different?
               </p>
@@ -378,7 +378,7 @@ export default function Landing() {
                 <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center" data-testid="text-saphira-intro">
                   Introducing <span className="text-[#8B0000]">Saphira</span> — Your Private AI Dating Coach
                 </h3>
-                <p className="text-gray-400 text-center mb-8 max-w-xl mx-auto">
+                <p className="text-[#A97142]/80 text-center mb-8 max-w-xl mx-auto">
                   Saphira is an AI that you actually <em>talk to</em> — out loud, with your real voice.
                   She responds like a real person. She challenges you. She scores you. And she never judges you.
                 </p>
@@ -394,7 +394,7 @@ export default function Landing() {
                         <item.icon className="w-6 h-6 text-[#8B0000]" />
                       </div>
                       <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">{item.title}</h4>
-                      <p className="text-xs sm:text-sm text-gray-500">{item.desc}</p>
+                      <p className="text-xs sm:text-sm text-[#A97142]/60">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -409,7 +409,7 @@ export default function Landing() {
               <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3" data-testid="text-how-heading">
                 How It Works
               </h2>
-              <p className="text-gray-400 text-center mb-12 text-lg">
+              <p className="text-[#A97142]/80 text-center mb-12 text-lg">
                 Three steps. Zero awkwardness. Real results.
               </p>
             </AnimatedSection>
@@ -421,14 +421,14 @@ export default function Landing() {
                   title: "Meet Saphira",
                   desc: "She learns your goals, challenges, and personality through a natural conversation. No forms. No quizzes. Just talk.",
                   icon: Heart,
-                  color: "from-[#8B0000] to-red-700",
+                  color: "from-[#8B0000] to-[#4A0404]",
                 },
                 {
                   step: "02",
                   title: "Train Your Voice",
                   desc: "Practice speed dates with Saphira. Get scored on 5 dimensions. Review what worked, what didn't, and why. Repeat.",
                   icon: Mic,
-                  color: "from-red-700 to-[#DC143C]",
+                  color: "from-[#4A0404] to-[#DC143C]",
                 },
                 {
                   step: "03",
@@ -445,7 +445,7 @@ export default function Landing() {
                       <item.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                    <p className="text-sm sm:text-base text-gray-400">{item.desc}</p>
+                    <p className="text-sm sm:text-base text-[#A97142]/80">{item.desc}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -469,7 +469,7 @@ export default function Landing() {
                   </span>{" "}
                   Works
                 </h2>
-                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
                   From AI-powered voice practice to real human connection — watch how our system transforms dating confidence.
                 </p>
               </div>
@@ -506,7 +506,7 @@ export default function Landing() {
                     Real Connection
                   </span>
                 </h2>
-                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
                   Explore how Sacred Rizz synthesizes AI, psychometrics, and esoteric wisdom to create deeper human connections.
                 </p>
               </div>
@@ -517,7 +517,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.2}>
-              <p className="text-center text-sm text-gray-500 mt-4">
+              <p className="text-center text-sm text-[#A97142]/60 mt-4">
                 Use arrow keys or swipe to navigate. Click expand for full-screen viewing.
               </p>
             </AnimatedSection>
@@ -535,13 +535,13 @@ export default function Landing() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-infographic-heading">
                   From{" "}
-                  <span className="text-gray-400">Inner Work</span>{" "}
+                  <span className="text-[#A97142]/80">Inner Work</span>{" "}
                   to{" "}
                   <span className="bg-gradient-to-r from-[#8B0000] to-[#CD7F32] bg-clip-text text-transparent">
                     Cosmic Connection
                   </span>
                 </h2>
-                <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
                   The complete Sacred Rizz system at a glance — every stage, every tool, every milestone on your path to genuine confidence.
                 </p>
               </div>
@@ -567,7 +567,7 @@ export default function Landing() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3" data-testid="text-value-heading">
                 Everything You Get Inside
               </h2>
-              <p className="text-gray-400 text-center mb-12 text-lg max-w-2xl mx-auto">
+              <p className="text-[#A97142]/80 text-center mb-12 text-lg max-w-2xl mx-auto">
                 We didn't just build an app. We built the complete confidence training system
                 you'd pay thousands for with a private dating coach.
               </p>
@@ -626,9 +626,9 @@ export default function Landing() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-2">
                         <h3 className="font-bold text-white text-base sm:text-lg">{item.title}</h3>
-                        <span className="text-gray-500 line-through text-sm whitespace-nowrap">{item.value} value</span>
+                        <span className="text-[#A97142]/60 line-through text-sm whitespace-nowrap">{item.value} value</span>
                       </div>
-                      <p className="text-sm text-gray-400 mt-1">{item.desc}</p>
+                      <p className="text-sm text-[#A97142]/80 mt-1">{item.desc}</p>
                     </div>
                   </div>
                 </AnimatedSection>
@@ -636,22 +636,22 @@ export default function Landing() {
             </div>
 
             <AnimatedSection>
-              <div className="text-center bg-gradient-to-br from-[#8B0000]/10 to-red-900/5 border border-[#8B0000]/20 rounded-2xl p-8 sm:p-10">
-                <p className="text-gray-400 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
+              <div className="text-center bg-gradient-to-br from-[#8B0000]/10 to-[#2A0202]/5 border border-[#8B0000]/20 rounded-2xl p-8 sm:p-10">
+                <p className="text-[#A97142]/80 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
                 <p className="text-3xl sm:text-4xl font-bold text-white mb-1">
-                  <span className="line-through text-gray-500 text-2xl sm:text-3xl">$6,700</span>
+                  <span className="line-through text-[#A97142]/60 text-2xl sm:text-3xl">$6,700</span>
                 </p>
-                <p className="text-lg text-gray-400 mb-4">Everything above. One platform.</p>
-                <div className="inline-block bg-gradient-to-r from-[#8B0000] to-red-700 rounded-xl px-6 py-3 mb-4">
+                <p className="text-lg text-[#A97142]/80 mb-4">Everything above. One platform.</p>
+                <div className="inline-block bg-gradient-to-r from-[#8B0000] to-[#4A0404] rounded-xl px-6 py-3 mb-4">
                   <p className="text-sm text-red-200">Start today for</p>
                   <p className="text-4xl sm:text-5xl font-black text-white">FREE</p>
                 </div>
-                <p className="text-sm text-gray-500 mb-6">Premium unlocks available as you progress. No surprise charges.</p>
+                <p className="text-sm text-[#A97142]/60 mb-6">Premium unlocks available as you progress. No surprise charges.</p>
                 <a href="/api/login">
                   <Button
                     data-testid="button-value-stack-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25"
+                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25"
                   >
                     Claim Your Free Access
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -668,7 +668,7 @@ export default function Landing() {
               <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3" data-testid="text-proof-heading">
                 What Members Are Saying
               </h2>
-              <p className="text-gray-400 text-center mb-12 text-lg">
+              <p className="text-[#A97142]/80 text-center mb-12 text-lg">
                 Early adopters who took the leap.
               </p>
             </AnimatedSection>
@@ -683,7 +683,7 @@ export default function Landing() {
                 <AnimatedSection key={i} delay={i * 0.1}>
                   <div className="text-center p-4 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
                     <p className="text-2xl sm:text-3xl font-black text-[#8B0000] mb-1">{item.stat}</p>
-                    <p className="text-xs sm:text-sm text-gray-500">{item.label}</p>
+                    <p className="text-xs sm:text-sm text-[#A97142]/60">{item.label}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -714,10 +714,10 @@ export default function Landing() {
                         <Star key={s} className="w-4 h-4 fill-[#CD7F32] text-[#CD7F32]" />
                       ))}
                     </div>
-                    <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-4 flex-1" data-testid={`text-testimonial-quote-${i}`}>"{item.quote}"</p>
+                    <p className="text-sm sm:text-base text-[#A97142] leading-relaxed mb-4 flex-1" data-testid={`text-testimonial-quote-${i}`}>"{item.quote}"</p>
                     <div>
                       <p className="font-semibold text-white text-sm" data-testid={`text-testimonial-name-${i}`}>{item.name}</p>
-                      <p className="text-xs text-gray-500">{item.detail}</p>
+                      <p className="text-xs text-[#A97142]/60">{item.detail}</p>
                     </div>
                   </div>
                 </AnimatedSection>
@@ -736,7 +736,7 @@ export default function Landing() {
                 <h2 className="text-2xl sm:text-3xl font-bold mb-4" data-testid="text-guarantee-heading">
                   The "No Risk, All Reward" Guarantee
                 </h2>
-                <p className="text-gray-400 text-lg mb-6 max-w-xl mx-auto leading-relaxed">
+                <p className="text-[#A97142]/80 text-lg mb-6 max-w-xl mx-auto leading-relaxed">
                   Start free. Practice as much as you want. If you upgrade to Premium and don't feel
                   noticeably more confident within 30 days, we'll refund every penny. No questions. No hassle. No risk.
                 </p>
@@ -770,7 +770,7 @@ export default function Landing() {
                       "You're willing to put in the reps, even when it's uncomfortable",
                       "You're tired of watching life from the sidelines",
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-gray-300" data-testid={`text-for-${i}`}>
+                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#A97142]" data-testid={`text-for-${i}`}>
                         <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-1" />
                         {text}
                       </li>
@@ -780,8 +780,8 @@ export default function Landing() {
               </AnimatedSection>
 
               <AnimatedSection delay={0.2}>
-                <div className="p-6 bg-red-500/5 border border-red-500/20 rounded-xl h-full" data-testid="card-audience-not">
-                  <h3 className="font-bold text-red-400 mb-4 flex items-center gap-2 text-lg">
+                <div className="p-6 bg-[#8B0000]/5 border border-[#8B0000]/20 rounded-xl h-full" data-testid="card-audience-not">
+                  <h3 className="font-bold text-[#DC143C] mb-4 flex items-center gap-2 text-lg">
                     <X className="w-5 h-5" /> This is NOT for you if:
                   </h3>
                   <ul className="space-y-3">
@@ -792,8 +792,8 @@ export default function Landing() {
                       "You're not willing to hear honest feedback about your communication",
                       "You just want to swipe — not actually grow",
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-gray-400" data-testid={`text-not-for-${i}`}>
-                        <X className="w-4 h-4 text-red-400 flex-shrink-0 mt-1" />
+                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#A97142]/80" data-testid={`text-not-for-${i}`}>
+                        <X className="w-4 h-4 text-[#DC143C] flex-shrink-0 mt-1" />
                         {text}
                       </li>
                     ))}
@@ -847,13 +847,13 @@ export default function Landing() {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <h3 className="font-semibold text-white text-sm sm:text-base">{item.q}</h3>
-                      <ChevronDown className={`w-5 h-5 text-gray-500 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-5 h-5 text-[#A97142]/60 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
                     </div>
                     {openFaq === i && (
                       <motion.p
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
-                        className="text-sm sm:text-base text-gray-400 mt-3 leading-relaxed"
+                        className="text-sm sm:text-base text-[#A97142]/80 mt-3 leading-relaxed"
                       >
                         {item.a}
                       </motion.p>
@@ -885,7 +885,7 @@ export default function Landing() {
                   You Started Today.
                 </span>
               </h2>
-              <p className="text-lg text-gray-400 mb-4 max-w-xl mx-auto">
+              <p className="text-lg text-[#A97142]/80 mb-4 max-w-xl mx-auto">
                 Every conversation you avoid is a connection you'll never make.
                 Every moment you freeze is a version of yourself you never got to be.
               </p>
@@ -902,14 +902,14 @@ export default function Landing() {
                   <Button
                     data-testid="button-final-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-red-900/30"
+                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-red-900/30"
                   >
                     Start Training Free — No Card Required
                   </Button>
                 </motion.div>
               </a>
 
-              <p className="mt-6 text-sm text-gray-500 flex items-center justify-center gap-2">
+              <p className="mt-6 text-sm text-[#A97142]/60 flex items-center justify-center gap-2">
                 <Shield className="w-4 h-4" /> Free to start. Private forever. 30-day money-back on Premium.
               </p>
             </AnimatedSection>
@@ -924,8 +924,8 @@ export default function Landing() {
             <Sparkles className="h-5 w-5 text-[#8B0000]" />
             <span className="text-sm font-semibold text-white/80">Sacred Rizz</span>
           </div>
-          <p className="text-xs text-gray-600">&copy; 2025 Sacred Rizz. All rights reserved.</p>
-          <p className="text-xs text-gray-600">Confidence is trained, not given.</p>
+          <p className="text-xs text-[#A97142]/50">&copy; 2025 Sacred Rizz. All rights reserved.</p>
+          <p className="text-xs text-[#A97142]/50">Confidence is trained, not given.</p>
         </div>
       </footer>
     </div>
@@ -978,7 +978,7 @@ function ContactForm() {
       >
         <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-white mb-2">Message Sent</h3>
-        <p className="text-gray-400 mb-4">We'll get back to you soon.</p>
+        <p className="text-[#A97142]/80 mb-4">We'll get back to you soon.</p>
         <Button
           data-testid="button-send-another"
           variant="outline"
@@ -997,7 +997,7 @@ function ContactForm() {
         <Mail className="w-5 h-5 text-[#8B0000]" />
         <h2 className="text-xl sm:text-2xl font-bold">Questions? Reach Out.</h2>
       </div>
-      <p className="text-sm text-gray-400 text-center mb-6">
+      <p className="text-sm text-[#A97142]/80 text-center mb-6">
         We respond to every message within 24 hours.
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -1006,7 +1006,7 @@ function ContactForm() {
           placeholder="Your name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 rounded-xl"
+          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
           required
         />
         <Input
@@ -1015,7 +1015,7 @@ function ContactForm() {
           placeholder="Your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 rounded-xl"
+          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
           required
         />
         <Textarea
@@ -1024,7 +1024,7 @@ function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
-          className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 rounded-xl resize-none"
+          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl resize-none"
           required
         />
         <Button

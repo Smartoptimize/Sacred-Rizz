@@ -91,13 +91,13 @@ export default function GroupEvent() {
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-2xl mx-auto"
         >
-          <Card className="bg-gradient-to-br from-[#8B0000]/20 to-#DC143C/20 border-[#8B0000]/30">
+          <Card className="bg-gradient-to-br from-[#8B0000]/20 to-[#DC143C]/20 border-[#8B0000]/30">
             <CardContent className="p-8 text-center">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: "spring" }}
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center"
               >
                 <Trophy className="h-10 w-10 text-white" />
               </motion.div>
@@ -134,7 +134,7 @@ export default function GroupEvent() {
               </div>
 
               <Link href="/journey">
-                <Button className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C">
+                <Button className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]">
                   Continue Your Journey
                   <ChevronRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -280,7 +280,7 @@ export default function GroupEvent() {
 
                   <Button
                     onClick={handleSubmitReflection}
-                    className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C"
+                    className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
                     disabled={!reflection.peopleMetCount}
                     data-testid="submit-reflection"
                   >
@@ -331,7 +331,7 @@ export default function GroupEvent() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-#8B0000 to-#DC143C flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <PartyPopper className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">Group Event</h1>
@@ -340,10 +340,10 @@ export default function GroupEvent() {
           </p>
         </div>
 
-        <Card className="mb-6 bg-gradient-to-r from-#8B0000/10 to-[#8B0000]/10 border-#8B0000/20">
+        <Card className="mb-6 bg-gradient-to-r from-[#8B0000]/10 to-[#8B0000]/10 border-[#8B0000]/20">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <Sparkles className="h-5 w-5 text-violet-400 mt-0.5" />
+              <Sparkles className="h-5 w-5 text-[#DC143C] mt-0.5" />
               <div>
                 <p className="text-sm font-medium">Saphira's Guidance</p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -365,7 +365,7 @@ export default function GroupEvent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="hover:border-#8B0000/50 transition-colors">
+              <Card className="hover:border-[#8B0000]/50 transition-colors">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -401,7 +401,7 @@ export default function GroupEvent() {
             </p>
             <Button
               onClick={handleCheckin}
-              className="bg-gradient-to-r from-[#8B0000] to-#DC143C"
+              className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
               data-testid="checkin-button"
             >
               Check In Now

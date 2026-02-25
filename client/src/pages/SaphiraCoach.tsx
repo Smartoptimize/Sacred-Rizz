@@ -138,7 +138,7 @@ export default function SaphiraCoach() {
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
         <Sparkles className="h-16 w-16 mx-auto mb-4 text-[#8B0000]" />
         <h2 className="text-2xl font-display font-bold text-white mb-2">Saphira Coach</h2>
-        <p className="text-gray-400 mb-4">Your personal AI dating and connection guide</p>
+        <p className="text-[#A97142]/80 mb-4">Your personal AI dating and connection guide</p>
         <a href="/api/login" data-testid="link-login">
           <Button className="bg-[#8B0000]" data-testid="button-login">Sign In to Chat</Button>
         </a>
@@ -158,7 +158,7 @@ export default function SaphiraCoach() {
             <Crown className="h-10 w-10 text-white" />
           </div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">Premium Feature</h2>
-          <p className="text-gray-400 mb-6">
+          <p className="text-[#A97142]/80 mb-6">
             Saphira Coach is exclusively available to premium members. Get personalized AI dating coaching with attraction ladder tracking.
           </p>
           <Link href="/premium">
@@ -188,7 +188,7 @@ export default function SaphiraCoach() {
               <h1 className="text-3xl font-display font-bold text-white mb-2" data-testid="text-title">
                 Saphira Coach
               </h1>
-              <p className="text-gray-400">
+              <p className="text-[#A97142]/80">
                 Your personal AI guide for dating, attraction, and meaningful connection
               </p>
             </motion.div>
@@ -207,13 +207,13 @@ export default function SaphiraCoach() {
                 <div className="animate-spin h-8 w-8 border-2 border-[#8B0000] border-t-transparent rounded-full mx-auto" />
               </div>
             ) : sessions.length === 0 ? (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12 text-[#A97142]/60">
                 <MessageCircle className="h-12 w-12 mx-auto mb-3 opacity-50" />
                 <p>No conversations yet. Start one to begin your journey!</p>
               </div>
             ) : (
               <div className="space-y-3">
-                <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wider mb-2">
+                <h2 className="text-sm font-medium text-[#A97142]/80 uppercase tracking-wider mb-2">
                   Your Conversations
                 </h2>
                 {sessions.map((session) => (
@@ -229,18 +229,18 @@ export default function SaphiraCoach() {
                       <div className="flex-1">
                         <h3 className="font-medium text-white">{session.title}</h3>
                         {session.partnerName && (
-                          <p className="text-sm text-gray-400">About: {session.partnerName}</p>
+                          <p className="text-sm text-[#A97142]/80">About: {session.partnerName}</p>
                         )}
                         <div className="flex items-center gap-3 mt-2">
                           <span className="text-xs px-2 py-1 rounded-full bg-[#8B0000]/20 text-[#8B0000]">
                             {ladderRungs[session.currentLadderRung - 1]?.icon} {ladderRungs[session.currentLadderRung - 1]?.name}
                           </span>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-[#A97142]/60">
                             Phase {session.currentPhase}: {relationshipPhases[session.currentPhase - 1]?.name}
                           </span>
                         </div>
                       </div>
-                      <ChevronLeft className="h-5 w-5 text-gray-500 rotate-180" />
+                      <ChevronLeft className="h-5 w-5 text-[#A97142]/60 rotate-180" />
                     </div>
                   </motion.div>
                 ))}
@@ -250,10 +250,10 @@ export default function SaphiraCoach() {
         </div>
       ) : (
         <>
-          <div className="flex items-center justify-between p-4 border-b border-gray-800/50">
+          <div className="flex items-center justify-between p-4 border-b border-[#CD7F32]/10/50">
             <button
               onClick={() => setSelectedSession(null)}
-              className="flex items-center text-gray-400 hover:text-white transition-colors"
+              className="flex items-center text-[#A97142]/80 hover:text-white transition-colors"
               data-testid="button-back"
             >
               <ChevronLeft className="h-5 w-5 mr-1" />
@@ -270,18 +270,18 @@ export default function SaphiraCoach() {
                   deleteSessionMutation.mutate(selectedSession);
                 }
               }}
-              className="text-gray-500 hover:text-red-400 transition-colors"
+              className="text-[#A97142]/60 hover:text-[#DC143C] transition-colors"
               data-testid="button-delete-session"
             >
               <Trash2 className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="p-4 bg-gradient-to-r from-[#8B0000]/10 to-[#DC143C]/10 border-b border-gray-800/30">
+          <div className="p-4 bg-gradient-to-r from-[#8B0000]/10 to-[#DC143C]/10 border-b border-[#CD7F32]/10/30">
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-sm font-medium text-white">Attraction Ladder</span>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-[#A97142]/80">
                   Rung {currentSession?.currentLadderRung || 1}/5
                 </span>
               </div>
@@ -291,8 +291,8 @@ export default function SaphiraCoach() {
                     key={rung.rung}
                     className={`flex-1 h-2 rounded-full transition-all ${
                       idx < (currentSession?.currentLadderRung || 1) 
-                        ? "bg-gradient-to-r from-[#8B0000] to-red-700" 
-                        : "bg-gray-700"
+                        ? "bg-gradient-to-r from-[#8B0000] to-[#4A0404]" 
+                        : "bg-[#1a0b0c]"
                     }`}
                     title={rung.name}
                   />
@@ -302,7 +302,7 @@ export default function SaphiraCoach() {
                 <span className="text-xs text-[#8B0000]">
                   {ladderRungs[(currentSession?.currentLadderRung || 1) - 1]?.icon} {ladderRungs[(currentSession?.currentLadderRung || 1) - 1]?.name}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-[#A97142]/60">
                   Phase {currentSession?.currentPhase}: {relationshipPhases[(currentSession?.currentPhase || 1) - 1]?.name}
                 </span>
               </div>
@@ -328,7 +328,7 @@ export default function SaphiraCoach() {
                       className={`max-w-[85%] p-4 rounded-2xl ${
                         message.role === "user"
                           ? "bg-[#8B0000] text-white rounded-br-md"
-                          : "bg-gray-800/80 text-white rounded-bl-md border border-gray-700/50"
+                          : "bg-[#120808]/80 text-white rounded-bl-md border border-[#CD7F32]/15/50"
                       }`}
                     >
                       {message.role === "assistant" && (
@@ -341,8 +341,8 @@ export default function SaphiraCoach() {
                       )}
                       <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
                       {message.coachingInsights?.insight && (
-                        <div className="mt-3 pt-2 border-t border-gray-600/30">
-                          <p className="text-xs text-red-300 italic flex items-center gap-1">
+                        <div className="mt-3 pt-2 border-t border-[#CD7F32]/20/30">
+                          <p className="text-xs text-[#CD7F32] italic flex items-center gap-1">
                             <Star className="h-3 w-3" />
                             {message.coachingInsights.insight}
                           </p>
@@ -356,13 +356,13 @@ export default function SaphiraCoach() {
             )}
           </div>
 
-          <div className="p-4 border-t border-gray-800/50 bg-[#0A0505]/80 backdrop-blur-sm">
+          <div className="p-4 border-t border-[#CD7F32]/10/50 bg-[#0A0505]/80 backdrop-blur-sm">
             <div className="max-w-2xl mx-auto flex gap-2">
               <Textarea
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Ask Saphira for guidance..."
-                className="flex-1 bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 min-h-[50px] max-h-[120px] resize-none"
+                className="flex-1 bg-[#120808]/50 border-[#CD7F32]/15 text-white placeholder:text-[#A97142]/60 min-h-[50px] max-h-[120px] resize-none"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
@@ -406,54 +406,54 @@ export default function SaphiraCoach() {
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-xl font-display font-bold text-white">New Conversation</h3>
-                <button onClick={() => setShowNewSession(false)} className="text-gray-400 hover:text-white">
+                <button onClick={() => setShowNewSession(false)} className="text-[#A97142]/80 hover:text-white">
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-400 mb-2">Title (optional)</label>
+                  <label className="block text-sm text-[#A97142]/80 mb-2">Title (optional)</label>
                   <Input
                     value={newSessionTitle}
                     onChange={(e) => setNewSessionTitle(e.target.value)}
                     placeholder="My dating journey"
-                    className="bg-gray-800/50 border-gray-700 text-white"
+                    className="bg-[#120808]/50 border-[#CD7F32]/15 text-white"
                     data-testid="input-session-title"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-400 mb-2">
+                  <label className="block text-sm text-[#A97142]/80 mb-2">
                     Partner's Name (optional)
                   </label>
                   <Input
                     value={partnerName}
                     onChange={(e) => setPartnerName(e.target.value)}
                     placeholder="e.g., Sarah, Alex"
-                    className="bg-gray-800/50 border-gray-700 text-white"
+                    className="bg-[#120808]/50 border-[#CD7F32]/15 text-white"
                     data-testid="input-partner-name"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-[#A97142]/60 mt-1">
                     If you're focusing on a specific person
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-400 mb-2">
+                  <label className="block text-sm text-[#A97142]/80 mb-2">
                     Context (optional)
                   </label>
                   <Textarea
                     value={partnerContext}
                     onChange={(e) => setPartnerContext(e.target.value)}
                     placeholder="Met on a dating app, had 2 dates..."
-                    className="bg-gray-800/50 border-gray-700 text-white h-24"
+                    className="bg-[#120808]/50 border-[#CD7F32]/15 text-white h-24"
                     data-testid="input-partner-context"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-gray-400 mb-2">Type</label>
+                  <label className="block text-sm text-[#A97142]/80 mb-2">Type</label>
                   <div className="flex gap-2">
                     {["dating", "relationship", "general"].map((type) => (
                       <button
@@ -462,7 +462,7 @@ export default function SaphiraCoach() {
                         className={`flex-1 py-2 rounded-lg text-sm capitalize transition-all ${
                           relationshipType === type
                             ? "bg-[#8B0000] text-white"
-                            : "bg-gray-800 text-gray-400 hover:bg-gray-700"
+                            : "bg-[#120808] text-[#A97142]/80 hover:bg-[#1a0b0c]"
                         }`}
                         data-testid={`button-type-${type}`}
                       >

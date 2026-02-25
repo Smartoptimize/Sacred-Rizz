@@ -71,11 +71,11 @@ function SettingRow({
     <div className="flex items-center justify-between py-4 border-b border-white/5 last:border-b-0">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-          <Icon className={`h-5 w-5 ${value ? "text-[#8B0000]" : "text-gray-500"}`} />
+          <Icon className={`h-5 w-5 ${value ? "text-[#8B0000]" : "text-[#A97142]/60"}`} />
         </div>
         <div>
           <p className="text-white font-medium text-sm">{label}</p>
-          <p className="text-gray-500 text-xs">{description}</p>
+          <p className="text-[#A97142]/60 text-xs">{description}</p>
         </div>
       </div>
       <Switch 
@@ -236,8 +236,8 @@ export default function Settings() {
   if (!isAuthenticated) {
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
-        <SettingsIcon className="h-16 w-16 mx-auto mb-4 text-gray-500" />
-        <p className="text-gray-400">Sign in to access your settings</p>
+        <SettingsIcon className="h-16 w-16 mx-auto mb-4 text-[#A97142]/60" />
+        <p className="text-[#A97142]/80">Sign in to access your settings</p>
         <a href="/api/login">
           <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
@@ -317,7 +317,7 @@ export default function Settings() {
             </div>
             <div>
               <p className="text-white font-medium">Your Avatar</p>
-              <p className="text-gray-500 text-sm">
+              <p className="text-[#A97142]/60 text-sm">
                 {avatarsData?.avatars.find(a => a.equipped)?.name || 'Default'}
               </p>
               <div className="flex items-center gap-1 mt-1 text-#CD7F32 text-xs">
@@ -350,7 +350,7 @@ export default function Settings() {
           </DialogHeader>
 
           <div className="flex items-center justify-between mb-4">
-            <Badge className="bg-#A97142/20 text-#CD7F32 border-#A97142/30">
+            <Badge className="bg-[#A97142]/20 text-#CD7F32 border-[#A97142]/30">
               <Coins className="h-3 w-3 mr-1" />
               {avatarsData?.userAp || 0} AP Available
             </Badge>
@@ -480,7 +480,7 @@ export default function Settings() {
                     {selectedAvatar.rarity}
                   </Badge>
                   {selectedAvatar.unlockRequirement && !selectedAvatar.unlocked && (
-                    <p className="text-xs text-gray-400 mt-1">"{selectedAvatar.unlockRequirement}"</p>
+                    <p className="text-xs text-[#A97142]/80 mt-1">"{selectedAvatar.unlockRequirement}"</p>
                   )}
                 </div>
                 <div className="flex gap-2">
@@ -498,7 +498,7 @@ export default function Settings() {
                       data-testid="button-purchase-avatar"
                       onClick={() => purchaseMutation.mutate(selectedAvatar.id)}
                       disabled={(avatarsData?.userAp || 0) < selectedAvatar.apCost || purchaseMutation.isPending}
-                      className="bg-#A97142 hover:bg-#8C5E32 text-black"
+                      className="bg-[#A97142] hover:bg-[#8C5E32] text-black"
                     >
                       <Coins className="h-4 w-4 mr-1" />
                       {purchaseMutation.isPending ? 'Unlocking...' : `Unlock (${selectedAvatar.apCost} AP)`}
@@ -507,7 +507,7 @@ export default function Settings() {
                 </div>
               </div>
               {!selectedAvatar.unlocked && (avatarsData?.userAp || 0) < selectedAvatar.apCost && (
-                <p className="text-xs text-red-400 mt-2">
+                <p className="text-xs text-[#DC143C] mt-2">
                   You need {selectedAvatar.apCost - (avatarsData?.userAp || 0)} more AP to unlock this avatar
                 </p>
               )}
@@ -617,7 +617,7 @@ export default function Settings() {
       </SettingSection>
 
       <SettingSection title="Social Media Accounts">
-        <p className="text-gray-400 text-sm mb-4">
+        <p className="text-[#A97142]/80 text-sm mb-4">
           Connect your social media accounts to share your achievements and let others find you.
         </p>
         
@@ -627,9 +627,9 @@ export default function Settings() {
               <Twitter className="h-5 w-5 text-[#1DA1F2]" />
             </div>
             <div className="flex-1">
-              <Label className="text-sm text-gray-300">Twitter / X</Label>
+              <Label className="text-sm text-[#A97142]">Twitter / X</Label>
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">@</span>
+                <span className="text-[#A97142]/60">@</span>
                 <Input
                   placeholder="username"
                   value={socialLinks.twitterHandle}
@@ -646,9 +646,9 @@ export default function Settings() {
               <Instagram className="h-5 w-5 text-white" />
             </div>
             <div className="flex-1">
-              <Label className="text-sm text-gray-300">Instagram</Label>
+              <Label className="text-sm text-[#A97142]">Instagram</Label>
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">@</span>
+                <span className="text-[#A97142]/60">@</span>
                 <Input
                   placeholder="username"
                   value={socialLinks.instagramHandle}
@@ -667,9 +667,9 @@ export default function Settings() {
               </svg>
             </div>
             <div className="flex-1">
-              <Label className="text-sm text-gray-300">TikTok</Label>
+              <Label className="text-sm text-[#A97142]">TikTok</Label>
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">@</span>
+                <span className="text-[#A97142]/60">@</span>
                 <Input
                   placeholder="username"
                   value={socialLinks.tiktokHandle}
@@ -686,7 +686,7 @@ export default function Settings() {
               <Youtube className="h-5 w-5 text-[#FF0000]" />
             </div>
             <div className="flex-1">
-              <Label className="text-sm text-gray-300">YouTube</Label>
+              <Label className="text-sm text-[#A97142]">YouTube</Label>
               <Input
                 placeholder="https://youtube.com/@channel"
                 value={socialLinks.youtubeUrl}
@@ -702,7 +702,7 @@ export default function Settings() {
               <Link2 className="h-5 w-5 text-[#0A66C2]" />
             </div>
             <div className="flex-1">
-              <Label className="text-sm text-gray-300">LinkedIn</Label>
+              <Label className="text-sm text-[#A97142]">LinkedIn</Label>
               <Input
                 placeholder="https://linkedin.com/in/username"
                 value={socialLinks.linkedinUrl}

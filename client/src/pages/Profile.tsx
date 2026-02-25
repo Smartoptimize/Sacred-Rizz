@@ -85,14 +85,14 @@ const LOVE_LANGUAGE_NAMES: Record<string, string> = {
 function CosmicBadge({ label, value, color = "pink" }: { label: string; value: string; color?: string }) {
   const colors: Record<string, string> = {
     pink: "from-[#8B0000]/20 to-[#DC143C]/20 border-[#8B0000]/30 text-[#8B0000]",
-    purple: "from-red-600/20 to-red-600/20 border-red-500/30 text-red-400",
+    purple: "from-[#6B0000]/20 to-[#6B0000]/20 border-[#8B0000]/30 text-[#DC143C]",
     amber: "from-[#CD7F32]/20 to-yellow-600/20 border-[#CD7F32]/30 text-[#CD7F32]",
-    blue: "from-[#DC143C]/20 to-cyan-600/20 border-#8B0000/30 text-#CD7F32",
+    blue: "from-[#DC143C]/20 to-cyan-600/20 border-[#8B0000]/30 text-#CD7F32",
     green: "from-emerald-600/20 to-green-600/20 border-emerald-500/30 text-emerald-400",
   };
   return (
     <div className={`bg-gradient-to-br ${colors[color]} border rounded-xl p-3 text-center`}>
-      <p className="text-xs text-gray-400 mb-1">{label}</p>
+      <p className="text-xs text-[#A97142]/80 mb-1">{label}</p>
       <p className="font-semibold">{value}</p>
     </div>
   );
@@ -167,10 +167,10 @@ function SocialLinks({ user }: { user: UserType }) {
                 href={(user as any).youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-red-600/20 flex items-center justify-center hover:bg-red-600/40 transition-colors"
+                className="w-8 h-8 rounded-lg bg-[#6B0000]/20 flex items-center justify-center hover:bg-[#6B0000]/40 transition-colors"
                 data-testid="link-youtube"
               >
-                <Youtube className="w-4 h-4 text-red-500" />
+                <Youtube className="w-4 h-4 text-[#8B0000]" />
               </a>
             </TooltipTrigger>
             <TooltipContent>YouTube</TooltipContent>
@@ -404,9 +404,9 @@ export default function Profile() {
   if (!profile?.user) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-4">
-        <User className="h-16 w-16 text-gray-600 mb-4" />
+        <User className="h-16 w-16 text-[#A97142]/50 mb-4" />
         <h2 className="text-xl font-semibold mb-2">Profile Not Found</h2>
-        <p className="text-gray-400">This user doesn't exist or their profile is private.</p>
+        <p className="text-[#A97142]/80">This user doesn't exist or their profile is private.</p>
       </div>
     );
   }
@@ -525,24 +525,24 @@ export default function Profile() {
                     </Badge>
                   )}
                   {personalityProfile?.nickname && (
-                    <Badge className="bg-gradient-to-r from-red-600/30 to-red-600/30 border-red-500/50 text-red-400">
+                    <Badge className="bg-gradient-to-r from-[#6B0000]/30 to-[#6B0000]/30 border-[#8B0000]/50 text-[#DC143C]">
                       <Sparkles className="w-3 h-3 mr-1" />
                       {personalityProfile.nickname}
                     </Badge>
                   )}
                 </div>
-                <p className="text-gray-400 text-sm mt-1" data-testid="text-bio">
+                <p className="text-[#A97142]/80 text-sm mt-1" data-testid="text-bio">
                   {(user as any).bio || "No bio yet"}
                 </p>
                 <SocialLinks user={user} />
                 <div className="flex gap-4 mt-3 justify-center md:justify-start text-sm">
                   <Link href={`/followers/${user.id}`} className="hover:text-[#8B0000] transition-colors">
                     <span className="font-semibold" data-testid="text-followers">{followerCount}</span>
-                    <span className="text-gray-400 ml-1">Followers</span>
+                    <span className="text-[#A97142]/80 ml-1">Followers</span>
                   </Link>
                   <Link href={`/following/${user.id}`} className="hover:text-[#8B0000] transition-colors">
                     <span className="font-semibold" data-testid="text-following">{followingCount}</span>
-                    <span className="text-gray-400 ml-1">Following</span>
+                    <span className="text-[#A97142]/80 ml-1">Following</span>
                   </Link>
                 </div>
               </>
@@ -604,12 +604,12 @@ export default function Profile() {
         <TabsContent value="cosmic" className="mt-6 space-y-6">
           {isOwnProfile && (
             <ProfileCard title="Birth Information" icon={Calendar} completed={!!personalityProfile?.birthData?.birthDate}>
-              <p className="text-gray-400 text-sm mb-4">
+              <p className="text-[#A97142]/80 text-sm mb-4">
                 Your birth data is the foundation of your cosmic profile. This unlocks your astrological chart, Human Design, and Love Card.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-gray-300">Birth Date</Label>
+                  <Label className="text-[#A97142]">Birth Date</Label>
                   <Input
                     type="date"
                     value={birthDate || (personalityProfile?.birthData?.birthDate ? new Date(personalityProfile.birthData.birthDate).toISOString().split('T')[0] : "")}
@@ -619,7 +619,7 @@ export default function Profile() {
                   />
                 </div>
                 <div>
-                  <Label className="text-gray-300">Birth Time (optional)</Label>
+                  <Label className="text-[#A97142]">Birth Time (optional)</Label>
                   <Input
                     type="time"
                     value={birthTime || personalityProfile?.birthData?.birthTime || ""}
@@ -629,7 +629,7 @@ export default function Profile() {
                   />
                 </div>
                 <div>
-                  <Label className="text-gray-300">Birth City</Label>
+                  <Label className="text-[#A97142]">Birth City</Label>
                   <Input
                     placeholder="e.g., Los Angeles"
                     value={birthCity || personalityProfile?.birthData?.birthCity || ""}
@@ -639,7 +639,7 @@ export default function Profile() {
                   />
                 </div>
                 <div>
-                  <Label className="text-gray-300">Birth Country</Label>
+                  <Label className="text-[#A97142]">Birth Country</Label>
                   <Input
                     placeholder="e.g., United States"
                     value={birthCountry || personalityProfile?.birthData?.birthCountry || ""}
@@ -672,48 +672,48 @@ export default function Profile() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 <div className="bg-white/5 rounded-xl p-4 text-center">
                   <div className="text-3xl mb-1">{ZODIAC_EMOJI[personalityProfile!.astroProfile!.sunSign!] || "☀️"}</div>
-                  <div className="text-sm text-gray-400">Sun Sign</div>
+                  <div className="text-sm text-[#A97142]/80">Sun Sign</div>
                   <div className="font-semibold text-white">{personalityProfile!.astroProfile!.sunSign}</div>
                 </div>
                 {personalityProfile!.astroProfile!.moonSign && (
                   <div className="bg-white/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🌙</div>
-                    <div className="text-sm text-gray-400">Moon Sign</div>
+                    <div className="text-sm text-[#A97142]/80">Moon Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.moonSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.risingSign && (
                   <div className="bg-white/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">⬆️</div>
-                    <div className="text-sm text-gray-400">Rising Sign</div>
+                    <div className="text-sm text-[#A97142]/80">Rising Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.risingSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.venusSign && (
                   <div className="bg-white/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">💕</div>
-                    <div className="text-sm text-gray-400">Venus Sign</div>
+                    <div className="text-sm text-[#A97142]/80">Venus Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.venusSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.marsSign && (
                   <div className="bg-white/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🔥</div>
-                    <div className="text-sm text-gray-400">Mars Sign</div>
+                    <div className="text-sm text-[#A97142]/80">Mars Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.marsSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.dominantElement && (
                   <div className="bg-white/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">✨</div>
-                    <div className="text-sm text-gray-400">Element</div>
+                    <div className="text-sm text-[#A97142]/80">Element</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.dominantElement}</div>
                   </div>
                 )}
               </div>
               
               {personalityProfile!.astroProfile!.loveCard && (
-                <div className="mt-6 bg-gradient-to-br from-[#8B0000]/30 to-red-600/30 rounded-2xl p-6 border border-[#8B0000]/30">
+                <div className="mt-6 bg-gradient-to-br from-[#8B0000]/30 to-[#6B0000]/30 rounded-2xl p-6 border border-[#8B0000]/30">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="text-4xl">💕</div>
                     <div>
@@ -722,11 +722,11 @@ export default function Profile() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mb-3">
-                    <Badge className="bg-white/10 text-gray-300">{personalityProfile!.astroProfile!.loveCardSuit}</Badge>
-                    <span className="text-xs text-gray-400">Used for compatibility matching</span>
+                    <Badge className="bg-white/10 text-[#A97142]">{personalityProfile!.astroProfile!.loveCardSuit}</Badge>
+                    <span className="text-xs text-[#A97142]/80">Used for compatibility matching</span>
                   </div>
                   {personalityProfile!.astroProfile!.loveCardMeaning && (
-                    <p className="text-gray-300 italic leading-relaxed">
+                    <p className="text-[#A97142] italic leading-relaxed">
                       {personalityProfile!.astroProfile!.loveCardMeaning}
                     </p>
                   )}
@@ -747,32 +747,32 @@ export default function Profile() {
               <div className="grid grid-cols-2 gap-4">
                 {personalityProfile!.humanDesign!.strategy && (
                   <div className="bg-white/5 rounded-xl p-4">
-                    <div className="text-sm text-gray-400">Strategy</div>
+                    <div className="text-sm text-[#A97142]/80">Strategy</div>
                     <div className="font-semibold">{personalityProfile!.humanDesign!.strategy}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.authority && (
                   <div className="bg-white/5 rounded-xl p-4">
-                    <div className="text-sm text-gray-400">Authority</div>
+                    <div className="text-sm text-[#A97142]/80">Authority</div>
                     <div className="font-semibold">{personalityProfile!.humanDesign!.authority}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.signature && (
                   <div className="bg-white/5 rounded-xl p-4">
-                    <div className="text-sm text-gray-400">Signature</div>
+                    <div className="text-sm text-[#A97142]/80">Signature</div>
                     <div className="font-semibold text-green-400">{personalityProfile!.humanDesign!.signature}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.notSelfTheme && (
                   <div className="bg-white/5 rounded-xl p-4">
-                    <div className="text-sm text-gray-400">Not-Self Theme</div>
-                    <div className="font-semibold text-red-400">{personalityProfile!.humanDesign!.notSelfTheme}</div>
+                    <div className="text-sm text-[#A97142]/80">Not-Self Theme</div>
+                    <div className="font-semibold text-[#DC143C]">{personalityProfile!.humanDesign!.notSelfTheme}</div>
                   </div>
                 )}
               </div>
               {personalityProfile!.humanDesign!.incarnationCross && (
                 <div className="mt-4 bg-white/5 rounded-xl p-4">
-                  <div className="text-sm text-gray-400">Incarnation Cross</div>
+                  <div className="text-sm text-[#A97142]/80">Incarnation Cross</div>
                   <div className="font-semibold">{personalityProfile!.humanDesign!.incarnationCross}</div>
                 </div>
               )}
@@ -784,31 +784,31 @@ export default function Profile() {
               <div className="grid grid-cols-3 gap-3 text-center mb-4">
                 <div className="bg-white/5 rounded-xl p-3">
                   <div className="text-xl mb-1">💗</div>
-                  <div className="text-xs text-gray-400">Heart Line</div>
+                  <div className="text-xs text-[#A97142]/80">Heart Line</div>
                   <div className="text-sm text-white">Love & Emotions</div>
                 </div>
                 <div className="bg-white/5 rounded-xl p-3">
                   <div className="text-xl mb-1">🧠</div>
-                  <div className="text-xs text-gray-400">Head Line</div>
+                  <div className="text-xs text-[#A97142]/80">Head Line</div>
                   <div className="text-sm text-white">Mind & Logic</div>
                 </div>
                 <div className="bg-white/5 rounded-xl p-3">
                   <div className="text-xl mb-1">🌟</div>
-                  <div className="text-xs text-gray-400">Life Line</div>
+                  <div className="text-xs text-[#A97142]/80">Life Line</div>
                   <div className="text-sm text-white">Vitality & Path</div>
                 </div>
               </div>
               {personalityProfile.palmReading.loveInsights && (
-                <div className="bg-gradient-to-br from-[#CD7F32]/20 to-orange-600/20 rounded-xl p-4 border border-[#CD7F32]/30">
+                <div className="bg-gradient-to-br from-[#CD7F32]/20 to-[#8B0000]/20 rounded-xl p-4 border border-[#CD7F32]/30">
                   <div className="text-sm text-[#CD7F32] mb-2">Love Insights</div>
-                  <p className="text-gray-300 text-sm">{personalityProfile.palmReading.loveInsights}</p>
+                  <p className="text-[#A97142] text-sm">{personalityProfile.palmReading.loveInsights}</p>
                 </div>
               )}
             </ProfileCard>
           )}
 
           {!hasAstro && !hasHD && !isOwnProfile && (
-            <div className="text-center py-12 text-gray-400">
+            <div className="text-center py-12 text-[#A97142]/80">
               <Star className="h-12 w-12 mx-auto mb-3 opacity-20" />
               <p>This user hasn't revealed their cosmic identity yet</p>
             </div>
@@ -821,7 +821,7 @@ export default function Profile() {
               <div className="space-y-4">
                 <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
-                  <div className="text-gray-400 text-sm">Verified through assessment</div>
+                  <div className="text-[#A97142]/80 text-sm">Verified through assessment</div>
                 </div>
                 {isOwnProfile && (
                   <Button variant="outline" onClick={() => setActiveQuiz("mbti")} className="w-full border-white/20" data-testid="button-retake-mbti">
@@ -832,14 +832,14 @@ export default function Profile() {
               </div>
             ) : isOwnProfile ? (
               <div className="space-y-4">
-                <p className="text-gray-400 text-sm">Discover your personality type through a 20-question assessment.</p>
+                <p className="text-[#A97142]/80 text-sm">Discover your personality type through a 20-question assessment.</p>
                 <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-mbti">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (5 min)
                 </Button>
               </div>
             ) : (
-              <div className="text-center py-6 text-gray-400">
+              <div className="text-center py-6 text-[#A97142]/80">
                 <Brain className="w-8 h-8 mx-auto mb-2 opacity-30" />
                 <p>Not completed yet</p>
               </div>
@@ -862,14 +862,14 @@ export default function Profile() {
               </div>
             ) : isOwnProfile ? (
               <div className="space-y-4">
-                <p className="text-gray-400 text-sm">Uncover your core motivations through a 27-question assessment.</p>
+                <p className="text-[#A97142]/80 text-sm">Uncover your core motivations through a 27-question assessment.</p>
                 <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-enneagram">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (7 min)
                 </Button>
               </div>
             ) : (
-              <div className="text-center py-6 text-gray-400">
+              <div className="text-center py-6 text-[#A97142]/80">
                 <Heart className="w-8 h-8 mx-auto mb-2 opacity-30" />
                 <p>Not completed yet</p>
               </div>
@@ -892,14 +892,14 @@ export default function Profile() {
               </div>
             ) : isOwnProfile ? (
               <div className="space-y-4">
-                <p className="text-gray-400 text-sm">Discover how you give and receive love through 30 paired questions.</p>
+                <p className="text-[#A97142]/80 text-sm">Discover how you give and receive love through 30 paired questions.</p>
                 <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-love">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (8 min)
                 </Button>
               </div>
             ) : (
-              <div className="text-center py-6 text-gray-400">
+              <div className="text-center py-6 text-[#A97142]/80">
                 <Heart className="w-8 h-8 mx-auto mb-2 opacity-30" />
                 <p>Not completed yet</p>
               </div>
@@ -909,7 +909,7 @@ export default function Profile() {
 
         <TabsContent value="scores" className="mt-6">
           {scores.length === 0 ? (
-            <div className="text-center py-12 text-gray-400">
+            <div className="text-center py-12 text-[#A97142]/80">
               <Trophy className="h-12 w-12 mx-auto mb-3 opacity-20" />
               <p>No scores yet</p>
             </div>
@@ -924,20 +924,20 @@ export default function Profile() {
                   className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="text-3xl font-bold bg-gradient-to-r from-[#8B0000] to-red-400 bg-clip-text text-transparent">
+                    <div className="text-3xl font-bold bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
                       {score.score}
                     </div>
                     <div>
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-[#A97142]/80">
                         {score.createdAt ? formatDistanceToNow(new Date(score.createdAt), { addSuffix: true }) : "recently"}
                       </p>
-                      <p className="text-xs text-gray-500">{score.mode || "classic"} mode</p>
+                      <p className="text-xs text-[#A97142]/60">{score.mode || "classic"} mode</p>
                     </div>
                   </div>
                   <div className="flex gap-2 text-xs">
-                    <span className="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">C: {score.confidence}</span>
-                    <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded">W: {score.warmth}</span>
-                    <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded">P: {score.playfulness}</span>
+                    <span className="bg-[#CD7F32]/20 text-yellow-400 px-2 py-1 rounded">C: {score.confidence}</span>
+                    <span className="bg-[#8B0000]/20 text-[#DC143C] px-2 py-1 rounded">W: {score.warmth}</span>
+                    <span className="bg-[#8B0000]/20 text-[#DC143C] px-2 py-1 rounded">P: {score.playfulness}</span>
                   </div>
                 </motion.div>
               ))}
@@ -947,7 +947,7 @@ export default function Profile() {
 
         <TabsContent value="achievements" className="mt-6">
           {achievements.length === 0 ? (
-            <div className="text-center py-12 text-gray-400">
+            <div className="text-center py-12 text-[#A97142]/80">
               <Trophy className="h-12 w-12 mx-auto mb-3 opacity-20" />
               <p>No achievements unlocked yet</p>
             </div>
@@ -964,7 +964,7 @@ export default function Profile() {
                   <div className="text-4xl">{achievement.icon}</div>
                   <div>
                     <p className="font-semibold">{achievement.title}</p>
-                    <p className="text-sm text-gray-400">{achievement.description}</p>
+                    <p className="text-sm text-[#A97142]/80">{achievement.description}</p>
                     <p className="text-xs text-[#8B0000] mt-1">
                       Unlocked {formatDistanceToNow(new Date(achievement.unlockedAt), { addSuffix: true })}
                     </p>
@@ -996,7 +996,7 @@ function ImageStatBox({ image, value, label }: { image: string; value: number; l
       />
       <div className="relative z-10 h-full flex flex-col justify-end p-3 text-center">
         <p className="text-xl font-display font-bold text-white text-shadow-glow">{value.toLocaleString()}</p>
-        <p className="text-xs text-gray-300 italic-whisper">{label}</p>
+        <p className="text-xs text-[#A97142] italic-whisper">{label}</p>
       </div>
     </motion.div>
   );

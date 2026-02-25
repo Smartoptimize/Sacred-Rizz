@@ -45,22 +45,22 @@ interface ChallengeParticipant {
 const challengeThemes: Record<string, { icon: React.ReactNode; gradient: string; description: string }> = {
   highest_score: { 
     icon: <Target className="w-6 h-6" />, 
-    gradient: "from-#A97142 via-orange-500 to-red-500",
+    gradient: "from-[#A97142] via-orange-500 to-[#8B0000]",
     description: "Score the highest in a single session"
   },
   most_sessions: { 
     icon: <Flame className="w-6 h-6" />, 
-    gradient: "from-[#8B0000] via-[#8B0000] to-red-500",
+    gradient: "from-[#8B0000] via-[#8B0000] to-[#8B0000]",
     description: "Complete the most practice sessions"
   },
   best_streak: { 
     icon: <Zap className="w-6 h-6" />, 
-    gradient: "from-#8B0000 via-#8B0000 to-[#8B0000]",
+    gradient: "from-[#8B0000] via-#8B0000 to-[#8B0000]",
     description: "Maintain the longest daily streak"
   },
   most_reactions: { 
     icon: <Star className="w-6 h-6" />, 
-    gradient: "from-yellow-500 via-#A97142 to-orange-500",
+    gradient: "from-[#CD7F32] via-#A97142 to-orange-500",
     description: "Get the most reactions on your posts"
   },
   most_follows: { 
@@ -152,7 +152,7 @@ function ActiveChallengeCard({
 
         <div className="flex flex-wrap gap-4 mb-6">
           <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg backdrop-blur-sm">
-            <Zap className="w-4 h-4 text-yellow-500" />
+            <Zap className="w-4 h-4 text-[#CD7F32]" />
             <span className="font-medium">{challenge.xpReward} XP</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg backdrop-blur-sm">
@@ -196,7 +196,7 @@ function LeaderboardEntry({
   rank: number;
 }) {
   const isTop3 = rank <= 3;
-  const crownColors = ["text-yellow-500", "text-gray-400", "text-#8C5E32"];
+  const crownColors = ["text-[#CD7F32]", "text-[#A97142]/80", "text-#8C5E32"];
 
   return (
     <motion.div
@@ -209,7 +209,7 @@ function LeaderboardEntry({
       data-testid={`leaderboard-entry-${rank}`}
     >
       <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-        isTop3 ? "bg-gradient-to-br from-#A97142/20 to-orange-500/20" : "bg-white/5"
+        isTop3 ? "bg-gradient-to-br from-[#A97142]/20 to-orange-500/20" : "bg-white/5"
       }`}>
         {isTop3 ? (
           <Crown className={`w-5 h-5 ${crownColors[rank - 1]}`} />
@@ -318,7 +318,7 @@ export default function WeeklyChallenges() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-#A97142 via-orange-500 to-red-500 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#A97142] via-orange-500 to-[#8B0000] bg-clip-text text-transparent"
           >
             Weekly Challenges
           </motion.h1>
@@ -370,7 +370,7 @@ export default function WeeklyChallenges() {
               <Card className="bg-black/20 border-white/10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Trophy className="w-5 h-5 text-yellow-500" />
+                    <Trophy className="w-5 h-5 text-[#CD7F32]" />
                     Challenge Leaderboard
                   </CardTitle>
                 </CardHeader>

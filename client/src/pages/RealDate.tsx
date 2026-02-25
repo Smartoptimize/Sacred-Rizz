@@ -72,13 +72,13 @@ export default function RealDate() {
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-2xl mx-auto"
         >
-          <Card className="bg-gradient-to-br from-[#8B0000]/20 to-#DC143C/20 border-[#8B0000]/30">
+          <Card className="bg-gradient-to-br from-[#8B0000]/20 to-[#DC143C]/20 border-[#8B0000]/30">
             <CardContent className="p-8 text-center">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: "spring" }}
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center"
               >
                 <Trophy className="h-10 w-10 text-white" />
               </motion.div>
@@ -146,7 +146,7 @@ export default function RealDate() {
               )}
 
               <Link href="/journey">
-                <Button className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C">
+                <Button className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]">
                   Back to Journey
                   <ChevronRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -171,7 +171,7 @@ export default function RealDate() {
           className="max-w-2xl mx-auto"
         >
           <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
               <Heart className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold mb-2">Date Debrief</h1>
@@ -252,7 +252,7 @@ export default function RealDate() {
                           variant={reflection.chemistry === num ? "default" : "outline"}
                           size="icon"
                           onClick={() => setReflection({ ...reflection, chemistry: num })}
-                          className={reflection.chemistry === num ? "bg-yellow-500" : ""}
+                          className={reflection.chemistry === num ? "bg-[#CD7F32]" : ""}
                           data-testid={`chemistry-${num}`}
                         >
                           <Star
@@ -326,7 +326,7 @@ export default function RealDate() {
 
                   <Button
                     onClick={handleSubmitReflection}
-                    className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C"
+                    className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
                     disabled={!reflection.howItWent || !reflection.chemistry}
                     data-testid="submit-reflection"
                   >
@@ -377,7 +377,7 @@ export default function RealDate() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <MapPin className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">Real Date</h1>
@@ -455,7 +455,7 @@ export default function RealDate() {
             </p>
             <Button
               onClick={handleCheckin}
-              className="bg-gradient-to-r from-[#8B0000] to-#DC143C"
+              className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
               data-testid="debrief-button"
             >
               Start Debrief

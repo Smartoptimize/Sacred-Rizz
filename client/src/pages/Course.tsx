@@ -116,7 +116,7 @@ export default function Course() {
           <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#8B0000] via-[#DC143C] to-[#8B0000] bg-clip-text text-transparent">
             Real-World Connection Skills
           </h1>
-          <p className="text-gray-400 max-w-xl mx-auto">
+          <p className="text-[#A97142]/80 max-w-xl mx-auto">
             5 progressive levels of voice-AI training designed to transform how you connect.
             Practice with Saphira, get scored on embodiment, unlock real-life challenges.
           </p>
@@ -141,7 +141,7 @@ export default function Course() {
                 <Card 
                   className={`relative overflow-hidden cursor-pointer transition-all duration-300 ${
                     isLocked 
-                      ? "bg-gray-900/50 opacity-60 border-gray-700" 
+                      ? "bg-[#0A0505]/50 opacity-60 border-[#CD7F32]/15" 
                       : isCompleted
                         ? "bg-gradient-to-br from-green-900/30 to-green-800/20 border-green-500/50 hover:border-green-400"
                         : "bg-gradient-to-br from-[#120808] to-[#1a0c0c] border-[#8B0000]/30 hover:border-[#8B0000]"
@@ -152,12 +152,12 @@ export default function Course() {
                   <div className="p-5 flex items-center gap-4">
                     <div 
                       className={`w-14 h-14 rounded-xl flex items-center justify-center ${
-                        isLocked ? "bg-gray-800" : ""
+                        isLocked ? "bg-[#120808]" : ""
                       }`}
                       style={{ backgroundColor: isLocked ? undefined : `${level.color}20` }}
                     >
                       {isLocked ? (
-                        <Lock className="w-6 h-6 text-gray-500" />
+                        <Lock className="w-6 h-6 text-[#A97142]/60" />
                       ) : isCompleted ? (
                         <CheckCircle className="w-6 h-6 text-green-400" />
                       ) : (
@@ -167,23 +167,23 @@ export default function Course() {
                     
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-gray-500 font-medium">{level.subtitle}</span>
+                        <span className="text-xs text-[#A97142]/60 font-medium">{level.subtitle}</span>
                         {isCompleted && (
                           <Badge className="bg-green-500/20 text-green-400 text-xs">
                             Passed
                           </Badge>
                         )}
                       </div>
-                      <h3 className={`text-lg font-bold ${isLocked ? "text-gray-500" : "text-white"}`}>
+                      <h3 className={`text-lg font-bold ${isLocked ? "text-[#A97142]/60" : "text-white"}`}>
                         {level.title}
                       </h3>
-                      <p className="text-sm text-gray-400 line-clamp-1">{level.coreProblem}</p>
+                      <p className="text-sm text-[#A97142]/80 line-clamp-1">{level.coreProblem}</p>
                       
                       {levelProgress && levelProgress.highestScore > 0 && (
                         <div className="mt-2 flex items-center gap-2">
                           <Progress 
                             value={levelProgress.highestScore} 
-                            className="h-2 flex-1 bg-gray-700"
+                            className="h-2 flex-1 bg-[#1a0b0c]"
                           />
                           <span className="text-xs text-[#8B0000] font-medium">
                             {levelProgress.highestScore}%
@@ -198,7 +198,7 @@ export default function Course() {
                         <span className="text-sm font-medium">+{level.xpReward} XP</span>
                       </div>
                       {!isLocked && (
-                        <ChevronRight className="w-5 h-5 text-gray-400" />
+                        <ChevronRight className="w-5 h-5 text-[#A97142]/80" />
                       )}
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function Course() {
                 onClick={e => e.stopPropagation()}
               >
                 <div 
-                  className="p-6 border-b border-gray-800"
+                  className="p-6 border-b border-[#CD7F32]/10"
                   style={{ background: `linear-gradient(to bottom, ${selectedLevel.color}15, transparent)` }}
                 >
                   <div className="flex items-center gap-4">
@@ -239,7 +239,7 @@ export default function Course() {
                       })()}
                     </div>
                     <div>
-                      <span className="text-xs text-gray-400">{selectedLevel.subtitle}</span>
+                      <span className="text-xs text-[#A97142]/80">{selectedLevel.subtitle}</span>
                       <h2 className="text-2xl font-bold text-white">{selectedLevel.title}</h2>
                     </div>
                   </div>
@@ -250,7 +250,7 @@ export default function Course() {
                     <h4 className="text-sm font-semibold text-[#8B0000] uppercase tracking-wide mb-2">
                       The Problem
                     </h4>
-                    <p className="text-gray-300">{selectedLevel.coreProblem}</p>
+                    <p className="text-[#A97142]">{selectedLevel.coreProblem}</p>
                   </div>
 
                   <div>
@@ -259,7 +259,7 @@ export default function Course() {
                     </h4>
                     <ul className="space-y-2">
                       {selectedLevel.whatTheyLearn.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-300">
+                        <li key={i} className="flex items-start gap-2 text-[#A97142]">
                           <CheckCircle className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
                           {item}
                         </li>
@@ -286,28 +286,28 @@ export default function Course() {
                     </h4>
                     <ul className="space-y-1">
                       {selectedLevel.passCriteria.map((criteria, i) => (
-                        <li key={i} className="text-sm text-gray-400 flex items-center gap-2">
+                        <li key={i} className="text-sm text-[#A97142]/80 flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-[#8B0000]" />
                           {criteria}
                         </li>
                       ))}
                     </ul>
-                    <p className="text-xs text-gray-500 mt-2">
+                    <p className="text-xs text-[#A97142]/60 mt-2">
                       Required Score: {selectedLevel.requiredScore}%
                     </p>
                   </div>
 
-                  <div className="bg-gradient-to-r from-orange-500/10 to-red-500/10 rounded-xl p-4 border border-orange-500/20">
+                  <div className="bg-gradient-to-r from-orange-500/10 to-[#8B0000]/10 rounded-xl p-4 border border-orange-500/20">
                     <h4 className="text-sm font-semibold text-orange-400 uppercase tracking-wide mb-2 flex items-center gap-2">
                       <Trophy className="w-4 h-4" /> Real-Life Challenge
                     </h4>
-                    <p className="text-gray-300 text-sm">{selectedLevel.realLifeChallenge}</p>
+                    <p className="text-[#A97142] text-sm">{selectedLevel.realLifeChallenge}</p>
                   </div>
 
                   <div className="flex gap-3">
                     <Button 
                       variant="outline" 
-                      className="flex-1 border-gray-700"
+                      className="flex-1 border-[#CD7F32]/15"
                       onClick={() => setSelectedLevel(null)}
                       data-testid="button-close-level"
                     >

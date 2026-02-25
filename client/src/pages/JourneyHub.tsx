@@ -158,7 +158,7 @@ export default function JourneyHub() {
           <h1 className="text-3xl font-display font-bold text-white mb-2" data-testid="text-title">
             Your Journey
           </h1>
-          <p className="text-gray-400">
+          <p className="text-[#A97142]/80">
             Follow Saphira's path from practice to real connection
           </p>
         </div>
@@ -179,7 +179,7 @@ export default function JourneyHub() {
                 <h2 className="text-xl font-display font-bold text-white mb-1">
                   {currentStage.title}
                 </h2>
-                <p className="text-sm text-gray-400">{currentStage.description}</p>
+                <p className="text-sm text-[#A97142]/80">{currentStage.description}</p>
               </div>
             </div>
             <Link href={currentStage.href}>
@@ -194,7 +194,7 @@ export default function JourneyHub() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-gray-400 uppercase tracking-wider">
+          <h3 className="text-sm font-medium text-[#A97142]/80 uppercase tracking-wider">
             All Stages
           </h3>
           {stages.map((stage, idx) => (
@@ -207,12 +207,12 @@ export default function JourneyHub() {
               {stage.status === "locked" ? (
                 <div className="luxury-card p-4 opacity-50 cursor-not-allowed">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center">
-                      <Lock className="h-5 w-5 text-gray-500" />
+                    <div className="w-12 h-12 rounded-full bg-[#1a0b0c] flex items-center justify-center">
+                      <Lock className="h-5 w-5 text-[#A97142]/60" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-medium text-gray-400">{stage.title}</h3>
-                      <p className="text-xs text-gray-500">{stage.requirement}</p>
+                      <h3 className="font-medium text-[#A97142]/80">{stage.title}</h3>
+                      <p className="text-xs text-[#A97142]/60">{stage.requirement}</p>
                     </div>
                   </div>
                 </div>
@@ -245,9 +245,9 @@ export default function JourneyHub() {
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-gray-400">{stage.description}</p>
+                        <p className="text-sm text-[#A97142]/80">{stage.description}</p>
                       </div>
-                      <ChevronRight className="h-5 w-5 text-gray-500" />
+                      <ChevronRight className="h-5 w-5 text-[#A97142]/60" />
                     </div>
                   </div>
                 </Link>

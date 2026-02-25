@@ -84,7 +84,7 @@ function ClubChat({
                     </p>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-[#8B0000] to-#DC143C text-white' 
+                        ? 'bg-gradient-to-r from-[#8B0000] to-[#DC143C] text-white' 
                         : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
@@ -330,9 +330,9 @@ function ClubDetailView({
                     className="flex items-center gap-3 p-3 bg-white/5 rounded-xl"
                   >
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                      idx === 0 ? 'bg-yellow-500 text-black' :
-                      idx === 1 ? 'bg-gray-300 text-black' :
-                      idx === 2 ? 'bg-#8C5E32 text-white' :
+                      idx === 0 ? 'bg-[#CD7F32] text-white' :
+                      idx === 1 ? 'bg-[#2a1518] text-white' :
+                      idx === 2 ? 'bg-[#8C5E32] text-white' :
                       'bg-white/10 text-white/60'
                     }`}>
                       {idx + 1}
@@ -506,7 +506,7 @@ export default function Clubs() {
           </motion.div>
         </div>
       ) : clubs.length === 0 ? (
-        <div className="text-center py-20 text-gray-400">
+        <div className="text-center py-20 text-[#A97142]/80">
           <Users className="h-16 w-16 mx-auto mb-4 opacity-20" />
           <p className="italic">Start something exclusive... create the first circle</p>
         </div>
@@ -532,7 +532,7 @@ export default function Clubs() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">{club.name}</h3>
-                    <p className="text-sm text-gray-400">{club.memberCount} members</p>
+                    <p className="text-sm text-[#A97142]/80">{club.memberCount} members</p>
                   </div>
                 </div>
                 {user?.id === club.ownerId && (
@@ -540,10 +540,10 @@ export default function Clubs() {
                 )}
               </div>
 
-              <p className="text-gray-400 mb-4 line-clamp-2">{club.description || "A sacred gathering of rizz masters."}</p>
+              <p className="text-[#A97142]/80 mb-4 line-clamp-2">{club.description || "A sacred gathering of rizz masters."}</p>
 
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm text-gray-500">
+                <div className="flex items-center gap-2 text-sm text-[#A97142]/60">
                   <Sparkles className="h-4 w-4" />
                   <span>{club.totalXp?.toLocaleString() || 0} Total XP</span>
                 </div>

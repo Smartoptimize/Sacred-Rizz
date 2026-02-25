@@ -15,7 +15,7 @@ const TIERS = [
     priceLabel: "Forever Free",
     description: "Get started with basic features",
     icon: Star,
-    color: "from-gray-500 to-gray-600",
+    color: "from-[#4A0404] to-[#3D0808]",
     features: [
       "3 AI practice sessions/day",
       "Basic Connection Score tracking",
@@ -39,7 +39,7 @@ const TIERS = [
     priceLabel: "$9.99/month",
     description: "Unlock your full potential",
     icon: Zap,
-    color: "from-[#8B0000] to-#DC143C",
+    color: "from-[#8B0000] to-[#DC143C]",
     popular: true,
     features: [
       "15 AI practice sessions/day",
@@ -66,7 +66,7 @@ const TIERS = [
     priceLabel: "$24.99/month",
     description: "The ultimate dating mastery",
     icon: Crown,
-    color: "from-#A97142 to-orange-600",
+    color: "from-[#A97142] to-[#8B0000]",
     features: [
       "Unlimited AI practice sessions",
       "Saphira Muse Text Coach",
@@ -155,7 +155,7 @@ export default function Pricing() {
               Choose Your Path
             </h1>
           </div>
-          <p className="text-gray-400 max-w-2xl mx-auto">
+          <p className="text-[#A97142]/80 max-w-2xl mx-auto">
             Unlock your full charisma potential with Sacred Rizz. From free practice 
             to premium coaching, we have a plan for every journey.
           </p>
@@ -183,7 +183,7 @@ export default function Pricing() {
                 data-testid={`pricing-card-${tier.id}`}
               >
                 {tier.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#8B0000] to-#DC143C text-white border-0">
+                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#8B0000] to-[#DC143C] text-white border-0">
                     Most Popular
                   </Badge>
                 )}
@@ -193,13 +193,13 @@ export default function Pricing() {
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <h2 className="text-2xl font-bold text-white mb-1">{tier.name}</h2>
-                  <p className="text-gray-400 text-sm mb-4">{tier.description}</p>
+                  <p className="text-[#A97142]/80 text-sm mb-4">{tier.description}</p>
                   <div className="flex items-baseline gap-1">
                     <span className="text-3xl font-bold text-white">
                       {tier.price === 0 ? "Free" : `$${tier.price}`}
                     </span>
                     {tier.price > 0 && (
-                      <span className="text-gray-400 text-sm">/month</span>
+                      <span className="text-[#A97142]/80 text-sm">/month</span>
                     )}
                   </div>
                 </div>
@@ -208,13 +208,13 @@ export default function Pricing() {
                   {tier.features.map((feature, i) => (
                     <div key={i} className="flex items-start gap-2">
                       <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-300 text-sm">{feature}</span>
+                      <span className="text-[#A97142] text-sm">{feature}</span>
                     </div>
                   ))}
                   {tier.notIncluded.map((feature, i) => (
                     <div key={i} className="flex items-start gap-2 opacity-50">
-                      <span className="w-5 h-5 flex items-center justify-center text-gray-500 flex-shrink-0">✕</span>
-                      <span className="text-gray-500 text-sm line-through">{feature}</span>
+                      <span className="w-5 h-5 flex items-center justify-center text-[#A97142]/60 flex-shrink-0">✕</span>
+                      <span className="text-[#A97142]/60 text-sm line-through">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -224,9 +224,9 @@ export default function Pricing() {
                   disabled={isCurrentTier || checkoutMutation.isPending}
                   className={`w-full ${
                     tier.popular
-                      ? "bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
+                      ? "bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#4A0404] hover:to-[#4A0404]"
                       : tier.id === "premium"
-                      ? "bg-gradient-to-r from-#A97142 to-orange-600 hover:from-#8C5E32 hover:to-orange-700"
+                      ? "bg-gradient-to-r from-[#A97142] to-[#8B0000] hover:from-[#8C5E32] hover:to-orange-700"
                       : "bg-white/10 hover:bg-white/20"
                   }`}
                   data-testid={`button-subscribe-${tier.id}`}
@@ -253,10 +253,10 @@ export default function Pricing() {
           transition={{ delay: 0.5 }}
           className="mt-12 text-center"
         >
-          <p className="text-gray-500 text-sm">
+          <p className="text-[#A97142]/60 text-sm">
             All plans include a 7-day free trial. Cancel anytime. No hidden fees.
           </p>
-          <p className="text-gray-600 text-xs mt-2">
+          <p className="text-[#A97142]/50 text-xs mt-2">
             Payments secured by Stripe. Your data is protected.
           </p>
         </motion.div>

@@ -161,7 +161,7 @@ export default function Home() {
                   <p className="text-xs text-muted-foreground">XP</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
-                  <p className="text-2xl font-bold text-red-400">Lv.{user?.level || 1}</p>
+                  <p className="text-2xl font-bold text-[#DC143C]">Lv.{user?.level || 1}</p>
                   <p className="text-xs text-muted-foreground">Level</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
@@ -186,8 +186,8 @@ export default function Home() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
-                    <Trophy className="h-5 w-5 text-red-400" />
+                  <div className="w-10 h-10 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
+                    <Trophy className="h-5 w-5 text-[#DC143C]" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Community</h3>
@@ -213,7 +213,7 @@ export default function Home() {
                     >
                       <span className={`w-6 h-6 flex items-center justify-center rounded-full font-bold text-xs ${
                         i === 0 ? "bg-yellow-500 text-black" :
-                        i === 1 ? "bg-gray-400 text-black" :
+                        i === 1 ? "bg-[#3D0808] text-black" :
                         "bg-[#8B6914] text-white"
                       }`}>{i + 1}</span>
                       <Avatar className="h-7 w-7">

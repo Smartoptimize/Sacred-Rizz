@@ -68,7 +68,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               e.stopPropagation();
               onClose();
             }}
-            className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors z-10"
+            className="absolute top-4 right-4 text-[#A97142]/80 hover:text-white transition-colors z-10"
             data-testid="button-close-mic-modal"
           >
             <X className="h-5 w-5" />
@@ -81,7 +81,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                 className="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-[#8B0000] border-t-transparent"
               />
-              <p className="text-gray-300">Checking microphone access...</p>
+              <p className="text-[#A97142]">Checking microphone access...</p>
             </div>
           )}
 
@@ -95,17 +95,17 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
                 <CheckCircle className="h-8 w-8 text-green-400" />
               </motion.div>
               <h3 className="text-xl font-display text-white mb-2">Microphone Ready!</h3>
-              <p className="text-gray-400">Saphira can hear you now. Get ready to practice!</p>
+              <p className="text-[#A97142]/80">Saphira can hear you now. Get ready to practice!</p>
             </div>
           )}
 
           {permissionState === "denied" && (
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/20 flex items-center justify-center">
-                <AlertCircle className="h-8 w-8 text-red-400" />
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
+                <AlertCircle className="h-8 w-8 text-[#DC143C]" />
               </div>
               <h3 className="text-xl font-display text-white mb-2">Microphone Blocked</h3>
-              <p className="text-gray-400 mb-6">Please enable microphone access in your browser settings to practice with Saphira.</p>
+              <p className="text-[#A97142]/80 mb-6">Please enable microphone access in your browser settings to practice with Saphira.</p>
               
               <div className="flex gap-2 mb-4">
                 <Button
@@ -130,15 +130,15 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               
               {activeTab === "mobile" && (
                 <div className="text-left bg-white/5 rounded-xl p-4 border border-white/10">
-                  <p className="text-sm text-gray-300 mb-2"><strong className="text-white">iPhone:</strong> Settings → Safari → Camera & Microphone Access</p>
-                  <p className="text-sm text-gray-300"><strong className="text-white">Android:</strong> Tap lock icon in address bar → Permissions → Microphone → Allow</p>
+                  <p className="text-sm text-[#A97142] mb-2"><strong className="text-white">iPhone:</strong> Settings → Safari → Camera & Microphone Access</p>
+                  <p className="text-sm text-[#A97142]"><strong className="text-white">Android:</strong> Tap lock icon in address bar → Permissions → Microphone → Allow</p>
                 </div>
               )}
               
               {activeTab === "desktop" && (
                 <div className="text-left bg-white/5 rounded-xl p-4 border border-white/10">
-                  <p className="text-sm text-gray-300 mb-2"><strong className="text-white">Chrome:</strong> Click lock icon → Site settings → Microphone → Allow</p>
-                  <p className="text-sm text-gray-300"><strong className="text-white">Safari:</strong> Safari menu → Settings → Websites → Microphone</p>
+                  <p className="text-sm text-[#A97142] mb-2"><strong className="text-white">Chrome:</strong> Click lock icon → Site settings → Microphone → Allow</p>
+                  <p className="text-sm text-[#A97142]"><strong className="text-white">Safari:</strong> Safari menu → Settings → Websites → Microphone</p>
                 </div>
               )}
               
@@ -157,19 +157,19 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               <motion.div
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center"
               >
                 <Mic className="h-10 w-10 text-white" />
               </motion.div>
               <h3 className="text-xl font-display text-white mb-2">Enable Your Microphone</h3>
-              <p className="text-gray-400 mb-6">
+              <p className="text-[#A97142]/80 mb-6">
                 Saphira needs to hear your voice to evaluate your charisma and give you a Rizz score. 
                 Tap the button below to allow microphone access.
               </p>
               
               <Button
                 onClick={requestMicrophoneAccess}
-                className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404] py-6"
+                className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#4A0404] hover:to-[#4A0404] py-6"
                 style={{ borderRadius: '16px' }}
                 data-testid="button-allow-microphone"
               >

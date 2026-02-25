@@ -139,7 +139,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
               <Award className="w-10 h-10 text-white" />
             </div>
             <CardTitle className="text-2xl text-glow">Become a Dating Coach</CardTitle>
-            <p className="text-gray-400 mt-2">
+            <p className="text-[#A97142]/80 mt-2">
               Transform lives with the power of Sacred Rizz
             </p>
             <p className="text-[#CD7F32]/70 text-sm mt-3 text-left">
@@ -263,7 +263,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
         {inviteLink ? (
           <div className="space-y-4">
             <div className="p-4 bg-[#8B0000]/10 rounded-lg border border-[#8B0000]/30">
-              <p className="text-sm text-gray-400 mb-2">Share this link with your client:</p>
+              <p className="text-sm text-[#A97142]/80 mb-2">Share this link with your client:</p>
               <div className="flex gap-2">
                 <Input value={inviteLink} readOnly className="bg-white/5" data-testid="input-invite-link" />
                 <Button onClick={copyLink} variant="outline" data-testid="button-copy-link">
@@ -329,11 +329,11 @@ function StatCard({ icon: Icon, label, value, subtext, color = "#8B0000" }: { ic
       <CardContent className="p-4">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm text-gray-400">{label}</p>
+            <p className="text-sm text-[#A97142]/80">{label}</p>
             <p className="text-2xl font-bold mt-1" style={{ color }} data-testid={`stat-${label.toLowerCase().replace(/\s/g, '-')}`}>
               {value}
             </p>
-            {subtext && <p className="text-xs text-gray-500 mt-1">{subtext}</p>}
+            {subtext && <p className="text-xs text-[#A97142]/60 mt-1">{subtext}</p>}
           </div>
           <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: `${color}20` }}>
             <Icon className="w-5 h-5" style={{ color }} />
@@ -346,11 +346,11 @@ function StatCard({ icon: Icon, label, value, subtext, color = "#8B0000" }: { ic
 
 function ClientCard({ client }: { client: CoachClient }) {
   const stageBadgeColors: Record<string, string> = {
-    prospect: "bg-gray-500",
-    onboarding: "bg-#8B0000",
+    prospect: "bg-[#0A0505]0",
+    onboarding: "bg-[#8B0000]",
     active: "bg-green-500",
     advanced: "bg-[#8B0000]",
-    graduating: "bg-#A97142",
+    graduating: "bg-[#A97142]",
   };
 
   return (
@@ -371,11 +371,11 @@ function ClientCard({ client }: { client: CoachClient }) {
               <h3 className="font-semibold text-white">
                 {client.nickname || client.clientUser?.username || client.inviteEmail}
               </h3>
-              <Badge className={`${stageBadgeColors[client.stage] || "bg-gray-500"} text-xs`}>
+              <Badge className={`${stageBadgeColors[client.stage] || "bg-[#0A0505]0"} text-xs`}>
                 {client.stage}
               </Badge>
             </div>
-            <div className="flex items-center gap-4 text-sm text-gray-400 mt-1">
+            <div className="flex items-center gap-4 text-sm text-[#A97142]/80 mt-1">
               <span className="flex items-center gap-1">
                 <Target className="w-3 h-3" />
                 Score: {client.currentScore}
@@ -392,7 +392,7 @@ function ClientCard({ client }: { client: CoachClient }) {
               </span>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-gray-500 group-hover:text-[#8B0000] transition-colors" />
+          <ChevronRight className="w-5 h-5 text-[#A97142]/60 group-hover:text-[#8B0000] transition-colors" />
         </div>
       </CardContent>
     </Card>
@@ -406,7 +406,7 @@ function SessionCard({ session, client }: { session: CoachSession; client?: Coac
         <div className="flex items-center justify-between">
           <div>
             <p className="font-medium text-white">{session.title || "Coaching Session"}</p>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-[#A97142]/80">
               {client?.nickname || `Client #${session.clientId}`}
             </p>
           </div>
@@ -416,7 +416,7 @@ function SessionCard({ session, client }: { session: CoachSession; client?: Coac
                 <p className="text-sm text-[#8B0000]">
                   {format(new Date(session.scheduledAt), "MMM d, h:mm a")}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#A97142]/60">
                   {formatDistanceToNow(new Date(session.scheduledAt), { addSuffix: true })}
                 </p>
               </>
@@ -486,7 +486,7 @@ export default function CoachPortal() {
               <h1 className="text-3xl font-bold text-glow" data-testid="text-coach-title">
                 Coach Portal
               </h1>
-              <p className="text-gray-400 mt-1">
+              <p className="text-[#A97142]/80 mt-1">
                 {dashboardData?.coach.businessName || "Your Coaching Practice"}
               </p>
               <p className="text-sm text-[#CD7F32]/70 mt-2 max-w-lg">
@@ -566,7 +566,7 @@ export default function CoachPortal() {
                     <ClientCard key={client.id} client={client} />
                   ))}
                   {(!dashboardData?.recentClients || dashboardData.recentClients.length === 0) && (
-                    <div className="text-center py-8 text-gray-500">
+                    <div className="text-center py-8 text-[#A97142]/60">
                       <UserPlus className="w-12 h-12 mx-auto mb-3 opacity-50" />
                       <p>No clients yet. Invite your first client!</p>
                     </div>
@@ -588,7 +588,7 @@ export default function CoachPortal() {
                     return <SessionCard key={session.id} session={session} client={client} />;
                   })}
                   {(!dashboardData?.upcomingSessionsList || dashboardData.upcomingSessionsList.length === 0) && (
-                    <div className="text-center py-8 text-gray-500">
+                    <div className="text-center py-8 text-[#A97142]/60">
                       <Calendar className="w-12 h-12 mx-auto mb-3 opacity-50" />
                       <p>No upcoming sessions scheduled</p>
                     </div>
@@ -605,7 +605,7 @@ export default function CoachPortal() {
                       <Sparkles className="w-5 h-5 text-[#8B0000]" />
                       Saphira AI Integration
                     </h3>
-                    <p className="text-gray-400 mt-1">
+                    <p className="text-[#A97142]/80 mt-1">
                       Use Saphira to practice with clients in real-time voice sessions
                     </p>
                   </div>
@@ -630,9 +630,9 @@ export default function CoachPortal() {
               {clients.length === 0 && (
                 <Card className="luxury-card border-dashed border-white/20">
                   <CardContent className="p-12 text-center">
-                    <UserPlus className="w-16 h-16 mx-auto mb-4 text-gray-500" />
+                    <UserPlus className="w-16 h-16 mx-auto mb-4 text-[#A97142]/60" />
                     <h3 className="text-lg font-semibold text-white mb-2">No Clients Yet</h3>
-                    <p className="text-gray-400 mb-4">Invite your first client to get started</p>
+                    <p className="text-[#A97142]/80 mb-4">Invite your first client to get started</p>
                     <InviteClientModal coachId={dashboardData?.coach.id || 0} />
                   </CardContent>
                 </Card>
@@ -650,9 +650,9 @@ export default function CoachPortal() {
             </div>
             <Card className="luxury-card border-white/10">
               <CardContent className="p-12 text-center">
-                <Calendar className="w-16 h-16 mx-auto mb-4 text-gray-500" />
+                <Calendar className="w-16 h-16 mx-auto mb-4 text-[#A97142]/60" />
                 <h3 className="text-lg font-semibold text-white mb-2">Session Calendar Coming Soon</h3>
-                <p className="text-gray-400">Schedule and manage client sessions with Saphira AI integration</p>
+                <p className="text-[#A97142]/80">Schedule and manage client sessions with Saphira AI integration</p>
               </CardContent>
             </Card>
           </TabsContent>
@@ -675,9 +675,9 @@ export default function CoachPortal() {
                   <CardContent className="p-4">
                     <Badge className="bg-[#8B0000]/20 text-[#8B0000] mb-2">{playbook.category}</Badge>
                     <h3 className="font-semibold text-white mb-1">{playbook.name}</h3>
-                    <p className="text-sm text-gray-400">{playbook.description}</p>
+                    <p className="text-sm text-[#A97142]/80">{playbook.description}</p>
                     <div className="flex items-center justify-between mt-4">
-                      <span className="text-xs text-gray-500">0 uses</span>
+                      <span className="text-xs text-[#A97142]/60">0 uses</span>
                       <Button size="sm" variant="ghost" className="text-[#8B0000]">
                         <Play className="w-4 h-4 mr-1" />
                         Use

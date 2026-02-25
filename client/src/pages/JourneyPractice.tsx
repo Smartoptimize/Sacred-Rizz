@@ -33,10 +33,10 @@ export default function JourneyPractice() {
   if (showPreCoaching) {
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#0A0A0F] to-[#1A1A2F]">
-        <div className="p-4 border-b border-gray-800/30">
+        <div className="p-4 border-b border-[#CD7F32]/10/30">
           <button 
             onClick={() => setShowPreCoaching(false)}
-            className="text-gray-400 hover:text-white transition-colors"
+            className="text-[#A97142]/80 hover:text-white transition-colors"
           >
             ← Back
           </button>
@@ -48,14 +48,14 @@ export default function JourneyPractice() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-md mx-auto text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
               <Sparkles className="h-10 w-10 text-white" />
             </div>
             
             <h2 className="text-2xl font-display font-bold text-white mb-2">
               Before You Begin...
             </h2>
-            <p className="text-gray-400 mb-8">
+            <p className="text-[#A97142]/80 mb-8">
               Saphira's tips for your practice session
             </p>
 
@@ -66,19 +66,19 @@ export default function JourneyPractice() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.15 }}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"
+                  className="flex items-start gap-3 p-4 rounded-xl bg-[#120808]/50 border border-[#CD7F32]/15/50"
                 >
                   <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Star className="h-3 w-3 text-[#8B0000]" />
                   </div>
-                  <p className="text-sm text-gray-300">{tip}</p>
+                  <p className="text-sm text-[#A97142]">{tip}</p>
                 </motion.div>
               ))}
             </div>
 
             <Link href="/score">
               <Button 
-                className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:opacity-90 py-6 text-lg"
+                className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90 py-6 text-lg"
                 data-testid="button-start-practice"
               >
                 <Mic className="h-5 w-5 mr-2" />
@@ -99,13 +99,13 @@ export default function JourneyPractice() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <Target className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
             Practice Arena
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#A97142]/80 text-sm">
             Train with AI before meeting real people
           </p>
         </div>
@@ -124,8 +124,8 @@ export default function JourneyPractice() {
                 key={idx}
                 className={`flex-1 h-3 rounded-full ${
                   idx < sessionsCompleted 
-                    ? "bg-gradient-to-r from-[#8B0000] to-#DC143C" 
-                    : "bg-gray-700"
+                    ? "bg-gradient-to-r from-[#8B0000] to-[#DC143C]" 
+                    : "bg-[#1a0b0c]"
                 }`}
               />
             ))}
@@ -137,7 +137,7 @@ export default function JourneyPractice() {
               <span>Human speed dates unlocked!</span>
             </div>
           ) : (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-[#A97142]/60">
               Complete {sessionsRequired - sessionsCompleted} more practice session{sessionsRequired - sessionsCompleted !== 1 ? "s" : ""} to unlock real speed dates
             </p>
           )}
@@ -151,14 +151,14 @@ export default function JourneyPractice() {
           data-testid="card-start-practice"
         >
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
               <Mic className="h-7 w-7 text-white" />
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-medium text-white mb-1">
                 AI Speed Date Practice
               </h3>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-[#A97142]/80">
                 Saphira will coach you, then role-play a speed date
               </p>
             </div>
@@ -186,7 +186,7 @@ export default function JourneyPractice() {
                         UNLOCKED
                       </span>
                     </div>
-                    <p className="text-sm text-gray-400">
+                    <p className="text-sm text-[#A97142]/80">
                       Meet real people matched to your personality
                     </p>
                   </div>
@@ -200,14 +200,14 @@ export default function JourneyPractice() {
         {!canUnlockHumanDates && (
           <div className="luxury-card p-6 opacity-50 cursor-not-allowed">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-gray-700 flex items-center justify-center">
-                <Lock className="h-6 w-6 text-gray-500" />
+              <div className="w-14 h-14 rounded-full bg-[#1a0b0c] flex items-center justify-center">
+                <Lock className="h-6 w-6 text-[#A97142]/60" />
               </div>
               <div className="flex-1">
-                <h3 className="text-lg font-medium text-gray-400">
+                <h3 className="text-lg font-medium text-[#A97142]/80">
                   Real Speed Dates
                 </h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-[#A97142]/60">
                   Complete {sessionsRequired} practice sessions to unlock
                 </p>
               </div>
@@ -216,7 +216,7 @@ export default function JourneyPractice() {
         )}
 
         <div className="mt-8 text-center">
-          <Link href="/journey" className="text-gray-400 hover:text-white text-sm transition-colors">
+          <Link href="/journey" className="text-[#A97142]/80 hover:text-white text-sm transition-colors">
             ← Back to Journey
           </Link>
         </div>

@@ -25,7 +25,7 @@ export default function PatternReading() {
 
   if (isLoading) {
     return (
-      <Card className="bg-gradient-to-br from-purple-900/30 to-[#2A0202]/30 border-#8B0000/30 animate-pulse">
+      <Card className="bg-gradient-to-br from-[#2A0202]/30 to-[#2A0202]/30 border-[#8B0000]/30 animate-pulse">
         <CardContent className="p-6 h-48" />
       </Card>
     );
@@ -39,17 +39,17 @@ export default function PatternReading() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-purple-900/30 to-[#2A0202]/30 border-#8B0000/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-[#2A0202]/30 to-[#2A0202]/30 border-[#8B0000]/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="w-5 h-5 text-#DC143C" />
             <h3 className="text-lg font-semibold text-white">Your Pattern Today</h3>
-            <span className="ml-auto text-sm text-purple-300 bg-#8B0000/20 px-2 py-0.5 rounded-full">
+            <span className="ml-auto text-sm text-[#CD7F32] bg-[#8B0000]/20 px-2 py-0.5 rounded-full">
               {reading.cosmicMood}
             </span>
           </div>
 
-          <p className="text-gray-300 mb-6 leading-relaxed">
+          <p className="text-[#A97142] mb-6 leading-relaxed">
             {reading.currentPattern}
           </p>
 
@@ -59,7 +59,7 @@ export default function PatternReading() {
                 <TrendingUp className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.timingTheme.theme}</span>
               </div>
-              <p className="text-xs text-gray-400 mb-2">{reading.timingTheme.description}</p>
+              <p className="text-xs text-[#A97142]/80 mb-2">{reading.timingTheme.description}</p>
               <Progress value={reading.timingTheme.intensity * 100} className="h-1.5" />
             </div>
 
@@ -68,7 +68,7 @@ export default function PatternReading() {
                 <Moon className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.dailyEnergy.energy}</span>
               </div>
-              <p className="text-xs text-gray-400 mb-2">{reading.dailyEnergy.advice}</p>
+              <p className="text-xs text-[#A97142]/80 mb-2">{reading.dailyEnergy.advice}</p>
               <Progress value={reading.dailyEnergy.intensity * 100} className="h-1.5" />
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function PatternReading() {
               <Heart className="w-4 h-4 text-[#DC143C]" />
               <span className="text-sm font-medium text-white">Growth Edge</span>
             </div>
-            <p className="text-sm text-gray-300">{reading.growthEdge}</p>
+            <p className="text-sm text-[#A97142]">{reading.growthEdge}</p>
           </CardContent>
         </Card>
 
@@ -92,7 +92,7 @@ export default function PatternReading() {
               <MessageCircle className="w-4 h-4 text-teal-400" />
               <span className="text-sm font-medium text-white">Connection Tip</span>
             </div>
-            <p className="text-sm text-gray-300">{reading.connectionAdvice}</p>
+            <p className="text-sm text-[#A97142]">{reading.connectionAdvice}</p>
           </CardContent>
         </Card>
       </div>

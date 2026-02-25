@@ -26,14 +26,14 @@ export default function Leaderboard() {
 
   const getRankIcon = (rank: number) => {
     if (rank === 1) return <Crown className="h-6 w-6 text-yellow-400" />;
-    if (rank === 2) return <Medal className="h-6 w-6 text-gray-300" />;
+    if (rank === 2) return <Medal className="h-6 w-6 text-[#A97142]" />;
     if (rank === 3) return <Medal className="h-6 w-6 text-[#CD7F32]" />;
-    return <span className="text-gray-500 font-mono w-6 text-center">{rank}</span>;
+    return <span className="text-[#A97142]/60 font-mono w-6 text-center">{rank}</span>;
   };
 
   const getRankStyle = (rank: number) => {
     if (rank === 1) return "bg-gradient-to-r from-yellow-500/20 to-[#CD7F32]/10 border-yellow-500/30";
-    if (rank === 2) return "bg-gradient-to-r from-gray-400/20 to-gray-500/10 border-gray-400/30";
+    if (rank === 2) return "bg-gradient-to-r from-[#3D0808]/20 to-[#4A0404]/10 border-[#3D0808]/30";
     if (rank === 3) return "bg-gradient-to-r from-[#CD7F32]/20 to-[#CD7F32]/10 border-[#CD7F32]/30";
     return "bg-white/5 border-white/10 hover:bg-white/10";
   };
@@ -122,7 +122,7 @@ export default function Leaderboard() {
           </motion.div>
         </div>
       ) : users.length === 0 ? (
-        <div className="text-center py-20 text-gray-400">
+        <div className="text-center py-20 text-[#A97142]/80">
           <Trophy className="h-16 w-16 mx-auto mb-4 opacity-20" />
           <p className="italic">The stage awaits someone magnetic...</p>
         </div>
@@ -160,7 +160,7 @@ export default function Leaderboard() {
                   <p className="font-semibold text-white">
                     {user.username || user.firstName || "Anonymous"}
                   </p>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-[#A97142]/80">
                     Level {user.level} • {user.title}
                   </p>
                 </div>
@@ -169,7 +169,7 @@ export default function Leaderboard() {
                   <p className="text-2xl font-bold bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
                     {user.highestScore}
                   </p>
-                  <p className="text-xs text-gray-500">Highest Score</p>
+                  <p className="text-xs text-[#A97142]/60">Highest Score</p>
                 </div>
 
                 {user.streak && user.streak > 0 && (

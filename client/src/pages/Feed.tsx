@@ -141,7 +141,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                     initial={{ opacity: 0, y: 10, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                    className="absolute bottom-full left-0 mb-2 p-2 bg-gray-900/95 backdrop-blur-lg border border-white/20 rounded-2xl flex gap-1 z-50"
+                    className="absolute bottom-full left-0 mb-2 p-2 bg-[#0A0505]/95 backdrop-blur-lg border border-white/20 rounded-2xl flex gap-1 z-50"
                   >
                     {REACTION_TYPES.map(r => (
                       <motion.button
@@ -288,7 +288,7 @@ function ActivityCard({
       case "level_up": return <TrendingUp className="h-5 w-5 text-green-400" />;
       case "achievement": return <Star className="h-5 w-5 text-[#CD7F32]" />;
       case "streak": return <Flame className="h-5 w-5 text-orange-400" />;
-      default: return <Activity className="h-5 w-5 text-gray-400" />;
+      default: return <Activity className="h-5 w-5 text-[#A97142]/80" />;
     }
   };
 
@@ -339,7 +339,7 @@ function ActivityCard({
             </AvatarFallback>
           </Avatar>
           {activity.user.isOnline && (
-            <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-gray-900 rounded-full" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-[#0A0505] rounded-full" />
           )}
         </div>
 
@@ -349,7 +349,7 @@ function ActivityCard({
             <p className="text-sm">{getActivityText()}</p>
           </div>
           <div className="flex items-center gap-3 mt-1">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#A97142]/60">
               {activity.createdAt ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true }) : "just now"}
             </p>
             {activity.user.level && (

@@ -35,10 +35,10 @@ function UserCard({
   const [, setLocation] = useLocation();
 
   const getLevelColor = (level: number) => {
-    if (level >= 50) return "from-yellow-400 to-#8C5E32";
+    if (level >= 50) return "from-yellow-400 to-[#8C5E32]";
     if (level >= 25) return "from-[#DC143C] to-[#6B0000]";
-    if (level >= 10) return "from-#DC143C to-#6B0000";
-    return "from-#CD7F32 to-[#6B0000]";
+    if (level >= 10) return "from-[#DC143C] to-[#6B0000]";
+    return "from-[#CD7F32] to-[#6B0000]";
   };
 
   const getTierIcon = (level: number) => {
@@ -79,7 +79,7 @@ function UserCard({
             </AvatarFallback>
           </Avatar>
           {user.isOnline && (
-            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-gray-900 rounded-full" />
+            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-[#0A0505] rounded-full" />
           )}
           <div className={`absolute -top-1 -right-1 p-1 rounded-full bg-gradient-to-br ${getLevelColor(user.level || 1)}`}>
             <TierIcon className="h-3 w-3 text-white" />
@@ -103,11 +103,11 @@ function UserCard({
           </p>
 
           <div className="flex items-center gap-3 text-xs">
-            <span className="text-#DC143C bg-#8B0000/20 px-2 py-0.5 rounded-full">
+            <span className="text-#DC143C bg-[#8B0000]/20 px-2 py-0.5 rounded-full">
               Level {user.level || 1}
             </span>
             {user.highestScore && user.highestScore > 0 && (
-              <span className="text-#CD7F32 bg-#A97142/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="text-#CD7F32 bg-[#A97142]/20 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <Zap className="h-3 w-3" />
                 {user.highestScore}
               </span>
@@ -131,7 +131,7 @@ function UserCard({
             className={`rounded-xl transition-all ${
               isFollowing 
                 ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' 
-                : 'bg-gradient-to-r from-[#8B0000] to-#6B0000 hover:from-[#6B0000] hover:to-purple-700'
+                : 'bg-gradient-to-r from-[#8B0000] to-[#6B0000] hover:from-[#6B0000] hover:to-[#4A0404]'
             }`}
             data-testid={`button-follow-${user.id}`}
           >
@@ -282,7 +282,7 @@ export default function Discover() {
           data-testid="button-mode-trending"
           variant={mode === "trending" ? "default" : "outline"}
           onClick={() => { setMode("trending"); setSearchQuery(""); }}
-          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-[#8B0000] to-#6B0000" : "bg-white/5 border-white/20"}`}
+          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-[#8B0000] to-[#6B0000]" : "bg-white/5 border-white/20"}`}
         >
           <TrendingUp className="h-4 w-4 mr-1" />
           Trending
@@ -292,7 +292,7 @@ export default function Discover() {
             data-testid="button-mode-suggested"
             variant={mode === "suggested" ? "default" : "outline"}
             onClick={() => { setMode("suggested"); setSearchQuery(""); }}
-            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-[#8B0000] to-#6B0000" : "bg-white/5 border-white/20"}`}
+            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-[#8B0000] to-[#6B0000]" : "bg-white/5 border-white/20"}`}
           >
             <Sparkles className="h-4 w-4 mr-1" />
             For You

@@ -32,14 +32,14 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-[#2A0202]/30 to-purple-900/30 border-[#8B0000]/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-[#2A0202]/30 to-[#2A0202]/30 border-[#8B0000]/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Heart className="w-5 h-5 text-[#DC143C]" />
               <h3 className="text-lg font-semibold text-white">Your Bond with {partnerName}</h3>
             </div>
-            <Badge className="bg-#8B0000/20 text-purple-300 border-#8B0000/30">
+            <Badge className="bg-[#8B0000]/20 text-[#CD7F32] border-[#8B0000]/30">
               {report.bondTheme}
             </Badge>
           </div>
@@ -47,7 +47,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
           <div className="flex items-center gap-4 mb-6">
             <div className="flex-1">
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-gray-400">Compatibility</span>
+                <span className="text-[#A97142]/80">Compatibility</span>
                 <span className={`font-semibold ${compatibilityColor}`}>
                   {report.overallCompatibility}%
                 </span>
@@ -66,7 +66,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
                 className="flex items-start gap-3 bg-white/5 rounded-lg p-3"
               >
                 <Sparkles className="w-4 h-4 text-#DC143C mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-300">{dynamic}</p>
+                <p className="text-sm text-[#A97142]">{dynamic}</p>
               </motion.div>
             ))}
           </div>
@@ -82,7 +82,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
             </div>
             <ul className="space-y-2">
               {report.strengthAreas.map((strength, index) => (
-                <li key={index} className="text-xs text-gray-400 flex items-start gap-2">
+                <li key={index} className="text-xs text-[#A97142]/80 flex items-start gap-2">
                   <span className="text-green-400 mt-1">•</span>
                   {strength}
                 </li>
@@ -91,7 +91,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-amber-900/20 to-orange-900/20 border-#A97142/20">
+        <Card className="bg-gradient-to-br from-[#2A0202]/20 to-[#2A0202]/20 border-[#A97142]/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <AlertCircle className="w-4 h-4 text-#CD7F32" />
@@ -99,7 +99,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
             </div>
             <ul className="space-y-2">
               {report.growthAreas.map((area, index) => (
-                <li key={index} className="text-xs text-gray-400 flex items-start gap-2">
+                <li key={index} className="text-xs text-[#A97142]/80 flex items-start gap-2">
                   <span className="text-#CD7F32 mt-1">•</span>
                   {area}
                 </li>
@@ -109,7 +109,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
         </Card>
       </div>
 
-      <Card className="bg-gradient-to-br from-blue-900/20 to-[#2A0202]/20 border-#8B0000/20">
+      <Card className="bg-gradient-to-br from-blue-900/20 to-[#2A0202]/20 border-[#8B0000]/20">
         <CardContent className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -117,14 +117,14 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
                 <Zap className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">Timing Insight</span>
               </div>
-              <p className="text-xs text-gray-400">{report.timingInsight}</p>
+              <p className="text-xs text-[#A97142]/80">{report.timingInsight}</p>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <MessageCircle className="w-4 h-4 text-[#DC143C]" />
                 <span className="text-sm font-medium text-white">Communication</span>
               </div>
-              <p className="text-xs text-gray-400">{report.communicationStyle}</p>
+              <p className="text-xs text-[#A97142]/80">{report.communicationStyle}</p>
             </div>
           </div>
         </CardContent>

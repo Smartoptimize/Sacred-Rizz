@@ -37,7 +37,7 @@ interface UserAchievement {
 }
 
 const RARITY_COLORS: Record<string, { bg: string; border: string; text: string; glow: string }> = {
-  common: { bg: "from-gray-600/30 to-gray-700/30", border: "border-gray-500/50", text: "text-gray-300", glow: "" },
+  common: { bg: "from-[#3D0808]/30 to-[#1a0b0c]/30", border: "border-[#CD7F32]/30/50", text: "text-[#A97142]", glow: "" },
   uncommon: { bg: "from-green-600/30 to-green-700/30", border: "border-green-500/50", text: "text-green-400", glow: "shadow-green-500/20" },
   rare: { bg: "from-[#DC143C]/30 to-[#8B0000]/30", border: "border-[#DC143C]/50", text: "text-[#DC143C]", glow: "shadow-[#DC143C]/30" },
   epic: { bg: "from-[#8B0000]/30 to-[#6B0000]/30", border: "border-[#8B0000]/50", text: "text-[#DC143C]", glow: "shadow-[#8B0000]/40" },
@@ -139,18 +139,18 @@ export default function Achievements() {
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div>
             <p className="text-xl sm:text-2xl font-bold font-display text-glow-strong">{unlockedCount} / {totalAchievements}</p>
-            <p className="text-xs sm:text-sm text-gray-400">Unlocked</p>
+            <p className="text-xs sm:text-sm text-[#A97142]/80">Unlocked</p>
           </div>
           <div className="text-right">
             <p className="text-xl sm:text-2xl font-bold text-[#8B0000] text-glow-strong">{Math.round(progress)}%</p>
-            <p className="text-xs sm:text-sm text-gray-400">Complete</p>
+            <p className="text-xs sm:text-sm text-[#A97142]/80">Complete</p>
           </div>
         </div>
         <Progress value={progress} className="h-2 sm:h-3 bg-white/10" />
         
-        <div className="flex flex-wrap justify-between gap-2 mt-3 sm:mt-4 text-[10px] sm:text-xs text-gray-400">
+        <div className="flex flex-wrap justify-between gap-2 mt-3 sm:mt-4 text-[10px] sm:text-xs text-[#A97142]/80">
           <span className="flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full bg-gray-400" /> Common
+            <div className="w-2 h-2 rounded-full bg-[#3D0808]" /> Common
           </span>
           <span className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-full bg-green-400" /> Uncommon
@@ -186,7 +186,7 @@ export default function Achievements() {
               {rarity === "uncommon" && <Award className="h-5 w-5" />}
               {rarity === "common" && <Target className="h-5 w-5" />}
               {rarity}
-              <span className="text-sm font-normal text-gray-500 ml-2">
+              <span className="text-sm font-normal text-[#A97142]/60 ml-2">
                 ({achievements.filter(a => unlockedIds.has(a.id)).length}/{achievements.length})
               </span>
             </h2>
@@ -223,7 +223,7 @@ export default function Achievements() {
 
                     {!isUnlocked && (
                       <div className="absolute top-3 right-3 z-20">
-                        <Lock className="h-5 w-5 text-gray-400" />
+                        <Lock className="h-5 w-5 text-[#A97142]/80" />
                       </div>
                     )}
 
@@ -232,14 +232,14 @@ export default function Achievements() {
                         {achievement.icon}
                       </div>
                       <h3 className="font-display font-semibold text-sm mb-1 text-white text-shadow-glow">{achievement.title}</h3>
-                      <p className="text-xs text-gray-300 italic-whisper mb-1 line-clamp-2">{achievement.description}</p>
+                      <p className="text-xs text-[#A97142] italic-whisper mb-1 line-clamp-2">{achievement.description}</p>
                       
                       <div className={`text-xs ${colors.text} font-medium`}>
                         +{achievement.xpReward} XP
                       </div>
 
                       {isUnlocked && userAchievement && (
-                        <p className="text-xs text-gray-400 mt-1">
+                        <p className="text-xs text-[#A97142]/80 mt-1">
                           Unlocked {new Date(userAchievement.unlockedAt).toLocaleDateString()}
                         </p>
                       )}
@@ -277,9 +277,9 @@ export default function Achievements() {
           animate={{ opacity: 1 }}
           className="text-center py-20"
         >
-          <Sparkles className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-gray-400 mb-2">No Achievements Yet</h3>
-          <p className="text-gray-500">Complete practice sessions to start unlocking achievements!</p>
+          <Sparkles className="h-16 w-16 text-[#A97142]/50 mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-[#A97142]/80 mb-2">No Achievements Yet</h3>
+          <p className="text-[#A97142]/60">Complete practice sessions to start unlocking achievements!</p>
         </motion.div>
       )}
     </div>

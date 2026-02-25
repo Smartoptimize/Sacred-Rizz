@@ -144,7 +144,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
       ) : (
         <Button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[#8B0000] to-#DC143C"
+          className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
           data-testid="button-open-camera"
         >
           <Camera className="w-4 h-4 mr-2" />
@@ -165,8 +165,8 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
             {error ? (
               <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
                 <div>
-                  <Camera className="w-12 h-12 text-gray-500 mx-auto mb-4" />
-                  <p className="text-gray-400 text-sm">{error}</p>
+                  <Camera className="w-12 h-12 text-[#A97142]/60 mx-auto mb-4" />
+                  <p className="text-[#A97142]/80 text-sm">{error}</p>
                   <Button
                     onClick={startCamera}
                     className="mt-4"
@@ -218,7 +218,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={confirmPhoto}
-                  className="bg-gradient-to-r from-[#8B0000] to-#DC143C"
+                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
                   disabled={isUploading}
                   data-testid="button-confirm-photo"
                 >
@@ -242,7 +242,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={capturePhoto}
-                  className="bg-gradient-to-r from-[#8B0000] to-#DC143C px-8"
+                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] px-8"
                   disabled={!stream}
                   data-testid="button-capture-photo"
                 >
@@ -260,7 +260,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
             )}
           </div>
 
-          <p className="text-xs text-gray-500 text-center mt-2">
+          <p className="text-xs text-[#A97142]/60 text-center mt-2">
             Camera-only photos help keep our community authentic
           </p>
         </DialogContent>

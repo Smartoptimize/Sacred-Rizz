@@ -127,8 +127,8 @@ export default function Arena() {
   if (!isAuthenticated) {
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
-        <Swords className="h-16 w-16 mx-auto mb-4 text-gray-500" />
-        <p className="text-gray-400">Sign in to enter the Rizz Arena</p>
+        <Swords className="h-16 w-16 mx-auto mb-4 text-[#A97142]/60" />
+        <p className="text-[#A97142]/80">Sign in to enter the Rizz Arena</p>
         <a href="/api/login">
           <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
@@ -246,7 +246,7 @@ export default function Arena() {
                     <Flame className="h-5 w-5 text-orange-400 animate-pulse" />
                     LIVE DUEL
                   </h2>
-                  <span className="bg-red-500 px-3 py-1 rounded-full text-xs font-bold animate-pulse">
+                  <span className="bg-[#8B0000] px-3 py-1 rounded-full text-xs font-bold animate-pulse">
                     ROUND {activeDuel.currentRound}/{activeDuel.totalRounds}
                   </span>
                 </div>
@@ -333,7 +333,7 @@ export default function Arena() {
                   whileTap={{ scale: 0.98 }}
                   data-testid="button-match-type-casual"
                 >
-                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-red-400" />
+                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-[#DC143C]" />
                   <div className="text-white font-semibold">Casual</div>
                   <div className="text-xs text-white/60">Practice mode</div>
                 </motion.button>
@@ -409,7 +409,7 @@ export default function Arena() {
           {/* Live Duels to Spectate */}
           <div className="luxury-card p-6">
             <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-              <Eye className="h-5 w-5 text-red-400" />
+              <Eye className="h-5 w-5 text-[#DC143C]" />
               Live Duels
               <span className="ml-auto text-sm text-white/60">{activeDuels.length} active</span>
             </h2>
@@ -451,7 +451,7 @@ export default function Arena() {
                   >
                     <div className={`text-lg font-bold w-6 ${
                       index === 0 ? "text-[#CD7F32]" : 
-                      index === 1 ? "text-gray-400" : 
+                      index === 1 ? "text-[#A97142]/80" : 
                       index === 2 ? "text-orange-400" : "text-white/40"
                     }`}>
                       #{index + 1}
@@ -508,7 +508,7 @@ export default function Arena() {
           {/* Arena Rules */}
           <div className="luxury-card p-6">
             <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Shield className="h-5 w-5 text-red-400" />
+              <Shield className="h-5 w-5 text-[#DC143C]" />
               Arena Rules
             </h3>
             <ul className="space-y-2 text-sm text-white/70">
@@ -554,7 +554,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
           <div className="relative">
             <Avatar className="h-12 w-12 ring-2 ring-[#8B0000]">
               <AvatarImage src={duel.player1?.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-red-600">
+              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000]">
                 {duel.player1?.firstName?.[0] || "?"}
               </AvatarFallback>
             </Avatar>
@@ -632,7 +632,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         </div>
         <div className="flex items-center gap-2">
           <div className={`px-2 py-1 rounded-full text-xs font-semibold ${
-            duel.status === "active" ? "bg-red-500/20 text-red-400" :
+            duel.status === "active" ? "bg-[#8B0000]/20 text-[#DC143C]" :
             duel.status === "completed" ? "bg-emerald-500/20 text-emerald-400" :
             duel.status === "matched" ? "bg-[#CD7F32]/20 text-[#CD7F32]" :
             "bg-white/10 text-white/60"
@@ -646,7 +646,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         <Button
           size="sm"
           variant="outline"
-          className="w-full mt-3 border-red-500/50 text-red-400 hover:bg-red-500/20"
+          className="w-full mt-3 border-[#8B0000]/50 text-[#DC143C] hover:bg-[#8B0000]/20"
           data-testid={`button-spectate-${duel.id}`}
         >
           <Eye className="h-4 w-4 mr-2" />

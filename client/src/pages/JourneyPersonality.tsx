@@ -183,7 +183,7 @@ export default function JourneyPersonality() {
 
     return (
       <div className="min-h-screen flex flex-col bg-gradient-to-b from-[#0A0A0F] to-[#1A1A2F]">
-        <div className="p-4 border-b border-gray-800/30">
+        <div className="p-4 border-b border-[#CD7F32]/10/30">
           <div className="flex items-center gap-3">
             <div 
               className="w-10 h-10 rounded-full flex items-center justify-center"
@@ -193,12 +193,12 @@ export default function JourneyPersonality() {
             </div>
             <div>
               <h2 className="font-medium text-white">{assessment.title}</h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-[#A97142]/60">
                 Question {currentQuestion + 1} of {assessment.questions.length}
               </p>
             </div>
           </div>
-          <div className="mt-3 h-1 bg-gray-800 rounded-full overflow-hidden">
+          <div className="mt-3 h-1 bg-[#120808] rounded-full overflow-hidden">
             <div 
               className="h-full transition-all rounded-full"
               style={{ 
@@ -227,7 +227,7 @@ export default function JourneyPersonality() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
                   onClick={() => handleAnswer(option.value)}
-                  className="w-full p-4 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700/50 hover:border-[#8B0000]/50 transition-all text-left"
+                  className="w-full p-4 rounded-xl bg-[#120808]/50 hover:bg-[#1a0b0c]/50 border border-[#CD7F32]/15/50 hover:border-[#8B0000]/50 transition-all text-left"
                   style={{ 
                     "--hover-color": assessment.color,
                   } as React.CSSProperties}
@@ -251,13 +251,13 @@ export default function JourneyPersonality() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
             Discover Yourself
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#A97142]/80 text-sm">
             Saphira uses these insights to match you with compatible souls
           </p>
         </div>
@@ -289,10 +289,10 @@ export default function JourneyPersonality() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-medium text-white">{assessment.title}</h3>
-                    <p className="text-sm text-gray-400">{assessment.subtitle}</p>
+                    <p className="text-sm text-[#A97142]/80">{assessment.subtitle}</p>
                   </div>
                   {!isCompleted && (
-                    <ChevronRight className="h-5 w-5 text-gray-500" />
+                    <ChevronRight className="h-5 w-5 text-[#A97142]/60" />
                   )}
                 </div>
               </motion.div>
@@ -314,7 +314,7 @@ export default function JourneyPersonality() {
             <Button
               onClick={() => completeAllMutation.mutate()}
               disabled={completeAllMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {completeAllMutation.isPending ? (

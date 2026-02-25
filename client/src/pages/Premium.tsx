@@ -214,7 +214,7 @@ export default function Premium() {
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Date Evaluator</h3>
                   <p className="text-white/70 text-xs sm:text-sm italic-whisper">Post-date coaching with Saphira</p>
                 </div>
-                <ArrowRight className="h-6 w-6 text-red-400" />
+                <ArrowRight className="h-6 w-6 text-[#DC143C]" />
               </div>
             </motion.div>
           </Link>
@@ -390,8 +390,8 @@ export default function Premium() {
                   </motion.div>
                 ) : (
                   <div className="flex items-center gap-2 bg-[#8B0000]/20 px-4 py-2 rounded-full">
-                    <Lock className="h-5 w-5 text-red-400" />
-                    <span className="text-red-400 font-medium">Premium</span>
+                    <Lock className="h-5 w-5 text-[#DC143C]" />
+                    <span className="text-[#DC143C] font-medium">Premium</span>
                   </div>
                 )}
               </div>
@@ -473,7 +473,7 @@ export default function Premium() {
                 data-testid="button-subscribe"
                 onClick={() => checkoutMutation.mutate(selectedTier)}
                 disabled={checkoutMutation.isPending || !isAuthenticated}
-                className="px-12 py-6 text-lg bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#5C0000] hover:to-red-800 shadow-xl shadow-[#8B0000]/30"
+                className="px-12 py-6 text-lg bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#5C0000] hover:to-[#3D0808] shadow-xl shadow-[#8B0000]/30"
                 style={{ borderRadius: '20px' }}
               >
                 {checkoutMutation.isPending ? (

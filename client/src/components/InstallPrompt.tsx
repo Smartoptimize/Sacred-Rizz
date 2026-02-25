@@ -62,7 +62,7 @@ export default function InstallPrompt() {
         <div className="bg-gradient-to-br from-[#1a1528] to-[#0f0a15] border border-[#8B0000]/40 rounded-2xl p-4 shadow-2xl">
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 text-gray-400 hover:text-white"
+            className="absolute top-3 right-3 text-[#A97142]/80 hover:text-white"
             data-testid="button-dismiss-install"
           >
             <X className="w-5 h-5" />
@@ -74,7 +74,7 @@ export default function InstallPrompt() {
             </div>
             <div className="flex-1">
               <h3 className="text-white font-semibold text-lg">Install Sacred Rizz</h3>
-              <p className="text-gray-400 text-sm mt-1">
+              <p className="text-[#A97142]/80 text-sm mt-1">
                 Add to your home screen for the full mobile experience
               </p>
             </div>

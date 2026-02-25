@@ -421,7 +421,7 @@ export default function DatePrep() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <Card className="bg-gradient-to-r from-[#8B0000]/10 to-#DC143C/10 border-[#8B0000]/30">
+            <Card className="bg-gradient-to-r from-[#8B0000]/10 to-[#DC143C]/10 border-[#8B0000]/30">
               <CardContent className="p-6 text-center">
                 <Sparkles className="h-8 w-8 text-[#8B0000] mx-auto mb-3" />
                 <h3 className="text-lg font-bold mb-2">You're Ready!</h3>
@@ -429,7 +429,7 @@ export default function DatePrep() {
                   Go on your date and come back to check in with Saphira afterward.
                 </p>
                 <Link href="/journey/real-date">
-                  <Button className="bg-gradient-to-r from-[#8B0000] to-#DC143C">
+                  <Button className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]">
                     Go to Real Date
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>
