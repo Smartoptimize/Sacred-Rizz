@@ -67,11 +67,11 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
       animate={{ opacity: 1, y: 0 }}
       className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-[#6366F1]/10 rounded-full blur-3xl" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#8B0000]/10 rounded-full blur-3xl" />
       <div className="relative p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
               <Icon className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
@@ -275,7 +275,7 @@ export default function CosmicIdentity() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#6366F1]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8B0000]" />
       </div>
     );
   }
@@ -304,10 +304,10 @@ export default function CosmicIdentity() {
         className="relative overflow-hidden rounded-3xl mb-8"
       >
         <img src={cosmicImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/80 to-transparent" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
-            <Sparkles className="w-6 h-6 text-[#6366F1]" />
+            <Sparkles className="w-6 h-6 text-[#8B0000]" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
               Cosmic Identity
             </h1>
@@ -319,7 +319,7 @@ export default function CosmicIdentity() {
           
           {profile?.nickname && (
             <div className="mt-4 inline-block">
-              <Badge className="text-lg px-4 py-2 bg-gradient-to-r from-[#6366F1]/30 to-blue-600/30 border-[#6366F1]/50">
+              <Badge className="text-lg px-4 py-2 bg-gradient-to-r from-[#8B0000]/30 to-#DC143C/30 border-[#8B0000]/50">
                 <Sparkles className="w-4 h-4 mr-2" />
                 {profile.nickname}
               </Badge>
@@ -336,7 +336,7 @@ export default function CosmicIdentity() {
       >
         <div 
           onClick={() => setActiveTab("love-cards")}
-          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#6366F1] to-indigo-600 p-5 cursor-pointer hover:opacity-90 transition-opacity"
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#8B0000] to-[#6B0000] p-5 cursor-pointer hover:opacity-90 transition-opacity"
           data-testid="quick-love-cards"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -438,7 +438,7 @@ export default function CosmicIdentity() {
               <Button
                 onClick={() => saveBirthDataMutation.mutate()}
                 disabled={saveBirthDataMutation.isPending || calculateProfileMutation.isPending || (!birthDate && !profile?.birthData?.birthDate)}
-                className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                 data-testid="button-save-birth"
               >
                 {(saveBirthDataMutation.isPending || calculateProfileMutation.isPending) ? (
@@ -490,22 +490,22 @@ export default function CosmicIdentity() {
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4 mt-4">
-                  <div className="bg-gradient-to-br from-[#6366F1]/20 to-blue-600/20 rounded-xl p-4">
+                  <div className="bg-gradient-to-br from-[#8B0000]/20 to-#DC143C/20 rounded-xl p-4">
                     <div className="text-sm text-gray-400 mb-1">Dominant Element</div>
                     <div className="font-semibold text-xl">{profile.astroProfile.dominantElement}</div>
                   </div>
-                  <div className="bg-gradient-to-br from-indigo-600/20 to-blue-600/20 rounded-xl p-4">
+                  <div className="bg-gradient-to-br from-[#6B0000]/20 to-#DC143C/20 rounded-xl p-4">
                     <div className="text-sm text-gray-400 mb-1">Archetype</div>
                     <div className="font-semibold text-xl">{profile.astroProfile.astroArchetype}</div>
                   </div>
                 </div>
                 
                 {profile.astroProfile.loveCard && (
-                  <div className="mt-6 bg-gradient-to-br from-[#6366F1]/30 to-indigo-600/30 rounded-2xl p-6 border border-[#6366F1]/30">
+                  <div className="mt-6 bg-gradient-to-br from-[#8B0000]/30 to-[#6B0000]/30 rounded-2xl p-6 border border-[#8B0000]/30">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="text-4xl">💕</div>
                       <div>
-                        <div className="text-sm text-[#6366F1] uppercase tracking-wider">Your Love Card</div>
+                        <div className="text-sm text-[#8B0000] uppercase tracking-wider">Your Love Card</div>
                         <div className="text-2xl font-bold text-white">{profile.astroProfile.loveCard}</div>
                       </div>
                     </div>
@@ -533,10 +533,10 @@ export default function CosmicIdentity() {
           <ProfileCard title="Human Design" icon={Zap} completed={hasHD}>
             {hasHD ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-#DC143C/30 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-2">✨</div>
                   <div className="text-2xl font-bold text-white mb-1">{profile.humanDesign.type}</div>
-                  <div className="text-[#6366F1]">{profile.humanDesign.profile} Profile</div>
+                  <div className="text-[#8B0000]">{profile.humanDesign.profile} Profile</div>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
@@ -576,7 +576,7 @@ export default function CosmicIdentity() {
           <ProfileCard title="MBTI Type" icon={Brain} completed={mbti?.quizCompleted}>
             {mbti?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-#DC143C/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
                   <div className="text-gray-400 text-sm">Verified through assessment</div>
                 </div>
@@ -604,7 +604,7 @@ export default function CosmicIdentity() {
                     </div>
                     <Button
                       onClick={() => setActiveQuiz("mbti")}
-                      className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                      className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                       data-testid="button-take-mbti"
                     >
                       <Play className="w-4 h-4 mr-2" />
@@ -619,9 +619,9 @@ export default function CosmicIdentity() {
           <ProfileCard title="Enneagram Type" icon={Heart} completed={enneagram?.quizCompleted}>
             {enneagram?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-#DC143C/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">Type {enneagram.primaryType}</div>
-                  <div className="text-[#6366F1]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
+                  <div className="text-[#8B0000]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
                   <div className="text-gray-400 text-sm mt-2">Verified through assessment</div>
                 </div>
                 <Button
@@ -648,7 +648,7 @@ export default function CosmicIdentity() {
                     </div>
                     <Button
                       onClick={() => setActiveQuiz("enneagram")}
-                      className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                      className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                       data-testid="button-take-enneagram"
                     >
                       <Play className="w-4 h-4 mr-2" />
@@ -663,7 +663,7 @@ export default function CosmicIdentity() {
           <ProfileCard title="Love Language" icon={Heart} completed={loveLang?.quizCompleted}>
             {loveLang?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-#DC143C/30 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-2">💕</div>
                   <div className="text-2xl font-bold text-white mb-1">{LOVE_LANGUAGE_NAMES[loveLang.primaryType]}</div>
                   <div className="text-gray-400 text-sm">Verified through assessment</div>
@@ -692,7 +692,7 @@ export default function CosmicIdentity() {
                     </div>
                     <Button
                       onClick={() => setActiveQuiz("love_languages")}
-                      className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                      className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                       data-testid="button-take-love"
                     >
                       <Play className="w-4 h-4 mr-2" />
@@ -714,7 +714,7 @@ export default function CosmicIdentity() {
             
             <div className="bg-gradient-to-br from-amber-900/30 to-orange-600/20 rounded-xl p-5 mb-4">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-3xl">
+                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-#A97142 to-orange-600 flex items-center justify-center text-3xl">
                   🤚
                 </div>
                 <div>
@@ -723,7 +723,7 @@ export default function CosmicIdentity() {
                 </div>
               </div>
               <Button
-                className="w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+                className="w-full bg-gradient-to-r from-#A97142 to-orange-600 hover:from-#8C5E32 hover:to-orange-700"
                 data-testid="button-palm-reading"
                 disabled
               >
@@ -759,9 +759,9 @@ export default function CosmicIdentity() {
               relationship patterns, and love potential.
             </p>
             
-            <div className="bg-gradient-to-br from-[#6366F1]/30 to-indigo-600/20 rounded-xl p-5 mb-4">
+            <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#6B0000]/20 rounded-xl p-5 mb-4">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-[#6366F1] to-indigo-600 flex items-center justify-center text-3xl">
+                <div className="w-16 h-24 rounded-lg bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center text-3xl">
                   💕
                 </div>
                 <div>
@@ -770,7 +770,7 @@ export default function CosmicIdentity() {
                 </div>
               </div>
               <Button
-                className="w-full bg-gradient-to-r from-[#6366F1] to-indigo-600 hover:from-[#4338CA] hover:to-indigo-500"
+                className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000] hover:from-[#4A0404] hover:to-[#8B0000]"
                 data-testid="button-love-cards-reading"
                 onClick={() => window.location.href = '/divination?tool=love_cards'}
               >
@@ -804,10 +804,10 @@ export default function CosmicIdentity() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 border border-[#6366F1]/30"
+          className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-[#8B0000]/20 to-#DC143C/20 border border-[#8B0000]/30"
         >
           <div className="flex items-center gap-3 mb-3">
-            <Users className="w-6 h-6 text-[#6366F1]" />
+            <Users className="w-6 h-6 text-[#8B0000]" />
             <h3 className="text-lg font-semibold">Ready for Matching!</h3>
           </div>
           <p className="text-gray-400 mb-4">
@@ -815,7 +815,7 @@ export default function CosmicIdentity() {
             your unique combination of astrological, Human Design, and personality traits.
           </p>
           <Button 
-            className="bg-[#6366F1] hover:bg-[#4338CA]"
+            className="bg-[#8B0000] hover:bg-[#4A0404]"
             data-testid="button-find-matches"
           >
             <Sparkles className="w-4 h-4 mr-2" />

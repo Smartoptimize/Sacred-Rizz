@@ -105,7 +105,7 @@ export default function Gamification() {
         <motion.div 
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex items-center gap-2 text-indigo-400"
+          className="flex items-center gap-2 text-[#DC143C]"
         >
           <Sparkles className="h-6 w-6 animate-bounce" />
           <span className="italic">Preparing your temptations...</span>
@@ -134,7 +134,7 @@ export default function Gamification() {
         style={{ borderRadius: '24px' }}
       >
         <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 50%)' }}
@@ -163,7 +163,7 @@ export default function Gamification() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="mb-6 bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 border border-yellow-500/50 rounded-2xl p-4 flex items-center justify-between"
+          className="mb-6 bg-gradient-to-r from-#A97142/20 via-yellow-500/20 to-#A97142/20 border border-yellow-500/50 rounded-2xl p-4 flex items-center justify-between"
         >
           <div className="flex items-center gap-3">
             <div className="text-3xl animate-pulse">⚡👑⚡</div>
@@ -189,8 +189,8 @@ export default function Gamification() {
           <div className="flex items-center justify-between mb-3 sm:mb-4">
             <div className="flex items-center gap-2 sm:gap-3">
               <motion.div 
-                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#6366F1] flex items-center justify-center text-lg sm:text-2xl font-bold glow-pulse"
-                animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
+                className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#8B0000] flex items-center justify-center text-lg sm:text-2xl font-bold glow-pulse"
+                animate={{ boxShadow: ['0 0 20px rgba(139, 0, 0, 0.3)', '0 0 40px rgba(139, 0, 0, 0.5)', '0 0 20px rgba(139, 0, 0, 0.3)'] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
                 {gameStatus.level}
@@ -205,13 +205,13 @@ export default function Gamification() {
             </div>
             <div className="text-right">
               <p className="text-xs sm:text-sm text-gray-400">Total XP</p>
-              <p className="text-lg sm:text-xl font-bold text-[#6366F1]">{gameStatus.totalXp.toLocaleString()}</p>
+              <p className="text-lg sm:text-xl font-bold text-[#8B0000]">{gameStatus.totalXp.toLocaleString()}</p>
             </div>
           </div>
           <div className="space-y-2">
             <div className="flex justify-between text-xs sm:text-sm">
               <span className="text-gray-400">Progress to Level {gameStatus.level + 1}</span>
-              <span className="text-[#6366F1]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
+              <span className="text-[#8B0000]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
             </div>
             <Progress value={xpProgress} className="h-2 sm:h-3 bg-white/10" />
           </div>
@@ -259,7 +259,7 @@ export default function Gamification() {
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-xl font-semibold flex items-center gap-2">
-              <Gift className="h-5 w-5 text-[#6366F1]" />
+              <Gift className="h-5 w-5 text-[#8B0000]" />
               Daily Reward
             </h3>
             <span className="text-sm text-gray-400">Day {gameStatus.dailyBonusDay + 1} of 7</span>
@@ -271,7 +271,7 @@ export default function Gamification() {
                 key={day}
                 className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                   day <= gameStatus.dailyBonusDay
-                    ? "bg-[#6366F1] text-white"
+                    ? "bg-[#8B0000] text-white"
                     : day === gameStatus.dailyBonusDay + 1 && gameStatus.dailyBonusAvailable
                     ? "bg-yellow-500 text-black animate-pulse"
                     : "bg-white/10 text-gray-400"
@@ -286,7 +286,7 @@ export default function Gamification() {
             data-testid="button-claim-daily"
             onClick={() => claimDailyMutation.mutate()}
             disabled={!gameStatus.dailyBonusAvailable || claimDailyMutation.isPending}
-            className={`w-full ${gameStatus.dailyBonusAvailable ? "bg-[#6366F1]" : "bg-gray-600"}`}
+            className={`w-full ${gameStatus.dailyBonusAvailable ? "bg-[#8B0000]" : "bg-gray-600"}`}
           >
             {claimDailyMutation.isPending ? "Claiming..." : gameStatus.dailyBonusAvailable ? "Claim Reward!" : "Already Claimed Today"}
           </Button>
@@ -300,13 +300,13 @@ export default function Gamification() {
           className="bg-white/5 border border-white/10 rounded-2xl p-6"
         >
           <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
-            <TrendingUp className="h-5 w-5 text-indigo-400" />
+            <TrendingUp className="h-5 w-5 text-[#DC143C]" />
             Combo Multiplier
           </h3>
           
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-4xl font-bold text-indigo-400">{gameStatus.currentCombo}x</p>
+              <p className="text-4xl font-bold text-[#DC143C]">{gameStatus.currentCombo}x</p>
               <p className="text-sm text-gray-400">Current Combo</p>
             </div>
             <div className="text-right">
@@ -320,7 +320,7 @@ export default function Gamification() {
               <div
                 key={threshold}
                 className={`text-center p-2 rounded ${
-                  gameStatus.currentCombo >= threshold ? "bg-indigo-500/30" : "bg-white/5"
+                  gameStatus.currentCombo >= threshold ? "bg-[#8B0000]/30" : "bg-white/5"
                 }`}
               >
                 <p className="text-sm font-bold">{threshold}x</p>
@@ -361,7 +361,7 @@ export default function Gamification() {
               </div>
               <div className="flex items-center gap-4">
                 <div className="text-right">
-                  <p className="text-sm text-[#6366F1]">+{quest.xpReward} XP</p>
+                  <p className="text-sm text-[#8B0000]">+{quest.xpReward} XP</p>
                   <p className="text-xs text-yellow-400">+{quest.apReward} AP</p>
                 </div>
                 {quest.completed && !quest.claimed ? (
@@ -392,7 +392,7 @@ export default function Gamification() {
         style={{ borderRadius: '24px' }}
       >
         <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0A0505]/95 via-[#0A0505]/85 to-[#0A0505]/75" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
@@ -401,7 +401,7 @@ export default function Gamification() {
         />
         <div className="relative z-10 p-6">
           <h3 className="text-xl font-display font-semibold flex items-center gap-2 mb-4 text-glow">
-            <Users className="h-5 w-5 text-amber-400" />
+            <Users className="h-5 w-5 text-#CD7F32" />
             Referral Rewards
           </h3>
           
@@ -411,18 +411,18 @@ export default function Gamification() {
               <p className="text-xs text-gray-400 italic-whisper">Friends Invited</p>
             </div>
             <div className="luxury-card p-4 text-center">
-              <p className="text-3xl font-display font-bold text-amber-400">{referralStats?.totalXpEarned || 0}</p>
+              <p className="text-3xl font-display font-bold text-#CD7F32">{referralStats?.totalXpEarned || 0}</p>
               <p className="text-xs text-gray-400 italic-whisper">XP Earned</p>
             </div>
             <div className="luxury-card p-4 text-center">
-              <p className="text-3xl font-display font-bold text-indigo-400">{referralStats?.totalApEarned || 0}</p>
+              <p className="text-3xl font-display font-bold text-[#DC143C]">{referralStats?.totalApEarned || 0}</p>
               <p className="text-xs text-gray-400 italic-whisper">AP Earned</p>
             </div>
           </div>
           
           <Button
             onClick={() => setShowInviteModal(true)}
-            className="w-full bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 hover:from-amber-500 hover:via-amber-400 hover:to-amber-500 text-black font-display font-bold glow-pulse"
+            className="w-full bg-gradient-to-r from-#8C5E32 via-#A97142 to-#8C5E32 hover:from-#A97142 hover:via-#CD7F32 hover:to-#A97142 text-black font-display font-bold glow-pulse"
             data-testid="button-invite-friends-gamification"
           >
             <Gift className="w-4 h-4 mr-2" />
@@ -466,7 +466,7 @@ export default function Gamification() {
             data-testid="button-god-mode-24h"
             onClick={() => activateGodModeMutation.mutate(24)}
             disabled={gameStatus.godModeActive || gameStatus.ap < 500}
-            className="flex-1 bg-gradient-to-r from-yellow-600 to-amber-600 hover:from-yellow-500 hover:to-amber-500"
+            className="flex-1 bg-gradient-to-r from-yellow-600 to-#8C5E32 hover:from-yellow-500 hover:to-#A97142"
           >
             24 Hours - 500 AP
           </Button>
@@ -474,7 +474,7 @@ export default function Gamification() {
             data-testid="button-god-mode-week"
             onClick={() => activateGodModeMutation.mutate(168)}
             disabled={gameStatus.godModeActive || gameStatus.ap < 2500}
-            className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400"
+            className="flex-1 bg-gradient-to-r from-#A97142 to-orange-500 hover:from-#CD7F32 hover:to-orange-400"
           >
             7 Days - 2500 AP
           </Button>
@@ -502,15 +502,15 @@ export default function Gamification() {
 function ImageStatCard({ image, label, value }: { image: string; label: string; value: number }) {
   return (
     <motion.div 
-      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(240, 77, 152, 0.2)" }}
+      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(139, 0, 0, 0.2)" }}
       className="relative overflow-hidden h-28"
       style={{ borderRadius: '20px' }}
     >
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505]/95 via-[#0A0505]/60 to-[#0A0505]/30" />
       <motion.div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}
+        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(139, 0, 0, 0.15) 0%, transparent 50%)' }}
         animate={{ opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 3, repeat: Infinity }}
       />

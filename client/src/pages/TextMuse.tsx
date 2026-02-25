@@ -107,7 +107,7 @@ export default function TextMuse() {
         <MessageCircle className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to access the Text Message Muse</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
+          <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
       </div>
     );
@@ -121,13 +121,13 @@ export default function TextMuse() {
           animate={{ opacity: 1, scale: 1 }}
           className="luxury-card p-8"
         >
-          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-[#6366F1]" />
+          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-[#8B0000]" />
           <h2 className="text-2xl font-display font-bold text-white mb-2">Premium Feature</h2>
           <p className="text-gray-400 mb-6 italic-whisper">
             The Text Message Muse is an exclusive feature for Amara Collective members.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#6366F1] to-blue-600">
+            <Button className="bg-gradient-to-r from-[#8B0000] to-#DC143C">
               Join the Collective
             </Button>
           </Link>
@@ -145,10 +145,10 @@ export default function TextMuse() {
         style={{ borderRadius: '24px' }}
       >
         <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.3) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%)' }}
           animate={{ opacity: [0.4, 0.8, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
@@ -171,7 +171,7 @@ export default function TextMuse() {
                 data-testid="button-new-conversation"
                 size="sm"
                 onClick={() => setShowNewConversation(true)}
-                className="bg-[#6366F1] hover:bg-[#4338CA]"
+                className="bg-[#8B0000] hover:bg-[#4A0404]"
               >
                 <Plus className="h-4 w-4" />
               </Button>
@@ -214,7 +214,7 @@ export default function TextMuse() {
                       size="sm"
                       onClick={() => createConversationMutation.mutate({ contactName: newContactName, conversationGoal: newGoal })}
                       disabled={!newContactName || createConversationMutation.isPending}
-                      className="flex-1 bg-[#6366F1]"
+                      className="flex-1 bg-[#8B0000]"
                     >
                       Create
                     </Button>
@@ -241,14 +241,14 @@ export default function TextMuse() {
                     data-testid={`conversation-${conv.id}`}
                     className={`p-3 rounded-xl cursor-pointer transition-all ${
                       selectedConversation === conv.id
-                        ? "bg-[#6366F1]/20 border border-[#6366F1]/50"
+                        ? "bg-[#8B0000]/20 border border-[#8B0000]/50"
                         : "bg-white/5 border border-white/10 hover:bg-white/10"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-white">{conv.contactName}</span>
                       {conv.successfulDate && (
-                        <Heart className="h-4 w-4 text-[#6366F1] fill-[#6366F1]" />
+                        <Heart className="h-4 w-4 text-[#8B0000] fill-[#8B0000]" />
                       )}
                     </div>
                     <p className="text-xs text-gray-400 truncate">{conv.conversationGoal}</p>
@@ -277,7 +277,7 @@ export default function TextMuse() {
                     <p className="text-sm text-gray-400">{currentConversation?.conversationGoal}</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
-                    <Target className="h-4 w-4 text-[#6366F1]" />
+                    <Target className="h-4 w-4 text-[#8B0000]" />
                     <span className="text-white">Ladder Step 1</span>
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export default function TextMuse() {
                       key={step.step}
                       className={`flex-shrink-0 px-3 py-2 rounded-lg text-xs ${
                         step.step === 1
-                          ? "bg-[#6366F1]/20 text-[#6366F1] border border-[#6366F1]/50"
+                          ? "bg-[#8B0000]/20 text-[#8B0000] border border-[#8B0000]/50"
                           : "bg-white/5 text-gray-400 border border-white/10"
                       }`}
                     >
@@ -315,7 +315,7 @@ export default function TextMuse() {
                         className={`p-4 rounded-xl ${
                           message.sender === "them"
                             ? "bg-white/5 border border-white/10 mr-8"
-                            : "bg-[#6366F1]/10 border border-[#6366F1]/30 ml-8"
+                            : "bg-[#8B0000]/10 border border-[#8B0000]/30 ml-8"
                         }`}
                       >
                         <div className="flex items-center gap-2 mb-2">
@@ -337,8 +337,8 @@ export default function TextMuse() {
                         {message.sentimentAnalysis && (
                           <div className="mt-3 p-3 bg-white/5 rounded-lg">
                             <div className="flex items-center gap-2 mb-2">
-                              <Sparkles className="h-4 w-4 text-[#6366F1]" />
-                              <span className="text-xs font-medium text-[#6366F1]">Saphira's Insight</span>
+                              <Sparkles className="h-4 w-4 text-[#8B0000]" />
+                              <span className="text-xs font-medium text-[#8B0000]">Saphira's Insight</span>
                             </div>
                             <p className="text-sm text-gray-300 italic-whisper">
                               {message.sentimentAnalysis.insight}
@@ -347,11 +347,11 @@ export default function TextMuse() {
                         )}
 
                         {message.suggestedReply && (
-                          <div className="mt-3 p-3 bg-[#6366F1]/10 rounded-lg border border-[#6366F1]/30">
+                          <div className="mt-3 p-3 bg-[#8B0000]/10 rounded-lg border border-[#8B0000]/30">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
-                                <Zap className="h-4 w-4 text-amber-400" />
-                                <span className="text-xs font-medium text-amber-400">Suggested Reply</span>
+                                <Zap className="h-4 w-4 text-#CD7F32" />
+                                <span className="text-xs font-medium text-#CD7F32">Suggested Reply</span>
                               </div>
                               <Button
                                 size="sm"
@@ -394,7 +394,7 @@ export default function TextMuse() {
                     data-testid="button-add-my-message"
                     size="sm"
                     variant="outline"
-                    className="border-[#6366F1]/50 bg-[#6366F1]/10 text-[#6366F1]"
+                    className="border-[#8B0000]/50 bg-[#8B0000]/10 text-[#8B0000]"
                   >
                     + My Message
                   </Button>
@@ -432,7 +432,7 @@ export default function TextMuse() {
                       sender: "them"
                     })}
                     disabled={!newMessage || sendMessageMutation.isPending}
-                    className="bg-[#6366F1] hover:bg-[#4338CA] self-end"
+                    className="bg-[#8B0000] hover:bg-[#4A0404] self-end"
                   >
                     {sendMessageMutation.isPending ? (
                       <Sparkles className="h-5 w-5 animate-spin" />

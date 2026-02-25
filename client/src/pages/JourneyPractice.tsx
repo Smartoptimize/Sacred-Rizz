@@ -48,7 +48,7 @@ export default function JourneyPractice() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-md mx-auto text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
               <Sparkles className="h-10 w-10 text-white" />
             </div>
             
@@ -68,8 +68,8 @@ export default function JourneyPractice() {
                   transition={{ delay: idx * 0.15 }}
                   className="flex items-start gap-3 p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#6366F1]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Star className="h-3 w-3 text-[#6366F1]" />
+                  <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Star className="h-3 w-3 text-[#8B0000]" />
                   </div>
                   <p className="text-sm text-gray-300">{tip}</p>
                 </motion.div>
@@ -78,7 +78,7 @@ export default function JourneyPractice() {
 
             <Link href="/score">
               <Button 
-                className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90 py-6 text-lg"
+                className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:opacity-90 py-6 text-lg"
                 data-testid="button-start-practice"
               >
                 <Mic className="h-5 w-5 mr-2" />
@@ -99,7 +99,7 @@ export default function JourneyPractice() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
             <Target className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
@@ -113,7 +113,7 @@ export default function JourneyPractice() {
         <div className="luxury-card p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-medium text-white">Progress to Real Dates</h3>
-            <span className="text-sm text-[#6366F1]">
+            <span className="text-sm text-[#8B0000]">
               {sessionsCompleted}/{sessionsRequired}
             </span>
           </div>
@@ -124,7 +124,7 @@ export default function JourneyPractice() {
                 key={idx}
                 className={`flex-1 h-3 rounded-full ${
                   idx < sessionsCompleted 
-                    ? "bg-gradient-to-r from-[#6366F1] to-blue-600" 
+                    ? "bg-gradient-to-r from-[#8B0000] to-#DC143C" 
                     : "bg-gray-700"
                 }`}
               />
@@ -147,11 +147,11 @@ export default function JourneyPractice() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setShowPreCoaching(true)}
-          className="luxury-card p-6 cursor-pointer border-[#6366F1]/30 hover:border-[#6366F1]/50 transition-all mb-6"
+          className="luxury-card p-6 cursor-pointer border-[#8B0000]/30 hover:border-[#8B0000]/50 transition-all mb-6"
           data-testid="card-start-practice"
         >
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
               <Mic className="h-7 w-7 text-white" />
             </div>
             <div className="flex-1">
@@ -162,7 +162,7 @@ export default function JourneyPractice() {
                 Saphira will coach you, then role-play a speed date
               </p>
             </div>
-            <Play className="h-6 w-6 text-[#6366F1]" />
+            <Play className="h-6 w-6 text-[#8B0000]" />
           </div>
         </motion.div>
 

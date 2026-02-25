@@ -72,13 +72,13 @@ export default function RealDate() {
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-2xl mx-auto"
         >
-          <Card className="bg-gradient-to-br from-[#6366F1]/20 to-blue-600/20 border-[#6366F1]/30">
+          <Card className="bg-gradient-to-br from-[#8B0000]/20 to-#DC143C/20 border-[#8B0000]/30">
             <CardContent className="p-8 text-center">
               <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: "spring" }}
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center"
               >
                 <Trophy className="h-10 w-10 text-white" />
               </motion.div>
@@ -91,7 +91,7 @@ export default function RealDate() {
 
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-background/50 rounded-lg p-4">
-                  <p className="text-2xl font-bold text-[#6366F1]">+{xpEarned}</p>
+                  <p className="text-2xl font-bold text-[#8B0000]">+{xpEarned}</p>
                   <p className="text-sm text-muted-foreground">XP Earned</p>
                 </div>
                 <div className="bg-background/50 rounded-lg p-4">
@@ -113,7 +113,7 @@ export default function RealDate() {
 
               <div className="bg-background/30 rounded-lg p-4 mb-6 text-left">
                 <h3 className="font-semibold mb-2 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#6366F1]" />
+                  <Sparkles className="h-4 w-4 text-[#8B0000]" />
                   Saphira's Message
                 </h3>
                 <p className="text-sm text-muted-foreground">
@@ -146,7 +146,7 @@ export default function RealDate() {
               )}
 
               <Link href="/journey">
-                <Button className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600">
+                <Button className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C">
                   Back to Journey
                   <ChevronRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -171,7 +171,7 @@ export default function RealDate() {
           className="max-w-2xl mx-auto"
         >
           <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
               <Heart className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold mb-2">Date Debrief</h1>
@@ -230,7 +230,7 @@ export default function RealDate() {
                           }
                           className={
                             reflection.howItWent === option.value
-                              ? "bg-[#6366F1]"
+                              ? "bg-[#8B0000]"
                               : ""
                           }
                           data-testid={`how-${option.value}`}
@@ -272,7 +272,7 @@ export default function RealDate() {
                       What was the best moment?
                     </label>
                     <textarea
-                      className="w-full p-3 rounded-lg bg-muted/50 border border-border focus:border-[#6366F1] focus:outline-none resize-none"
+                      className="w-full p-3 rounded-lg bg-muted/50 border border-border focus:border-[#8B0000] focus:outline-none resize-none"
                       rows={3}
                       placeholder="e.g., When we both laughed at the same thing..."
                       value={reflection.bestMoment || ""}
@@ -288,7 +288,7 @@ export default function RealDate() {
                       What did you learn about yourself?
                     </label>
                     <textarea
-                      className="w-full p-3 rounded-lg bg-muted/50 border border-border focus:border-[#6366F1] focus:outline-none resize-none"
+                      className="w-full p-3 rounded-lg bg-muted/50 border border-border focus:border-[#8B0000] focus:outline-none resize-none"
                       rows={3}
                       placeholder="e.g., I realized I'm actually pretty good at..."
                       value={reflection.whatLearned || ""}
@@ -326,7 +326,7 @@ export default function RealDate() {
 
                   <Button
                     onClick={handleSubmitReflection}
-                    className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600"
+                    className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C"
                     disabled={!reflection.howItWent || !reflection.chemistry}
                     data-testid="submit-reflection"
                   >
@@ -377,7 +377,7 @@ export default function RealDate() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
             <MapPin className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">Real Date</h1>
@@ -386,10 +386,10 @@ export default function RealDate() {
           </p>
         </div>
 
-        <Card className="mb-6 bg-gradient-to-r from-[#6366F1]/10 to-indigo-500/10 border-[#6366F1]/20">
+        <Card className="mb-6 bg-gradient-to-r from-[#8B0000]/10 to-[#8B0000]/10 border-[#8B0000]/20">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <Sparkles className="h-5 w-5 text-[#6366F1] mt-0.5" />
+              <Sparkles className="h-5 w-5 text-[#8B0000] mt-0.5" />
               <div>
                 <p className="text-sm font-medium">Saphira Believes in You</p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -408,8 +408,8 @@ export default function RealDate() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
-                  <Check className="h-4 w-4 text-indigo-400" />
+                <div className="w-8 h-8 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0">
+                  <Check className="h-4 w-4 text-[#DC143C]" />
                 </div>
                 <div>
                   <h3 className="font-medium">Review Your Prep</h3>
@@ -417,7 +417,7 @@ export default function RealDate() {
                     Revisit the Real Date Prep modules for a quick refresher
                   </p>
                   <Link href="/journey/date-prep">
-                    <Button variant="link" className="p-0 h-auto text-[#6366F1]">
+                    <Button variant="link" className="p-0 h-auto text-[#8B0000]">
                       Go to Date Prep →
                     </Button>
                   </Link>
@@ -429,8 +429,8 @@ export default function RealDate() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
-                  <MessageCircle className="h-4 w-4 text-indigo-400" />
+                <div className="w-8 h-8 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0">
+                  <MessageCircle className="h-4 w-4 text-[#DC143C]" />
                 </div>
                 <div>
                   <h3 className="font-medium">Quick Reminders</h3>
@@ -446,16 +446,16 @@ export default function RealDate() {
           </Card>
         </div>
 
-        <Card className="mb-6 border-dashed border-2 border-[#6366F1]/30">
+        <Card className="mb-6 border-dashed border-2 border-[#8B0000]/30">
           <CardContent className="p-6 text-center">
-            <Heart className="h-8 w-8 text-[#6366F1] mx-auto mb-3" />
+            <Heart className="h-8 w-8 text-[#8B0000] mx-auto mb-3" />
             <h3 className="font-semibold mb-2">Been on Your Date?</h3>
             <p className="text-sm text-muted-foreground mb-4">
               Debrief with Saphira to track your progress and earn XP
             </p>
             <Button
               onClick={handleCheckin}
-              className="bg-gradient-to-r from-[#6366F1] to-blue-600"
+              className="bg-gradient-to-r from-[#8B0000] to-#DC143C"
               data-testid="debrief-button"
             >
               Start Debrief

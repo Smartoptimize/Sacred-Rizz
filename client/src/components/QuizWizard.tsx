@@ -129,8 +129,8 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0B0714] flex flex-col">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#6366F1]/10 via-indigo-900/20 to-transparent" />
+    <div className="fixed inset-0 z-50 bg-[#0A0505] flex flex-col">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#8B0000]/10 via-[#2A0202]/20 to-transparent" />
       
       <div className="relative z-10 flex flex-col h-full">
         <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -169,7 +169,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 className="w-full max-w-lg"
               >
                 <div className="text-center mb-8">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center text-2xl font-bold">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center text-2xl font-bold">
                     {currentIndex + 1}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-white leading-relaxed">
@@ -182,7 +182,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     onClick={() => handleAnswer('A')}
                     className={`w-full p-5 rounded-2xl text-left transition-all duration-200 border-2 ${
                       responses[currentQuestion.id] === 'A'
-                        ? 'border-[#6366F1] bg-[#6366F1]/20'
+                        ? 'border-[#8B0000] bg-[#8B0000]/20'
                         : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
                     }`}
                     data-testid="button-option-a"
@@ -190,7 +190,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     <div className="flex items-center gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
                         responses[currentQuestion.id] === 'A'
-                          ? 'bg-[#6366F1] text-white'
+                          ? 'bg-[#8B0000] text-white'
                           : 'bg-white/10 text-gray-400'
                       }`}>
                         A
@@ -203,7 +203,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     onClick={() => handleAnswer('B')}
                     className={`w-full p-5 rounded-2xl text-left transition-all duration-200 border-2 ${
                       responses[currentQuestion.id] === 'B'
-                        ? 'border-[#6366F1] bg-[#6366F1]/20'
+                        ? 'border-[#8B0000] bg-[#8B0000]/20'
                         : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
                     }`}
                     data-testid="button-option-b"
@@ -211,7 +211,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     <div className="flex items-center gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
                         responses[currentQuestion.id] === 'B'
-                          ? 'bg-[#6366F1] text-white'
+                          ? 'bg-[#8B0000] text-white'
                           : 'bg-white/10 text-gray-400'
                       }`}>
                         B
@@ -227,13 +227,13 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center"
               >
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
                   <Sparkles className="w-12 h-12 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2">
                   {config.resultPrefix}
                 </h3>
-                <div className="text-4xl font-bold text-glow-strong bg-gradient-to-r from-[#6366F1] to-indigo-400 bg-clip-text text-transparent mb-4">
+                <div className="text-4xl font-bold text-glow-strong bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent mb-4">
                   {resultName}
                 </div>
                 <p className="text-gray-400 mb-8">
@@ -241,7 +241,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 </p>
                 <Button
                   onClick={onClose}
-                  className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                  className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                   data-testid="button-finish-quiz"
                 >
                   <Check className="w-4 h-4 mr-2" />
@@ -270,7 +270,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 <Button
                   onClick={handleComplete}
                   disabled={isSubmitting}
-                  className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                  className="bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                   data-testid="button-submit-quiz"
                 >
                   {isSubmitting ? (

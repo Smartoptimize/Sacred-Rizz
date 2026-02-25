@@ -229,7 +229,7 @@ export default function DatePrep() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center">
             <HeartHandshake className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">
@@ -249,7 +249,7 @@ export default function DatePrep() {
           description="Get personalized coaching from Saphira before your date."
         />
 
-        <Card className="mb-6 bg-gradient-to-r from-indigo-500/10 to-indigo-500/10 border-indigo-500/20">
+        <Card className="mb-6 bg-gradient-to-r from-[#8B0000]/10 to-[#8B0000]/10 border-[#8B0000]/20">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium">Your Progress</span>
@@ -259,7 +259,7 @@ export default function DatePrep() {
             </div>
             <Progress value={progress} className="h-2" />
             {allCompleted && (
-              <p className="text-sm text-indigo-400 mt-2 flex items-center gap-1">
+              <p className="text-sm text-[#DC143C] mt-2 flex items-center gap-1">
                 <Check className="h-4 w-4" />
                 You're ready for your Real Date!
               </p>
@@ -286,7 +286,7 @@ export default function DatePrep() {
                   </button>
 
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center">
                       <activeModuleData.icon className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -307,8 +307,8 @@ export default function DatePrep() {
                         transition={{ delay: i * 0.1 }}
                         className="flex gap-3"
                       >
-                        <div className="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className="text-xs text-indigo-400">{i + 1}</span>
+                        <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <span className="text-xs text-[#DC143C]">{i + 1}</span>
                         </div>
                         <p className="text-sm leading-relaxed">{item}</p>
                       </motion.div>
@@ -326,7 +326,7 @@ export default function DatePrep() {
                           transition={{ delay: 0.5 + i * 0.05 }}
                           className="flex items-start gap-2 text-sm bg-muted/30 rounded-lg p-3"
                         >
-                          <Check className="h-4 w-4 text-indigo-400 mt-0.5 flex-shrink-0" />
+                          <Check className="h-4 w-4 text-[#DC143C] mt-0.5 flex-shrink-0" />
                           <span>{tip}</span>
                         </motion.div>
                       ))}
@@ -335,7 +335,7 @@ export default function DatePrep() {
 
                   <Button
                     onClick={() => handleCompleteModule(activeModuleData.id)}
-                    className="w-full bg-gradient-to-r from-indigo-500 to-indigo-600"
+                    className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
                     disabled={completedModules.has(activeModuleData.id)}
                     data-testid={`complete-module-${activeModuleData.id}`}
                   >
@@ -372,8 +372,8 @@ export default function DatePrep() {
                     transition={{ delay: index * 0.1 }}
                   >
                     <Card
-                      className={`cursor-pointer transition-all hover:border-indigo-500/50 ${
-                        isCompleted ? "border-indigo-500/30 bg-indigo-500/5" : ""
+                      className={`cursor-pointer transition-all hover:border-[#8B0000]/50 ${
+                        isCompleted ? "border-[#8B0000]/30 bg-[#8B0000]/5" : ""
                       }`}
                       onClick={() => setActiveModule(module.id)}
                       data-testid={`module-card-${module.id}`}
@@ -383,14 +383,14 @@ export default function DatePrep() {
                           <div
                             className={`w-12 h-12 rounded-full flex items-center justify-center ${
                               isCompleted
-                                ? "bg-indigo-500"
-                                : "bg-gradient-to-br from-indigo-500/20 to-indigo-600/20"
+                                ? "bg-[#8B0000]"
+                                : "bg-gradient-to-br from-[#8B0000]/20 to-[#6B0000]/20"
                             }`}
                           >
                             {isCompleted ? (
                               <Check className="h-6 w-6 text-white" />
                             ) : (
-                              <module.icon className="h-6 w-6 text-indigo-400" />
+                              <module.icon className="h-6 w-6 text-[#DC143C]" />
                             )}
                           </div>
                           <div className="flex-1">
@@ -421,15 +421,15 @@ export default function DatePrep() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <Card className="bg-gradient-to-r from-[#6366F1]/10 to-blue-600/10 border-[#6366F1]/30">
+            <Card className="bg-gradient-to-r from-[#8B0000]/10 to-#DC143C/10 border-[#8B0000]/30">
               <CardContent className="p-6 text-center">
-                <Sparkles className="h-8 w-8 text-[#6366F1] mx-auto mb-3" />
+                <Sparkles className="h-8 w-8 text-[#8B0000] mx-auto mb-3" />
                 <h3 className="text-lg font-bold mb-2">You're Ready!</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   Go on your date and come back to check in with Saphira afterward.
                 </p>
                 <Link href="/journey/real-date">
-                  <Button className="bg-gradient-to-r from-[#6366F1] to-blue-600">
+                  <Button className="bg-gradient-to-r from-[#8B0000] to-#DC143C">
                     Go to Real Date
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>

@@ -25,7 +25,7 @@ export default function PatternReading() {
 
   if (isLoading) {
     return (
-      <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 animate-pulse">
+      <Card className="bg-gradient-to-br from-purple-900/30 to-[#2A0202]/30 border-#8B0000/30 animate-pulse">
         <CardContent className="p-6 h-48" />
       </Card>
     );
@@ -39,12 +39,12 @@ export default function PatternReading() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-purple-900/30 to-[#2A0202]/30 border-#8B0000/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5 text-purple-400" />
+            <Sparkles className="w-5 h-5 text-#DC143C" />
             <h3 className="text-lg font-semibold text-white">Your Pattern Today</h3>
-            <span className="ml-auto text-sm text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded-full">
+            <span className="ml-auto text-sm text-purple-300 bg-#8B0000/20 px-2 py-0.5 rounded-full">
               {reading.cosmicMood}
             </span>
           </div>
@@ -56,7 +56,7 @@ export default function PatternReading() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white/5 rounded-xl p-4">
               <div className="flex items-center gap-2 mb-2">
-                <TrendingUp className="w-4 h-4 text-amber-400" />
+                <TrendingUp className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.timingTheme.theme}</span>
               </div>
               <p className="text-xs text-gray-400 mb-2">{reading.timingTheme.description}</p>
@@ -65,7 +65,7 @@ export default function PatternReading() {
 
             <div className="bg-white/5 rounded-xl p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Moon className="w-4 h-4 text-blue-400" />
+                <Moon className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.dailyEnergy.energy}</span>
               </div>
               <p className="text-xs text-gray-400 mb-2">{reading.dailyEnergy.advice}</p>
@@ -76,10 +76,10 @@ export default function PatternReading() {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="bg-gradient-to-br from-indigo-900/20 to-indigo-900/20 border-indigo-500/20">
+        <Card className="bg-gradient-to-br from-[#2A0202]/20 to-[#2A0202]/20 border-[#8B0000]/20">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Heart className="w-4 h-4 text-indigo-400" />
+              <Heart className="w-4 h-4 text-[#DC143C]" />
               <span className="text-sm font-medium text-white">Growth Edge</span>
             </div>
             <p className="text-sm text-gray-300">{reading.growthEdge}</p>

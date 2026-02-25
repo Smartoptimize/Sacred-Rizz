@@ -84,10 +84,10 @@ const LOVE_LANGUAGE_NAMES: Record<string, string> = {
 
 function CosmicBadge({ label, value, color = "pink" }: { label: string; value: string; color?: string }) {
   const colors: Record<string, string> = {
-    pink: "from-[#6366F1]/20 to-blue-600/20 border-[#6366F1]/30 text-[#6366F1]",
-    purple: "from-indigo-600/20 to-indigo-600/20 border-indigo-500/30 text-indigo-400",
-    amber: "from-amber-600/20 to-yellow-600/20 border-amber-500/30 text-amber-400",
-    blue: "from-blue-600/20 to-cyan-600/20 border-blue-500/30 text-blue-400",
+    pink: "from-[#8B0000]/20 to-[#DC143C]/20 border-[#8B0000]/30 text-[#8B0000]",
+    purple: "from-red-600/20 to-red-600/20 border-red-500/30 text-red-400",
+    amber: "from-[#CD7F32]/20 to-yellow-600/20 border-[#CD7F32]/30 text-[#CD7F32]",
+    blue: "from-[#DC143C]/20 to-cyan-600/20 border-#8B0000/30 text-#CD7F32",
     green: "from-emerald-600/20 to-green-600/20 border-emerald-500/30 text-emerald-400",
   };
   return (
@@ -131,10 +131,10 @@ function SocialLinks({ user }: { user: UserType }) {
                 href={`https://instagram.com/${(user as any).instagramHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#6366F1]/20 to-[#FF6B6B]/20 flex items-center justify-center hover:from-[#6366F1]/40 hover:to-[#FF6B6B]/40 transition-colors"
+                className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#8B0000]/20 to-[#FF6B6B]/20 flex items-center justify-center hover:from-[#8B0000]/40 hover:to-[#FF6B6B]/40 transition-colors"
                 data-testid="link-instagram"
               >
-                <Instagram className="w-4 h-4 text-[#6366F1]" />
+                <Instagram className="w-4 h-4 text-[#8B0000]" />
               </a>
             </TooltipTrigger>
             <TooltipContent>@{(user as any).instagramHandle}</TooltipContent>
@@ -210,11 +210,11 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
       animate={{ opacity: 1, y: 0 }}
       className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-[#6366F1]/10 rounded-full blur-3xl" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#8B0000]/10 rounded-full blur-3xl" />
       <div className="relative p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
               <Icon className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
@@ -396,7 +396,7 @@ export default function Profile() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-pulse text-[#6366F1]">Loading profile...</div>
+        <div className="animate-pulse text-[#8B0000]">Loading profile...</div>
       </div>
     );
   }
@@ -437,23 +437,23 @@ export default function Profile() {
         style={{ borderRadius: '24px' }}
       >
         <img src={moonImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/50" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.25) 0%, transparent 60%)' }}
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.25) 0%, transparent 60%)' }}
           animate={{ opacity: [0.4, 0.8, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
         <div className="relative z-10 p-4 sm:p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
           <motion.div
-            animate={{ boxShadow: ['0 0 20px rgba(240, 77, 152, 0.3)', '0 0 40px rgba(240, 77, 152, 0.5)', '0 0 20px rgba(240, 77, 152, 0.3)'] }}
+            animate={{ boxShadow: ['0 0 20px rgba(139, 0, 0, 0.3)', '0 0 40px rgba(139, 0, 0, 0.5)', '0 0 20px rgba(139, 0, 0, 0.3)'] }}
             transition={{ duration: 2.5, repeat: Infinity }}
             className="relative"
           >
-            <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-[#6366F1]/50">
+            <Avatar className="h-20 w-20 sm:h-24 sm:w-24 border-4 border-[#8B0000]/50">
               <AvatarImage src={user.profileImageUrl ? (user.profileImageUrl.startsWith('/objects/') ? user.profileImageUrl : user.profileImageUrl) : undefined} />
-              <AvatarFallback className="bg-[#6366F1] text-white text-2xl sm:text-3xl">
+              <AvatarFallback className="bg-[#8B0000] text-white text-2xl sm:text-3xl">
                 {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -463,7 +463,7 @@ export default function Profile() {
                 isUploading={isUploadingPhoto}
                 trigger={
                   <button
-                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-r from-[#6366F1] to-blue-600 flex items-center justify-center border-2 border-[#0B0714] hover:scale-110 transition-transform cursor-pointer"
+                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] flex items-center justify-center border-2 border-[#0A0505] hover:scale-110 transition-transform cursor-pointer"
                     data-testid="button-change-photo"
                   >
                     <Camera className="w-4 h-4 text-white" />
@@ -520,12 +520,12 @@ export default function Profile() {
                     {user.username || user.firstName || "Mysterious Soul"}
                   </h1>
                   {(user as any).title && (
-                    <Badge className="bg-gradient-to-r from-[#6366F1]/30 to-blue-600/30 border-[#6366F1]/50 text-[#6366F1]">
+                    <Badge className="bg-gradient-to-r from-[#8B0000]/30 to-[#DC143C]/30 border-[#8B0000]/50 text-[#8B0000]">
                       {(user as any).title}
                     </Badge>
                   )}
                   {personalityProfile?.nickname && (
-                    <Badge className="bg-gradient-to-r from-indigo-600/30 to-indigo-600/30 border-indigo-500/50 text-indigo-400">
+                    <Badge className="bg-gradient-to-r from-red-600/30 to-red-600/30 border-red-500/50 text-red-400">
                       <Sparkles className="w-3 h-3 mr-1" />
                       {personalityProfile.nickname}
                     </Badge>
@@ -536,11 +536,11 @@ export default function Profile() {
                 </p>
                 <SocialLinks user={user} />
                 <div className="flex gap-4 mt-3 justify-center md:justify-start text-sm">
-                  <Link href={`/followers/${user.id}`} className="hover:text-[#6366F1] transition-colors">
+                  <Link href={`/followers/${user.id}`} className="hover:text-[#8B0000] transition-colors">
                     <span className="font-semibold" data-testid="text-followers">{followerCount}</span>
                     <span className="text-gray-400 ml-1">Followers</span>
                   </Link>
-                  <Link href={`/following/${user.id}`} className="hover:text-[#6366F1] transition-colors">
+                  <Link href={`/following/${user.id}`} className="hover:text-[#8B0000] transition-colors">
                     <span className="font-semibold" data-testid="text-following">{followingCount}</span>
                     <span className="text-gray-400 ml-1">Following</span>
                   </Link>
@@ -560,7 +560,7 @@ export default function Profile() {
                     setEditBio((user as any).bio || "");
                     setIsEditing(true);
                   }}
-                  className="border-[#6366F1]/50 text-[#6366F1] hover:bg-[#6366F1]/10"
+                  className="border-[#8B0000]/50 text-[#8B0000] hover:bg-[#8B0000]/10"
                   data-testid="button-edit-profile"
                 >
                   <Edit2 className="w-4 h-4 mr-1" />
@@ -574,7 +574,7 @@ export default function Profile() {
                 disabled={followMutation.isPending}
                 className={isFollowing 
                   ? "bg-white/10 text-white hover:bg-white/20" 
-                  : "bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                  : "bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#6B0000] hover:to-[#A0001C]"
                 }
                 data-testid="button-follow"
               >
@@ -653,7 +653,7 @@ export default function Profile() {
                 <Button
                   onClick={() => saveBirthDataMutation.mutate()}
                   disabled={saveBirthDataMutation.isPending || calculateProfileMutation.isPending || (!birthDate && !personalityProfile?.birthData?.birthDate)}
-                  className="bg-gradient-to-r from-[#6366F1] to-blue-600"
+                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
                   data-testid="button-save-birth"
                 >
                   {(saveBirthDataMutation.isPending || calculateProfileMutation.isPending) ? (
@@ -713,11 +713,11 @@ export default function Profile() {
               </div>
               
               {personalityProfile!.astroProfile!.loveCard && (
-                <div className="mt-6 bg-gradient-to-br from-[#6366F1]/30 to-indigo-600/30 rounded-2xl p-6 border border-[#6366F1]/30">
+                <div className="mt-6 bg-gradient-to-br from-[#8B0000]/30 to-red-600/30 rounded-2xl p-6 border border-[#8B0000]/30">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="text-4xl">💕</div>
                     <div>
-                      <div className="text-sm text-[#6366F1] uppercase tracking-wider">Your Love Card</div>
+                      <div className="text-sm text-[#8B0000] uppercase tracking-wider">Your Love Card</div>
                       <div className="text-2xl font-bold text-white">{personalityProfile!.astroProfile!.loveCard}</div>
                     </div>
                   </div>
@@ -737,11 +737,11 @@ export default function Profile() {
 
           {hasHD && (
             <ProfileCard title="Human Design" icon={Zap} completed>
-              <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center mb-4">
+              <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 rounded-xl p-6 text-center mb-4">
                 <div className="text-4xl mb-2">✨</div>
                 <div className="text-2xl font-bold text-white mb-1">{personalityProfile!.humanDesign!.type}</div>
                 {personalityProfile!.humanDesign!.profile && (
-                  <div className="text-[#6366F1]">{personalityProfile!.humanDesign!.profile} Profile</div>
+                  <div className="text-[#8B0000]">{personalityProfile!.humanDesign!.profile} Profile</div>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -799,8 +799,8 @@ export default function Profile() {
                 </div>
               </div>
               {personalityProfile.palmReading.loveInsights && (
-                <div className="bg-gradient-to-br from-amber-600/20 to-orange-600/20 rounded-xl p-4 border border-amber-500/30">
-                  <div className="text-sm text-amber-400 mb-2">Love Insights</div>
+                <div className="bg-gradient-to-br from-[#CD7F32]/20 to-orange-600/20 rounded-xl p-4 border border-[#CD7F32]/30">
+                  <div className="text-sm text-[#CD7F32] mb-2">Love Insights</div>
                   <p className="text-gray-300 text-sm">{personalityProfile.palmReading.loveInsights}</p>
                 </div>
               )}
@@ -819,7 +819,7 @@ export default function Profile() {
           <ProfileCard title="MBTI Type" icon={Brain} completed={mbti?.quizCompleted}>
             {mbti?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
                   <div className="text-gray-400 text-sm">Verified through assessment</div>
                 </div>
@@ -833,7 +833,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Discover your personality type through a 20-question assessment.</p>
-                <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600" data-testid="button-take-mbti">
+                <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-mbti">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (5 min)
                 </Button>
@@ -849,9 +849,9 @@ export default function Profile() {
           <ProfileCard title="Enneagram Type" icon={Heart} completed={enneagram?.quizCompleted}>
             {enneagram?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">Type {enneagram.primaryType}</div>
-                  <div className="text-[#6366F1]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
+                  <div className="text-[#8B0000]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
                 </div>
                 {isOwnProfile && (
                   <Button variant="outline" onClick={() => setActiveQuiz("enneagram")} className="w-full border-white/20" data-testid="button-retake-enneagram">
@@ -863,7 +863,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Uncover your core motivations through a 27-question assessment.</p>
-                <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600" data-testid="button-take-enneagram">
+                <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-enneagram">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (7 min)
                 </Button>
@@ -879,7 +879,7 @@ export default function Profile() {
           <ProfileCard title="Love Language" icon={Heart} completed={loveLang?.quizCompleted}>
             {loveLang?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-2">💕</div>
                   <div className="text-2xl font-bold text-white mb-1">{LOVE_LANGUAGE_NAMES[loveLang.primaryType]}</div>
                 </div>
@@ -893,7 +893,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Discover how you give and receive love through 30 paired questions.</p>
-                <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600" data-testid="button-take-love">
+                <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]" data-testid="button-take-love">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (8 min)
                 </Button>
@@ -924,7 +924,7 @@ export default function Profile() {
                   className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="text-3xl font-bold bg-gradient-to-r from-[#6366F1] to-indigo-400 bg-clip-text text-transparent">
+                    <div className="text-3xl font-bold bg-gradient-to-r from-[#8B0000] to-red-400 bg-clip-text text-transparent">
                       {score.score}
                     </div>
                     <div>
@@ -936,8 +936,8 @@ export default function Profile() {
                   </div>
                   <div className="flex gap-2 text-xs">
                     <span className="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">C: {score.confidence}</span>
-                    <span className="bg-indigo-500/20 text-indigo-400 px-2 py-1 rounded">W: {score.warmth}</span>
-                    <span className="bg-indigo-500/20 text-indigo-400 px-2 py-1 rounded">P: {score.playfulness}</span>
+                    <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded">W: {score.warmth}</span>
+                    <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded">P: {score.playfulness}</span>
                   </div>
                 </motion.div>
               ))}
@@ -965,7 +965,7 @@ export default function Profile() {
                   <div>
                     <p className="font-semibold">{achievement.title}</p>
                     <p className="text-sm text-gray-400">{achievement.description}</p>
-                    <p className="text-xs text-[#6366F1] mt-1">
+                    <p className="text-xs text-[#8B0000] mt-1">
                       Unlocked {formatDistanceToNow(new Date(achievement.unlockedAt), { addSuffix: true })}
                     </p>
                   </div>
@@ -982,15 +982,15 @@ export default function Profile() {
 function ImageStatBox({ image, value, label }: { image: string; value: number; label: string }) {
   return (
     <motion.div 
-      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(240, 77, 152, 0.2)" }}
+      whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(139, 0, 0, 0.2)" }}
       className="relative overflow-hidden h-24"
       style={{ borderRadius: '16px' }}
     >
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505]/95 via-[#0A0505]/60 to-[#0A0505]/30" />
       <motion.div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}
+        style={{ background: 'radial-gradient(circle at 50% 80%, rgba(139, 0, 0, 0.15) 0%, transparent 50%)' }}
         animate={{ opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 3, repeat: Infinity }}
       />

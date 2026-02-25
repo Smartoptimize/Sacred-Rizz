@@ -103,7 +103,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
 
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">
@@ -116,11 +116,11 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
 
         {matchedUser && (
           <div className="luxury-card p-4 mb-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#6366F1]/30 to-blue-600/30 flex items-center justify-center overflow-hidden">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000]/30 to-#DC143C/30 flex items-center justify-center overflow-hidden">
               {matchedUser.profileImageUrl ? (
                 <img src={matchedUser.profileImageUrl} alt="" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-lg font-bold text-[#6366F1]">
+                <span className="text-lg font-bold text-[#8B0000]">
                   {matchedUser.firstName?.[0] || matchedUser.username?.[0] || "?"}
                 </span>
               )}
@@ -146,8 +146,8 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
                   transition={{ delay: showAllTips ? 0 : 0.2 }}
                   className="flex items-start gap-3 p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#6366F1]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon className="h-4 w-4 text-[#6366F1]" />
+                  <div className="w-8 h-8 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0">
+                    <Icon className="h-4 w-4 text-[#8B0000]" />
                   </div>
                   <p className="text-sm text-gray-300 pt-1">{tip.text}</p>
                 </motion.div>
@@ -160,13 +160,13 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="luxury-card p-5 mb-8 border-[#6366F1]/20"
+            className="luxury-card p-5 mb-8 border-[#8B0000]/20"
           >
-            <p className="text-sm text-[#6366F1] font-medium mb-3">{coaching.matchTips.intro}</p>
+            <p className="text-sm text-[#8B0000] font-medium mb-3">{coaching.matchTips.intro}</p>
             <ul className="space-y-2">
               {coaching.matchTips.tips.map((tip, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-sm text-gray-300">
-                  <span className="text-[#6366F1] mt-0.5">•</span>
+                  <span className="text-[#8B0000] mt-0.5">•</span>
                   {tip}
                 </li>
               ))}
@@ -181,7 +181,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
           >
             <Button
               onClick={onContinue}
-              className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90 py-6"
+              className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:opacity-90 py-6"
               data-testid="button-start-date"
             >
               I'm Ready

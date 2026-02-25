@@ -20,28 +20,28 @@ const DIVINATION_TOOLS = [
     emoji: "🎴",
     description: "Draw cards for mystical love guidance",
     path: "/tarot",
-    color: "from-indigo-600 to-indigo-600",
+    color: "from-[#6B0000] to-[#6B0000]",
   },
   {
     id: "love_cards",
     name: "Love Card Reading",
     emoji: "💕",
     description: "Special deck for matters of the heart",
-    color: "from-[#6366F1] to-indigo-600",
+    color: "from-[#8B0000] to-[#6B0000]",
   },
   {
     id: "palm",
     name: "Palm Reading",
     emoji: "🤚",
     description: "Ancient palmistry reveals your love nature",
-    color: "from-amber-600 to-orange-600",
+    color: "from-#8C5E32 to-orange-600",
   },
   {
     id: "gene_key",
     name: "Today's Gene Key",
     emoji: "🧬",
     description: "Daily transformation wisdom for your soul",
-    color: "from-cyan-600 to-blue-600",
+    color: "from-cyan-600 to-#DC143C",
   },
   {
     id: "iching",
@@ -136,7 +136,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
       <Card className="bg-white/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
-            <Hand className="w-5 h-5 text-amber-400" />
+            <Hand className="w-5 h-5 text-#CD7F32" />
             Palm Reading
           </CardTitle>
         </CardHeader>
@@ -146,7 +146,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Heart className="w-4 h-4 text-[#6366F1]" />
+                    <Heart className="w-4 h-4 text-[#8B0000]" />
                     <span className="text-sm font-medium text-white">Heart Line</span>
                   </div>
                   <p className="text-gray-300 text-sm">{latestReading.heartLine?.description}</p>
@@ -154,7 +154,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                 
                 <div className="bg-white/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <Sparkles className="w-4 h-4 text-[#DC143C]" />
                     <span className="text-sm font-medium text-white">Head Line</span>
                   </div>
                   <p className="text-gray-300 text-sm">{latestReading.headLine?.description}</p>
@@ -162,7 +162,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                 
                 <div className="bg-white/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Moon className="w-4 h-4 text-blue-400" />
+                    <Moon className="w-4 h-4 text-#CD7F32" />
                     <span className="text-sm font-medium text-white">Life Line</span>
                   </div>
                   <p className="text-gray-300 text-sm">{latestReading.lifeLine?.description}</p>
@@ -170,21 +170,21 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                 
                 <div className="bg-white/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Star className="w-4 h-4 text-amber-400" />
+                    <Star className="w-4 h-4 text-#CD7F32" />
                     <span className="text-sm font-medium text-white">Fate Line</span>
                   </div>
                   <p className="text-gray-300 text-sm">{latestReading.fateLine?.description}</p>
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-[#8B0000]/20 to-#DC143C/20 rounded-xl p-6">
                 <h3 className="font-semibold text-white mb-3">Overall Interpretation</h3>
                 <p className="text-gray-300">{latestReading.overallInterpretation}</p>
               </div>
 
-              <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-#A97142/20 to-orange-500/20 rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Heart className="w-5 h-5 text-[#6366F1]" />
+                  <Heart className="w-5 h-5 text-[#8B0000]" />
                   <h3 className="font-semibold text-white">Love Insights</h3>
                 </div>
                 <p className="text-gray-300">{latestReading.loveInsights}</p>
@@ -193,7 +193,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
               <Button
                 onClick={() => createReadingMutation.mutate()}
                 disabled={createReadingMutation.isPending}
-                className="w-full bg-gradient-to-r from-amber-600 to-orange-600"
+                className="w-full bg-gradient-to-r from-#8C5E32 to-orange-600"
                 data-testid="button-new-palm"
               >
                 {createReadingMutation.isPending ? (
@@ -213,7 +213,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
               <Button
                 onClick={() => createReadingMutation.mutate()}
                 disabled={createReadingMutation.isPending}
-                className="bg-gradient-to-r from-amber-600 to-orange-600"
+                className="bg-gradient-to-r from-#8C5E32 to-orange-600"
                 data-testid="button-start-palm"
               >
                 {createReadingMutation.isPending ? (
@@ -301,9 +301,9 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
                 </div>
               )}
 
-              <div className="bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-[#8B0000]/20 to-#DC143C/20 rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Heart className="w-5 h-5 text-[#6366F1]" />
+                  <Heart className="w-5 h-5 text-[#8B0000]" />
                   <h3 className="font-semibold text-white">Love Advice</h3>
                 </div>
                 <p className="text-gray-300">{latestReading.loveAdvice}</p>
@@ -410,7 +410,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
       <Card className="bg-white/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
-            <Heart className="w-5 h-5 text-[#6366F1]" />
+            <Heart className="w-5 h-5 text-[#8B0000]" />
             Love Cards
           </CardTitle>
         </CardHeader>
@@ -424,7 +424,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="w-28 h-40 rounded-xl bg-gradient-to-br from-[#6366F1] to-indigo-600 border border-white/20 flex flex-col items-center justify-center p-3"
+                    className="w-28 h-40 rounded-xl bg-gradient-to-br from-[#8B0000] to-[#6B0000] border border-white/20 flex flex-col items-center justify-center p-3"
                   >
                     <div className="text-3xl mb-2">{card.emoji || "💕"}</div>
                     <div className="text-xs font-medium text-center text-white">{card.name}</div>
@@ -432,7 +432,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
 
-              <div className="bg-gradient-to-r from-[#6366F1]/20 to-indigo-600/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-[#8B0000]/20 to-[#6B0000]/20 rounded-xl p-6">
                 <h3 className="font-semibold text-white mb-3">{latestReading.keyTheme}</h3>
                 <p className="text-gray-300">{latestReading.interpretation}</p>
               </div>
@@ -449,7 +449,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                     onClick={() => setReadingType(type)}
                     className={`flex-1 p-3 rounded-xl border text-sm transition-all ${
                       readingType === type
-                        ? "bg-[#6366F1]/20 border-[#6366F1]"
+                        ? "bg-[#8B0000]/20 border-[#8B0000]"
                         : "bg-white/5 border-white/10"
                     }`}
                     data-testid={`love-spread-${type}`}
@@ -462,7 +462,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
               <Button
                 onClick={() => createReadingMutation.mutate()}
                 disabled={createReadingMutation.isPending}
-                className="w-full bg-gradient-to-r from-[#6366F1] to-indigo-600"
+                className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
                 data-testid="button-new-love-cards"
               >
                 {createReadingMutation.isPending ? (
@@ -486,7 +486,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                     onClick={() => setReadingType(type)}
                     className={`flex-1 p-3 rounded-xl border text-sm transition-all ${
                       readingType === type
-                        ? "bg-[#6366F1]/20 border-[#6366F1]"
+                        ? "bg-[#8B0000]/20 border-[#8B0000]"
                         : "bg-white/5 border-white/10"
                     }`}
                     data-testid={`love-spread-new-${type}`}
@@ -498,7 +498,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
               <Button
                 onClick={() => createReadingMutation.mutate()}
                 disabled={createReadingMutation.isPending}
-                className="bg-gradient-to-r from-[#6366F1] to-indigo-600"
+                className="bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
                 data-testid="button-start-love-cards"
               >
                 {createReadingMutation.isPending ? (
@@ -624,7 +624,7 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
         </CardHeader>
         <CardContent>
           <div className="space-y-6">
-            <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 rounded-2xl p-6 text-center">
+            <div className="bg-gradient-to-br from-cyan-600/30 to-#DC143C/30 rounded-2xl p-6 text-center">
               <div className="text-6xl font-bold text-white mb-2">{todaysGeneKey.number}</div>
               <div className="text-cyan-400 text-sm uppercase tracking-wider mb-1">Gene Key</div>
               <div className="text-white font-semibold">{todaysGeneKey.codon}</div>
@@ -636,21 +636,21 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
                 <div className="font-semibold text-white">{todaysGeneKey.shadow}</div>
                 <div className="text-xs text-gray-400 mt-1">Lower frequency</div>
               </div>
-              <div className="bg-amber-900/20 rounded-xl p-4 text-center border border-amber-500/30">
-                <div className="text-xs text-amber-400 uppercase tracking-wider mb-1">Gift</div>
+              <div className="bg-amber-900/20 rounded-xl p-4 text-center border border-#A97142/30">
+                <div className="text-xs text-#CD7F32 uppercase tracking-wider mb-1">Gift</div>
                 <div className="font-semibold text-white">{todaysGeneKey.gift}</div>
                 <div className="text-xs text-gray-400 mt-1">Higher expression</div>
               </div>
-              <div className="bg-indigo-900/20 rounded-xl p-4 text-center border border-indigo-500/30">
-                <div className="text-xs text-indigo-400 uppercase tracking-wider mb-1">Siddhi</div>
+              <div className="bg-[#2A0202]/20 rounded-xl p-4 text-center border border-[#8B0000]/30">
+                <div className="text-xs text-[#DC143C] uppercase tracking-wider mb-1">Siddhi</div>
                 <div className="font-semibold text-white">{todaysGeneKey.siddhi}</div>
                 <div className="text-xs text-gray-400 mt-1">Highest potential</div>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 rounded-xl p-6">
+            <div className="bg-gradient-to-r from-[#8B0000]/20 to-#DC143C/20 rounded-xl p-6">
               <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                <Heart className="w-4 h-4 text-[#6366F1]" />
+                <Heart className="w-4 h-4 text-[#8B0000]" />
                 Contemplation for Relationships
               </h3>
               <p className="text-gray-300 text-sm leading-relaxed">
@@ -683,7 +683,7 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
             <Button
               onClick={() => generateReflectionMutation.mutate()}
               disabled={generateReflectionMutation.isPending}
-              className="w-full bg-gradient-to-r from-cyan-600 to-blue-600"
+              className="w-full bg-gradient-to-r from-cyan-600 to-#DC143C"
               data-testid="button-genekey-complete"
             >
               {generateReflectionMutation.isPending ? (
@@ -726,10 +726,10 @@ export default function Divination() {
               animate={{ opacity: 1, y: 0 }}
               className="relative overflow-hidden rounded-3xl mb-8"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/50 via-[#6366F1]/30 to-amber-900/50" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#2A0202]/50 via-[#8B0000]/30 to-amber-900/50" />
               <div className="relative z-10 p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-2">
-                  <Compass className="w-6 h-6 text-[#6366F1]" />
+                  <Compass className="w-6 h-6 text-[#8B0000]" />
                   <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
                     Guidance
                   </h1>
@@ -754,7 +754,7 @@ export default function Divination() {
             <Card className="mt-8 bg-gradient-to-r from-white/5 to-white/10 border-white/10">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
                     <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div>

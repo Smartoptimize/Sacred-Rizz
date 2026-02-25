@@ -28,16 +28,16 @@ function NotificationItem({
 }) {
   const getIcon = (type: string) => {
     switch (type) {
-      case "follow": return <Users className="h-5 w-5 text-blue-400" />;
-      case "reaction": return <Heart className="h-5 w-5 text-indigo-400" />;
-      case "comment": return <MessageCircle className="h-5 w-5 text-purple-400" />;
+      case "follow": return <Users className="h-5 w-5 text-#CD7F32" />;
+      case "reaction": return <Heart className="h-5 w-5 text-[#DC143C]" />;
+      case "comment": return <MessageCircle className="h-5 w-5 text-#DC143C" />;
       case "challenge": return <Flame className="h-5 w-5 text-orange-400" />;
       case "challenge_won": return <Trophy className="h-5 w-5 text-yellow-400" />;
-      case "achievement": return <Star className="h-5 w-5 text-amber-400" />;
-      case "club_invite": return <Crown className="h-5 w-5 text-purple-400" />;
+      case "achievement": return <Star className="h-5 w-5 text-#CD7F32" />;
+      case "club_invite": return <Crown className="h-5 w-5 text-#DC143C" />;
       case "level_up": return <TrendingUp className="h-5 w-5 text-green-400" />;
       case "weekly_challenge": return <Calendar className="h-5 w-5 text-cyan-400" />;
-      default: return <Sparkles className="h-5 w-5 text-indigo-400" />;
+      default: return <Sparkles className="h-5 w-5 text-[#DC143C]" />;
     }
   };
 
@@ -69,7 +69,7 @@ function NotificationItem({
       onClick={handleClick}
       data-testid={`notification-${notification.id}`}
       className={`p-4 cursor-pointer transition-all hover:bg-white/10 border-b border-white/10 ${
-        !notification.isRead ? 'bg-indigo-500/10' : ''
+        !notification.isRead ? 'bg-[#8B0000]/10' : ''
       }`}
     >
       <div className="flex items-start gap-3">
@@ -77,12 +77,12 @@ function NotificationItem({
           {notification.actor ? (
             <Avatar className="h-10 w-10 border border-white/20">
               <AvatarImage src={notification.actor.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-#6B0000 text-white">
                 {(notification.actor.firstName?.[0] || "?").toUpperCase()}
               </AvatarFallback>
             </Avatar>
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B0000] to-#6B0000 flex items-center justify-center">
               {getIcon(notification.type)}
             </div>
           )}
@@ -104,7 +104,7 @@ function NotificationItem({
         </div>
 
         {!notification.isRead && (
-          <div className="w-2 h-2 rounded-full bg-indigo-500 mt-2" />
+          <div className="w-2 h-2 rounded-full bg-[#8B0000] mt-2" />
         )}
       </div>
     </motion.div>
@@ -164,7 +164,7 @@ export default function NotificationCenter() {
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -top-1 -right-1 w-5 h-5 bg-indigo-500 text-white text-xs rounded-full flex items-center justify-center font-bold"
+              className="absolute -top-1 -right-1 w-5 h-5 bg-[#8B0000] text-white text-xs rounded-full flex items-center justify-center font-bold"
             >
               {unreadCount > 9 ? "9+" : unreadCount}
             </motion.span>
@@ -172,11 +172,11 @@ export default function NotificationCenter() {
         </Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="w-full sm:w-96 bg-[#151320] border-white/10 p-0">
+      <SheetContent side="right" className="w-full sm:w-96 bg-[#120808] border-white/10 p-0">
         <SheetHeader className="p-4 border-b border-white/10">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-white flex items-center gap-2">
-              <Bell className="h-5 w-5 text-indigo-400" />
+              <Bell className="h-5 w-5 text-[#DC143C]" />
               Notifications
             </SheetTitle>
             {unreadCount > 0 && (

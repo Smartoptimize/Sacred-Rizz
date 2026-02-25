@@ -90,7 +90,7 @@ function SlideViewer() {
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0A0A0F] flex flex-col h-full' : ''}`}
+      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0A0505] flex flex-col h-full' : ''}`}
       data-testid="slide-deck-viewer"
       onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -135,7 +135,7 @@ function SlideViewer() {
         </button>
       </div>
 
-      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0A0A0F]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0F0F1A]'}`}>
+      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0A0505]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0A0505]'}`}>
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[#C5A55A] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
           <span className="text-gray-400 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
@@ -177,17 +177,16 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0F] text-white overflow-hidden">
+    <div className="min-h-screen bg-[#0A0505] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#6366F1]/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-600/5 rounded-full blur-[120px]" />
+        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#8B0000]/5 rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-red-900/5 rounded-full blur-[120px]" />
       </div>
 
-      {/* STICKY HEADER */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/5">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0505]/80 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-[#6366F1]" />
+            <Sparkles className="h-6 w-6 text-[#8B0000]" />
             <span className="text-xl font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
               Sacred Rizz
             </span>
@@ -195,7 +194,7 @@ export default function Landing() {
           <a href="/api/login">
             <Button
               data-testid="button-login"
-              className="bg-[#6366F1] hover:bg-[#4F46E5] text-white px-5 py-2 text-sm font-semibold rounded-full"
+              className="bg-[#8B0000] hover:bg-[#6B0000] text-white px-5 py-2 text-sm font-semibold rounded-full"
             >
               Start Free
             </Button>
@@ -205,14 +204,11 @@ export default function Landing() {
 
       <main className="relative z-10">
 
-        {/* ════════════════════════════════════════════
-            SECTION 1: HERO — Pain-Aware Headline + Dream Outcome
-        ════════════════════════════════════════════ */}
         <section className="relative min-h-[90vh] flex items-center pt-20" data-testid="section-hero">
           <div className="absolute inset-0">
             <img src={heroImage} alt="" className="w-full h-full object-cover opacity-20" loading="eager" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0F] via-[#0A0A0F]/90 to-[#0A0A0F]/70" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-transparent to-[#0A0A0F]/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505] via-[#0A0505]/90 to-[#0A0505]/70" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505] via-transparent to-[#0A0505]/50" />
           </div>
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
@@ -222,7 +218,7 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20 text-[#6366F1] text-sm font-medium mb-6" data-testid="badge-hero">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8B0000]/10 border border-[#8B0000]/20 text-[#8B0000] text-sm font-medium mb-6" data-testid="badge-hero">
                   <Zap className="w-3.5 h-3.5" />
                   AI-Powered Confidence Training
                 </div>
@@ -236,7 +232,7 @@ export default function Landing() {
                 data-testid="text-hero-headline"
               >
                 Stop Freezing Up.{" "}
-                <span className="bg-gradient-to-r from-[#6366F1] via-indigo-400 to-amber-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#8B0000] via-red-400 to-[#CD7F32] bg-clip-text text-transparent">
                   Start Connecting.
                 </span>
               </motion.h1>
@@ -256,7 +252,7 @@ export default function Landing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-base text-amber-400/90 font-medium mb-8"
+                className="text-base text-[#CD7F32]/90 font-medium mb-8"
               >
                 Practice in private. Show up different in real life.
               </motion.p>
@@ -271,7 +267,7 @@ export default function Landing() {
                   <Button
                     data-testid="button-hero-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#6366F1] to-indigo-500 hover:from-[#4F46E5] hover:to-indigo-400 text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all"
+                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25 hover:shadow-red-900/40 transition-all"
                   >
                     Start Training Free
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -292,7 +288,7 @@ export default function Landing() {
                 <div className="flex items-center gap-2" data-testid="text-social-proof-users">
                   <div className="flex -space-x-2">
                     {[1,2,3,4,5].map(i => (
-                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-600 border-2 border-[#0A0A0F] flex items-center justify-center text-[10px] font-bold text-white">
+                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-red-400 to-red-800 border-2 border-[#0A0505] flex items-center justify-center text-[10px] font-bold text-white">
                         {String.fromCharCode(64 + i)}
                       </div>
                     ))}
@@ -301,7 +297,7 @@ export default function Landing() {
                 </div>
                 <div className="flex items-center gap-1" data-testid="text-social-proof-rating">
                   {[1,2,3,4,5].map(i => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-[#CD7F32] text-[#CD7F32]" />
                   ))}
                   <span className="ml-1">Early Access</span>
                 </div>
@@ -310,14 +306,11 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 2: PROBLEM AGITATION — "You Know This Feeling"
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-problem">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-6 leading-tight" data-testid="text-problem-heading">
-                You know <span className="text-[#6366F1]">exactly</span> what this feels like.
+                You know <span className="text-[#8B0000]">exactly</span> what this feels like.
               </h2>
             </AnimatedSection>
 
@@ -354,26 +347,23 @@ export default function Landing() {
               <p className="text-center text-xl sm:text-2xl font-semibold mt-12 text-white">
                 The problem isn't <span className="italic text-gray-400">you.</span>{" "}
                 The problem is you've never had a place to{" "}
-                <span className="text-[#6366F1]">practice.</span>
+                <span className="text-[#8B0000]">practice.</span>
               </p>
             </AnimatedSection>
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 3: SOLUTION BRIDGE — "There's a Better Way"
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 relative" data-testid="section-solution">
           <div className="absolute inset-0">
             <img src={trainingImage} alt="" className="w-full h-full object-cover opacity-15" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#0A0A0F]/95 to-[#0A0A0F]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505]/95 to-[#0A0505]" />
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-4" data-testid="text-solution-heading">
                 What if you could practice{" "}
-                <span className="bg-gradient-to-r from-[#6366F1] to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#8B0000] to-red-400 bg-clip-text text-transparent">
                   without the pressure?
                 </span>
               </h2>
@@ -386,7 +376,7 @@ export default function Landing() {
             <AnimatedSection delay={0.1}>
               <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
                 <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center" data-testid="text-saphira-intro">
-                  Introducing <span className="text-[#6366F1]">Saphira</span> — Your Private AI Dating Coach
+                  Introducing <span className="text-[#8B0000]">Saphira</span> — Your Private AI Dating Coach
                 </h3>
                 <p className="text-gray-400 text-center mb-8 max-w-xl mx-auto">
                   Saphira is an AI that you actually <em>talk to</em> — out loud, with your real voice.
@@ -400,8 +390,8 @@ export default function Landing() {
                     { icon: Lock, title: "100% Private", desc: "No one sees your practice. No public profile. Train in the dark, shine in the light." },
                   ].map((item, i) => (
                     <div key={i} className="text-center p-4" data-testid={`card-saphira-feature-${i}`}>
-                      <div className="w-12 h-12 rounded-xl bg-[#6366F1]/10 flex items-center justify-center mx-auto mb-3">
-                        <item.icon className="w-6 h-6 text-[#6366F1]" />
+                      <div className="w-12 h-12 rounded-xl bg-[#8B0000]/10 flex items-center justify-center mx-auto mb-3">
+                        <item.icon className="w-6 h-6 text-[#8B0000]" />
                       </div>
                       <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">{item.title}</h4>
                       <p className="text-xs sm:text-sm text-gray-500">{item.desc}</p>
@@ -413,9 +403,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 4: HOW IT WORKS — Dead Simple 3 Steps
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-how-it-works">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
@@ -434,21 +421,21 @@ export default function Landing() {
                   title: "Meet Saphira",
                   desc: "She learns your goals, challenges, and personality through a natural conversation. No forms. No quizzes. Just talk.",
                   icon: Heart,
-                  color: "from-[#6366F1] to-indigo-500",
+                  color: "from-[#8B0000] to-red-700",
                 },
                 {
                   step: "02",
                   title: "Train Your Voice",
                   desc: "Practice speed dates with Saphira. Get scored on 5 dimensions. Review what worked, what didn't, and why. Repeat.",
                   icon: Mic,
-                  color: "from-indigo-500 to-blue-500",
+                  color: "from-red-700 to-[#DC143C]",
                 },
                 {
                   step: "03",
                   title: "Go Live",
                   desc: "When you're ready, unlock real video speed dates with matched partners. Saphira coaches you before and after every date.",
                   icon: Users,
-                  color: "from-blue-500 to-amber-500",
+                  color: "from-[#DC143C] to-[#CD7F32]",
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
@@ -466,11 +453,8 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 4B: EXPLAINER VIDEO
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-explainer-video">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#0F0F1A] to-[#0A0A0F]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
@@ -480,7 +464,7 @@ export default function Landing() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-video-heading">
                   See How{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-amber-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#CD7F32] bg-clip-text text-transparent">
                     Sacred Rizz
                   </span>{" "}
                   Works
@@ -508,9 +492,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 4C: CONNECTION ENGINE SLIDE DECK
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-slide-deck">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
@@ -521,7 +502,7 @@ export default function Landing() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-slides-heading">
                   The Science Behind{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-amber-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#CD7F32] bg-clip-text text-transparent">
                     Real Connection
                   </span>
                 </h2>
@@ -543,15 +524,12 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 4D: INFOGRAPHIC
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-infographic">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0F] via-[#0F0F1A] to-[#0A0A0F]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20 text-[#6366F1] text-sm font-medium mb-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8B0000]/10 border border-[#8B0000]/20 text-[#8B0000] text-sm font-medium mb-4">
                   <TrendingUp className="w-3.5 h-3.5" />
                   Your Journey Map
                 </div>
@@ -559,7 +537,7 @@ export default function Landing() {
                   From{" "}
                   <span className="text-gray-400">Inner Work</span>{" "}
                   to{" "}
-                  <span className="bg-gradient-to-r from-[#6366F1] to-amber-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#8B0000] to-[#CD7F32] bg-clip-text text-transparent">
                     Cosmic Connection
                   </span>
                 </h2>
@@ -583,10 +561,7 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 5: VALUE STACK — Hormozi Style
-        ════════════════════════════════════════════ */}
-        <section className="py-16 sm:py-24 bg-gradient-to-b from-[#0A0A0F] via-[#0F0F1A] to-[#0A0A0F]" data-testid="section-value-stack">
+        <section className="py-16 sm:py-24 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" data-testid="section-value-stack">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3" data-testid="text-value-heading">
@@ -644,9 +619,9 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.05}>
-                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl hover:border-[#6366F1]/30 transition-colors" data-testid={`card-value-${i}`}>
-                    <div className="w-10 h-10 rounded-lg bg-[#6366F1]/10 flex items-center justify-center flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-[#6366F1]" />
+                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl hover:border-[#8B0000]/30 transition-colors" data-testid={`card-value-${i}`}>
+                    <div className="w-10 h-10 rounded-lg bg-[#8B0000]/10 flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#8B0000]" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-2">
@@ -661,14 +636,14 @@ export default function Landing() {
             </div>
 
             <AnimatedSection>
-              <div className="text-center bg-gradient-to-br from-[#6366F1]/10 to-indigo-600/5 border border-[#6366F1]/20 rounded-2xl p-8 sm:p-10">
+              <div className="text-center bg-gradient-to-br from-[#8B0000]/10 to-red-900/5 border border-[#8B0000]/20 rounded-2xl p-8 sm:p-10">
                 <p className="text-gray-400 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
                 <p className="text-3xl sm:text-4xl font-bold text-white mb-1">
                   <span className="line-through text-gray-500 text-2xl sm:text-3xl">$6,700</span>
                 </p>
                 <p className="text-lg text-gray-400 mb-4">Everything above. One platform.</p>
-                <div className="inline-block bg-gradient-to-r from-[#6366F1] to-indigo-500 rounded-xl px-6 py-3 mb-4">
-                  <p className="text-sm text-indigo-200">Start today for</p>
+                <div className="inline-block bg-gradient-to-r from-[#8B0000] to-red-700 rounded-xl px-6 py-3 mb-4">
+                  <p className="text-sm text-red-200">Start today for</p>
                   <p className="text-4xl sm:text-5xl font-black text-white">FREE</p>
                 </div>
                 <p className="text-sm text-gray-500 mb-6">Premium unlocks available as you progress. No surprise charges.</p>
@@ -676,7 +651,7 @@ export default function Landing() {
                   <Button
                     data-testid="button-value-stack-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#6366F1] to-indigo-500 hover:from-[#4F46E5] hover:to-indigo-400 text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-indigo-500/25"
+                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25"
                   >
                     Claim Your Free Access
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -687,9 +662,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 6: SOCIAL PROOF — Results & Testimonials
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-social-proof">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
@@ -710,7 +682,7 @@ export default function Landing() {
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
                   <div className="text-center p-4 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
-                    <p className="text-2xl sm:text-3xl font-black text-[#6366F1] mb-1">{item.stat}</p>
+                    <p className="text-2xl sm:text-3xl font-black text-[#8B0000] mb-1">{item.stat}</p>
                     <p className="text-xs sm:text-sm text-gray-500">{item.label}</p>
                   </div>
                 </AnimatedSection>
@@ -739,7 +711,7 @@ export default function Landing() {
                   <div className="p-6 bg-white/[0.03] border border-white/10 rounded-xl h-full flex flex-col" data-testid={`card-testimonial-${i}`}>
                     <div className="flex gap-1 mb-4">
                       {[1,2,3,4,5].map(s => (
-                        <Star key={s} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        <Star key={s} className="w-4 h-4 fill-[#CD7F32] text-[#CD7F32]" />
                       ))}
                     </div>
                     <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-4 flex-1" data-testid={`text-testimonial-quote-${i}`}>"{item.quote}"</p>
@@ -754,15 +726,12 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 7: RISK REVERSAL — Joyner Guarantee
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24" data-testid="section-guarantee">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
-              <div className="bg-gradient-to-br from-[#6366F1]/10 to-indigo-900/10 border-2 border-[#6366F1]/30 rounded-2xl p-8 sm:p-12 text-center">
-                <div className="w-16 h-16 rounded-full bg-[#6366F1]/20 flex items-center justify-center mx-auto mb-6">
-                  <Shield className="w-8 h-8 text-[#6366F1]" />
+              <div className="bg-gradient-to-br from-[#8B0000]/10 to-red-950/10 border-2 border-[#8B0000]/30 rounded-2xl p-8 sm:p-12 text-center">
+                <div className="w-16 h-16 rounded-full bg-[#8B0000]/20 flex items-center justify-center mx-auto mb-6">
+                  <Shield className="w-8 h-8 text-[#8B0000]" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold mb-4" data-testid="text-guarantee-heading">
                   The "No Risk, All Reward" Guarantee
@@ -779,9 +748,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 8: WHO THIS IS FOR / NOT FOR
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-audience">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
@@ -838,9 +804,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 9: FAQ — Objection Handling
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5" data-testid="section-faq">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
@@ -902,29 +865,23 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 10: URGENCY + CONTACT
-        ════════════════════════════════════════════ */}
         <section className="py-16 sm:py-24 border-t border-white/5">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <ContactForm />
           </div>
         </section>
 
-        {/* ════════════════════════════════════════════
-            SECTION 11: FINAL CTA — The Close
-        ════════════════════════════════════════════ */}
         <section className="relative py-20 sm:py-32" data-testid="section-final-cta">
           <div className="absolute inset-0">
             <img src={connectionImage} alt="" className="w-full h-full object-cover opacity-25" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-[#0A0A0F]/85 to-[#0A0A0F]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505] via-[#0A0505]/85 to-[#0A0505]/60" />
           </div>
 
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight" data-testid="text-final-cta-heading">
                 A Year From Now, You'll Wish{" "}
-                <span className="bg-gradient-to-r from-[#6366F1] to-amber-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#8B0000] to-[#CD7F32] bg-clip-text text-transparent">
                   You Started Today.
                 </span>
               </h2>
@@ -938,14 +895,14 @@ export default function Landing() {
 
               <a href="/api/login">
                 <motion.div
-                  whileHover={{ scale: 1.03, boxShadow: "0 0 60px rgba(99, 102, 241, 0.4)" }}
+                  whileHover={{ scale: 1.03, boxShadow: "0 0 60px rgba(139, 0, 0, 0.4)" }}
                   whileTap={{ scale: 0.98 }}
                   className="inline-block"
                 >
                   <Button
                     data-testid="button-final-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#6366F1] to-indigo-500 hover:from-[#4F46E5] hover:to-indigo-400 text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-indigo-500/30"
+                    className="bg-gradient-to-r from-[#8B0000] to-red-700 hover:from-[#6B0000] hover:to-red-600 text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-red-900/30"
                   >
                     Start Training Free — No Card Required
                   </Button>
@@ -961,11 +918,10 @@ export default function Landing() {
 
       </main>
 
-      {/* FOOTER */}
       <footer className="border-t border-white/5 py-8 px-4 sm:px-6" role="contentinfo">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#6366F1]" />
+            <Sparkles className="h-5 w-5 text-[#8B0000]" />
             <span className="text-sm font-semibold text-white/80">Sacred Rizz</span>
           </div>
           <p className="text-xs text-gray-600">&copy; 2025 Sacred Rizz. All rights reserved.</p>
@@ -1038,7 +994,7 @@ function ContactForm() {
   return (
     <div className="max-w-lg mx-auto">
       <div className="flex items-center justify-center gap-2 mb-3">
-        <Mail className="w-5 h-5 text-[#6366F1]" />
+        <Mail className="w-5 h-5 text-[#8B0000]" />
         <h2 className="text-xl sm:text-2xl font-bold">Questions? Reach Out.</h2>
       </div>
       <p className="text-sm text-gray-400 text-center mb-6">
@@ -1075,7 +1031,7 @@ function ContactForm() {
           data-testid="button-contact-submit"
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#6366F1] hover:bg-[#4F46E5] text-white py-3 rounded-xl font-semibold"
+          className="w-full bg-[#8B0000] hover:bg-[#6B0000] text-white py-3 rounded-xl font-semibold"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
           <Send className="ml-2 w-4 h-4" />

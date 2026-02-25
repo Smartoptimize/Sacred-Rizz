@@ -77,7 +77,7 @@ export default function Challenges() {
         <Swords className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to challenge other charmers</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
+          <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
       </div>
     );
@@ -92,17 +92,17 @@ export default function Challenges() {
         style={{ borderRadius: '24px' }}
       >
         <img src={swordsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%)' }}
           animate={{ opacity: [0.4, 0.9, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
         <motion.div
           className="absolute inset-0 pointer-events-none"
           style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent)',
+            background: 'linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.2), transparent)',
             backgroundSize: '200% 100%'
           }}
           animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
@@ -131,7 +131,7 @@ export default function Challenges() {
             data-testid="button-search-opponent"
             onClick={() => searchMutation.mutate(searchQuery)}
             disabled={!searchQuery || searchMutation.isPending}
-            className="bg-[#6366F1] hover:bg-[#4338CA]"
+            className="bg-[#8B0000] hover:bg-[#6B0000]"
           >
             <Search className="h-4 w-4" />
           </Button>
@@ -148,7 +148,7 @@ export default function Challenges() {
               >
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={u.profileImageUrl || undefined} />
-                  <AvatarFallback className="bg-[#6366F1]">{(u.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
+                  <AvatarFallback className="bg-[#8B0000]">{(u.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="text-white font-semibold">{u.username || u.firstName}</p>
@@ -161,10 +161,10 @@ export default function Challenges() {
 
         {selectedOpponent && (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 p-4 bg-[#6366F1]/20 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-[#8B0000]/20 rounded-lg">
               <Avatar className="h-12 w-12">
                 <AvatarImage src={selectedOpponent.profileImageUrl || undefined} />
-                <AvatarFallback className="bg-[#6366F1]">{(selectedOpponent.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
+                <AvatarFallback className="bg-[#8B0000]">{(selectedOpponent.firstName?.[0] || "?").toUpperCase()}</AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <p className="text-white font-semibold">{selectedOpponent.username || selectedOpponent.firstName}</p>
@@ -191,7 +191,7 @@ export default function Challenges() {
               data-testid="button-send-challenge"
               onClick={() => createMutation.mutate()}
               disabled={createMutation.isPending}
-              className="w-full bg-[#6366F1] hover:bg-[#4338CA]"
+              className="w-full bg-[#8B0000] hover:bg-[#6B0000]"
             >
               <Swords className="h-4 w-4 mr-2" />
               {createMutation.isPending ? "Sending..." : "Send Challenge"}
@@ -249,7 +249,7 @@ export default function Challenges() {
       {pendingSent.length > 0 && (
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-            <Clock className="h-5 w-5 text-blue-400" />
+            <Clock className="h-5 w-5 text-[#DC143C]" />
             Challenges Sent
           </h2>
           <div className="space-y-3">
@@ -257,7 +257,7 @@ export default function Challenges() {
               <div
                 key={challenge.id}
                 data-testid={`challenge-sent-${challenge.id}`}
-                className="bg-blue-500/10 border border-blue-500/30 rounded-xl p-4"
+                className="bg-[#8B0000]/10 border border-[#8B0000]/30 rounded-xl p-4"
               >
                 <p className="text-white">Awaiting response from User #{challenge.challengedId}</p>
                 <p className="text-sm text-gray-400">Stakes: {challenge.stakes} AP</p>
@@ -270,7 +270,7 @@ export default function Challenges() {
       {completed.length > 0 && (
         <div>
           <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-indigo-400" />
+            <Trophy className="h-5 w-5 text-[#DC143C]" />
             Completed Duels
           </h2>
           <div className="space-y-3">

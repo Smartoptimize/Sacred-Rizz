@@ -133,16 +133,16 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
         animate={{ opacity: 1, scale: 1 }}
         className="w-full max-w-lg"
       >
-        <Card className="luxury-card border-[#6366F1]/30">
+        <Card className="luxury-card border-[#8B0000]/30">
           <CardHeader className="text-center">
-            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-[#FF6B6B] flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#FF6B6B] flex items-center justify-center">
               <Award className="w-10 h-10 text-white" />
             </div>
             <CardTitle className="text-2xl text-glow">Become a Dating Coach</CardTitle>
             <p className="text-gray-400 mt-2">
               Transform lives with the power of Sacred Rizz
             </p>
-            <p className="text-indigo-300/70 text-sm mt-3 text-left">
+            <p className="text-[#CD7F32]/70 text-sm mt-3 text-left">
               This is for professional dating coaches who want to manage their practice through Sacred Rizz. Invite clients, assign practice sessions with Saphira, track their progress, and celebrate their growth.
             </p>
           </CardHeader>
@@ -201,7 +201,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
             <Button
               onClick={() => registerMutation.mutate()}
               disabled={registerMutation.isPending || !formData.businessName}
-              className="w-full bg-gradient-to-r from-[#6366F1] to-[#FF6B6B] hover:from-[#FF6B6B] hover:to-[#6366F1]"
+              className="w-full bg-gradient-to-r from-[#8B0000] to-[#FF6B6B] hover:from-[#FF6B6B] hover:to-[#8B0000]"
               data-testid="button-register-coach"
             >
               {registerMutation.isPending ? "Creating Portal..." : "Launch My Coach Portal"}
@@ -251,18 +251,18 @@ function InviteClientModal({ coachId }: { coachId: number }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-gradient-to-r from-[#6366F1] to-[#FF6B6B]" data-testid="button-invite-client">
+        <Button className="bg-gradient-to-r from-[#8B0000] to-[#FF6B6B]" data-testid="button-invite-client">
           <UserPlus className="w-4 h-4 mr-2" />
           Invite Client
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-[#1a1625] border-[#6366F1]/30">
+      <DialogContent className="bg-[#1a1625] border-[#8B0000]/30">
         <DialogHeader>
           <DialogTitle className="text-glow">Invite New Client</DialogTitle>
         </DialogHeader>
         {inviteLink ? (
           <div className="space-y-4">
-            <div className="p-4 bg-[#6366F1]/10 rounded-lg border border-[#6366F1]/30">
+            <div className="p-4 bg-[#8B0000]/10 rounded-lg border border-[#8B0000]/30">
               <p className="text-sm text-gray-400 mb-2">Share this link with your client:</p>
               <div className="flex gap-2">
                 <Input value={inviteLink} readOnly className="bg-white/5" data-testid="input-invite-link" />
@@ -311,7 +311,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
             <Button
               onClick={() => inviteMutation.mutate()}
               disabled={inviteMutation.isPending || !nickname}
-              className="w-full bg-gradient-to-r from-[#6366F1] to-[#FF6B6B]"
+              className="w-full bg-gradient-to-r from-[#8B0000] to-[#FF6B6B]"
               data-testid="button-send-invite"
             >
               {inviteMutation.isPending ? "Creating..." : "Create Invite Link"}
@@ -323,9 +323,9 @@ function InviteClientModal({ coachId }: { coachId: number }) {
   );
 }
 
-function StatCard({ icon: Icon, label, value, subtext, color = "#6366F1" }: { icon: any; label: string; value: string | number; subtext?: string; color?: string }) {
+function StatCard({ icon: Icon, label, value, subtext, color = "#8B0000" }: { icon: any; label: string; value: string | number; subtext?: string; color?: string }) {
   return (
-    <Card className="luxury-card border-white/10 hover:border-[#6366F1]/30 transition-colors">
+    <Card className="luxury-card border-white/10 hover:border-[#8B0000]/30 transition-colors">
       <CardContent className="p-4">
         <div className="flex items-start justify-between">
           <div>
@@ -347,17 +347,17 @@ function StatCard({ icon: Icon, label, value, subtext, color = "#6366F1" }: { ic
 function ClientCard({ client }: { client: CoachClient }) {
   const stageBadgeColors: Record<string, string> = {
     prospect: "bg-gray-500",
-    onboarding: "bg-blue-500",
+    onboarding: "bg-#8B0000",
     active: "bg-green-500",
-    advanced: "bg-indigo-500",
-    graduating: "bg-amber-500",
+    advanced: "bg-[#8B0000]",
+    graduating: "bg-#A97142",
   };
 
   return (
-    <Card className="luxury-card border-white/10 hover:border-[#6366F1]/30 transition-all cursor-pointer group">
+    <Card className="luxury-card border-white/10 hover:border-[#8B0000]/30 transition-all cursor-pointer group">
       <CardContent className="p-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#6366F1] to-[#FF6B6B] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-[#FF6B6B] flex items-center justify-center">
             {client.clientUser?.profileImageUrl ? (
               <img src={client.clientUser.profileImageUrl} alt="" className="w-12 h-12 rounded-full object-cover" />
             ) : (
@@ -392,7 +392,7 @@ function ClientCard({ client }: { client: CoachClient }) {
               </span>
             </div>
           </div>
-          <ChevronRight className="w-5 h-5 text-gray-500 group-hover:text-[#6366F1] transition-colors" />
+          <ChevronRight className="w-5 h-5 text-gray-500 group-hover:text-[#8B0000] transition-colors" />
         </div>
       </CardContent>
     </Card>
@@ -413,7 +413,7 @@ function SessionCard({ session, client }: { session: CoachSession; client?: Coac
           <div className="text-right">
             {session.scheduledAt && (
               <>
-                <p className="text-sm text-[#6366F1]">
+                <p className="text-sm text-[#8B0000]">
                   {format(new Date(session.scheduledAt), "MMM d, h:mm a")}
                 </p>
                 <p className="text-xs text-gray-500">
@@ -464,7 +464,7 @@ export default function CoachPortal() {
   if (profileLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#6366F1] border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-[#8B0000] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -474,7 +474,7 @@ export default function CoachPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4 md:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#120808] to-[#0A0505] p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -489,7 +489,7 @@ export default function CoachPortal() {
               <p className="text-gray-400 mt-1">
                 {dashboardData?.coach.businessName || "Your Coaching Practice"}
               </p>
-              <p className="text-sm text-indigo-300/70 mt-2 max-w-lg">
+              <p className="text-sm text-[#CD7F32]/70 mt-2 max-w-lg">
                 Manage your dating coaching practice. Invite clients, track their progress with Saphira, schedule sessions, and celebrate their growth.
               </p>
             </div>
@@ -505,19 +505,19 @@ export default function CoachPortal() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-white/5 border border-white/10 p-1">
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-[#6366F1]" data-testid="tab-dashboard">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-[#8B0000]" data-testid="tab-dashboard">
               <BarChart3 className="w-4 h-4 mr-2" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="clients" className="data-[state=active]:bg-[#6366F1]" data-testid="tab-clients">
+            <TabsTrigger value="clients" className="data-[state=active]:bg-[#8B0000]" data-testid="tab-clients">
               <Users className="w-4 h-4 mr-2" />
               Clients
             </TabsTrigger>
-            <TabsTrigger value="sessions" className="data-[state=active]:bg-[#6366F1]" data-testid="tab-sessions">
+            <TabsTrigger value="sessions" className="data-[state=active]:bg-[#8B0000]" data-testid="tab-sessions">
               <Calendar className="w-4 h-4 mr-2" />
               Sessions
             </TabsTrigger>
-            <TabsTrigger value="playbooks" className="data-[state=active]:bg-[#6366F1]" data-testid="tab-playbooks">
+            <TabsTrigger value="playbooks" className="data-[state=active]:bg-[#8B0000]" data-testid="tab-playbooks">
               <BookOpen className="w-4 h-4 mr-2" />
               Playbooks
             </TabsTrigger>
@@ -535,7 +535,7 @@ export default function CoachPortal() {
                 icon={Calendar}
                 label="Upcoming Sessions"
                 value={dashboardData?.stats.upcomingSessions || 0}
-                color="#8B5CF6"
+                color="#8B0000"
               />
               <StatCard
                 icon={TrendingUp}
@@ -597,19 +597,19 @@ export default function CoachPortal() {
               </Card>
             </div>
 
-            <Card className="luxury-card border-[#6366F1]/30 bg-gradient-to-r from-[#6366F1]/10 to-transparent">
+            <Card className="luxury-card border-[#8B0000]/30 bg-gradient-to-r from-[#8B0000]/10 to-transparent">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                      <Sparkles className="w-5 h-5 text-[#6366F1]" />
+                      <Sparkles className="w-5 h-5 text-[#8B0000]" />
                       Saphira AI Integration
                     </h3>
                     <p className="text-gray-400 mt-1">
                       Use Saphira to practice with clients in real-time voice sessions
                     </p>
                   </div>
-                  <Button className="bg-gradient-to-r from-[#6366F1] to-[#FF6B6B]" data-testid="button-start-saphira">
+                  <Button className="bg-gradient-to-r from-[#8B0000] to-[#FF6B6B]" data-testid="button-start-saphira">
                     <Play className="w-4 h-4 mr-2" />
                     Start Session
                   </Button>
@@ -643,7 +643,7 @@ export default function CoachPortal() {
           <TabsContent value="sessions" className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold text-white">Sessions</h2>
-              <Button className="bg-gradient-to-r from-[#6366F1] to-[#FF6B6B]" data-testid="button-schedule-session">
+              <Button className="bg-gradient-to-r from-[#8B0000] to-[#FF6B6B]" data-testid="button-schedule-session">
                 <Plus className="w-4 h-4 mr-2" />
                 Schedule Session
               </Button>
@@ -660,7 +660,7 @@ export default function CoachPortal() {
           <TabsContent value="playbooks" className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold text-white">AI Playbooks</h2>
-              <Button className="bg-gradient-to-r from-[#6366F1] to-[#FF6B6B]" data-testid="button-create-playbook">
+              <Button className="bg-gradient-to-r from-[#8B0000] to-[#FF6B6B]" data-testid="button-create-playbook">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Playbook
               </Button>
@@ -671,14 +671,14 @@ export default function CoachPortal() {
                 { name: "Texting Mastery", category: "Intermediate", description: "Practice flirty and engaging text conversations" },
                 { name: "Approaching Strangers", category: "Advanced", description: "Overcome approach anxiety with practice" },
               ].map((playbook, i) => (
-                <Card key={i} className="luxury-card border-white/10 hover:border-[#6366F1]/30 cursor-pointer transition-all">
+                <Card key={i} className="luxury-card border-white/10 hover:border-[#8B0000]/30 cursor-pointer transition-all">
                   <CardContent className="p-4">
-                    <Badge className="bg-[#6366F1]/20 text-[#6366F1] mb-2">{playbook.category}</Badge>
+                    <Badge className="bg-[#8B0000]/20 text-[#8B0000] mb-2">{playbook.category}</Badge>
                     <h3 className="font-semibold text-white mb-1">{playbook.name}</h3>
                     <p className="text-sm text-gray-400">{playbook.description}</p>
                     <div className="flex items-center justify-between mt-4">
                       <span className="text-xs text-gray-500">0 uses</span>
-                      <Button size="sm" variant="ghost" className="text-[#6366F1]">
+                      <Button size="sm" variant="ghost" className="text-[#8B0000]">
                         <Play className="w-4 h-4 mr-1" />
                         Use
                       </Button>

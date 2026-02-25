@@ -39,7 +39,7 @@ const TIERS = [
     priceLabel: "$9.99/month",
     description: "Unlock your full potential",
     icon: Zap,
-    color: "from-[#6366F1] to-blue-600",
+    color: "from-[#8B0000] to-#DC143C",
     popular: true,
     features: [
       "15 AI practice sessions/day",
@@ -66,7 +66,7 @@ const TIERS = [
     priceLabel: "$24.99/month",
     description: "The ultimate dating mastery",
     icon: Crown,
-    color: "from-amber-500 to-orange-600",
+    color: "from-#A97142 to-orange-600",
     features: [
       "Unlimited AI practice sessions",
       "Saphira Muse Text Coach",
@@ -142,7 +142,7 @@ export default function Pricing() {
   const currentTier = user?.tier || "free";
 
   return (
-    <div className="min-h-screen bg-[#0B0714] p-4 sm:p-6 pb-24">
+    <div className="min-h-screen bg-[#0A0505] p-4 sm:p-6 pb-24">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -150,7 +150,7 @@ export default function Pricing() {
           className="text-center mb-12"
         >
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="w-8 h-8 text-[#6366F1]" />
+            <Sparkles className="w-8 h-8 text-[#8B0000]" />
             <h1 className="text-3xl sm:text-4xl font-bold font-display text-glow-strong">
               Choose Your Path
             </h1>
@@ -177,13 +177,13 @@ export default function Pricing() {
                 transition={{ delay: index * 0.1 }}
                 className={`relative rounded-2xl border ${
                   tier.popular
-                    ? "border-[#6366F1] bg-gradient-to-b from-[#6366F1]/10 to-transparent"
+                    ? "border-[#8B0000] bg-gradient-to-b from-[#8B0000]/10 to-transparent"
                     : "border-white/10 bg-white/5"
                 } p-6 flex flex-col`}
                 data-testid={`pricing-card-${tier.id}`}
               >
                 {tier.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#6366F1] to-blue-600 text-white border-0">
+                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#8B0000] to-#DC143C text-white border-0">
                     Most Popular
                   </Badge>
                 )}
@@ -224,9 +224,9 @@ export default function Pricing() {
                   disabled={isCurrentTier || checkoutMutation.isPending}
                   className={`w-full ${
                     tier.popular
-                      ? "bg-gradient-to-r from-[#6366F1] to-blue-600 hover:from-[#4338CA] hover:to-indigo-700"
+                      ? "bg-gradient-to-r from-[#8B0000] to-#DC143C hover:from-[#4A0404] hover:to-[#4A0404]"
                       : tier.id === "premium"
-                      ? "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
+                      ? "bg-gradient-to-r from-#A97142 to-orange-600 hover:from-#8C5E32 hover:to-orange-700"
                       : "bg-white/10 hover:bg-white/20"
                   }`}
                   data-testid={`button-subscribe-${tier.id}`}

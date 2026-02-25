@@ -27,14 +27,14 @@ export default function Leaderboard() {
   const getRankIcon = (rank: number) => {
     if (rank === 1) return <Crown className="h-6 w-6 text-yellow-400" />;
     if (rank === 2) return <Medal className="h-6 w-6 text-gray-300" />;
-    if (rank === 3) return <Medal className="h-6 w-6 text-amber-600" />;
+    if (rank === 3) return <Medal className="h-6 w-6 text-[#CD7F32]" />;
     return <span className="text-gray-500 font-mono w-6 text-center">{rank}</span>;
   };
 
   const getRankStyle = (rank: number) => {
-    if (rank === 1) return "bg-gradient-to-r from-yellow-500/20 to-amber-500/10 border-yellow-500/30";
+    if (rank === 1) return "bg-gradient-to-r from-yellow-500/20 to-[#CD7F32]/10 border-yellow-500/30";
     if (rank === 2) return "bg-gradient-to-r from-gray-400/20 to-gray-500/10 border-gray-400/30";
-    if (rank === 3) return "bg-gradient-to-r from-amber-600/20 to-amber-700/10 border-amber-600/30";
+    if (rank === 3) return "bg-gradient-to-r from-[#CD7F32]/20 to-[#CD7F32]/10 border-[#CD7F32]/30";
     return "bg-white/5 border-white/10 hover:bg-white/10";
   };
 
@@ -47,17 +47,17 @@ export default function Leaderboard() {
         style={{ borderRadius: '24px' }}
       >
         <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.25) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(205, 127, 50, 0.25) 0%, transparent 50%)' }}
           animate={{ opacity: [0.5, 0.9, 0.5] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
         <motion.div
           className="absolute inset-0 pointer-events-none"
           style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(255,215,0,0.15), transparent)',
+            background: 'linear-gradient(90deg, transparent, rgba(205,127,50,0.15), transparent)',
             backgroundSize: '200% 100%'
           }}
           animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
@@ -115,7 +115,7 @@ export default function Leaderboard() {
           <motion.div 
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-2 text-indigo-400"
+            className="flex items-center gap-2 text-[#DC143C]"
           >
             <Flame className="h-6 w-6 animate-bounce" />
             <span className="italic">Revealing who captivates...</span>
@@ -151,7 +151,7 @@ export default function Leaderboard() {
                 
                 <Avatar className="h-12 w-12 border-2 border-white/20">
                   <AvatarImage src={user.profileImageUrl || undefined} />
-                  <AvatarFallback className="bg-[#6366F1] text-white">
+                  <AvatarFallback className="bg-[#8B0000] text-white">
                     {(user.firstName?.[0] || user.email?.[0] || "?").toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -166,7 +166,7 @@ export default function Leaderboard() {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-2xl font-bold bg-gradient-to-r from-[#6366F1] to-indigo-400 bg-clip-text text-transparent">
+                  <p className="text-2xl font-bold bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
                     {user.highestScore}
                   </p>
                   <p className="text-xs text-gray-500">Highest Score</p>

@@ -71,7 +71,7 @@ function SettingRow({
     <div className="flex items-center justify-between py-4 border-b border-white/5 last:border-b-0">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
-          <Icon className={`h-5 w-5 ${value ? "text-[#6366F1]" : "text-gray-500"}`} />
+          <Icon className={`h-5 w-5 ${value ? "text-[#8B0000]" : "text-gray-500"}`} />
         </div>
         <div>
           <p className="text-white font-medium text-sm">{label}</p>
@@ -82,7 +82,7 @@ function SettingRow({
         data-testid={testId}
         checked={value} 
         onCheckedChange={onChange}
-        className="data-[state=checked]:bg-[#6366F1]"
+        className="data-[state=checked]:bg-[#8B0000]"
       />
     </div>
   );
@@ -96,7 +96,7 @@ function SettingSection({ title, children }: { title: string; children: React.Re
       className="luxury-card p-4 sm:p-6 mb-4 sm:mb-6"
     >
       <h3 className="text-lg font-display font-semibold text-white mb-4 flex items-center gap-2">
-        <div className="w-1 h-5 bg-[#6366F1] rounded-full" />
+        <div className="w-1 h-5 bg-[#8B0000] rounded-full" />
         {title}
       </h3>
       {children}
@@ -239,7 +239,7 @@ export default function Settings() {
         <SettingsIcon className="h-16 w-16 mx-auto mb-4 text-gray-500" />
         <p className="text-gray-400">Sign in to access your settings</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#6366F1]">Sign In</Button>
+          <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
         </a>
       </div>
     );
@@ -251,7 +251,7 @@ export default function Settings() {
         <motion.div 
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="flex items-center gap-2 text-indigo-400"
+          className="flex items-center gap-2 text-[#DC143C]"
         >
           <Sparkles className="h-6 w-6 animate-bounce" />
           <span className="italic">Loading your preferences...</span>
@@ -269,17 +269,17 @@ export default function Settings() {
         style={{ borderRadius: '24px' }}
       >
         <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%)' }}
           animate={{ opacity: [0.4, 0.9, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
         <motion.div
           className="absolute inset-0 pointer-events-none"
           style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.15), transparent)',
+            background: 'linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.15), transparent)',
             backgroundSize: '200% 100%'
           }}
           animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
@@ -299,7 +299,7 @@ export default function Settings() {
             <div className="relative">
               <motion.div 
                 whileHover={{ scale: 1.05 }}
-                className={`w-20 h-20 rounded-full overflow-hidden border-2 ${avatarsData?.equippedAvatarId ? 'border-[#6366F1]' : 'border-white/20'}`}
+                className={`w-20 h-20 rounded-full overflow-hidden border-2 ${avatarsData?.equippedAvatarId ? 'border-[#8B0000]' : 'border-white/20'}`}
               >
                 <img 
                   src={avatarsData?.avatars.find(a => a.equipped)?.imageUrl || user?.profileImageUrl || 'https://api.dicebear.com/7.x/shapes/svg?seed=default&backgroundColor=6366f1'}
@@ -309,7 +309,7 @@ export default function Settings() {
               </motion.div>
               <motion.div 
                 whileHover={{ scale: 1.1 }}
-                className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#6366F1] flex items-center justify-center cursor-pointer"
+                className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#8B0000] flex items-center justify-center cursor-pointer"
                 onClick={() => setShowAvatarPicker(true)}
               >
                 <Camera className="h-4 w-4 text-white" />
@@ -320,7 +320,7 @@ export default function Settings() {
               <p className="text-gray-500 text-sm">
                 {avatarsData?.avatars.find(a => a.equipped)?.name || 'Default'}
               </p>
-              <div className="flex items-center gap-1 mt-1 text-amber-400 text-xs">
+              <div className="flex items-center gap-1 mt-1 text-#CD7F32 text-xs">
                 <Coins className="h-3 w-3" />
                 <span>{avatarsData?.userAp || 0} AP</span>
               </div>
@@ -330,7 +330,7 @@ export default function Settings() {
             data-testid="button-change-avatar"
             variant="outline" 
             onClick={() => setShowAvatarPicker(true)}
-            className="border-[#6366F1]/50 text-[#6366F1] hover:bg-[#6366F1]/10"
+            className="border-[#8B0000]/50 text-[#8B0000] hover:bg-[#8B0000]/10"
           >
             Change Avatar
           </Button>
@@ -341,7 +341,7 @@ export default function Settings() {
         <DialogContent className="bg-[#1a1625] border-white/10 max-w-3xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Camera className="h-5 w-5 text-[#6366F1]" />
+              <Camera className="h-5 w-5 text-[#8B0000]" />
               Choose Your Avatar
             </DialogTitle>
             <DialogDescription>
@@ -350,7 +350,7 @@ export default function Settings() {
           </DialogHeader>
 
           <div className="flex items-center justify-between mb-4">
-            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30">
+            <Badge className="bg-#A97142/20 text-#CD7F32 border-#A97142/30">
               <Coins className="h-3 w-3 mr-1" />
               {avatarsData?.userAp || 0} AP Available
             </Badge>
@@ -380,7 +380,7 @@ export default function Settings() {
                     onClick={() => setSelectedAvatar(avatar)}
                     className={`relative cursor-pointer p-2 rounded-xl border transition-all ${
                       avatar.equipped 
-                        ? 'border-[#6366F1] bg-[#6366F1]/10' 
+                        ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
                           ? 'border-white/50 bg-white/5'
                           : 'border-white/10 hover:border-white/30'
@@ -389,7 +389,7 @@ export default function Settings() {
                     <img src={avatar.imageUrl} alt={avatar.name} className="w-full aspect-square rounded-lg" />
                     <p className="text-xs text-center mt-2 text-white/80 truncate">{avatar.name}</p>
                     {avatar.equipped && (
-                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#6366F1] flex items-center justify-center">
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#8B0000] flex items-center justify-center">
                         <Check className="h-3 w-3 text-white" />
                       </div>
                     )}
@@ -409,7 +409,7 @@ export default function Settings() {
                     onClick={() => setSelectedAvatar(avatar)}
                     className={`relative cursor-pointer p-2 rounded-xl border transition-all ${getRarityGlow(avatar.rarity)} ${
                       avatar.equipped 
-                        ? 'border-[#6366F1] bg-[#6366F1]/10' 
+                        ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
                           ? 'border-white/50 bg-white/5'
                           : `border-white/10 hover:border-white/30 ${!avatar.unlocked ? 'opacity-70' : ''}`
@@ -422,12 +422,12 @@ export default function Settings() {
                     </Badge>
                     {!avatar.unlocked && (
                       <div className="absolute inset-0 bg-black/50 rounded-xl flex flex-col items-center justify-center">
-                        <Lock className="h-5 w-5 text-amber-400 mb-1" />
-                        <span className="text-xs text-amber-400 font-medium">{avatar.apCost} AP</span>
+                        <Lock className="h-5 w-5 text-#CD7F32 mb-1" />
+                        <span className="text-xs text-#CD7F32 font-medium">{avatar.apCost} AP</span>
                       </div>
                     )}
                     {avatar.equipped && (
-                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#6366F1] flex items-center justify-center">
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#8B0000] flex items-center justify-center">
                         <Check className="h-3 w-3 text-white" />
                       </div>
                     )}
@@ -447,7 +447,7 @@ export default function Settings() {
                     onClick={() => setSelectedAvatar(avatar)}
                     className={`relative cursor-pointer p-2 rounded-xl border transition-all ${getRarityGlow(avatar.rarity)} ${
                       avatar.equipped 
-                        ? 'border-[#6366F1] bg-[#6366F1]/10' 
+                        ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
                           ? 'border-white/50 bg-white/5'
                           : 'border-white/10 hover:border-white/30'
@@ -456,7 +456,7 @@ export default function Settings() {
                     <img src={avatar.imageUrl} alt={avatar.name} className="w-full aspect-square rounded-lg" />
                     <p className="text-xs text-center mt-2 text-white/80 truncate">{avatar.name}</p>
                     {avatar.equipped && (
-                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#6366F1] flex items-center justify-center">
+                      <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#8B0000] flex items-center justify-center">
                         <Check className="h-3 w-3 text-white" />
                       </div>
                     )}
@@ -489,7 +489,7 @@ export default function Settings() {
                       data-testid="button-equip-avatar"
                       onClick={() => equipMutation.mutate(selectedAvatar.id)}
                       disabled={selectedAvatar.equipped || equipMutation.isPending}
-                      className="bg-[#6366F1] hover:bg-[#4338CA]"
+                      className="bg-[#8B0000] hover:bg-[#4A0404]"
                     >
                       {selectedAvatar.equipped ? 'Equipped' : equipMutation.isPending ? 'Equipping...' : 'Equip'}
                     </Button>
@@ -498,7 +498,7 @@ export default function Settings() {
                       data-testid="button-purchase-avatar"
                       onClick={() => purchaseMutation.mutate(selectedAvatar.id)}
                       disabled={(avatarsData?.userAp || 0) < selectedAvatar.apCost || purchaseMutation.isPending}
-                      className="bg-amber-500 hover:bg-amber-600 text-black"
+                      className="bg-#A97142 hover:bg-#8C5E32 text-black"
                     >
                       <Coins className="h-4 w-4 mr-1" />
                       {purchaseMutation.isPending ? 'Unlocking...' : `Unlock (${selectedAvatar.apCost} AP)`}
@@ -642,7 +642,7 @@ export default function Settings() {
           </div>
           
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#FF6B6B] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8B0000] to-[#FF6B6B] flex items-center justify-center">
               <Instagram className="h-5 w-5 text-white" />
             </div>
             <div className="flex-1">
@@ -719,7 +719,7 @@ export default function Settings() {
             <Button
               onClick={() => saveSocialMutation.mutate()}
               disabled={saveSocialMutation.isPending}
-              className="bg-[#6366F1] hover:bg-[#4338CA]"
+              className="bg-[#8B0000] hover:bg-[#4A0404]"
               data-testid="button-save-social"
             >
               {saveSocialMutation.isPending ? "Saving..." : "Save Social Links"}
@@ -738,7 +738,7 @@ export default function Settings() {
             data-testid="button-cancel-settings"
             variant="outline"
             onClick={handleReset}
-            className="border-white/20 bg-[#151320]/90 backdrop-blur-sm"
+            className="border-white/20 bg-[#120808]/90 backdrop-blur-sm"
             style={{ borderRadius: '16px' }}
           >
             <X className="h-4 w-4 mr-2" />
@@ -748,7 +748,7 @@ export default function Settings() {
             data-testid="button-save-settings"
             onClick={handleSave}
             disabled={saveMutation.isPending}
-            className="bg-[#6366F1] hover:bg-[#4338CA]"
+            className="bg-[#8B0000] hover:bg-[#4A0404]"
             style={{ borderRadius: '16px' }}
           >
             <Check className="h-4 w-4 mr-2" />

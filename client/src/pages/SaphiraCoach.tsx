@@ -136,11 +136,11 @@ export default function SaphiraCoach() {
   if (!isAuthenticated) {
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
-        <Sparkles className="h-16 w-16 mx-auto mb-4 text-[#6366F1]" />
+        <Sparkles className="h-16 w-16 mx-auto mb-4 text-[#8B0000]" />
         <h2 className="text-2xl font-display font-bold text-white mb-2">Saphira Coach</h2>
         <p className="text-gray-400 mb-4">Your personal AI dating and connection guide</p>
         <a href="/api/login" data-testid="link-login">
-          <Button className="bg-[#6366F1]" data-testid="button-login">Sign In to Chat</Button>
+          <Button className="bg-[#8B0000]" data-testid="button-login">Sign In to Chat</Button>
         </a>
       </div>
     );
@@ -154,7 +154,7 @@ export default function SaphiraCoach() {
           animate={{ opacity: 1, scale: 1 }}
           className="luxury-card p-8"
         >
-          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <Crown className="h-10 w-10 text-white" />
           </div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">Premium Feature</h2>
@@ -162,7 +162,7 @@ export default function SaphiraCoach() {
             Saphira Coach is exclusively available to premium members. Get personalized AI dating coaching with attraction ladder tracking.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90" data-testid="button-upgrade">
+            <Button className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90" data-testid="button-upgrade">
               <Crown className="h-5 w-5 mr-2" />
               Upgrade to Premium
             </Button>
@@ -173,7 +173,7 @@ export default function SaphiraCoach() {
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-80px)] bg-gradient-to-b from-[#0A0A0F] to-[#1A1A2F]">
+    <div className="flex flex-col h-[calc(100vh-80px)] bg-gradient-to-b from-[#0A0505] to-[#120808]">
       {!selectedSession ? (
         <div className="flex-1 overflow-y-auto p-4">
           <div className="max-w-2xl mx-auto">
@@ -182,7 +182,7 @@ export default function SaphiraCoach() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center mb-8"
             >
-              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
                 <Sparkles className="h-10 w-10 text-white" />
               </div>
               <h1 className="text-3xl font-display font-bold text-white mb-2" data-testid="text-title">
@@ -194,7 +194,7 @@ export default function SaphiraCoach() {
             </motion.div>
 
             <Button 
-              className="w-full mb-6 bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90"
+              className="w-full mb-6 bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90"
               onClick={() => setShowNewSession(true)}
               data-testid="button-new-session"
             >
@@ -204,7 +204,7 @@ export default function SaphiraCoach() {
 
             {sessionsLoading ? (
               <div className="text-center py-8">
-                <div className="animate-spin h-8 w-8 border-2 border-[#6366F1] border-t-transparent rounded-full mx-auto" />
+                <div className="animate-spin h-8 w-8 border-2 border-[#8B0000] border-t-transparent rounded-full mx-auto" />
               </div>
             ) : sessions.length === 0 ? (
               <div className="text-center py-12 text-gray-500">
@@ -232,7 +232,7 @@ export default function SaphiraCoach() {
                           <p className="text-sm text-gray-400">About: {session.partnerName}</p>
                         )}
                         <div className="flex items-center gap-3 mt-2">
-                          <span className="text-xs px-2 py-1 rounded-full bg-[#6366F1]/20 text-[#6366F1]">
+                          <span className="text-xs px-2 py-1 rounded-full bg-[#8B0000]/20 text-[#8B0000]">
                             {ladderRungs[session.currentLadderRung - 1]?.icon} {ladderRungs[session.currentLadderRung - 1]?.name}
                           </span>
                           <span className="text-xs text-gray-500">
@@ -277,7 +277,7 @@ export default function SaphiraCoach() {
             </button>
           </div>
 
-          <div className="p-4 bg-gradient-to-r from-[#6366F1]/10 to-blue-600/10 border-b border-gray-800/30">
+          <div className="p-4 bg-gradient-to-r from-[#8B0000]/10 to-[#DC143C]/10 border-b border-gray-800/30">
             <div className="max-w-2xl mx-auto">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-sm font-medium text-white">Attraction Ladder</span>
@@ -291,7 +291,7 @@ export default function SaphiraCoach() {
                     key={rung.rung}
                     className={`flex-1 h-2 rounded-full transition-all ${
                       idx < (currentSession?.currentLadderRung || 1) 
-                        ? "bg-gradient-to-r from-[#6366F1] to-indigo-500" 
+                        ? "bg-gradient-to-r from-[#8B0000] to-red-700" 
                         : "bg-gray-700"
                     }`}
                     title={rung.name}
@@ -299,7 +299,7 @@ export default function SaphiraCoach() {
                 ))}
               </div>
               <div className="flex justify-between mt-1">
-                <span className="text-xs text-[#6366F1]">
+                <span className="text-xs text-[#8B0000]">
                   {ladderRungs[(currentSession?.currentLadderRung || 1) - 1]?.icon} {ladderRungs[(currentSession?.currentLadderRung || 1) - 1]?.name}
                 </span>
                 <span className="text-xs text-gray-500">
@@ -312,7 +312,7 @@ export default function SaphiraCoach() {
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {sessionLoading ? (
               <div className="flex justify-center py-8">
-                <div className="animate-spin h-8 w-8 border-2 border-[#6366F1] border-t-transparent rounded-full" />
+                <div className="animate-spin h-8 w-8 border-2 border-[#8B0000] border-t-transparent rounded-full" />
               </div>
             ) : (
               <>
@@ -327,22 +327,22 @@ export default function SaphiraCoach() {
                     <div
                       className={`max-w-[85%] p-4 rounded-2xl ${
                         message.role === "user"
-                          ? "bg-[#6366F1] text-white rounded-br-md"
+                          ? "bg-[#8B0000] text-white rounded-br-md"
                           : "bg-gray-800/80 text-white rounded-bl-md border border-gray-700/50"
                       }`}
                     >
                       {message.role === "assistant" && (
                         <div className="flex items-center gap-2 mb-2">
-                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
                             <Sparkles className="h-3 w-3 text-white" />
                           </div>
-                          <span className="text-xs font-medium text-[#6366F1]">Saphira</span>
+                          <span className="text-xs font-medium text-[#8B0000]">Saphira</span>
                         </div>
                       )}
                       <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
                       {message.coachingInsights?.insight && (
                         <div className="mt-3 pt-2 border-t border-gray-600/30">
-                          <p className="text-xs text-indigo-300 italic flex items-center gap-1">
+                          <p className="text-xs text-red-300 italic flex items-center gap-1">
                             <Star className="h-3 w-3" />
                             {message.coachingInsights.insight}
                           </p>
@@ -356,7 +356,7 @@ export default function SaphiraCoach() {
             )}
           </div>
 
-          <div className="p-4 border-t border-gray-800/50 bg-[#0A0A0F]/80 backdrop-blur-sm">
+          <div className="p-4 border-t border-gray-800/50 bg-[#0A0505]/80 backdrop-blur-sm">
             <div className="max-w-2xl mx-auto flex gap-2">
               <Textarea
                 value={newMessage}
@@ -374,7 +374,7 @@ export default function SaphiraCoach() {
               <Button
                 onClick={handleSendMessage}
                 disabled={!newMessage.trim() || sendMessageMutation.isPending}
-                className="bg-[#6366F1] hover:bg-[#6366F1]/90 self-end"
+                className="bg-[#8B0000] hover:bg-[#8B0000]/90 self-end"
                 data-testid="button-send"
               >
                 {sendMessageMutation.isPending ? (
@@ -461,7 +461,7 @@ export default function SaphiraCoach() {
                         onClick={() => setRelationshipType(type)}
                         className={`flex-1 py-2 rounded-lg text-sm capitalize transition-all ${
                           relationshipType === type
-                            ? "bg-[#6366F1] text-white"
+                            ? "bg-[#8B0000] text-white"
                             : "bg-gray-800 text-gray-400 hover:bg-gray-700"
                         }`}
                         data-testid={`button-type-${type}`}
@@ -475,7 +475,7 @@ export default function SaphiraCoach() {
                 <Button
                   onClick={handleCreateSession}
                   disabled={createSessionMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90"
+                  className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90"
                   data-testid="button-create-session"
                 >
                   {createSessionMutation.isPending ? (

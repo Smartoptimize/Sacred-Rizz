@@ -27,7 +27,7 @@ const assessments: Assessment[] = [
     title: "Mind Style",
     subtitle: "How you process the world",
     icon: Compass,
-    color: "#6366F1",
+    color: "#8B0000",
     questions: [
       {
         question: "At a party, you typically...",
@@ -227,7 +227,7 @@ export default function JourneyPersonality() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
                   onClick={() => handleAnswer(option.value)}
-                  className="w-full p-4 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700/50 hover:border-[#6366F1]/50 transition-all text-left"
+                  className="w-full p-4 rounded-xl bg-gray-800/50 hover:bg-gray-700/50 border border-gray-700/50 hover:border-[#8B0000]/50 transition-all text-left"
                   style={{ 
                     "--hover-color": assessment.color,
                   } as React.CSSProperties}
@@ -251,7 +251,7 @@ export default function JourneyPersonality() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
@@ -314,7 +314,7 @@ export default function JourneyPersonality() {
             <Button
               onClick={() => completeAllMutation.mutate()}
               disabled={completeAllMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#8B0000] to-#DC143C hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {completeAllMutation.isPending ? (

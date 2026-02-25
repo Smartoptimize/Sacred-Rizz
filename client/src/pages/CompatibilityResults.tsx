@@ -28,7 +28,7 @@ const SUBSCORE_CONFIG: Record<string, { label: string; icon: any; color: string;
   communication_flow: {
     label: "Communication Flow",
     icon: MessageCircle,
-    color: "#6366F1",
+    color: "#8B0000",
     description: "How naturally you understand each other",
   },
   long_term_stability: {
@@ -40,14 +40,14 @@ const SUBSCORE_CONFIG: Record<string, { label: string; icon: any; color: string;
   growth_potential: {
     label: "Growth Potential",
     icon: Sparkles,
-    color: "#8B5CF6",
+    color: "#8B0000",
     description: "How much you help each other evolve",
   },
 };
 
 function getScoreColor(score: number): string {
   if (score >= 80) return "#10B981";
-  if (score >= 60) return "#6366F1";
+  if (score >= 60) return "#8B0000";
   if (score >= 40) return "#F59E0B";
   return "#EF4444";
 }
@@ -232,9 +232,9 @@ function EngineCard({ engine, title, icon, data }: {
 
 function FlagCard({ flag }: { flag: any }) {
   const severityColors: Record<string, string> = {
-    warning: "text-amber-400 bg-amber-500/10 border-amber-500/30",
+    warning: "text-#CD7F32 bg-#A97142/10 border-#A97142/30",
     caution: "text-orange-400 bg-orange-500/10 border-orange-500/30",
-    info: "text-blue-400 bg-blue-500/10 border-blue-500/30",
+    info: "text-#CD7F32 bg-#8B0000/10 border-#8B0000/30",
   };
   const colorClass = severityColors[flag.severity] || severityColors.info;
 
@@ -280,10 +280,10 @@ export default function CompatibilityResults() {
           className="text-center"
         >
           <div className="relative w-24 h-24 mx-auto mb-6">
-            <div className="absolute inset-0 rounded-full border-2 border-[#6366F1]/30 animate-ping" />
-            <div className="absolute inset-2 rounded-full border-2 border-[#6366F1]/50 animate-pulse" />
+            <div className="absolute inset-0 rounded-full border-2 border-[#8B0000]/30 animate-ping" />
+            <div className="absolute inset-2 rounded-full border-2 border-[#8B0000]/50 animate-pulse" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <Loader2 className="w-8 h-8 text-[#6366F1] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#8B0000] animate-spin" />
             </div>
           </div>
           <p className="text-white text-lg font-medium">Analyzing Cosmic Compatibility</p>
@@ -318,8 +318,8 @@ export default function CompatibilityResults() {
   return (
     <div className="min-h-screen bg-[#0F172A] pb-24">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#6366F1]/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-[96px]" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#8B0000]/10 rounded-full blur-[128px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-#8B0000/10 rounded-full blur-[96px]" />
       </div>
 
       <div className="relative max-w-2xl mx-auto px-4 pt-6">
@@ -350,7 +350,7 @@ export default function CompatibilityResults() {
           className="text-center mb-8"
         >
           <div className="flex items-center justify-center gap-4 mb-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-#DC143C flex items-center justify-center text-white font-bold text-lg">
               {(currentUser as any)?.firstName?.[0] || "Y"}
             </div>
             <Zap className="w-5 h-5 text-[#F59E0B]" />
@@ -429,7 +429,7 @@ export default function CompatibilityResults() {
 
             {explainability?.challenges?.length > 0 && (
               <div>
-                <h4 className="text-sm font-semibold text-amber-400 mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-#CD7F32 mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" /> Growth Areas
                 </h4>
                 <div className="space-y-2">
@@ -439,7 +439,7 @@ export default function CompatibilityResults() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="p-3 rounded-lg bg-amber-500/5 border border-amber-500/20"
+                      className="p-3 rounded-lg bg-#A97142/5 border border-#A97142/20"
                       data-testid={`challenge-${i}`}
                     >
                       <p className="text-sm text-white">{c.label}</p>
@@ -452,7 +452,7 @@ export default function CompatibilityResults() {
 
             {explainability?.suggestions?.length > 0 && (
               <div>
-                <h4 className="text-sm font-semibold text-blue-400 mb-3 flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-#CD7F32 mb-3 flex items-center gap-2">
                   <Sparkles className="w-4 h-4" /> Suggestions
                 </h4>
                 <div className="space-y-2">
@@ -462,7 +462,7 @@ export default function CompatibilityResults() {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.1 }}
-                      className="p-3 rounded-lg bg-blue-500/5 border border-blue-500/20"
+                      className="p-3 rounded-lg bg-#8B0000/5 border border-#8B0000/20"
                       data-testid={`suggestion-${i}`}
                     >
                       <p className="text-sm text-white">{s.label}</p>

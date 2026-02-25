@@ -50,11 +50,11 @@ interface Mentorship {
 }
 
 const specialtyColors: Record<string, string> = {
-  confidence: "from-amber-500 to-orange-500",
-  conversation: "from-indigo-500 to-indigo-500",
-  authenticity: "from-purple-500 to-indigo-500",
-  dating: "from-red-500 to-indigo-500",
-  charisma: "from-cyan-500 to-blue-500",
+  confidence: "from-#A97142 to-orange-500",
+  conversation: "from-[#8B0000] to-[#8B0000]",
+  authenticity: "from-#8B0000 to-[#8B0000]",
+  dating: "from-red-500 to-[#8B0000]",
+  charisma: "from-cyan-500 to-#8B0000",
   presence: "from-green-500 to-emerald-500",
 };
 
@@ -67,7 +67,7 @@ function MentorCard({
   onConnect: () => void;
   isConnecting: boolean;
 }) {
-  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-purple-500 to-indigo-500";
+  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-#8B0000 to-[#8B0000]";
 
   return (
     <motion.div
@@ -88,7 +88,7 @@ function MentorCard({
                   {mentor.user.username?.[0]?.toUpperCase() || "M"}
                 </AvatarFallback>
               </Avatar>
-              <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full p-1">
+              <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-#CD7F32 to-orange-500 rounded-full p-1">
                 <GraduationCap className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -175,11 +175,11 @@ function BecomeMentorCard({ onSuccess }: { onSuccess: () => void }) {
         animate={{ opacity: 1, scale: 1 }}
       >
         <Card 
-          className="bg-gradient-to-br from-amber-500/20 to-orange-500/20 border-dashed border-2 border-amber-500/30 cursor-pointer hover:border-amber-500/50 transition-colors"
+          className="bg-gradient-to-br from-#A97142/20 to-orange-500/20 border-dashed border-2 border-#A97142/30 cursor-pointer hover:border-#A97142/50 transition-colors"
           onClick={() => setIsOpen(true)}
         >
           <CardContent className="p-8 text-center">
-            <GraduationCap className="w-12 h-12 mx-auto mb-3 text-amber-400" />
+            <GraduationCap className="w-12 h-12 mx-auto mb-3 text-#CD7F32" />
             <h3 className="font-semibold mb-1">Become a Mentor</h3>
             <p className="text-sm text-muted-foreground">
               Share your experience and help others grow their rizz
@@ -198,7 +198,7 @@ function BecomeMentorCard({ onSuccess }: { onSuccess: () => void }) {
       <Card className="bg-black/30 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Crown className="w-5 h-5 text-amber-400" />
+            <Crown className="w-5 h-5 text-#CD7F32" />
             Create Mentor Profile
           </CardTitle>
         </CardHeader>
@@ -210,7 +210,7 @@ function BecomeMentorCard({ onSuccess }: { onSuccess: () => void }) {
                 <Badge
                   key={s}
                   variant={specialty === s ? "default" : "outline"}
-                  className={`cursor-pointer ${specialty === s ? "bg-amber-500" : "border-white/20"}`}
+                  className={`cursor-pointer ${specialty === s ? "bg-#A97142" : "border-white/20"}`}
                   onClick={() => setSpecialty(s)}
                 >
                   {s}
@@ -241,7 +241,7 @@ function BecomeMentorCard({ onSuccess }: { onSuccess: () => void }) {
             <Button
               onClick={() => createMutation.mutate({ specialty, bio })}
               disabled={createMutation.isPending || !specialty || !bio}
-              className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white"
+              className="flex-1 bg-gradient-to-r from-#A97142 to-orange-500 text-white"
               data-testid="button-submit-mentor-profile"
             >
               {createMutation.isPending ? "Creating..." : "Become a Mentor"}
@@ -317,7 +317,7 @@ export default function Mentorship() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-500 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-#A97142 via-orange-500 to-[#8B0000] bg-clip-text text-transparent"
           >
             Mentorship
           </motion.h1>
@@ -346,7 +346,7 @@ export default function Mentorship() {
           >
             <Link href="/coach">
               <Button
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg"
+                className="bg-gradient-to-r from-#6B0000 to-[#6B0000] hover:from-#8B0000 hover:to-[#8B0000] text-white shadow-lg"
                 data-testid="link-coach-portal"
               >
                 <Crown className="w-4 h-4 mr-2" />
@@ -403,7 +403,7 @@ export default function Mentorship() {
                     </p>
                     <Button
                       onClick={() => setActiveTab("teach")}
-                      className="bg-gradient-to-r from-amber-500 to-orange-500"
+                      className="bg-gradient-to-r from-#A97142 to-orange-500"
                     >
                       Become a Mentor
                     </Button>
@@ -430,7 +430,7 @@ export default function Mentorship() {
                       </p>
                       <Button
                         onClick={() => setActiveTab("find")}
-                        className="bg-gradient-to-r from-purple-500 to-indigo-500"
+                        className="bg-gradient-to-r from-#8B0000 to-[#8B0000]"
                       >
                         Find a Mentor
                       </Button>
@@ -447,7 +447,7 @@ export default function Mentorship() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-indigo-500 to-purple-500"
+                      className="bg-gradient-to-r from-[#8B0000] to-#8B0000"
                     >
                       Sign In
                     </Button>
@@ -459,9 +459,9 @@ export default function Mentorship() {
             <TabsContent value="teach" className="mt-6">
               {user ? (
                 myProfile ? (
-                  <Card className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-amber-500/20">
+                  <Card className="bg-gradient-to-br from-#A97142/10 to-orange-500/10 border-#A97142/20">
                     <CardContent className="p-8 text-center">
-                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-#CD7F32 to-orange-500 flex items-center justify-center">
                         <GraduationCap className="w-10 h-10 text-white" />
                       </div>
                       <h3 className="text-xl font-bold mb-2">You're a Mentor!</h3>
@@ -487,7 +487,7 @@ export default function Mentorship() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-amber-500 to-orange-500"
+                      className="bg-gradient-to-r from-#A97142 to-orange-500"
                     >
                       Sign In
                     </Button>

@@ -152,7 +152,7 @@ export default function JourneyHub() {
         className="max-w-2xl mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-3xl font-display font-bold text-white mb-2" data-testid="text-title">
@@ -166,14 +166,14 @@ export default function JourneyHub() {
         <div className="mb-8">
           <motion.div
             whileHover={{ scale: 1.02 }}
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#6366F1]/20 to-blue-600/20 border border-[#6366F1]/30 p-6"
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#8B0000]/20 to-[#DC143C]/20 border border-[#8B0000]/30 p-6"
           >
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#6366F1] to-blue-600 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
                 <currentStage.icon className="h-7 w-7 text-white" />
               </div>
               <div className="flex-1">
-                <p className="text-xs text-[#6366F1] font-medium uppercase tracking-wider mb-1">
+                <p className="text-xs text-[#8B0000] font-medium uppercase tracking-wider mb-1">
                   Continue Your Journey
                 </p>
                 <h2 className="text-xl font-display font-bold text-white mb-1">
@@ -184,7 +184,7 @@ export default function JourneyHub() {
             </div>
             <Link href={currentStage.href}>
               <Button 
-                className="w-full mt-4 bg-gradient-to-r from-[#6366F1] to-blue-600 hover:opacity-90"
+                className="w-full mt-4 bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90"
                 data-testid="button-continue-journey"
               >
                 Continue <ChevronRight className="h-4 w-4 ml-1" />
@@ -219,8 +219,8 @@ export default function JourneyHub() {
               ) : (
                 <Link href={stage.href}>
                   <div 
-                    className={`luxury-card p-4 cursor-pointer transition-all hover:border-[#6366F1]/50 ${
-                      stage.status === "current" ? "border-[#6366F1]/30" : ""
+                    className={`luxury-card p-4 cursor-pointer transition-all hover:border-[#8B0000]/50 ${
+                      stage.status === "current" ? "border-[#8B0000]/30" : ""
                     }`}
                     data-testid={`card-stage-${stage.id}`}
                   >
@@ -228,7 +228,7 @@ export default function JourneyHub() {
                       <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
                         stage.status === "completed" 
                           ? "bg-green-500/20" 
-                          : "bg-gradient-to-br from-[#6366F1] to-blue-600"
+                          : "bg-gradient-to-br from-[#8B0000] to-[#DC143C]"
                       }`}>
                         {stage.status === "completed" ? (
                           <Check className="h-5 w-5 text-green-400" />
@@ -240,7 +240,7 @@ export default function JourneyHub() {
                         <div className="flex items-center gap-2">
                           <h3 className="font-medium text-white">{stage.title}</h3>
                           {stage.status === "current" && (
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-[#6366F1]/20 text-[#6366F1]">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-[#8B0000]/20 text-[#8B0000]">
                               Current
                             </span>
                           )}
