@@ -209,7 +209,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={retakePhoto}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10"
+                  className="border-white/20 text-white hover:bg-[#120808]/10"
                   disabled={isUploading}
                   data-testid="button-retake-photo"
                 >
@@ -235,7 +235,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={switchCamera}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10"
+                  className="border-white/20 text-white hover:bg-[#120808]/10"
                   data-testid="button-switch-camera"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -251,7 +251,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={handleClose}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10"
+                  className="border-white/20 text-white hover:bg-[#120808]/10"
                   data-testid="button-close-camera"
                 >
                   <X className="w-4 h-4" />

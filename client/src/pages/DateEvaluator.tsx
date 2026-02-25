@@ -219,7 +219,7 @@ export default function DateEvaluator() {
                     placeholder="Their name..."
                     value={newDate.dateWith}
                     onChange={(e) => setNewDate({ ...newDate, dateWith: e.target.value })}
-                    className="bg-white/5 border-white/10"
+                    className="bg-[#120808]/5 border-white/10"
                   />
                 </div>
 
@@ -230,7 +230,7 @@ export default function DateEvaluator() {
                     placeholder="Location..."
                     value={newDate.dateLocation}
                     onChange={(e) => setNewDate({ ...newDate, dateLocation: e.target.value })}
-                    className="bg-white/5 border-white/10"
+                    className="bg-[#120808]/5 border-white/10"
                   />
                 </div>
 
@@ -246,7 +246,7 @@ export default function DateEvaluator() {
                         className={`text-xs ${
                           newDate.dateType === type
                             ? "bg-[#8B0000]/20 border-[#8B0000]/50 text-[#8B0000]"
-                            : "bg-white/5 border-white/10"
+                            : "bg-[#120808]/5 border-white/10"
                         }`}
                       >
                         {type}
@@ -307,7 +307,7 @@ export default function DateEvaluator() {
                     placeholder="The highlights of the date..."
                     value={newDate.whatWentWell}
                     onChange={(e) => setNewDate({ ...newDate, whatWentWell: e.target.value })}
-                    className="bg-white/5 border-white/10"
+                    className="bg-[#120808]/5 border-white/10"
                   />
                 </div>
 
@@ -318,7 +318,7 @@ export default function DateEvaluator() {
                     placeholder="Areas for improvement..."
                     value={newDate.whatCouldImprove}
                     onChange={(e) => setNewDate({ ...newDate, whatCouldImprove: e.target.value })}
-                    className="bg-white/5 border-white/10"
+                    className="bg-[#120808]/5 border-white/10"
                   />
                 </div>
 
@@ -377,7 +377,7 @@ export default function DateEvaluator() {
                     className={`p-3 rounded-xl cursor-pointer transition-all ${
                       selectedEvaluation === evaluation.id
                         ? "bg-[#8B0000]/20 border border-[#8B0000]/50"
-                        : "bg-white/5 border border-white/10 hover:bg-white/10"
+                        : "bg-[#120808]/5 border border-white/10 hover:bg-[#120808]/10"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -434,15 +434,15 @@ export default function DateEvaluator() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-4 mb-4">
-                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
                     <div className="text-xl font-bold text-[#8B0000]">{currentEvaluation.connectionRating}</div>
                     <div className="text-xs text-[#A97142]/80">Connection</div>
                   </div>
-                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
                     <div className="text-xl font-bold text-[#DC143C]">{currentEvaluation.conversationRating}</div>
                     <div className="text-xs text-[#A97142]/80">Conversation</div>
                   </div>
-                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
                     <div className="text-xl font-bold text-[#DC143C]">{currentEvaluation.chemistryRating}</div>
                     <div className="text-xs text-[#A97142]/80">Chemistry</div>
                   </div>
@@ -489,7 +489,7 @@ export default function DateEvaluator() {
                         className={`p-3 rounded-xl ${
                           msg.role === "user"
                             ? "bg-[#8B0000]/10 border border-[#8B0000]/30 ml-8"
-                            : "bg-white/5 border border-white/10 mr-8"
+                            : "bg-[#120808]/5 border border-white/10 mr-8"
                         }`}
                       >
                         <div className="text-xs text-[#A97142]/80 mb-1">
@@ -508,7 +508,7 @@ export default function DateEvaluator() {
                     placeholder="Ask Saphira about your date..."
                     value={chatMessage}
                     onChange={(e) => setChatMessage(e.target.value)}
-                    className="flex-1 bg-white/5 border-white/10 min-h-[60px]"
+                    className="flex-1 bg-[#120808]/5 border-white/10 min-h-[60px]"
                   />
                   <Button
                     data-testid="button-send-chat"

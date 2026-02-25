@@ -70,7 +70,7 @@ function SettingRow({
   return (
     <div className="flex items-center justify-between py-4 border-b border-white/5 last:border-b-0">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl bg-[#120808]/5 flex items-center justify-center">
           <Icon className={`h-5 w-5 ${value ? "text-[#8B0000]" : "text-[#A97142]/60"}`} />
         </div>
         <div>
@@ -357,7 +357,7 @@ export default function Settings() {
           </div>
 
           <Tabs defaultValue="free" className="w-full">
-            <TabsList className="bg-white/5 border border-white/10 mb-4">
+            <TabsList className="bg-[#120808]/5 border border-white/10 mb-4">
               <TabsTrigger value="free" data-testid="tab-free-avatars">
                 Free ({avatarsData?.avatars.filter(a => a.category === 'free').length || 0})
               </TabsTrigger>
@@ -382,7 +382,7 @@ export default function Settings() {
                       avatar.equipped 
                         ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
-                          ? 'border-white/50 bg-white/5'
+                          ? 'border-white/50 bg-[#120808]/5'
                           : 'border-white/10 hover:border-white/30'
                     }`}
                   >
@@ -411,7 +411,7 @@ export default function Settings() {
                       avatar.equipped 
                         ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
-                          ? 'border-white/50 bg-white/5'
+                          ? 'border-white/50 bg-[#120808]/5'
                           : `border-white/10 hover:border-white/30 ${!avatar.unlocked ? 'opacity-70' : ''}`
                     }`}
                   >
@@ -449,7 +449,7 @@ export default function Settings() {
                       avatar.equipped 
                         ? 'border-[#8B0000] bg-[#8B0000]/10' 
                         : selectedAvatar?.id === avatar.id
-                          ? 'border-white/50 bg-white/5'
+                          ? 'border-white/50 bg-[#120808]/5'
                           : 'border-white/10 hover:border-white/30'
                     }`}
                   >
@@ -470,7 +470,7 @@ export default function Settings() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10"
+              className="mt-6 p-4 bg-[#120808]/5 rounded-xl border border-white/10"
             >
               <div className="flex items-center gap-4">
                 <img src={selectedAvatar.imageUrl} alt={selectedAvatar.name} className="w-16 h-16 rounded-xl" />
@@ -634,7 +634,7 @@ export default function Settings() {
                   placeholder="username"
                   value={socialLinks.twitterHandle}
                   onChange={(e) => updateSocialLink("twitterHandle", e.target.value)}
-                  className="bg-white/5 border-white/10 flex-1"
+                  className="bg-[#120808]/5 border-white/10 flex-1"
                   data-testid="input-twitter"
                 />
               </div>
@@ -653,7 +653,7 @@ export default function Settings() {
                   placeholder="username"
                   value={socialLinks.instagramHandle}
                   onChange={(e) => updateSocialLink("instagramHandle", e.target.value)}
-                  className="bg-white/5 border-white/10 flex-1"
+                  className="bg-[#120808]/5 border-white/10 flex-1"
                   data-testid="input-instagram"
                 />
               </div>
@@ -674,7 +674,7 @@ export default function Settings() {
                   placeholder="username"
                   value={socialLinks.tiktokHandle}
                   onChange={(e) => updateSocialLink("tiktokHandle", e.target.value)}
-                  className="bg-white/5 border-white/10 flex-1"
+                  className="bg-[#120808]/5 border-white/10 flex-1"
                   data-testid="input-tiktok"
                 />
               </div>
@@ -691,7 +691,7 @@ export default function Settings() {
                 placeholder="https://youtube.com/@channel"
                 value={socialLinks.youtubeUrl}
                 onChange={(e) => updateSocialLink("youtubeUrl", e.target.value)}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-youtube"
               />
             </div>
@@ -707,7 +707,7 @@ export default function Settings() {
                 placeholder="https://linkedin.com/in/username"
                 value={socialLinks.linkedinUrl}
                 onChange={(e) => updateSocialLink("linkedinUrl", e.target.value)}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-linkedin"
               />
             </div>

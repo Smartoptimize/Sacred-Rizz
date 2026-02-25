@@ -138,7 +138,7 @@ export default function SaphiraCheckIn({
             )}
 
             {transcript && (
-              <div className="bg-white/5 rounded-lg p-3">
+              <div className="bg-[#120808]/5 rounded-lg p-3">
                 <p className="text-sm text-[#A97142]">You: "{transcript}"</p>
               </div>
             )}

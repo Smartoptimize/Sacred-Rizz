@@ -129,14 +129,14 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               </div>
               
               {activeTab === "mobile" && (
-                <div className="text-left bg-white/5 rounded-xl p-4 border border-white/10">
+                <div className="text-left bg-[#120808]/5 rounded-xl p-4 border border-white/10">
                   <p className="text-sm text-[#A97142] mb-2"><strong className="text-white">iPhone:</strong> Settings → Safari → Camera & Microphone Access</p>
                   <p className="text-sm text-[#A97142]"><strong className="text-white">Android:</strong> Tap lock icon in address bar → Permissions → Microphone → Allow</p>
                 </div>
               )}
               
               {activeTab === "desktop" && (
-                <div className="text-left bg-white/5 rounded-xl p-4 border border-white/10">
+                <div className="text-left bg-[#120808]/5 rounded-xl p-4 border border-white/10">
                   <p className="text-sm text-[#A97142] mb-2"><strong className="text-white">Chrome:</strong> Click lock icon → Site settings → Microphone → Allow</p>
                   <p className="text-sm text-[#A97142]"><strong className="text-white">Safari:</strong> Safari menu → Settings → Websites → Microphone</p>
                 </div>

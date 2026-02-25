@@ -342,7 +342,7 @@ export default function SpeedDates() {
             This protects both you and your future matches.
           </p>
           
-          <div className="bg-white/5 rounded-2xl p-6 mb-6 border border-white/10">
+          <div className="bg-[#120808]/5 rounded-2xl p-6 mb-6 border border-white/10">
             <div className="space-y-6">
               {/* Sessions Progress */}
               <div>
@@ -766,7 +766,7 @@ export default function SpeedDates() {
                       key={emoji}
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="text-3xl p-2 hover:bg-white/10 rounded-xl transition-colors"
+                      className="text-3xl p-2 hover:bg-[#120808]/10 rounded-xl transition-colors"
                       data-testid={`button-rating-${i + 1}`}
                     >
                       {emoji}
@@ -941,7 +941,7 @@ export default function SpeedDates() {
                   <motion.div
                     key={conn.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-white/5 rounded-xl p-4 text-center cursor-pointer"
+                    className="bg-[#120808]/5 rounded-xl p-4 text-center cursor-pointer"
                     data-testid={`connection-${conn.id}`}
                   >
                     <Avatar className="h-12 w-12 mx-auto mb-2 border-2 border-[#8B0000]">
@@ -1012,7 +1012,7 @@ export default function SpeedDates() {
                   <motion.div
                     key={event.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-white/5 rounded-xl p-4 cursor-pointer"
+                    className="bg-[#120808]/5 rounded-xl p-4 cursor-pointer"
                     data-testid={`event-${event.id}`}
                   >
                     <div className="flex items-start gap-3">

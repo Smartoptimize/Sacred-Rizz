@@ -148,7 +148,7 @@ function SocialLinks({ user }: { user: UserType }) {
                 href={`https://tiktok.com/@${(user as any).tiktokHandle}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                className="w-8 h-8 rounded-lg bg-[#120808]/10 flex items-center justify-center hover:bg-[#120808]/20 transition-colors"
                 data-testid="link-tiktok"
               >
                 <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -208,7 +208,7 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#120808]/5 to-transparent backdrop-blur-sm"
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-[#8B0000]/10 rounded-full blur-3xl" />
       <div className="relative p-5">
@@ -481,14 +481,14 @@ export default function Profile() {
                   value={editUsername}
                   onChange={(e) => setEditUsername(e.target.value)}
                   placeholder="Username"
-                  className="bg-white/10 border-white/20 text-white"
+                  className="bg-[#120808]/10 border-white/20 text-white"
                 />
                 <Input
                   data-testid="input-bio"
                   value={editBio}
                   onChange={(e) => setEditBio(e.target.value)}
                   placeholder="Bio"
-                  className="bg-white/10 border-white/20 text-white"
+                  className="bg-[#120808]/10 border-white/20 text-white"
                 />
                 <div className="flex gap-2 justify-center md:justify-start">
                   <Button
@@ -573,7 +573,7 @@ export default function Profile() {
                 onClick={() => followMutation.mutate()}
                 disabled={followMutation.isPending}
                 className={isFollowing 
-                  ? "bg-white/10 text-white hover:bg-white/20" 
+                  ? "bg-[#120808]/10 text-white hover:bg-[#120808]/20" 
                   : "bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#6B0000] hover:to-[#A0001C]"
                 }
                 data-testid="button-follow"
@@ -594,7 +594,7 @@ export default function Profile() {
       </motion.div>
 
       <Tabs defaultValue="cosmic" className="w-full">
-        <TabsList className="bg-white/5 border border-white/10 flex-wrap h-auto gap-1">
+        <TabsList className="bg-[#120808]/5 border border-white/10 flex-wrap h-auto gap-1">
           <TabsTrigger value="cosmic" data-testid="tab-cosmic">Cosmic Identity</TabsTrigger>
           <TabsTrigger value="personality" data-testid="tab-personality">Personality</TabsTrigger>
           <TabsTrigger value="scores" data-testid="tab-scores">Scores</TabsTrigger>
@@ -614,7 +614,7 @@ export default function Profile() {
                     type="date"
                     value={birthDate || (personalityProfile?.birthData?.birthDate ? new Date(personalityProfile.birthData.birthDate).toISOString().split('T')[0] : "")}
                     onChange={(e) => setBirthDate(e.target.value)}
-                    className="bg-white/5 border-white/10 mt-1"
+                    className="bg-[#120808]/5 border-white/10 mt-1"
                     data-testid="input-birth-date"
                   />
                 </div>
@@ -624,7 +624,7 @@ export default function Profile() {
                     type="time"
                     value={birthTime || personalityProfile?.birthData?.birthTime || ""}
                     onChange={(e) => setBirthTime(e.target.value)}
-                    className="bg-white/5 border-white/10 mt-1"
+                    className="bg-[#120808]/5 border-white/10 mt-1"
                     data-testid="input-birth-time"
                   />
                 </div>
@@ -634,7 +634,7 @@ export default function Profile() {
                     placeholder="e.g., Los Angeles"
                     value={birthCity || personalityProfile?.birthData?.birthCity || ""}
                     onChange={(e) => setBirthCity(e.target.value)}
-                    className="bg-white/5 border-white/10 mt-1"
+                    className="bg-[#120808]/5 border-white/10 mt-1"
                     data-testid="input-birth-city"
                   />
                 </div>
@@ -644,7 +644,7 @@ export default function Profile() {
                     placeholder="e.g., United States"
                     value={birthCountry || personalityProfile?.birthData?.birthCountry || ""}
                     onChange={(e) => setBirthCountry(e.target.value)}
-                    className="bg-white/5 border-white/10 mt-1"
+                    className="bg-[#120808]/5 border-white/10 mt-1"
                     data-testid="input-birth-country"
                   />
                 </div>
@@ -670,41 +670,41 @@ export default function Profile() {
           {hasAstro && (
             <ProfileCard title="Astrological Chart" icon={Star} completed>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <div className="bg-white/5 rounded-xl p-4 text-center">
+                <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                   <div className="text-3xl mb-1">{ZODIAC_EMOJI[personalityProfile!.astroProfile!.sunSign!] || "☀️"}</div>
                   <div className="text-sm text-[#A97142]/80">Sun Sign</div>
                   <div className="font-semibold text-white">{personalityProfile!.astroProfile!.sunSign}</div>
                 </div>
                 {personalityProfile!.astroProfile!.moonSign && (
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🌙</div>
                     <div className="text-sm text-[#A97142]/80">Moon Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.moonSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.risingSign && (
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">⬆️</div>
                     <div className="text-sm text-[#A97142]/80">Rising Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.risingSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.venusSign && (
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">💕</div>
                     <div className="text-sm text-[#A97142]/80">Venus Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.venusSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.marsSign && (
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🔥</div>
                     <div className="text-sm text-[#A97142]/80">Mars Sign</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.marsSign}</div>
                   </div>
                 )}
                 {personalityProfile!.astroProfile!.dominantElement && (
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">✨</div>
                     <div className="text-sm text-[#A97142]/80">Element</div>
                     <div className="font-semibold text-white">{personalityProfile!.astroProfile!.dominantElement}</div>
@@ -722,7 +722,7 @@ export default function Profile() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mb-3">
-                    <Badge className="bg-white/10 text-[#A97142]">{personalityProfile!.astroProfile!.loveCardSuit}</Badge>
+                    <Badge className="bg-[#120808]/10 text-[#A97142]">{personalityProfile!.astroProfile!.loveCardSuit}</Badge>
                     <span className="text-xs text-[#A97142]/80">Used for compatibility matching</span>
                   </div>
                   {personalityProfile!.astroProfile!.loveCardMeaning && (
@@ -746,32 +746,32 @@ export default function Profile() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 {personalityProfile!.humanDesign!.strategy && (
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Strategy</div>
                     <div className="font-semibold">{personalityProfile!.humanDesign!.strategy}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.authority && (
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Authority</div>
                     <div className="font-semibold">{personalityProfile!.humanDesign!.authority}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.signature && (
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Signature</div>
                     <div className="font-semibold text-green-400">{personalityProfile!.humanDesign!.signature}</div>
                   </div>
                 )}
                 {personalityProfile!.humanDesign!.notSelfTheme && (
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Not-Self Theme</div>
                     <div className="font-semibold text-[#DC143C]">{personalityProfile!.humanDesign!.notSelfTheme}</div>
                   </div>
                 )}
               </div>
               {personalityProfile!.humanDesign!.incarnationCross && (
-                <div className="mt-4 bg-white/5 rounded-xl p-4">
+                <div className="mt-4 bg-[#120808]/5 rounded-xl p-4">
                   <div className="text-sm text-[#A97142]/80">Incarnation Cross</div>
                   <div className="font-semibold">{personalityProfile!.humanDesign!.incarnationCross}</div>
                 </div>
@@ -782,17 +782,17 @@ export default function Profile() {
           {personalityProfile?.palmReading && (
             <ProfileCard title="Palm Reading" icon={Hand} completed>
               <div className="grid grid-cols-3 gap-3 text-center mb-4">
-                <div className="bg-white/5 rounded-xl p-3">
+                <div className="bg-[#120808]/5 rounded-xl p-3">
                   <div className="text-xl mb-1">💗</div>
                   <div className="text-xs text-[#A97142]/80">Heart Line</div>
                   <div className="text-sm text-white">Love & Emotions</div>
                 </div>
-                <div className="bg-white/5 rounded-xl p-3">
+                <div className="bg-[#120808]/5 rounded-xl p-3">
                   <div className="text-xl mb-1">🧠</div>
                   <div className="text-xs text-[#A97142]/80">Head Line</div>
                   <div className="text-sm text-white">Mind & Logic</div>
                 </div>
-                <div className="bg-white/5 rounded-xl p-3">
+                <div className="bg-[#120808]/5 rounded-xl p-3">
                   <div className="text-xl mb-1">🌟</div>
                   <div className="text-xs text-[#A97142]/80">Life Line</div>
                   <div className="text-sm text-white">Vitality & Path</div>
@@ -921,7 +921,7 @@ export default function Profile() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   data-testid={`score-${score.id}`}
-                  className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
+                  className="bg-[#120808]/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
                     <div className="text-3xl font-bold bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
@@ -959,7 +959,7 @@ export default function Profile() {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   data-testid={`achievement-${achievement.id}`}
-                  className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-4"
+                  className="bg-[#120808]/5 border border-white/10 rounded-xl p-4 flex items-center gap-4"
                 >
                   <div className="text-4xl">{achievement.icon}</div>
                   <div>

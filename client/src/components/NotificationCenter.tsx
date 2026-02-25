@@ -68,7 +68,7 @@ function NotificationItem({
       exit={{ opacity: 0, x: 20 }}
       onClick={handleClick}
       data-testid={`notification-${notification.id}`}
-      className={`p-4 cursor-pointer transition-all hover:bg-white/10 border-b border-white/10 ${
+      className={`p-4 cursor-pointer transition-all hover:bg-[#120808]/10 border-b border-white/10 ${
         !notification.isRead ? 'bg-[#8B0000]/10' : ''
       }`}
     >

@@ -62,7 +62,7 @@ function DivinationCard({ tool, onClick }: { tool: typeof DIVINATION_TOOLS[0]; o
           className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tool.color} p-6 cursor-pointer`}
           data-testid={`tool-${tool.id}`}
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#120808]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           <div className="relative">
             <div className="text-4xl mb-3">{tool.emoji}</div>
             <h3 className="text-lg font-semibold text-white mb-1">{tool.name}</h3>
@@ -82,7 +82,7 @@ function DivinationCard({ tool, onClick }: { tool: typeof DIVINATION_TOOLS[0]; o
       className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${tool.color} p-6 cursor-pointer`}
       data-testid={`tool-${tool.id}`}
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#120808]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
       <div className="relative">
         <div className="text-4xl mb-3">{tool.emoji}</div>
         <h3 className="text-lg font-semibold text-white mb-1">{tool.name}</h3>
@@ -133,7 +133,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
         Back to Tools
       </Button>
 
-      <Card className="bg-white/5 border-white/10">
+      <Card className="bg-[#120808]/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             <Hand className="w-5 h-5 text-#CD7F32" />
@@ -144,7 +144,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
           {latestReading ? (
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Heart className="w-4 h-4 text-[#8B0000]" />
                     <span className="text-sm font-medium text-white">Heart Line</span>
@@ -152,7 +152,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                   <p className="text-[#A97142] text-sm">{latestReading.heartLine?.description}</p>
                 </div>
                 
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Sparkles className="w-4 h-4 text-[#DC143C]" />
                     <span className="text-sm font-medium text-white">Head Line</span>
@@ -160,7 +160,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                   <p className="text-[#A97142] text-sm">{latestReading.headLine?.description}</p>
                 </div>
                 
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Moon className="w-4 h-4 text-#CD7F32" />
                     <span className="text-sm font-medium text-white">Life Line</span>
@@ -168,7 +168,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                   <p className="text-[#A97142] text-sm">{latestReading.lifeLine?.description}</p>
                 </div>
                 
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
                     <Star className="w-4 h-4 text-#CD7F32" />
                     <span className="text-sm font-medium text-white">Fate Line</span>
@@ -272,7 +272,7 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
         Back to Tools
       </Button>
 
-      <Card className="bg-white/5 border-white/10">
+      <Card className="bg-[#120808]/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             ☯️ I Ching Oracle
@@ -287,13 +287,13 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
                 <p className="text-emerald-300 mt-2">{latestReading.chineseName}</p>
               </div>
 
-              <div className="bg-white/5 rounded-xl p-4">
+              <div className="bg-[#120808]/5 rounded-xl p-4">
                 <h4 className="font-medium text-white mb-2">Interpretation</h4>
                 <p className="text-[#A97142] text-sm">{latestReading.interpretation}</p>
               </div>
 
               {latestReading.futureHexagram && (
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <h4 className="font-medium text-white mb-2">Future Hexagram</h4>
                   <p className="text-[#A97142] text-sm">
                     {latestReading.futureHexagramName} - {latestReading.futureHexagram}
@@ -314,7 +314,7 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="Ask a new question about love..."
-                  className="bg-white/5 border-white/10"
+                  className="bg-[#120808]/5 border-white/10"
                   data-testid="input-iching-question"
                 />
                 <Button
@@ -342,7 +342,7 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="What guidance do I seek in love?"
-                className="bg-white/5 border-white/10 mb-4"
+                className="bg-[#120808]/5 border-white/10 mb-4"
                 data-testid="input-iching-question-new"
               />
               <Button
@@ -407,7 +407,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
         Back to Tools
       </Button>
 
-      <Card className="bg-white/5 border-white/10">
+      <Card className="bg-[#120808]/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             <Heart className="w-5 h-5 text-[#8B0000]" />
@@ -437,7 +437,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                 <p className="text-[#A97142]">{latestReading.interpretation}</p>
               </div>
 
-              <div className="bg-white/5 rounded-xl p-4">
+              <div className="bg-[#120808]/5 rounded-xl p-4">
                 <h4 className="font-medium text-white mb-2">Action Advice</h4>
                 <p className="text-[#A97142] text-sm">{latestReading.actionAdvice}</p>
               </div>
@@ -450,7 +450,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                     className={`flex-1 p-3 rounded-xl border text-sm transition-all ${
                       readingType === type
                         ? "bg-[#8B0000]/20 border-[#8B0000]"
-                        : "bg-white/5 border-white/10"
+                        : "bg-[#120808]/5 border-white/10"
                     }`}
                     data-testid={`love-spread-${type}`}
                   >
@@ -487,7 +487,7 @@ function LoveCardsPanel({ onClose }: { onClose: () => void }) {
                     className={`flex-1 p-3 rounded-xl border text-sm transition-all ${
                       readingType === type
                         ? "bg-[#8B0000]/20 border-[#8B0000]"
-                        : "bg-white/5 border-white/10"
+                        : "bg-[#120808]/5 border-white/10"
                     }`}
                     data-testid={`love-spread-new-${type}`}
                   >
@@ -615,7 +615,7 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
         Back to Tools
       </Button>
 
-      <Card className="bg-white/5 border-white/10">
+      <Card className="bg-[#120808]/5 border-white/10">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-white">
             <span className="text-xl">🧬</span>
@@ -662,7 +662,7 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
               </p>
             </div>
 
-            <div className="bg-white/5 rounded-xl p-4">
+            <div className="bg-[#120808]/5 rounded-xl p-4">
               <h4 className="font-medium text-white mb-2">Daily Practice</h4>
               <ul className="text-[#A97142] text-sm space-y-2">
                 <li className="flex items-start gap-2">
@@ -751,7 +751,7 @@ export default function Divination() {
               ))}
             </div>
 
-            <Card className="mt-8 bg-gradient-to-r from-white/5 to-white/10 border-white/10">
+            <Card className="mt-8 bg-gradient-to-r from-[#120808]/5 to-white/10 border-white/10">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">

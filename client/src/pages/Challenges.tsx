@@ -125,7 +125,7 @@ export default function Challenges() {
             placeholder="Search by username..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-white/5 border-white/10 text-white"
+            className="bg-[#120808]/5 border-white/10 text-white"
           />
           <Button
             data-testid="button-search-opponent"
@@ -144,7 +144,7 @@ export default function Challenges() {
                 key={u.id}
                 data-testid={`search-result-${u.id}`}
                 onClick={() => setSelectedOpponent(u)}
-                className="flex items-center gap-3 p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10 transition-colors"
+                className="flex items-center gap-3 p-3 bg-[#120808]/5 rounded-lg cursor-pointer hover:bg-[#120808]/10 transition-colors"
               >
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={u.profileImageUrl || undefined} />
@@ -182,7 +182,7 @@ export default function Challenges() {
                 type="number"
                 value={stakes}
                 onChange={(e) => setStakes(parseInt(e.target.value) || 0)}
-                className="w-24 bg-white/5 border-white/10 text-white"
+                className="w-24 bg-[#120808]/5 border-white/10 text-white"
               />
               <Zap className="h-5 w-5 text-yellow-400" />
             </div>
@@ -278,7 +278,7 @@ export default function Challenges() {
               <div
                 key={challenge.id}
                 data-testid={`challenge-completed-${challenge.id}`}
-                className="bg-white/5 border border-white/10 rounded-xl p-4"
+                className="bg-[#120808]/5 border border-white/10 rounded-xl p-4"
               >
                 <p className="text-white">
                   {challenge.winnerId === user?.id ? "You won!" : "You lost"} against User #{challenge.winnerId === user?.id ? challenge.challengedId : challenge.challengerId}

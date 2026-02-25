@@ -350,7 +350,7 @@ export default function Arena() {
                       className={`flex-1 py-2 rounded-lg transition-all ${
                         selectedStakes === amount
                           ? "bg-gradient-to-r from-[#8B0000] to-[#CD7F32] text-white font-bold"
-                          : "bg-white/5 text-white/60 hover:bg-white/10"
+                          : "bg-[#120808]/5 text-white/60 hover:bg-[#120808]/10"
                       }`}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -379,7 +379,7 @@ export default function Arena() {
                   <Button
                     onClick={() => cancelSearchMutation.mutate()}
                     variant="outline"
-                    className="border-white/20 text-white hover:bg-white/10"
+                    className="border-white/20 text-white hover:bg-[#120808]/10"
                     data-testid="button-cancel-search"
                   >
                     Cancel Search
@@ -446,7 +446,7 @@ export default function Arena() {
                 topDuelists.slice(0, 5).map((duelist, index) => (
                   <motion.div
                     key={duelist.id}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#120808]/5"
                     whileHover={{ x: 4 }}
                   >
                     <div className={`text-lg font-bold w-6 ${
@@ -544,7 +544,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
   return (
     <motion.div
       className={`relative p-4 rounded-xl ${
-        isParticipant ? "bg-gradient-to-r from-[#8B0000]/20 to-[#CD7F32]/20" : "bg-white/5"
+        isParticipant ? "bg-gradient-to-r from-[#8B0000]/20 to-[#CD7F32]/20" : "bg-[#120808]/5"
       }`}
       whileHover={{ scale: isSpectator ? 1.02 : 1 }}
     >
@@ -635,7 +635,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
             duel.status === "active" ? "bg-[#8B0000]/20 text-[#DC143C]" :
             duel.status === "completed" ? "bg-emerald-500/20 text-emerald-400" :
             duel.status === "matched" ? "bg-[#CD7F32]/20 text-[#CD7F32]" :
-            "bg-white/10 text-white/60"
+            "bg-[#120808]/10 text-white/60"
           }`}>
             {duel.status.toUpperCase()}
           </div>

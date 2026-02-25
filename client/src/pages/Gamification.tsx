@@ -213,7 +213,7 @@ export default function Gamification() {
               <span className="text-[#A97142]/80">Progress to Level {gameStatus.level + 1}</span>
               <span className="text-[#8B0000]">{gameStatus.xp} / {gameStatus.xpToNextLevel}</span>
             </div>
-            <Progress value={xpProgress} className="h-2 sm:h-3 bg-white/10" />
+            <Progress value={xpProgress} className="h-2 sm:h-3 bg-[#120808]/10" />
           </div>
         </motion.div>
 
@@ -274,7 +274,7 @@ export default function Gamification() {
                     ? "bg-[#8B0000] text-white"
                     : day === gameStatus.dailyBonusDay + 1 && gameStatus.dailyBonusAvailable
                     ? "bg-[#CD7F32] text-black animate-pulse"
-                    : "bg-white/10 text-[#A97142]/80"
+                    : "bg-[#120808]/10 text-[#A97142]/80"
                 }`}
               >
                 {day === 7 ? "🎁" : day}
@@ -297,7 +297,7 @@ export default function Gamification() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6"
+          className="bg-[#120808]/5 border border-white/10 rounded-2xl p-6"
         >
           <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
             <TrendingUp className="h-5 w-5 text-[#DC143C]" />
@@ -320,7 +320,7 @@ export default function Gamification() {
               <div
                 key={threshold}
                 className={`text-center p-2 rounded ${
-                  gameStatus.currentCombo >= threshold ? "bg-[#8B0000]/30" : "bg-white/5"
+                  gameStatus.currentCombo >= threshold ? "bg-[#8B0000]/30" : "bg-[#120808]/5"
                 }`}
               >
                 <p className="text-sm font-bold">{threshold}x</p>
@@ -338,7 +338,7 @@ export default function Gamification() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8"
+        className="bg-[#120808]/5 border border-white/10 rounded-2xl p-6 mb-8"
       >
         <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
           <Target className="h-5 w-5 text-green-400" />
@@ -350,7 +350,7 @@ export default function Gamification() {
             <div
               key={quest.id}
               data-testid={`quest-${quest.id}`}
-              className="flex items-center justify-between p-4 bg-white/5 rounded-xl"
+              className="flex items-center justify-between p-4 bg-[#120808]/5 rounded-xl"
             >
               <div className="flex items-center gap-4">
                 <div className="text-2xl">{quest.icon}</div>

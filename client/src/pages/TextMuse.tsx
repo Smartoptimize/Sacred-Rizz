@@ -183,21 +183,21 @@ export default function TextMuse() {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="mb-4 p-4 bg-white/5 rounded-xl border border-white/10"
+                  className="mb-4 p-4 bg-[#120808]/5 rounded-xl border border-white/10"
                 >
                   <Input
                     data-testid="input-contact-name"
                     placeholder="Their name..."
                     value={newContactName}
                     onChange={(e) => setNewContactName(e.target.value)}
-                    className="mb-2 bg-white/5 border-white/10"
+                    className="mb-2 bg-[#120808]/5 border-white/10"
                   />
                   <Input
                     data-testid="input-goal"
                     placeholder="Your goal (e.g., get a coffee date)"
                     value={newGoal}
                     onChange={(e) => setNewGoal(e.target.value)}
-                    className="mb-3 bg-white/5 border-white/10"
+                    className="mb-3 bg-[#120808]/5 border-white/10"
                   />
                   <div className="flex gap-2">
                     <Button
@@ -242,7 +242,7 @@ export default function TextMuse() {
                     className={`p-3 rounded-xl cursor-pointer transition-all ${
                       selectedConversation === conv.id
                         ? "bg-[#8B0000]/20 border border-[#8B0000]/50"
-                        : "bg-white/5 border border-white/10 hover:bg-white/10"
+                        : "bg-[#120808]/5 border border-white/10 hover:bg-[#120808]/10"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -289,7 +289,7 @@ export default function TextMuse() {
                       className={`flex-shrink-0 px-3 py-2 rounded-lg text-xs ${
                         step.step === 1
                           ? "bg-[#8B0000]/20 text-[#8B0000] border border-[#8B0000]/50"
-                          : "bg-white/5 text-[#A97142]/80 border border-white/10"
+                          : "bg-[#120808]/5 text-[#A97142]/80 border border-white/10"
                       }`}
                     >
                       {step.name}
@@ -314,7 +314,7 @@ export default function TextMuse() {
                         animate={{ opacity: 1, y: 0 }}
                         className={`p-4 rounded-xl ${
                           message.sender === "them"
-                            ? "bg-white/5 border border-white/10 mr-8"
+                            ? "bg-[#120808]/5 border border-white/10 mr-8"
                             : "bg-[#8B0000]/10 border border-[#8B0000]/30 ml-8"
                         }`}
                       >
@@ -335,7 +335,7 @@ export default function TextMuse() {
                         <p className="text-white">{message.content}</p>
 
                         {message.sentimentAnalysis && (
-                          <div className="mt-3 p-3 bg-white/5 rounded-lg">
+                          <div className="mt-3 p-3 bg-[#120808]/5 rounded-lg">
                             <div className="flex items-center gap-2 mb-2">
                               <Sparkles className="h-4 w-4 text-[#8B0000]" />
                               <span className="text-xs font-medium text-[#8B0000]">Saphira's Insight</span>
@@ -386,7 +386,7 @@ export default function TextMuse() {
                     data-testid="button-add-their-message"
                     size="sm"
                     variant="outline"
-                    className="border-white/20 bg-white/5"
+                    className="border-white/20 bg-[#120808]/5"
                   >
                     + Their Message
                   </Button>
@@ -402,7 +402,7 @@ export default function TextMuse() {
                     data-testid="button-upload-screenshot"
                     size="sm"
                     variant="outline"
-                    className="border-white/20 bg-white/5"
+                    className="border-white/20 bg-[#120808]/5"
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <Upload className="h-4 w-4 mr-1" />
@@ -422,7 +422,7 @@ export default function TextMuse() {
                     placeholder="Paste or type the message..."
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
-                    className="flex-1 bg-white/5 border-white/10 min-h-[80px]"
+                    className="flex-1 bg-[#120808]/5 border-white/10 min-h-[80px]"
                   />
                   <Button
                     data-testid="button-send-message"

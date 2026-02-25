@@ -65,7 +65,7 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#120808]/5 to-transparent backdrop-blur-sm"
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-[#8B0000]/10 rounded-full blur-3xl" />
       <div className="relative p-6">
@@ -339,7 +339,7 @@ export default function CosmicIdentity() {
           className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#8B0000] to-[#6B0000] p-5 cursor-pointer hover:opacity-90 transition-opacity"
           data-testid="quick-love-cards"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#120808]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="text-4xl">💕</div>
@@ -354,7 +354,7 @@ export default function CosmicIdentity() {
       </motion.div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="flex overflow-x-auto bg-white/5 border border-white/10 gap-1 p-1 sm:grid sm:grid-cols-6">
+        <TabsList className="flex overflow-x-auto bg-[#120808]/5 border border-white/10 gap-1 p-1 sm:grid sm:grid-cols-6">
           <TabsTrigger value="birth" data-testid="tab-birth" className="flex-shrink-0 sm:flex-shrink sm:justify-center">
             <Calendar className="w-4 h-4 mr-1" />
             Birth
@@ -395,7 +395,7 @@ export default function CosmicIdentity() {
                   type="date"
                   value={birthDate || (profile?.birthData?.birthDate ? new Date(profile.birthData.birthDate).toISOString().split('T')[0] : "")}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="bg-white/5 border-white/10 mt-1"
+                  className="bg-[#120808]/5 border-white/10 mt-1"
                   data-testid="input-birth-date"
                 />
               </div>
@@ -406,7 +406,7 @@ export default function CosmicIdentity() {
                   type="time"
                   value={birthTime || profile?.birthData?.birthTime || ""}
                   onChange={(e) => setBirthTime(e.target.value)}
-                  className="bg-white/5 border-white/10 mt-1"
+                  className="bg-[#120808]/5 border-white/10 mt-1"
                   data-testid="input-birth-time"
                 />
               </div>
@@ -417,7 +417,7 @@ export default function CosmicIdentity() {
                   placeholder="e.g., Los Angeles"
                   value={birthCity || profile?.birthData?.birthCity || ""}
                   onChange={(e) => setBirthCity(e.target.value)}
-                  className="bg-white/5 border-white/10 mt-1"
+                  className="bg-[#120808]/5 border-white/10 mt-1"
                   data-testid="input-birth-city"
                 />
               </div>
@@ -428,7 +428,7 @@ export default function CosmicIdentity() {
                   placeholder="e.g., United States"
                   value={birthCountry || profile?.birthData?.birthCountry || ""}
                   onChange={(e) => setBirthCountry(e.target.value)}
-                  className="bg-white/5 border-white/10 mt-1"
+                  className="bg-[#120808]/5 border-white/10 mt-1"
                   data-testid="input-birth-country"
                 />
               </div>
@@ -457,32 +457,32 @@ export default function CosmicIdentity() {
             {hasAstro ? (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">{ZODIAC_EMOJI[profile.astroProfile.sunSign] || "☀️"}</div>
                     <div className="text-sm text-[#A97142]/80">Sun Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.sunSign}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🌙</div>
                     <div className="text-sm text-[#A97142]/80">Moon Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.moonSign}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">⬆️</div>
                     <div className="text-sm text-[#A97142]/80">Rising Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.risingSign}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">💕</div>
                     <div className="text-sm text-[#A97142]/80">Venus Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.venusSign}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">🔥</div>
                     <div className="text-sm text-[#A97142]/80">Mars Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.marsSign}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4 text-center">
+                  <div className="bg-[#120808]/5 rounded-xl p-4 text-center">
                     <div className="text-3xl mb-1">💬</div>
                     <div className="text-sm text-[#A97142]/80">Mercury Sign</div>
                     <div className="font-semibold text-white">{profile.astroProfile.mercurySign}</div>
@@ -510,7 +510,7 @@ export default function CosmicIdentity() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 mb-3">
-                      <Badge className="bg-white/10 text-[#A97142]">{profile.astroProfile.loveCardSuit}</Badge>
+                      <Badge className="bg-[#120808]/10 text-[#A97142]">{profile.astroProfile.loveCardSuit}</Badge>
                       <span className="text-xs text-[#A97142]/80">Used for compatibility matching</span>
                     </div>
                     <p className="text-[#A97142] italic leading-relaxed">
@@ -540,25 +540,25 @@ export default function CosmicIdentity() {
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Strategy</div>
                     <div className="font-semibold">{profile.humanDesign.strategy}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Authority</div>
                     <div className="font-semibold">{profile.humanDesign.authority}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Signature</div>
                     <div className="font-semibold text-green-400">{profile.humanDesign.signature}</div>
                   </div>
-                  <div className="bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#120808]/5 rounded-xl p-4">
                     <div className="text-sm text-[#A97142]/80">Not-Self Theme</div>
                     <div className="font-semibold text-[#DC143C]">{profile.humanDesign.notSelfTheme}</div>
                   </div>
                 </div>
                 
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="text-sm text-[#A97142]/80">Incarnation Cross</div>
                   <div className="font-semibold">{profile.humanDesign.incarnationCross}</div>
                 </div>
@@ -583,7 +583,7 @@ export default function CosmicIdentity() {
                 <Button
                   variant="outline"
                   onClick={() => setActiveQuiz("mbti")}
-                  className="w-full border-white/20 hover:bg-white/10"
+                  className="w-full border-white/20 hover:bg-[#120808]/10"
                   data-testid="button-retake-mbti"
                 >
                   <RefreshCw className="w-4 h-4 mr-2" />
@@ -596,7 +596,7 @@ export default function CosmicIdentity() {
                   Discover your personality type through a 20-question assessment. This test measures 
                   how you perceive the world and make decisions.
                 </p>
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-white font-medium">20 Questions</div>
@@ -627,7 +627,7 @@ export default function CosmicIdentity() {
                 <Button
                   variant="outline"
                   onClick={() => setActiveQuiz("enneagram")}
-                  className="w-full border-white/20 hover:bg-white/10"
+                  className="w-full border-white/20 hover:bg-[#120808]/10"
                   data-testid="button-retake-enneagram"
                 >
                   <RefreshCw className="w-4 h-4 mr-2" />
@@ -640,7 +640,7 @@ export default function CosmicIdentity() {
                   Uncover your core motivations through a 27-question assessment. The Enneagram 
                   describes nine personality types and their worldviews.
                 </p>
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-white font-medium">27 Questions</div>
@@ -671,7 +671,7 @@ export default function CosmicIdentity() {
                 <Button
                   variant="outline"
                   onClick={() => setActiveQuiz("love_languages")}
-                  className="w-full border-white/20 hover:bg-white/10"
+                  className="w-full border-white/20 hover:bg-[#120808]/10"
                   data-testid="button-retake-love"
                 >
                   <RefreshCw className="w-4 h-4 mr-2" />
@@ -684,7 +684,7 @@ export default function CosmicIdentity() {
                   Discover how you give and receive love through 30 paired questions. Understanding 
                   love languages helps with relationship compatibility.
                 </p>
-                <div className="bg-white/5 rounded-xl p-4">
+                <div className="bg-[#120808]/5 rounded-xl p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="text-white font-medium">30 Questions</div>
@@ -733,17 +733,17 @@ export default function CosmicIdentity() {
             </div>
             
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">💗</div>
                 <div className="text-xs text-[#A97142]/80">Heart Line</div>
                 <div className="text-sm text-white">Love & Emotions</div>
               </div>
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">🧠</div>
                 <div className="text-xs text-[#A97142]/80">Head Line</div>
                 <div className="text-sm text-white">Mind & Logic</div>
               </div>
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">🌟</div>
                 <div className="text-xs text-[#A97142]/80">Life Line</div>
                 <div className="text-sm text-white">Vitality & Path</div>
@@ -780,17 +780,17 @@ export default function CosmicIdentity() {
             </div>
             
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">💖</div>
                 <div className="text-xs text-[#A97142]/80">Self-Love</div>
                 <div className="text-sm text-white">Inner Worth</div>
               </div>
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">💑</div>
                 <div className="text-xs text-[#A97142]/80">Partnership</div>
                 <div className="text-sm text-white">Connection</div>
               </div>
-              <div className="bg-white/5 rounded-xl p-3">
+              <div className="bg-[#120808]/5 rounded-xl p-3">
                 <div className="text-xl mb-1">✨</div>
                 <div className="text-xs text-[#A97142]/80">Destiny</div>
                 <div className="text-sm text-white">Love Path</div>

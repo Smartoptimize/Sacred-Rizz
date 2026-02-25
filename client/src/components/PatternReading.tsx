@@ -54,7 +54,7 @@ export default function PatternReading() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white/5 rounded-xl p-4">
+            <div className="bg-[#120808]/5 rounded-xl p-4">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.timingTheme.theme}</span>
@@ -63,7 +63,7 @@ export default function PatternReading() {
               <Progress value={reading.timingTheme.intensity * 100} className="h-1.5" />
             </div>
 
-            <div className="bg-white/5 rounded-xl p-4">
+            <div className="bg-[#120808]/5 rounded-xl p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Moon className="w-4 h-4 text-#CD7F32" />
                 <span className="text-sm font-medium text-white">{reading.dailyEnergy.energy}</span>

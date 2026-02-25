@@ -23,12 +23,23 @@
   --radius-smooth: 24px;
 }
 
+html {
+  background-color: #0A0505 !important;
+  color-scheme: dark;
+}
+
 body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #0A0505 !important;
+  color: #F5F0EB !important;
+}
+
+#root {
   background-color: #0A0505;
   color: #F5F0EB;
+  min-height: 100vh;
 }
 
 @keyframes pulse {

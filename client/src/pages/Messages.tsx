@@ -75,7 +75,7 @@ function ThreadList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search conversations..."
-            className="pl-10 bg-white/5 border-white/10 text-white rounded-xl"
+            className="pl-10 bg-[#120808]/5 border-white/10 text-white rounded-xl"
             data-testid="input-search-messages"
           />
         </div>
@@ -108,8 +108,8 @@ function ThreadList({
                 onClick={() => onSelectThread(thread)}
                 className={`p-4 cursor-pointer transition-colors ${
                   selectedThreadId === thread.id 
-                    ? 'bg-white/10' 
-                    : 'hover:bg-white/5'
+                    ? 'bg-[#120808]/10' 
+                    : 'hover:bg-[#120808]/5'
                 }`}
                 data-testid={`thread-${thread.id}`}
               >
@@ -266,7 +266,7 @@ function ChatView({
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
                         ? 'bg-gradient-to-r from-[#8B0000] to-[#6B0000] text-white' 
-                        : 'bg-white/10 text-white'
+                        : 'bg-[#120808]/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
                     </div>
@@ -290,7 +290,7 @@ function ChatView({
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type a message..."
-            className="bg-white/5 border-white/10 text-white rounded-xl flex-1"
+            className="bg-[#120808]/5 border-white/10 text-white rounded-xl flex-1"
             data-testid="input-dm-message"
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
           />
@@ -364,7 +364,7 @@ function NewMessageModal({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search users..."
-              className="pl-10 bg-white/5 border-white/10 text-white rounded-xl"
+              className="pl-10 bg-[#120808]/5 border-white/10 text-white rounded-xl"
               autoFocus
             />
           </div>
@@ -386,7 +386,7 @@ function NewMessageModal({
                   <div
                     key={u.id}
                     onClick={() => onSelectUser(u)}
-                    className="p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-colors"
+                    className="p-4 flex items-center gap-3 cursor-pointer hover:bg-[#120808]/5 transition-colors"
                   >
                     <Avatar className="h-10 w-10 border border-white/20">
                       <AvatarImage src={u.profileImageUrl || undefined} />

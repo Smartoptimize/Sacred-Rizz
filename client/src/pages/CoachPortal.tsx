@@ -153,7 +153,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
                 placeholder="Your coaching practice name"
                 value={formData.businessName}
                 onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-business-name"
               />
             </div>
@@ -163,7 +163,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
                 placeholder="Your unique coaching philosophy"
                 value={formData.tagline}
                 onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-tagline"
               />
             </div>
@@ -173,7 +173,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
                 placeholder="e.g., Confidence Building, First Dates, Texting"
                 value={formData.specialty}
                 onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-specialty"
               />
             </div>
@@ -184,7 +184,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
                 min={0}
                 value={formData.yearsExperience}
                 onChange={(e) => setFormData({ ...formData, yearsExperience: parseInt(e.target.value) || 0 })}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-years"
               />
             </div>
@@ -194,7 +194,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
                 placeholder="List any relevant certifications"
                 value={formData.certifications}
                 onChange={(e) => setFormData({ ...formData, certifications: e.target.value })}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-certifications"
               />
             </div>
@@ -265,7 +265,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
             <div className="p-4 bg-[#8B0000]/10 rounded-lg border border-[#8B0000]/30">
               <p className="text-sm text-[#A97142]/80 mb-2">Share this link with your client:</p>
               <div className="flex gap-2">
-                <Input value={inviteLink} readOnly className="bg-white/5" data-testid="input-invite-link" />
+                <Input value={inviteLink} readOnly className="bg-[#120808]/5" data-testid="input-invite-link" />
                 <Button onClick={copyLink} variant="outline" data-testid="button-copy-link">
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </Button>
@@ -284,7 +284,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
                 placeholder="client@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-client-email"
               />
             </div>
@@ -294,7 +294,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
                 placeholder="e.g., Sarah M."
                 value={nickname}
                 onChange={(e) => setNickname(e.target.value)}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-client-nickname"
               />
             </div>
@@ -304,7 +304,7 @@ function InviteClientModal({ coachId }: { coachId: number }) {
                 placeholder="What does this client want to achieve?"
                 value={goals}
                 onChange={(e) => setGoals(e.target.value)}
-                className="bg-white/5 border-white/10"
+                className="bg-[#120808]/5 border-white/10"
                 data-testid="input-client-goals"
               />
             </div>
@@ -504,7 +504,7 @@ export default function CoachPortal() {
         </motion.div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-white/5 border border-white/10 p-1">
+          <TabsList className="bg-[#120808]/5 border border-white/10 p-1">
             <TabsTrigger value="dashboard" className="data-[state=active]:bg-[#8B0000]" data-testid="tab-dashboard">
               <BarChart3 className="w-4 h-4 mr-2" />
               Dashboard

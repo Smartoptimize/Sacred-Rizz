@@ -147,14 +147,14 @@ function SlideViewer() {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-white/20 hover:bg-white/40'}`}
+                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-[#120808]/20 hover:bg-[#120808]/40'}`}
                 data-testid={`slide-dot-${i}`}
               />
             ))}
           </div>
           <button
             onClick={toggleFullscreen}
-            className="ml-2 p-2 rounded-lg hover:bg-white/10 text-[#A97142]/80 hover:text-[#C5A55A] transition-colors"
+            className="ml-2 p-2 rounded-lg hover:bg-[#120808]/10 text-[#A97142]/80 hover:text-[#C5A55A] transition-colors"
             data-testid="button-slide-fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -187,7 +187,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-[#8B0000]" />
-            <span className="text-xl font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+            <span className="text-xl font-bold bg-gradient-to-r from-[#120808] to-white/80 bg-clip-text text-transparent">
               Sacred Rizz
             </span>
           </div>
@@ -374,7 +374,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
+              <div className="bg-[#120808]/[0.03] border border-white/10 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
                 <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center" data-testid="text-saphira-intro">
                   Introducing <span className="text-[#8B0000]">Saphira</span> — Your Private AI Dating Coach
                 </h3>
@@ -439,7 +439,7 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="relative p-6 sm:p-8 bg-white/[0.03] border border-white/10 rounded-2xl h-full" data-testid={`card-step-${i}`}>
+                  <div className="relative p-6 sm:p-8 bg-[#120808]/[0.03] border border-white/10 rounded-2xl h-full" data-testid={`card-step-${i}`}>
                     <div className="text-5xl font-black text-white/5 absolute top-4 right-6">{item.step}</div>
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-4`}>
                       <item.icon className="w-6 h-6 text-white" />
@@ -619,7 +619,7 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.05}>
-                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl hover:border-[#8B0000]/30 transition-colors" data-testid={`card-value-${i}`}>
+                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl hover:border-[#8B0000]/30 transition-colors" data-testid={`card-value-${i}`}>
                     <div className="w-10 h-10 rounded-lg bg-[#8B0000]/10 flex items-center justify-center flex-shrink-0">
                       <item.icon className="w-5 h-5 text-[#8B0000]" />
                     </div>
@@ -681,7 +681,7 @@ export default function Landing() {
                 { stat: "100%", label: "Private & Judgment-Free" },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="text-center p-4 sm:p-6 bg-white/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
+                  <div className="text-center p-4 sm:p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
                     <p className="text-2xl sm:text-3xl font-black text-[#8B0000] mb-1">{item.stat}</p>
                     <p className="text-xs sm:text-sm text-[#A97142]/60">{item.label}</p>
                   </div>
@@ -708,7 +708,7 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="p-6 bg-white/[0.03] border border-white/10 rounded-xl h-full flex flex-col" data-testid={`card-testimonial-${i}`}>
+                  <div className="p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl h-full flex flex-col" data-testid={`card-testimonial-${i}`}>
                     <div className="flex gap-1 mb-4">
                       {[1,2,3,4,5].map(s => (
                         <Star key={s} className="w-4 h-4 fill-[#CD7F32] text-[#CD7F32]" />
@@ -843,7 +843,7 @@ export default function Landing() {
                   <button
                     data-testid={`faq-toggle-${i}`}
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    className="w-full text-left p-5 bg-white/[0.03] border border-white/10 rounded-xl hover:border-white/20 transition-colors"
+                    className="w-full text-left p-5 bg-[#120808]/[0.03] border border-white/10 rounded-xl hover:border-white/20 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-4">
                       <h3 className="font-semibold text-white text-sm sm:text-base">{item.q}</h3>
@@ -974,7 +974,7 @@ function ContactForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="max-w-md mx-auto text-center p-8 bg-white/[0.03] border border-white/10 rounded-2xl"
+        className="max-w-md mx-auto text-center p-8 bg-[#120808]/[0.03] border border-white/10 rounded-2xl"
       >
         <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-white mb-2">Message Sent</h3>
@@ -983,7 +983,7 @@ function ContactForm() {
           data-testid="button-send-another"
           variant="outline"
           onClick={() => setIsSubmitted(false)}
-          className="border-white/20 text-white hover:bg-white/5"
+          className="border-white/20 text-white hover:bg-[#120808]/5"
         >
           Send Another Message
         </Button>
@@ -1006,7 +1006,7 @@ function ContactForm() {
           placeholder="Your name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
+          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
           required
         />
         <Input
@@ -1015,7 +1015,7 @@ function ContactForm() {
           placeholder="Your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
+          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
           required
         />
         <Textarea
@@ -1024,7 +1024,7 @@ function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
-          className="bg-white/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl resize-none"
+          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl resize-none"
           required
         />
         <Button

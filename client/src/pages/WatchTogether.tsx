@@ -341,7 +341,7 @@ export default function WatchTogether() {
             </div>
             <h1 className="text-3xl font-bold text-white mb-2">Watch Party Complete!</h1>
             <div className="space-y-4 mt-8">
-              <Card className="bg-white/5 border-white/10">
+              <Card className="bg-[#120808]/5 border-white/10">
                 <CardContent className="p-6">
                   <div className="text-4xl font-bold text-[#DC143C] mb-2">{room.syncScore}%</div>
                   <div className="text-white/60">Sync Score</div>
@@ -350,7 +350,7 @@ export default function WatchTogether() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="bg-white/5 border-white/10">
+              <Card className="bg-[#120808]/5 border-white/10">
                 <CardContent className="p-6">
                   <div className="text-4xl font-bold text-green-400 mb-2">+{room.xpAwarded}</div>
                   <div className="text-white/60">XP Earned</div>
@@ -467,7 +467,7 @@ export default function WatchTogether() {
           {polls.length > 0 && (
             <div className="space-y-3">
               {polls.map((poll) => (
-                <Card key={poll.id} className="bg-white/5 border-white/10">
+                <Card key={poll.id} className="bg-[#120808]/5 border-white/10">
                   <CardContent className="p-4">
                     <p className="text-white mb-3">{poll.question}</p>
                     {poll.pollType === "yes_no" && (
@@ -535,7 +535,7 @@ export default function WatchTogether() {
                 placeholder="Ask a question..."
                 value={pollQuestion}
                 onChange={(e) => setPollQuestion(e.target.value)}
-                className="bg-white/10 border-white/20 text-white"
+                className="bg-[#120808]/10 border-white/20 text-white"
                 data-testid="input-poll-question"
               />
               <Button
@@ -566,7 +566,7 @@ export default function WatchTogether() {
         </div>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as "create" | "join")}>
-          <TabsList className="w-full bg-white/5 mb-6">
+          <TabsList className="w-full bg-[#120808]/5 mb-6">
             <TabsTrigger value="create" className="flex-1" data-testid="tab-create">
               Create Room
             </TabsTrigger>
@@ -576,7 +576,7 @@ export default function WatchTogether() {
           </TabsList>
 
           <TabsContent value="create">
-            <Card className="bg-white/5 border-white/10">
+            <Card className="bg-[#120808]/5 border-white/10">
               <CardHeader>
                 <CardTitle className="text-white">Start a Watch Party</CardTitle>
               </CardHeader>
@@ -589,7 +589,7 @@ export default function WatchTogether() {
                     placeholder="https://youtube.com/watch?v=..."
                     value={videoUrl}
                     onChange={(e) => setVideoUrl(e.target.value)}
-                    className="bg-white/10 border-white/20 text-white"
+                    className="bg-[#120808]/10 border-white/20 text-white"
                     data-testid="input-video-url"
                   />
                 </div>
@@ -606,7 +606,7 @@ export default function WatchTogether() {
           </TabsContent>
 
           <TabsContent value="join">
-            <Card className="bg-white/5 border-white/10">
+            <Card className="bg-[#120808]/5 border-white/10">
               <CardHeader>
                 <CardTitle className="text-white">Join a Watch Party</CardTitle>
               </CardHeader>
@@ -620,7 +620,7 @@ export default function WatchTogether() {
                     value={joinCode}
                     onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                     maxLength={6}
-                    className="bg-white/10 border-white/20 text-white text-center text-2xl tracking-widest"
+                    className="bg-[#120808]/10 border-white/20 text-white text-center text-2xl tracking-widest"
                     data-testid="input-join-code"
                   />
                 </div>
@@ -637,7 +637,7 @@ export default function WatchTogether() {
           </TabsContent>
         </Tabs>
 
-        <div className="mt-8 p-6 rounded-xl bg-white/5 border border-white/10">
+        <div className="mt-8 p-6 rounded-xl bg-[#120808]/5 border border-white/10">
           <h3 className="text-white font-semibold mb-4">How it works</h3>
           <div className="space-y-3 text-white/60 text-sm">
             <div className="flex items-start gap-3">

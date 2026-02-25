@@ -154,7 +154,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
             <span>Question {currentIndex + 1} of {questions.length}</span>
             <span>{Math.round(progress)}% complete</span>
           </div>
-          <Progress value={progress} className="h-2 bg-white/10" />
+          <Progress value={progress} className="h-2 bg-[#120808]/10" />
         </div>
 
         <div className="flex-1 flex items-center justify-center px-4 py-8 overflow-y-auto">
@@ -183,7 +183,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     className={`w-full p-5 rounded-2xl text-left transition-all duration-200 border-2 ${
                       responses[currentQuestion.id] === 'A'
                         ? 'border-[#8B0000] bg-[#8B0000]/20'
-                        : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
+                        : 'border-white/10 bg-[#120808]/5 hover:border-white/30 hover:bg-[#120808]/10'
                     }`}
                     data-testid="button-option-a"
                   >
@@ -191,7 +191,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
                         responses[currentQuestion.id] === 'A'
                           ? 'bg-[#8B0000] text-white'
-                          : 'bg-white/10 text-[#A97142]/80'
+                          : 'bg-[#120808]/10 text-[#A97142]/80'
                       }`}>
                         A
                       </div>
@@ -204,7 +204,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                     className={`w-full p-5 rounded-2xl text-left transition-all duration-200 border-2 ${
                       responses[currentQuestion.id] === 'B'
                         ? 'border-[#8B0000] bg-[#8B0000]/20'
-                        : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
+                        : 'border-white/10 bg-[#120808]/5 hover:border-white/30 hover:bg-[#120808]/10'
                     }`}
                     data-testid="button-option-b"
                   >
@@ -212,7 +212,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold ${
                         responses[currentQuestion.id] === 'B'
                           ? 'bg-[#8B0000] text-white'
-                          : 'bg-white/10 text-[#A97142]/80'
+                          : 'bg-[#120808]/10 text-[#A97142]/80'
                       }`}>
                         B
                       </div>

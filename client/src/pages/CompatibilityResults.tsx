@@ -94,7 +94,7 @@ function OverallScoreRing({ score, confidence }: { score: number; confidence: { 
           >
             {score}
           </motion.span>
-          <span className="text-sm text-slate-400 mt-1">out of 100</span>
+          <span className="text-sm text-[#A97142] mt-1">out of 100</span>
         </div>
       </div>
       <motion.div
@@ -110,7 +110,7 @@ function OverallScoreRing({ score, confidence }: { score: number; confidence: { 
         >
           {getScoreLabel(score)}
         </Badge>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-[#A97142]">
           <div className={`w-2 h-2 rounded-full ${confidence.level === "high" ? "bg-green-500" : confidence.level === "medium" ? "bg-[#CD7F32]" : "bg-[#8B0000]"}`} />
           <span data-testid="text-confidence">{confidence.score}% confidence ({confidence.level})</span>
         </div>
@@ -139,7 +139,7 @@ function SubscoreBar({ category, score, delay }: { category: string; score: numb
         </div>
         <span className="text-sm font-bold" style={{ color: config.color }}>{score}%</span>
       </div>
-      <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+      <div className="h-2 bg-[#120808]/5 rounded-full overflow-hidden">
         <motion.div
           className="h-full rounded-full"
           style={{ backgroundColor: config.color }}
@@ -148,7 +148,7 @@ function SubscoreBar({ category, score, delay }: { category: string; score: numb
           transition={{ delay: delay + 0.2, duration: 0.8, ease: "easeOut" }}
         />
       </div>
-      <p className="text-xs text-slate-500 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <p className="text-xs text-[#A97142] mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
         {config.description}
       </p>
     </motion.div>
@@ -169,24 +169,24 @@ function EngineCard({ engine, title, icon, data }: {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden"
+      className="rounded-xl border border-white/10 bg-[#120808]/5 backdrop-blur-sm overflow-hidden"
       data-testid={`engine-card-${engine}`}
     >
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between p-4 hover:bg-white/5 transition-colors"
+        className="w-full flex items-center justify-between p-4 hover:bg-[#120808]/5 transition-colors"
         data-testid={`button-toggle-${engine}`}
       >
         <div className="flex items-center gap-3">
           <span className="text-2xl">{icon}</span>
           <div className="text-left">
             <h4 className="text-sm font-semibold text-white">{title}</h4>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#A97142]">
               Overall: {data.scores?.overall ?? "N/A"}% | Confidence: {data.confidence?.score ?? "N/A"}%
             </p>
           </div>
         </div>
-        {expanded ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+        {expanded ? <ChevronUp className="w-4 h-4 text-[#A97142]" /> : <ChevronDown className="w-4 h-4 text-[#A97142]" />}
       </button>
 
       <AnimatePresence>
@@ -200,8 +200,8 @@ function EngineCard({ engine, title, icon, data }: {
             <div className="p-4 space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 {data.scores && Object.entries(data.scores).filter(([k]) => k !== "overall").map(([key, val]) => (
-                  <div key={key} className="text-center p-2 rounded-lg bg-white/5">
-                    <p className="text-xs text-slate-400 capitalize">{key.replace(/_/g, " ")}</p>
+                  <div key={key} className="text-center p-2 rounded-lg bg-[#120808]/5">
+                    <p className="text-xs text-[#A97142] capitalize">{key.replace(/_/g, " ")}</p>
                     <p className="text-lg font-bold text-white">{val as number}%</p>
                   </div>
                 ))}
@@ -209,14 +209,14 @@ function EngineCard({ engine, title, icon, data }: {
 
               {data.explainability?.top_factors?.length > 0 && (
                 <div>
-                  <h5 className="text-xs font-semibold text-slate-400 uppercase mb-2">Key Factors</h5>
+                  <h5 className="text-xs font-semibold text-[#A97142] uppercase mb-2">Key Factors</h5>
                   <div className="space-y-2">
                     {data.explainability.top_factors.slice(0, 5).map((factor: any, i: number) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
                         <span className={factor.impact > 0 ? "text-green-400" : "text-[#DC143C]"}>
                           {factor.impact > 0 ? "+" : ""}{factor.impact.toFixed(1)}
                         </span>
-                        <span className="text-slate-300">{factor.label}</span>
+                        <span className="text-[#A97142]">{factor.label}</span>
                       </div>
                     ))}
                   </div>
@@ -287,7 +287,7 @@ export default function CompatibilityResults() {
             </div>
           </div>
           <p className="text-white text-lg font-medium">Analyzing Cosmic Compatibility</p>
-          <p className="text-slate-400 text-sm mt-2">Consulting the stars, numbers, and energy centers...</p>
+          <p className="text-[#A97142] text-sm mt-2">Consulting the stars, numbers, and energy centers...</p>
         </motion.div>
       </div>
     );
@@ -296,11 +296,11 @@ export default function CompatibilityResults() {
   if (error || !result) {
     return (
       <div className="min-h-screen bg-[#0F172A] flex items-center justify-center p-4">
-        <Card className="bg-white/5 border-white/10 max-w-md w-full">
+        <Card className="bg-[#120808]/5 border-white/10 max-w-md w-full">
           <CardContent className="p-8 text-center">
-            <Lock className="w-12 h-12 text-slate-500 mx-auto mb-4" />
+            <Lock className="w-12 h-12 text-[#A97142] mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-white mb-2">Compatibility Not Available</h2>
-            <p className="text-slate-400 text-sm mb-6">
+            <p className="text-[#A97142] text-sm mb-6">
               Both profiles need astrology, enneagram, or human design data to calculate compatibility.
             </p>
             <Button onClick={() => navigate("/discover")} variant="outline" className="border-white/20 text-white" data-testid="button-back-discover">
@@ -328,7 +328,7 @@ export default function CompatibilityResults() {
             variant="ghost"
             size="sm"
             onClick={() => navigate(-1 as any)}
-            className="text-slate-400 hover:text-white"
+            className="text-[#A97142] hover:text-white"
             data-testid="button-back"
           >
             <ArrowLeft className="w-4 h-4 mr-1" /> Back
@@ -337,7 +337,7 @@ export default function CompatibilityResults() {
             variant="ghost"
             size="sm"
             onClick={() => refetch()}
-            className="text-slate-400 hover:text-white"
+            className="text-[#A97142] hover:text-white"
             data-testid="button-refresh"
           >
             <RefreshCw className="w-4 h-4 mr-1" /> Refresh
@@ -358,10 +358,10 @@ export default function CompatibilityResults() {
               {(targetUser as any)?.firstName?.[0] || "?"}
             </div>
           </div>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-white via-[#93C5FD] to-[#F59E0B] bg-clip-text text-transparent">
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-[#120808] via-[#93C5FD] to-[#F59E0B] bg-clip-text text-transparent">
             Cosmic Compatibility
           </h1>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-[#A97142] text-sm mt-1">
             You & {(targetUser as any)?.firstName || "Partner"}
           </p>
         </motion.div>
@@ -371,7 +371,7 @@ export default function CompatibilityResults() {
         </div>
 
         <div className="space-y-4 mb-10">
-          <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">Compatibility Dimensions</h3>
+          <h3 className="text-sm font-semibold text-[#A97142] uppercase tracking-wider">Compatibility Dimensions</h3>
           {Object.keys(SUBSCORE_CONFIG).map((key, i) => (
             <SubscoreBar key={key} category={key} score={scores[key]} delay={i * 0.1} />
           ))}
@@ -379,12 +379,12 @@ export default function CompatibilityResults() {
 
         {result.weights && result.weights.length > 0 && (
           <div className="mb-8">
-            <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Engine Weights</h3>
+            <h3 className="text-sm font-semibold text-[#A97142] uppercase tracking-wider mb-3">Engine Weights</h3>
             <div className="flex gap-2">
               {result.weights.map((w: any) => (
                 <Badge
                   key={w.branch}
-                  className="bg-white/5 border-white/10 text-slate-300 text-xs"
+                  className="bg-[#120808]/5 border-white/10 text-[#A97142] text-xs"
                   data-testid={`badge-weight-${w.branch}`}
                 >
                   {w.branch === "tropical" ? "Astrology" : w.branch === "enneagram" ? "Enneagram" : "Human Design"}: {Math.round(w.weight * 100)}%
@@ -395,7 +395,7 @@ export default function CompatibilityResults() {
         )}
 
         <Tabs defaultValue="insights" className="mb-10">
-          <TabsList className="w-full bg-white/5 border border-white/10">
+          <TabsList className="w-full bg-[#120808]/5 border border-white/10">
             <TabsTrigger value="insights" className="flex-1 text-xs" data-testid="tab-insights">Insights</TabsTrigger>
             <TabsTrigger value="engines" className="flex-1 text-xs" data-testid="tab-engines">Engine Details</TabsTrigger>
             <TabsTrigger value="flags" className="flex-1 text-xs" data-testid="tab-flags">
@@ -420,7 +420,7 @@ export default function CompatibilityResults() {
                       data-testid={`strength-${i}`}
                     >
                       <p className="text-sm text-white">{s.label}</p>
-                      <p className="text-xs text-slate-400 mt-1 capitalize">{s.category?.replace(/_/g, " ")}</p>
+                      <p className="text-xs text-[#A97142] mt-1 capitalize">{s.category?.replace(/_/g, " ")}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -443,7 +443,7 @@ export default function CompatibilityResults() {
                       data-testid={`challenge-${i}`}
                     >
                       <p className="text-sm text-white">{c.label}</p>
-                      <p className="text-xs text-slate-400 mt-1 capitalize">{c.category?.replace(/_/g, " ")}</p>
+                      <p className="text-xs text-[#A97142] mt-1 capitalize">{c.category?.replace(/_/g, " ")}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -466,7 +466,7 @@ export default function CompatibilityResults() {
                       data-testid={`suggestion-${i}`}
                     >
                       <p className="text-sm text-white">{s.label}</p>
-                      <p className="text-xs text-slate-400 mt-1 capitalize">{s.category?.replace(/_/g, " ")}</p>
+                      <p className="text-xs text-[#A97142] mt-1 capitalize">{s.category?.replace(/_/g, " ")}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -475,15 +475,15 @@ export default function CompatibilityResults() {
 
             {explainability?.top_factors?.length > 0 && (
               <div>
-                <h4 className="text-sm font-semibold text-slate-300 mb-3">Top Factors</h4>
+                <h4 className="text-sm font-semibold text-[#A97142] mb-3">Top Factors</h4>
                 <div className="space-y-1">
                   {explainability.top_factors.slice(0, 10).map((f: any, i: number) => (
-                    <div key={i} className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-white/5 transition-colors" data-testid={`factor-${i}`}>
+                    <div key={i} className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-[#120808]/5 transition-colors" data-testid={`factor-${i}`}>
                       <span className={`text-xs font-mono w-10 text-right ${f.impact > 0 ? "text-green-400" : "text-[#DC143C]"}`}>
                         {f.impact > 0 ? "+" : ""}{typeof f.impact === "number" ? f.impact.toFixed(1) : f.impact}
                       </span>
-                      <span className="text-sm text-slate-300 flex-1">{f.label}</span>
-                      <Badge className="text-[10px] bg-white/5 border-white/10 text-slate-500">
+                      <span className="text-sm text-[#A97142] flex-1">{f.label}</span>
+                      <Badge className="text-[10px] bg-[#120808]/5 border-white/10 text-[#A97142]">
                         {f.category?.replace(/_/g, " ")}
                       </Badge>
                     </div>
@@ -514,14 +514,14 @@ export default function CompatibilityResults() {
             />
 
             {result.confidence?.engines_missing?.length > 0 && (
-              <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-                <p className="text-sm text-slate-400">
+              <div className="p-4 rounded-lg bg-[#120808]/5 border border-white/10">
+                <p className="text-sm text-[#A97142]">
                   <Lock className="w-4 h-4 inline mr-1" />
                   Missing engines: {result.confidence.engines_missing.map((e: string) =>
                     e === "tropical" ? "Astrology" : e === "enneagram" ? "Enneagram" : "Human Design"
                   ).join(", ")}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-[#A97142] mt-1">
                   Complete your profile to unlock more accurate compatibility scores.
                 </p>
               </div>
@@ -534,14 +534,14 @@ export default function CompatibilityResults() {
             ) : (
               <div className="text-center py-8">
                 <Shield className="w-8 h-8 text-green-500/50 mx-auto mb-2" />
-                <p className="text-sm text-slate-400">No compatibility flags detected</p>
+                <p className="text-sm text-[#A97142]">No compatibility flags detected</p>
               </div>
             )}
           </TabsContent>
         </Tabs>
 
         {result.metadata && (
-          <div className="text-center text-xs text-slate-600 mb-8">
+          <div className="text-center text-xs text-[#CD7F32] mb-8">
             Computed in {result.metadata.runtime_ms}ms | {new Date(result.metadata.generated_at).toLocaleDateString()}
           </div>
         )}

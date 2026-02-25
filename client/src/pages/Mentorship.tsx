@@ -116,15 +116,15 @@ function MentorCard({
           </p>
 
           <div className="grid grid-cols-3 gap-2 mb-4 text-center">
-            <div className="bg-white/5 rounded-lg p-2">
+            <div className="bg-[#120808]/5 rounded-lg p-2">
               <div className="font-bold text-lg">{mentor.totalMentees || 0}</div>
               <div className="text-xs text-muted-foreground">Mentees</div>
             </div>
-            <div className="bg-white/5 rounded-lg p-2">
+            <div className="bg-[#120808]/5 rounded-lg p-2">
               <div className="font-bold text-lg">{mentor.yearsExperience || 1}+</div>
               <div className="text-xs text-muted-foreground">Years</div>
             </div>
-            <div className="bg-white/5 rounded-lg p-2">
+            <div className="bg-[#120808]/5 rounded-lg p-2">
               <div className="font-bold text-lg">{mentor.successRate || 95}%</div>
               <div className="text-xs text-muted-foreground">Success</div>
             </div>
@@ -225,7 +225,7 @@ function BecomeMentorCard({ onSuccess }: { onSuccess: () => void }) {
               placeholder="Tell potential mentees about your experience and approach..."
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="bg-white/5 border-white/10"
+              className="bg-[#120808]/5 border-white/10"
               data-testid="input-mentor-bio"
             />
           </div>

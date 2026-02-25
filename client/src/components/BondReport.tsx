@@ -63,7 +63,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-3 bg-white/5 rounded-lg p-3"
+                className="flex items-start gap-3 bg-[#120808]/5 rounded-lg p-3"
               >
                 <Sparkles className="w-4 h-4 text-#DC143C mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-[#A97142]">{dynamic}</p>

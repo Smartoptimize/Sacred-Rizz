@@ -431,7 +431,7 @@ export default function Premium() {
                     </div>
                   )}
                   
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#120808]/5 to-transparent" />
                   
                   {selectedTier === tier.id && (
                     <motion.div

@@ -57,7 +57,7 @@ function TarotCard({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/30 p-3 flex flex-col"
+          className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#120808]/10 to-white/5 border border-white/30 p-3 flex flex-col"
         >
           <div className="text-center text-2xl mb-1">{card.emoji || "🃏"}</div>
           <div className="text-xs font-semibold text-center text-white truncate">{card.name}</div>
@@ -181,7 +181,7 @@ export default function TarotReading() {
       </motion.div>
 
       <Tabs defaultValue="daily" className="space-y-6">
-        <TabsList className="grid grid-cols-3 bg-white/5 border border-white/10">
+        <TabsList className="grid grid-cols-3 bg-[#120808]/5 border border-white/10">
           <TabsTrigger value="daily" data-testid="tab-daily">
             <Sun className="w-4 h-4 mr-2" />
             Daily Card
@@ -197,7 +197,7 @@ export default function TarotReading() {
         </TabsList>
 
         <TabsContent value="daily" className="space-y-6">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-[#120808]/5 border-white/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">
                 <Sun className="w-5 h-5 text-#CD7F32" />
@@ -269,7 +269,7 @@ export default function TarotReading() {
         </TabsContent>
 
         <TabsContent value="reading" className="space-y-6">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-[#120808]/5 border-white/10">
             <CardHeader>
               <CardTitle className="text-white">Choose Your Spread</CardTitle>
             </CardHeader>
@@ -282,7 +282,7 @@ export default function TarotReading() {
                     className={`p-4 rounded-xl border transition-all ${
                       selectedSpread === type.id
                         ? "bg-[#8B0000]/20 border-[#8B0000]"
-                        : "bg-white/5 border-white/10 hover:border-white/30"
+                        : "bg-[#120808]/5 border-white/10 hover:border-white/30"
                     }`}
                     data-testid={`spread-${type.id}`}
                   >
@@ -301,7 +301,7 @@ export default function TarotReading() {
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="What guidance do I need about my love life?"
-                  className="bg-white/5 border-white/10"
+                  className="bg-[#120808]/5 border-white/10"
                   data-testid="input-question"
                 />
               </div>
@@ -327,7 +327,7 @@ export default function TarotReading() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Card className="bg-white/5 border-white/10">
+              <Card className="bg-[#120808]/5 border-white/10">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between text-white">
                     <span>Your Reading</span>
@@ -390,7 +390,7 @@ export default function TarotReading() {
         <TabsContent value="history" className="space-y-4">
           {history?.length > 0 ? (
             history.map((reading: any) => (
-              <Card key={reading.id} className="bg-white/5 border-white/10">
+              <Card key={reading.id} className="bg-[#120808]/5 border-white/10">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between">
                     <div>
