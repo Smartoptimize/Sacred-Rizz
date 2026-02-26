@@ -1,29 +1,22 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Mic, Brain, Trophy, Unlock, Star, Moon, Target, Users, ArrowRight, Route, Zap } from "lucide-react";
+import { Sparkles, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import lipsImage from "@assets/generated_images/sensual_lips_in_candlelight.png";
+import handsImage from "@assets/generated_images/elegant_hands_almost_touching.png";
+import toastImage from "@assets/generated_images/champagne_toast_celebration_hands.png";
+import swordsImage from "@assets/generated_images/crossed_swords_dramatic_lighting.png";
 import crownImage from "@assets/generated_images/golden_crown_velvet_throne.png";
-import roseImage from "@assets/generated_images/velvet_rose_petal_droplets.png";
 
 export default function Landing() {
-  useEffect(() => {
-    document.title = "Sacred Rizz - Confidence Training in the Dark";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', 'Master your charisma with Sacred Rizz. Practice voice conversations with Saphira, our AI dating coach. Build real confidence through private training - not performance.');
-    }
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white overflow-hidden">
+    <div className="min-h-screen text-white overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #0B0714, #151320, #0B0714)' }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 md:w-96 h-64 md:h-96 bg-[#F04D98]/10 rounded-full blur-[80px] md:blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 md:w-96 h-64 md:h-96 bg-purple-600/10 rounded-full blur-[80px] md:blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full" style={{ backgroundColor: 'rgba(240,77,152,0.2)', filter: 'blur(120px)' }} />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full" style={{ backgroundColor: 'rgba(240,77,152,0.15)', filter: 'blur(120px)' }} />
       </div>
 
-      <header className="relative z-10 px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center" role="banner">
+      <header className="relative z-10 px-6 py-4 flex justify-between items-center">
         <motion.div 
           className="flex items-center gap-2"
           whileHover={{ scale: 1.05 }}
@@ -32,391 +25,137 @@ export default function Landing() {
             animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 3, repeat: Infinity }}
           >
-            <Sparkles className="h-6 sm:h-8 w-6 sm:w-8" style={{ color: '#F04D98' }} aria-hidden="true" />
+            <Sparkles className="h-8 w-8" style={{ color: '#F04D98' }} />
           </motion.div>
-          <span className="text-xl sm:text-2xl font-display font-bold" style={{ color: '#F04D98' }}>
+          <span className="text-2xl font-display font-bold" style={{ color: '#F04D98' }}>
             Sacred Rizz
           </span>
         </motion.div>
-        <a href="/api/login" aria-label="Enter Sacred Rizz">
+        <a href="/api/login">
           <Button 
             data-testid="button-login"
             variant="ghost"
-            className="text-white px-4 sm:px-6 text-sm sm:text-base touch-manipulation"
+            className="text-white px-6 btn-seductive"
             style={{ borderRadius: '20px', backgroundColor: '#F04D98' }}
           >
-            Enter
+            Enter the Sanctuary
           </Button>
         </a>
       </header>
 
-      <main className="relative z-10 px-4 sm:px-6 pt-12 sm:pt-16 pb-16 sm:pb-24" role="main">
-        <div className="max-w-4xl mx-auto">
-          
-          {/* HERO */}
+      <main className="relative z-10 px-6 pt-20 pb-32">
+        <div className="max-w-5xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12 sm:mb-20"
           >
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 sm:mb-6 leading-tight hero-text">
-              Confidence Is Trained{" "}
+            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-shadow-glow">
+              Awaken Your{" "}
               <span style={{ color: '#F04D98' }}>
-                in the Dark.
+                Sacred Rizz
               </span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-3 sm:mb-4 max-w-2xl mx-auto leading-relaxed px-2 feature-description">
-              Sacred Rizz is a private confidence training space where your voice, presence, and courage are sharpened through practice—not performance.
+            <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto italic-whisper">
+              Train your voice with Saphira, our AI muse. Compete on global leaderboards.
+              Join clubs. Challenge friends. Become legendary.
             </p>
-            <p className="text-sm sm:text-base text-gray-500 mb-8 sm:mb-10">
-              No swiping. No scripts. No pretending.
-            </p>
+          </motion.div>
 
-            <a href="/api/login" aria-label="Get started with Sacred Rizz">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+          >
+            <a href="/api/login">
               <motion.div
-                whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(240, 77, 152, 0.4)" }}
+                whileHover={{ scale: 1.05, boxShadow: "0 0 50px rgba(240, 77, 152, 0.5)" }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-block"
               >
                 <Button 
                   data-testid="button-get-started"
                   variant="ghost"
                   size="lg" 
-                  className="text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
-                  style={{ borderRadius: '28px', background: 'linear-gradient(to right, #F04D98, #9333ea)' }}
+                  className="text-white px-10 py-7 text-lg btn-seductive"
+                  style={{ borderRadius: '28px', background: 'linear-gradient(to right, #F04D98, #d4427f)' }}
                 >
-                  Enter Sacred Rizz
-                  <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" aria-hidden="true" />
+                  <Mic className="mr-2 h-6 w-6" />
+                  Start Your Journey
                 </Button>
               </motion.div>
             </a>
           </motion.div>
 
-          {/* ATMOSPHERE */}
-          <section aria-labelledby="atmosphere-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-12 sm:mb-20"
-            >
-              <img src={roseImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 to-[#0B0714]/80" />
-              <div className="relative z-10 p-6 sm:p-10 md:p-16 text-center">
-                <h2 id="atmosphere-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold mb-4 sm:mb-6 text-white">
-                  The Night Awaits
-                </h2>
-                <div className="text-sm sm:text-base text-gray-400 space-y-3 sm:space-y-4 max-w-xl mx-auto">
-                  <p>This is not a public dating app.<br />This is a personal ritual.</p>
-                  <p>Here, confidence isn't judged.<br />It's practiced.</p>
-                  <p className="text-gray-300">You speak. You listen. You build presence one session at a time.</p>
-                </div>
-              </div>
-            </motion.div>
-          </section>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid md:grid-cols-3 gap-6 mt-16"
+          >
+            <LandingFeatureCard
+              image={lipsImage}
+              title="Voice Training"
+              description="Saphira analyzes your confidence, warmth, playfulness, courage and presence in real-time."
+            />
+            <LandingFeatureCard
+              image={crownImage}
+              title="Global Leaderboards"
+              description="Compete daily and weekly. Climb the ranks. Prove you have the highest Sacred Rizz."
+            />
+            <LandingFeatureCard
+              image={toastImage}
+              title="Community & Clubs"
+              description="Follow legends. Join clubs. Challenge friends to Rizz Duels. React to scores."
+            />
+          </motion.div>
 
-          {/* WHAT THIS IS */}
-          <section aria-labelledby="features-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mb-12 sm:mb-20"
-            >
-              <h2 id="features-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold mb-3 sm:mb-4 text-center">
-                What Sacred Rizz Actually Does
-              </h2>
-              <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-10 max-w-2xl mx-auto px-2 feature-description">
-                Sacred Rizz helps you build calm, grounded confidence by training the moments where confidence usually collapses.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                <FeatureItem 
-                  icon={Mic} 
-                  title="Voice-based practice" 
-                  description="Strengthens presence under pressure"
-                />
-                <FeatureItem 
-                  icon={Brain} 
-                  title="Clear feedback" 
-                  description="Confidence, courage, warmth, playfulness, and presence"
-                />
-                <FeatureItem 
-                  icon={Trophy} 
-                  title="Progress tracking" 
-                  description="Reflects real effort—not validation"
-                />
-                <FeatureItem 
-                  icon={Unlock} 
-                  title="Earned access" 
-                  description="Live conversations when you're ready"
-                />
-              </div>
-
-              <p className="text-center text-sm sm:text-base text-gray-500 mt-6 sm:mt-8 italic">
-                This is confidence as a skill, not a vibe.
-              </p>
-            </motion.div>
-          </section>
-
-          {/* WHY THIS WORKS */}
-          <section aria-labelledby="why-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mb-12 sm:mb-20 text-center"
-            >
-              <h2 id="why-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold mb-4 sm:mb-6">
-                Why This Works When Advice Doesn't
-              </h2>
-              <p className="text-sm sm:text-base text-gray-400 mb-4 sm:mb-6">
-                Most people consume tips.<br />Very few people practice pressure.
-              </p>
-              <blockquote className="bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl p-6 sm:p-8 max-w-xl mx-auto">
-                <p className="text-base sm:text-lg text-white/90 italic">
-                  "Confidence comes from exposure + reflection, not information."
-                </p>
-              </blockquote>
-              <p className="text-sm sm:text-base text-gray-500 mt-4 sm:mt-6">
-                You don't perform here. You train here.
-              </p>
-            </motion.div>
-          </section>
-
-          {/* YOUR JOURNEY */}
-          <section aria-labelledby="journey-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="mb-12 sm:mb-20"
-            >
-              <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-                <Route className="w-5 sm:w-6 h-5 sm:h-6" style={{ color: '#F04D98' }} aria-hidden="true" />
-                <h2 id="journey-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold">
-                  Your Journey to Connection
-                </h2>
-              </div>
-              <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-8 max-w-2xl mx-auto">
-                A guided path from private AI practice to real human connection. Each stage unlocks when you're ready.
-              </p>
-              
-              <div className="relative max-w-3xl mx-auto">
-                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#F04D98]/50 via-purple-500/50 to-amber-500/50 hidden sm:block" />
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  <JourneyStep number={1} title="Meet Saphira" description="Your AI guide introduces herself" side="left" />
-                  <JourneyStep number={2} title="Discover Yourself" description="Personality games reveal your style" side="right" />
-                  <JourneyStep number={3} title="AI Speed Dates" description="Practice conversations, get scored" side="left" />
-                  <JourneyStep number={4} title="Live Speed Dating" description="Real 1-on-1 video dates" side="right" />
-                  <JourneyStep number={5} title="Watch Party Prep" description="Saphira's tips for group viewing" side="left" />
-                  <JourneyStep number={6} title="Watch Together" description="Shared viewing with new friends" side="right" />
-                  <JourneyStep number={7} title="Group Event Prep" description="Confidence for in-person gatherings" side="left" />
-                  <JourneyStep number={8} title="Group Event" description="Meet people face-to-face" side="right" />
-                  <JourneyStep number={9} title="Real Date Prep" description="Intensive coaching before the big moment" side="left" />
-                  <JourneyStep number={10} title="Real Date" description="You've arrived. Go connect." side="right" />
-                </div>
-              </div>
-            </motion.div>
-          </section>
-
-          {/* GAMIFICATION */}
-          <section aria-labelledby="experience-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-12 sm:mb-20"
-            >
-              <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 to-[#0B0714]/80" />
-              <div className="relative z-10 p-6 sm:p-10 md:p-16">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <Zap className="w-5 sm:w-6 h-5 sm:h-6 text-amber-400" aria-hidden="true" />
-                  <h2 id="experience-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold text-center">
-                    Level Up Your Confidence
-                  </h2>
-                </div>
-                <p className="text-sm sm:text-base text-gray-400 text-center mb-6 sm:mb-8">
-                  Every practice session earns XP. Every milestone unlocks achievements.
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
-                  <MetricItem label="XP System" description="Earn points for showing up" />
-                  <MetricItem label="Levels" description="Progress from Novice to Master" />
-                  <MetricItem label="Streaks" description="Daily practice builds momentum" />
-                  <MetricItem label="Achievements" description="Unlock badges for milestones" />
-                </div>
-                <div className="text-center mt-6 sm:mt-8">
-                  <p className="text-sm sm:text-base text-gray-400">Compete on leaderboards or just focus on your own growth.</p>
-                </div>
-              </div>
-            </motion.div>
-          </section>
-
-          {/* MYSTICAL LAYER */}
-          <section aria-labelledby="mystical-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="mb-12 sm:mb-20 text-center"
-            >
-              <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-                <Moon className="w-4 sm:w-5 h-4 sm:h-5 text-purple-400" aria-hidden="true" />
-                <h2 id="mystical-heading" className="text-lg sm:text-xl font-display font-semibold">Meaning Without Distraction</h2>
-              </div>
-              <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto px-2">
-                Cosmic insights, reflections, and oracle tools are here to add perspective, encourage reflection, and set intention. They don't replace practice. They frame it.
-              </p>
-            </motion.div>
-          </section>
-
-          {/* WHO THIS IS FOR */}
-          <section aria-labelledby="audience-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="mb-12 sm:mb-20"
-            >
-              <h2 id="audience-heading" className="text-xl sm:text-2xl md:text-3xl font-display font-semibold mb-6 sm:mb-8 text-center">
-                This Space Is For You If:
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
-                <div>
-                  <h3 className="text-green-400 font-semibold mb-3 sm:mb-4 flex items-center gap-2 text-sm sm:text-base">
-                    <Target className="w-4 h-4" aria-hidden="true" /> This Is For:
-                  </h3>
-                  <ul className="space-y-2 text-sm sm:text-base text-gray-400">
-                    <li>You freeze or overthink when it matters</li>
-                    <li>Dating apps leave you drained, not better</li>
-                    <li>You want real confidence—not tricks</li>
-                    <li>You're willing to practice instead of hide</li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-red-400 font-semibold mb-3 sm:mb-4 flex items-center gap-2 text-sm sm:text-base">
-                    <Users className="w-4 h-4" aria-hidden="true" /> This Is Not For:
-                  </h3>
-                  <ul className="space-y-2 text-sm sm:text-base text-gray-500">
-                    <li>Performance seekers</li>
-                    <li>Pickup tactics</li>
-                    <li>Validation chasing</li>
-                    <li>Shortcut hunting</li>
-                  </ul>
-                </div>
-              </div>
-              <p className="text-center text-sm sm:text-base text-gray-400 mt-6 sm:mt-8">
-                Sacred Rizz is for people who are ready to become <span className="text-white">steadier, not louder.</span>
-              </p>
-            </motion.div>
-          </section>
-
-          {/* BELIEF STATEMENT */}
-          <section aria-labelledby="belief-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="mb-12 sm:mb-20 text-center"
-            >
-              <h2 id="belief-heading" className="text-lg sm:text-xl font-display font-semibold mb-3 sm:mb-4 text-gray-500">Our Belief</h2>
-              <p className="text-xl sm:text-2xl md:text-3xl text-white max-w-2xl mx-auto leading-relaxed px-2">
-                Confidence isn't something you "have."<br />
-                It's something you build.
-              </p>
-              <p className="text-sm sm:text-base text-gray-500 mt-3 sm:mt-4">Quietly. Consistently. Honestly.</p>
-            </motion.div>
-          </section>
-
-          {/* FINAL CTA */}
-          <section aria-labelledby="cta-heading">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-              className="relative overflow-hidden rounded-2xl sm:rounded-3xl"
-            >
-              <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/80 to-transparent" />
-              <div className="relative z-10 p-8 sm:p-12 md:p-20 text-center">
-                <h2 id="cta-heading" className="text-2xl sm:text-3xl md:text-4xl font-display font-bold mb-3 sm:mb-4">
-                  Step Inside
-                </h2>
-                <p className="text-sm sm:text-base text-gray-400 mb-6 sm:mb-8">
-                  The work happens in private.<br />The results show up in real life.
-                </p>
-                <a href="/api/login" aria-label="Enter Sacred Rizz now">
-                  <motion.div
-                    whileHover={{ scale: 1.05, boxShadow: "0 0 60px rgba(240, 77, 152, 0.5)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className="inline-block"
-                  >
-                    <Button 
-                      data-testid="button-enter-final"
-                      variant="ghost"
-                      size="lg" 
-                      className="text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
-                      style={{ borderRadius: '32px', background: 'linear-gradient(to right, #F04D98, #9333ea)' }}
-                    >
-                      Enter Sacred Rizz
-                    </Button>
-                  </motion.div>
-                </a>
-              </div>
-            </motion.div>
-          </section>
-
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="grid md:grid-cols-2 gap-6 mt-6"
+          >
+            <LandingFeatureCard
+              image={swordsImage}
+              title="Rizz Duels"
+              description="Challenge any user. Compete head-to-head. Winner takes the AP. Build your reputation."
+            />
+            <LandingFeatureCard
+              image={handsImage}
+              title="Unlock AI Modes"
+              description="Earn AP to unlock Saphira's special modes: Tease, Poet, Sage, and more."
+            />
+          </motion.div>
         </div>
       </main>
 
-      <footer className="relative z-10 text-center text-gray-600 py-6 sm:py-8 border-t border-white/5 px-4" role="contentinfo">
-        <p className="text-xs sm:text-sm">
-          Sacred Rizz is a confidence training system.<br />
-          No swiping. No gimmicks. Just presence.
-        </p>
-        <p className="text-xs text-gray-700 mt-2">&copy; 2025 Sacred Rizz. All rights reserved.</p>
+      <footer className="relative z-10 text-center text-gray-500 py-8">
+        <p className="italic-whisper">&copy; 2024 Sacred Rizz. All rights reserved.</p>
       </footer>
     </div>
   );
 }
 
-function FeatureItem({ icon: Icon, title, description }: { icon: any; title: string; description: string }) {
+function LandingFeatureCard({ image, title, description }: { image: string; title: string; description: string }) {
   return (
-    <article className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl">
-      <div className="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(to bottom right, rgba(240,77,152,0.2), rgba(147,51,234,0.2))' }}>
-        <Icon className="w-4 sm:w-5 h-4 sm:h-5" style={{ color: '#F04D98' }} aria-hidden="true" />
+    <motion.div 
+      whileHover={{ scale: 1.03, boxShadow: "0 0 50px rgba(240, 77, 152, 0.2)" }}
+      className="relative overflow-hidden h-64"
+      style={{ borderRadius: '28px' }}
+    >
+      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/60 to-transparent" />
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.15) 0%, transparent 60%)' }}
+        animate={{ opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+        <h3 className="text-xl font-display font-semibold mb-2 text-white text-shadow-glow">{title}</h3>
+        <p className="text-sm text-white/70 italic-whisper leading-relaxed">{description}</p>
       </div>
-      <div>
-        <h3 className="font-semibold text-white mb-1 text-sm sm:text-base">{title}</h3>
-        <p className="text-xs sm:text-sm text-gray-400">{description}</p>
-      </div>
-    </article>
-  );
-}
-
-function MetricItem({ label, description }: { label: string; description: string }) {
-  return (
-    <article className="text-center p-3 sm:p-4 bg-white/5 rounded-xl">
-      <div className="text-sm sm:text-lg font-semibold text-white mb-1">{label}</div>
-      <div className="text-xs sm:text-sm text-gray-400">{description}</div>
-    </article>
-  );
-}
-
-function JourneyStep({ number, title, description, side }: { number: number; title: string; description: string; side: "left" | "right" }) {
-  const isLeft = side === "left";
-  return (
-    <article className={`flex items-center gap-3 p-3 sm:p-4 bg-white/5 border border-white/10 rounded-xl ${isLeft ? "sm:text-right sm:flex-row-reverse" : ""}`}>
-      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm sm:text-base" style={{ background: 'linear-gradient(to bottom right, #F04D98, #9333ea)' }}>
-        {number}
-      </div>
-      <div className="flex-1">
-        <h3 className="font-semibold text-white text-sm sm:text-base">{title}</h3>
-        <p className="text-xs sm:text-sm text-gray-400">{description}</p>
-      </div>
-    </article>
+    </motion.div>
   );
 }
