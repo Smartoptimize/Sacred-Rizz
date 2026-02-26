@@ -34,15 +34,16 @@ export default function Landing() {
           >
             <Sparkles className="h-6 sm:h-8 w-6 sm:w-8 text-[#F04D98]" aria-hidden="true" />
           </motion.div>
-          <span className="text-xl sm:text-2xl font-display font-bold text-[#F04D98]">
+          <span className="text-xl sm:text-2xl font-display font-bold" style={{ color: '#F04D98' }}>
             Sacred Rizz
           </span>
         </motion.div>
         <a href="/api/login" aria-label="Enter Sacred Rizz">
           <Button 
             data-testid="button-login"
-            className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-4 sm:px-6 text-sm sm:text-base touch-manipulation"
-            style={{ borderRadius: '20px' }}
+            variant="ghost"
+            className="text-white px-4 sm:px-6 text-sm sm:text-base touch-manipulation"
+            style={{ borderRadius: '20px', backgroundColor: '#F04D98' }}
           >
             Enter
           </Button>
@@ -61,7 +62,7 @@ export default function Landing() {
           >
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 sm:mb-6 leading-tight hero-text">
               Confidence Is Trained{" "}
-              <span className="text-[#F04D98]">
+              <span style={{ color: '#F04D98' }}>
                 in the Dark.
               </span>
             </h1>
@@ -80,9 +81,10 @@ export default function Landing() {
               >
                 <Button 
                   data-testid="button-get-started"
+                  variant="ghost"
                   size="lg" 
-                  className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
-                  style={{ borderRadius: '28px' }}
+                  className="text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
+                  style={{ borderRadius: '28px', backgroundColor: '#F04D98' }}
                 >
                   Enter Sacred Rizz
                   <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" aria-hidden="true" />
@@ -354,9 +356,10 @@ export default function Landing() {
                   >
                     <Button 
                       data-testid="button-enter-final"
+                      variant="ghost"
                       size="lg" 
-                      className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
-                      style={{ borderRadius: '32px' }}
+                      className="text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
+                      style={{ borderRadius: '32px', backgroundColor: '#F04D98' }}
                     >
                       Enter Sacred Rizz
                     </Button>
