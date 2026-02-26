@@ -47,6 +47,7 @@ import GroupEventPrep from "./pages/GroupEventPrep";
 import GroupEvent from "./pages/GroupEvent";
 import DatePrep from "./pages/DatePrep";
 import RealDate from "./pages/RealDate";
+import CompatibilityResults from "./pages/CompatibilityResults";
 import NotFound from "./pages/not-found";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -94,6 +95,7 @@ function AuthenticatedRoutes() {
         <Route path="/moments" component={Moments} />
         <Route path="/mentorship" component={Mentorship} />
         <Route path="/speed-dates" component={SpeedDates} />
+        <Route path="/compatibility-results" component={CompatibilityResults} />
         <Route path="/tarot" component={TarotReading} />
         <Route path="/divination" component={Divination} />
         <Route path="/spiritual" component={Spiritual} />
