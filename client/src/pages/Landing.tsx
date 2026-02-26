@@ -90,7 +90,7 @@ function SlideViewer() {
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0B0714] flex flex-col h-full' : ''}`}
+      className={`relative rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-2xl ${isFullscreen ? 'bg-[#0B0714] flex flex-col h-full' : ''}`}
       data-testid="slide-deck-viewer"
       onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -120,7 +120,7 @@ function SlideViewer() {
         <button
           onClick={prev}
           disabled={current === 0}
-          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1A1A2E]/80 backdrop-blur-sm border border-[#C5A55A]/30 flex items-center justify-center text-[#C5A55A] hover:bg-[#C5A55A]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#151320]/80 backdrop-blur-sm border border-[#F04D98]/30 flex items-center justify-center text-[#F04D98] hover:bg-[#F04D98]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           data-testid="button-slide-prev"
         >
           <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -128,16 +128,16 @@ function SlideViewer() {
         <button
           onClick={next}
           disabled={current === TOTAL_SLIDES - 1}
-          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1A1A2E]/80 backdrop-blur-sm border border-[#C5A55A]/30 flex items-center justify-center text-[#C5A55A] hover:bg-[#C5A55A]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#151320]/80 backdrop-blur-sm border border-[#F04D98]/30 flex items-center justify-center text-[#F04D98] hover:bg-[#F04D98]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           data-testid="button-slide-next"
         >
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
       </div>
 
-      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0B0714]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0B0714]'}`}>
+      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0B0714]' : 'bg-gradient-to-r from-[#151320] to-[#0B0714]'}`}>
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-[#C5A55A] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
+          <span className="text-[#F04D98] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
           <span className="text-[#C7B7D8]/80 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
         </div>
 
@@ -147,14 +147,14 @@ function SlideViewer() {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-[#151320]/20 hover:bg-[#151320]/40'}`}
+                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#F04D98] w-6' : 'bg-[#151320]/20 hover:bg-[#151320]/40'}`}
                 data-testid={`slide-dot-${i}`}
               />
             ))}
           </div>
           <button
             onClick={toggleFullscreen}
-            className="ml-2 p-2 rounded-lg hover:bg-[#151320]/10 text-[#C7B7D8]/80 hover:text-[#C5A55A] transition-colors"
+            className="ml-2 p-2 rounded-lg hover:bg-[#151320]/10 text-[#C7B7D8]/80 hover:text-[#F04D98] transition-colors"
             data-testid="button-slide-fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -180,14 +180,14 @@ export default function Landing() {
     <div className="min-h-screen bg-[#0B0714] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#F04D98]/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#2A0202]/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#3A001F]/5 rounded-full blur-[120px]" />
       </div>
 
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B0714]/80 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-[#F04D98]" />
-            <span className="text-xl font-bold bg-gradient-to-r from-[#151320] to-white/80 bg-clip-text text-transparent">
+            <span className="text-xl font-bold bg-gradient-to-r from-[#F04D98] to-white/80 bg-clip-text text-transparent">
               Sacred Rizz
             </span>
           </div>
@@ -458,13 +458,13 @@ export default function Landing() {
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A55A]/10 border border-[#C5A55A]/20 text-[#C5A55A] text-sm font-medium mb-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F04D98]/10 border border-[#F04D98]/20 text-[#F04D98] text-sm font-medium mb-4">
                   <Play className="w-3.5 h-3.5" />
                   Watch the Vision
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-video-heading">
                   See How{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#C6714E] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#F04D98] to-[#C6714E] bg-clip-text text-transparent">
                     Sacred Rizz
                   </span>{" "}
                   Works
@@ -476,7 +476,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/20 shadow-2xl shadow-[#C5A55A]/5">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-[#F04D98]/20 shadow-2xl shadow-[#F04D98]/5">
                 <video
                   controls
                   preload="metadata"
@@ -496,13 +496,13 @@ export default function Landing() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A55A]/10 border border-[#C5A55A]/20 text-[#C5A55A] text-sm font-medium mb-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F04D98]/10 border border-[#F04D98]/20 text-[#F04D98] text-sm font-medium mb-4">
                   <Image className="w-3.5 h-3.5" />
                   The Connection Engine
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-slides-heading">
                   The Science Behind{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#C6714E] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#F04D98] to-[#C6714E] bg-clip-text text-transparent">
                     Real Connection
                   </span>
                 </h2>
@@ -548,7 +548,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <div className="rounded-2xl overflow-hidden border-2 border-[#C5A55A]/20 shadow-2xl shadow-[#C5A55A]/5 bg-[#F5F0E8]">
+              <div className="rounded-2xl overflow-hidden border-2 border-[#F04D98]/20 shadow-2xl shadow-[#F04D98]/5 bg-[#F7ECFF]">
                 <img
                   src="/media/infographic.png"
                   alt="Sacred Rizz Journey Infographic — complete system overview from inner work to cosmic connection"
@@ -636,7 +636,7 @@ export default function Landing() {
             </div>
 
             <AnimatedSection>
-              <div className="text-center bg-gradient-to-br from-[#F04D98]/10 to-[#2A0202]/5 border border-[#F04D98]/20 rounded-2xl p-8 sm:p-10">
+              <div className="text-center bg-gradient-to-br from-[#F04D98]/10 to-[#3A001F]/5 border border-[#F04D98]/20 rounded-2xl p-8 sm:p-10">
                 <p className="text-[#C7B7D8]/80 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
                 <p className="text-3xl sm:text-4xl font-bold text-white mb-1">
                   <span className="line-through text-[#C7B7D8]/60 text-2xl sm:text-3xl">$6,700</span>
