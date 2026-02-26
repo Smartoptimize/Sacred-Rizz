@@ -27,7 +27,7 @@ export default function Landing() {
           >
             <Sparkles className="h-8 w-8" style={{ color: '#F04D98' }} />
           </motion.div>
-          <span className="text-2xl font-display font-bold" style={{ color: '#F04D98' }}>
+          <span className="text-2xl font-display font-bold" style={{ background: 'linear-gradient(to right, #F04D98, #fb7bb8, #C6714E)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             Sacred Rizz
           </span>
         </motion.div>
@@ -36,7 +36,7 @@ export default function Landing() {
             data-testid="button-login"
             variant="ghost"
             className="text-white px-6 btn-seductive"
-            style={{ borderRadius: '20px', backgroundColor: '#F04D98' }}
+            style={{ borderRadius: '20px', background: 'linear-gradient(to right, #F04D98, #d4427f)', boxShadow: '0 2px 15px rgba(240, 77, 152, 0.3)' }}
           >
             Enter the Sanctuary
           </Button>
@@ -52,7 +52,7 @@ export default function Landing() {
           >
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 text-shadow-glow">
               Awaken Your{" "}
-              <span style={{ color: '#F04D98' }}>
+              <span style={{ background: 'linear-gradient(to right, #F04D98, #fb7bb8, #C6714E)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Sacred Rizz
               </span>
             </h1>
@@ -78,7 +78,7 @@ export default function Landing() {
                   variant="ghost"
                   size="lg" 
                   className="text-white px-10 py-7 text-lg btn-seductive"
-                  style={{ borderRadius: '28px', background: 'linear-gradient(to right, #F04D98, #d4427f)' }}
+                  style={{ borderRadius: '28px', background: 'linear-gradient(to right, #F04D98, #e0449a, #9333ea)', boxShadow: '0 4px 25px rgba(240, 77, 152, 0.4)' }}
                 >
                   <Mic className="mr-2 h-6 w-6" />
                   Start Your Journey
