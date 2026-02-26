@@ -28,7 +28,7 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
     <motion.div
       whileHover={{ scale: 1.02 }}
       className={`relative overflow-hidden rounded-xl border p-4 ${
-        owned ? "bg-gradient-to-br from-rose-900/30 to-[#F04D98]/30 border-rose-500/50" : "bg-white/5 border-white/10"
+        owned ? "bg-gradient-to-br from-purple-900/30 to-[#F04D98]/30 border-purple-500/50" : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-start justify-between">
@@ -66,7 +66,7 @@ function AffirmationCard({ affirmation, onComplete }: { affirmation: any; onComp
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-[#F04D98]/20 to-rose-600/20 rounded-xl p-6 border border-[#F04D98]/30"
+      className="bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6 border border-[#F04D98]/30"
     >
       <div className="text-center">
         <div className="text-4xl mb-4">✨</div>
@@ -77,7 +77,7 @@ function AffirmationCard({ affirmation, onComplete }: { affirmation: any; onComp
         {onComplete && (
           <Button
             onClick={onComplete}
-            className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-rose-600"
+            className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600"
             data-testid="button-speak-affirmation"
           >
             <Sparkles className="w-4 h-4 mr-2" />
@@ -161,12 +161,12 @@ function ArchetypeCard({ archetype, isPrimary, onDiscover }: {
       whileHover={{ scale: 1.02 }}
       className={`rounded-xl border p-5 ${
         isPrimary 
-          ? "bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 border-[#F04D98]/50" 
+          ? "bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 border-[#F04D98]/50" 
           : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-rose-600 to-[#F04D98] flex items-center justify-center text-3xl">
+        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-600 to-[#F04D98] flex items-center justify-center text-3xl">
           {archetype.emoji}
         </div>
         <div>
@@ -214,13 +214,13 @@ export default function Spiritual() {
   
   if (!isPremium) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-rose-900/20 to-gray-900 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 flex items-center justify-center p-4">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md w-full text-center"
         >
-          <div className="bg-gradient-to-br from-amber-500/20 to-rose-600/20 rounded-2xl p-8 border border-amber-500/30">
+          <div className="bg-gradient-to-br from-amber-500/20 to-purple-600/20 rounded-2xl p-8 border border-amber-500/30">
             <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
               <Crown className="w-8 h-8 text-white" />
             </div>
@@ -379,7 +379,7 @@ export default function Spiritual() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl mb-8"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-rose-900/50 via-[#F04D98]/30 to-amber-900/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
             <Sun className="w-6 h-6 text-amber-400" />
@@ -524,7 +524,7 @@ export default function Spiritual() {
 
         <TabsContent value="archetypes" className="space-y-6">
           {userArchetype && (
-            <Card className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 border-[#F04D98]/30">
+            <Card className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border-[#F04D98]/30">
               <CardHeader>
                 <CardTitle className="text-white">Your Primary Archetype</CardTitle>
               </CardHeader>

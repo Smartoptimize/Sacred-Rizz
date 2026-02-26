@@ -53,7 +53,7 @@ function MicrophoneHelpDialog() {
           <span>Need help with microphone?</span>
         </button>
       </DialogTrigger>
-      <DialogContent className="bg-[#1A0A12] border-white/10 max-w-lg max-h-[85vh] overflow-y-auto">
+      <DialogContent className="bg-[#151320] border-white/10 max-w-lg max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-white text-xl font-display flex items-center gap-2">
             <Mic className="h-5 w-5 text-[#F04D98]" />
@@ -411,7 +411,7 @@ export default function RizzScore() {
     const currentPrompt = CONVERSATION_PROMPTS[currentPromptIndex];
     
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] z-50" data-testid="practice-session-active">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] z-50" data-testid="practice-session-active">
         {/* Romantic ambient lighting */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
@@ -442,7 +442,7 @@ export default function RizzScore() {
             </div>
             <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#F04D98] to-rose-500"
+                className="h-full bg-gradient-to-r from-[#F04D98] to-purple-500"
                 animate={{ width: ["0%", "100%"] }}
                 transition={{ duration: 180, ease: "linear" }}
               />
@@ -465,7 +465,7 @@ export default function RizzScore() {
               >
                 <Avatar className="h-32 w-32 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30">
                   <AvatarImage src={saphiraAvatar} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600 text-white text-3xl">
+                  <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-3xl">
                     <Sparkles className="h-12 w-12" />
                   </AvatarFallback>
                 </Avatar>
@@ -515,7 +515,7 @@ export default function RizzScore() {
             {[...Array(7)].map((_, i) => (
               <motion.div
                 key={i}
-                className="w-1.5 bg-gradient-to-t from-[#F04D98] to-rose-400 rounded-full"
+                className="w-1.5 bg-gradient-to-t from-[#F04D98] to-purple-400 rounded-full"
                 animate={{ 
                   height: vapiStatus === "speaking" || vapiStatus === "listening" 
                     ? [6, 20 + Math.random() * 16, 6] 
@@ -581,7 +581,7 @@ export default function RizzScore() {
         </div>
 
         {/* Bottom Actions */}
-        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0D0208] to-transparent z-20 safe-area-bottom">
+        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0B0714] to-transparent z-20 safe-area-bottom">
           <div className="max-w-xl mx-auto flex items-center justify-center gap-6">
             {/* Mute Button */}
             <motion.button
@@ -626,7 +626,7 @@ export default function RizzScore() {
   // Idle View - Speed Date Style Invite
   if (sessionState === "idle") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] overflow-y-auto" data-testid="practice-session-idle">
+      <div className="min-h-screen bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] overflow-y-auto" data-testid="practice-session-idle">
         {/* Subtle ambient lighting - no flashing */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
           <div
@@ -649,7 +649,7 @@ export default function RizzScore() {
             <div className="relative inline-block mb-6">
               <Avatar className="h-40 w-40 border-4 border-[#F04D98]/50 shadow-xl shadow-[#F04D98]/20">
                 <AvatarImage src={saphiraAvatar} className="object-cover" />
-                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600 text-white">
+                <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
                   <Sparkles className="h-16 w-16" />
                 </AvatarFallback>
               </Avatar>
@@ -676,7 +676,7 @@ export default function RizzScore() {
                   <Zap className="h-5 w-5 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">Get scored on 5 dimensions — higher scores unlock live dates</span>
                 </div>
-                <div className="flex items-start gap-3 text-rose-300/90">
+                <div className="flex items-start gap-3 text-purple-300/90">
                   <Heart className="h-5 w-5 mt-0.5 flex-shrink-0" />
                   <span className="text-sm">No judgment — Saphira coaches, not criticizes</span>
                 </div>
@@ -722,7 +722,7 @@ export default function RizzScore() {
   // Starting View
   if (sessionState === "starting") {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] flex items-center justify-center" data-testid="practice-session-starting">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] flex items-center justify-center" data-testid="practice-session-starting">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -734,7 +734,7 @@ export default function RizzScore() {
             className="relative inline-block mb-8"
           >
             <Avatar className="h-32 w-32 border-4 border-[#F04D98]/50">
-              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600 text-white">
+              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white">
                 <Phone className="h-12 w-12" />
               </AvatarFallback>
             </Avatar>
@@ -754,7 +754,7 @@ export default function RizzScore() {
   // Analyzing View
   if (sessionState === "analyzing") {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] flex items-center justify-center" data-testid="practice-session-analyzing">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] flex items-center justify-center" data-testid="practice-session-analyzing">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -775,7 +775,7 @@ export default function RizzScore() {
   // Complete View
   if (sessionState === "complete" && result) {
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] overflow-y-auto" data-testid="practice-session-complete">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] overflow-y-auto" data-testid="practice-session-complete">
         <div className="min-h-screen flex items-center justify-center p-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -787,7 +787,7 @@ export default function RizzScore() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", bounce: 0.5 }}
-                className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center shadow-xl shadow-[#F04D98]/30"
+                className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center shadow-xl shadow-[#F04D98]/30"
               >
                 <span className="text-5xl font-bold text-white">{result.score}</span>
               </motion.div>
@@ -839,12 +839,12 @@ export default function RizzScore() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="bg-gradient-to-r from-rose-500/20 to-pink-500/20 border border-rose-500/50 rounded-xl p-4 mb-6"
+                className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/50 rounded-xl p-4 mb-6"
               >
-                <p className="text-sm font-semibold text-rose-300 mb-2">Achievements Unlocked!</p>
+                <p className="text-sm font-semibold text-purple-300 mb-2">Achievements Unlocked!</p>
                 <div className="flex gap-2 flex-wrap">
                   {result.achievements.map(a => (
-                    <span key={a} className="bg-rose-500/30 px-3 py-1 rounded-full text-xs text-rose-200">
+                    <span key={a} className="bg-purple-500/30 px-3 py-1 rounded-full text-xs text-purple-200">
                       {a.replace("_", " ")}
                     </span>
                   ))}
@@ -875,7 +875,7 @@ export default function RizzScore() {
             <Link href="/moments">
               <Button
                 data-testid="button-share-moment"
-                className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#F04D98]/90 hover:to-rose-600/90"
+                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#F04D98]/90 hover:to-purple-600/90"
               >
                 <Share2 className="mr-2 h-4 w-4" />
                 Share This Moment

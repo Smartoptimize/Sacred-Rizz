@@ -103,7 +103,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
 
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">
@@ -116,7 +116,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
 
         {matchedUser && (
           <div className="luxury-card p-4 mb-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 flex items-center justify-center overflow-hidden">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 flex items-center justify-center overflow-hidden">
               {matchedUser.profileImageUrl ? (
                 <img src={matchedUser.profileImageUrl} alt="" className="w-full h-full object-cover" />
               ) : (
@@ -181,7 +181,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
           >
             <Button
               onClick={onContinue}
-              className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:opacity-90 py-6"
+              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6"
               data-testid="button-start-date"
             >
               I'm Ready

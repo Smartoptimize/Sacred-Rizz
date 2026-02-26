@@ -32,14 +32,14 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-rose-900/30 to-rose-900/30 border-rose-500/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-rose-900/30 to-purple-900/30 border-rose-500/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Heart className="w-5 h-5 text-rose-400" />
               <h3 className="text-lg font-semibold text-white">Your Bond with {partnerName}</h3>
             </div>
-            <Badge className="bg-rose-500/20 text-rose-300 border-rose-500/30">
+            <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">
               {report.bondTheme}
             </Badge>
           </div>
@@ -65,7 +65,7 @@ export default function BondReport({ report, partnerName = "Your Match" }: BondR
                 transition={{ delay: index * 0.1 }}
                 className="flex items-start gap-3 bg-white/5 rounded-lg p-3"
               >
-                <Sparkles className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />
+                <Sparkles className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
                 <p className="text-sm text-gray-300">{dynamic}</p>
               </motion.div>
             ))}

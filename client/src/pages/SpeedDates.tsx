@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { apiRequest } from "@/lib/queryClient";
 import { formatDistanceToNow } from "date-fns";
 import type { User as UserType } from "@shared/schema";
-import { useAgora } from "@/hooks/useAgora";
+import { useWebRTC } from "@/hooks/useWebRTC";
 
 type SessionStatus = "waiting" | "matched" | "warmup" | "live" | "feedback" | "completed" | "cancelled";
 
@@ -99,8 +99,8 @@ export default function SpeedDates() {
   const [activeSession, setActiveSession] = useState<SpeedDateSession | null>(null);
   
   // Video refs
-  const localVideoRef = useRef<HTMLDivElement>(null);
-  const remoteVideoRef = useRef<HTMLDivElement>(null);
+  const localVideoRef = useRef<HTMLVideoElement>(null);
+  const remoteVideoRef = useRef<HTMLVideoElement>(null);
 
   // Check readiness status for live dating
   const { data: readiness } = useQuery<ReadinessStatus>({
@@ -199,45 +199,41 @@ export default function SpeedDates() {
         setActiveSession(data);
       }
       setShowFeedback(true);
-      agora.disconnect();
+      webrtc.disconnect();
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/history"] });
       queryClient.invalidateQueries({ queryKey: ["/api/speed-dates/session/active"] });
     },
   });
 
-  // Agora for video calls
-  const channelName = mySession?.status === "live" ? mySession.sessionCode : null;
-  const agora = useAgora(channelName);
+  // WebRTC for video calls
+  const roomId = mySession?.status === "live" ? mySession.sessionCode : null;
+  const webrtc = useWebRTC(roomId);
   
   // Connect to video room when session goes live
   useEffect(() => {
     if (mySession?.status === "live" && mySession.sessionCode) {
-      agora.connectToRoom();
+      webrtc.connectToRoom();
     }
     return () => {
       if (mySession?.status !== "live") {
-        agora.disconnect();
+        webrtc.disconnect();
       }
     };
   }, [mySession?.status, mySession?.sessionCode]);
   
-  // Attach local Agora video track to element
+  // Attach local stream to video element
   useEffect(() => {
-    if (localVideoRef.current && agora.localVideoTrack) {
-      agora.localVideoTrack.play(localVideoRef.current);
+    if (localVideoRef.current && webrtc.localStream) {
+      localVideoRef.current.srcObject = webrtc.localStream;
     }
-  }, [agora.localVideoTrack]);
+  }, [webrtc.localStream]);
   
-  // Attach remote Agora video track to element
-  const remoteVideoTrack = agora.remoteUsers.length > 0 ? agora.remoteUsers[0].videoTrack : null;
+  // Attach remote stream to video element
   useEffect(() => {
-    if (remoteVideoRef.current && remoteVideoTrack) {
-      remoteVideoTrack.play(remoteVideoRef.current);
+    if (remoteVideoRef.current && webrtc.remoteStream) {
+      remoteVideoRef.current.srcObject = webrtc.remoteStream;
     }
-    return () => {
-      remoteVideoTrack?.stop();
-    };
-  }, [remoteVideoTrack]);
+  }, [webrtc.remoteStream]);
 
   // Timer effect for active dates
   useEffect(() => {
@@ -304,8 +300,8 @@ export default function SpeedDates() {
       <div className="max-w-2xl mx-auto p-6 text-center py-20" data-testid="speed-dates-unauthenticated">
         <Heart className="h-16 w-16 mx-auto mb-4 text-[#F04D98]" />
         <h2 className="text-2xl font-display text-white mb-2">Live Speed Dates</h2>
-        <p className="text-[#C7B7D8]/80 mb-4">Meet amazing people in 3-minute live conversations!</p>
-        <p className="text-[#C7B7D8]/60 text-sm mb-6 max-w-md mx-auto">Practice your charm with real people. Get matched, chat, and if there's chemistry - send a heart to connect!</p>
+        <p className="text-gray-400 mb-4">Meet amazing people in 3-minute live conversations!</p>
+        <p className="text-gray-500 text-sm mb-6 max-w-md mx-auto">Practice your charm with real people. Get matched, chat, and if there's chemistry - send a heart to connect!</p>
         <a href="/api/login">
           <Button className="bg-[#F04D98] hover:bg-[#F04D98]/90" data-testid="button-signin">
             Sign In to Start Dating
@@ -328,26 +324,26 @@ export default function SpeedDates() {
           className="text-center py-8"
         >
           <div className="relative inline-block mb-6">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F04D98]/20 to-[#F04D98]/20 flex items-center justify-center border-2 border-[#F04D98]/30">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 flex items-center justify-center border-2 border-[#F04D98]/30">
               <Heart className="h-12 w-12 text-[#F04D98]/50" />
             </div>
-            <div className="absolute -bottom-1 -right-1 bg-[#C7B7D8]/20 rounded-full p-2 border border-[#C7B7D8]/30">
-              <Clock className="h-5 w-5 text-#C6714E" />
+            <div className="absolute -bottom-1 -right-1 bg-amber-500/20 rounded-full p-2 border border-amber-500/30">
+              <Clock className="h-5 w-5 text-amber-400" />
             </div>
           </div>
           
           <h2 className="text-2xl font-display text-white mb-2">Build Your Presence First</h2>
-          <p className="text-[#C7B7D8]/80 mb-6 max-w-md mx-auto">
+          <p className="text-gray-400 mb-6 max-w-md mx-auto">
             Before connecting with real people, practice with Saphira to develop your confidence and presence. 
             This protects both you and your future matches.
           </p>
           
-          <div className="bg-[#1A0A12]/5 rounded-2xl p-6 mb-6 border border-white/10">
+          <div className="bg-white/5 rounded-2xl p-6 mb-6 border border-white/10">
             <div className="space-y-6">
               {/* Sessions Progress */}
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-[#C7B7D8] flex items-center gap-2">
+                  <span className="text-gray-300 flex items-center gap-2">
                     <Flame className="h-4 w-4 text-orange-400" />
                     Practice Sessions
                   </span>
@@ -357,7 +353,7 @@ export default function SpeedDates() {
                 </div>
                 <Progress value={sessionProgress} className="h-3" />
                 {readiness.sessionsNeeded > 0 && (
-                  <p className="text-sm text-[#C7B7D8]/60 mt-1">
+                  <p className="text-sm text-gray-500 mt-1">
                     {readiness.sessionsNeeded} more session{readiness.sessionsNeeded > 1 ? 's' : ''} needed
                   </p>
                 )}
@@ -366,7 +362,7 @@ export default function SpeedDates() {
               {/* Score Progress */}
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-[#C7B7D8] flex items-center gap-2">
+                  <span className="text-gray-300 flex items-center gap-2">
                     <Star className="h-4 w-4 text-yellow-400" />
                     Average Score
                   </span>
@@ -376,7 +372,7 @@ export default function SpeedDates() {
                 </div>
                 <Progress value={scoreProgress} className="h-3" />
                 {readiness.avgScore > 0 && readiness.avgScore < readiness.minAvgScore && (
-                  <p className="text-sm text-[#C7B7D8]/60 mt-1">
+                  <p className="text-sm text-gray-500 mt-1">
                     Raise your score by {Math.round(readiness.minAvgScore - readiness.avgScore)} points
                   </p>
                 )}
@@ -384,16 +380,16 @@ export default function SpeedDates() {
             </div>
           </div>
           
-          <div className="bg-gradient-to-r from-[#F04D98]/10 to-[#F04D98]/10 rounded-xl p-4 border border-[#F04D98]/20 mb-6">
+          <div className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 rounded-xl p-4 border border-[#F04D98]/20 mb-6">
             <p className="text-[#F04D98] text-sm font-medium mb-1">Why the gate?</p>
-            <p className="text-[#C7B7D8]/80 text-sm">
+            <p className="text-gray-400 text-sm">
               Users who practice first have 3x better connection rates and report feeling more confident 
               in live conversations. Your presence is growing — trust the process.
             </p>
           </div>
           
           <a href="/score">
-            <Button className="bg-gradient-to-r from-[#F04D98] to-[#F04D98] hover:from-[#4A0404] hover:to-[#4A0404]" data-testid="button-practice-now">
+            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700" data-testid="button-practice-now">
               <Sparkles className="h-4 w-4 mr-2" />
               Practice with Saphira
             </Button>
@@ -409,7 +405,7 @@ export default function SpeedDates() {
     const currentPrompt = prompts[currentPromptIndex];
     
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] z-50" data-testid="speed-date-active">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] z-50" data-testid="speed-date-active">
         {/* Romantic ambient lighting */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
@@ -430,14 +426,14 @@ export default function SpeedDates() {
         <div className="absolute top-0 left-0 right-0 p-4 z-20">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[#C7B7D8]/80 text-sm">Time Remaining</span>
-              <span className={`text-2xl font-mono font-bold ${dateTimer <= 30 ? 'text-[#F04D98] animate-pulse' : 'text-white'}`}>
+              <span className="text-gray-400 text-sm">Time Remaining</span>
+              <span className={`text-2xl font-mono font-bold ${dateTimer <= 30 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
                 {formatTime(dateTimer)}
               </span>
             </div>
             <Progress 
               value={(dateTimer / ((mySession.duration || 180) + (mySession.extendedDuration || 0))) * 100} 
-              className="h-2 bg-[#1A0A12]"
+              className="h-2 bg-gray-800"
             />
           </div>
         </div>
@@ -451,23 +447,25 @@ export default function SpeedDates() {
             className="relative w-full max-w-2xl mb-8"
           >
             {/* Remote Video (Main) */}
-            <div className="relative aspect-[4/3] bg-[#0D0208] rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-xl shadow-[#F04D98]/20">
-              {remoteVideoTrack ? (
-                <div
+            <div className="relative aspect-[4/3] bg-gray-900 rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-xl shadow-[#F04D98]/20">
+              {webrtc.remoteStream ? (
+                <video
                   ref={remoteVideoRef}
-                  className="w-full h-full"
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-cover"
                   data-testid="video-remote"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center h-full">
                   <Avatar className="h-24 w-24 border-4 border-[#F04D98] shadow-lg shadow-[#F04D98]/30 mb-4">
                     <AvatarImage src={otherUser?.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-[#F04D98] text-white text-2xl">
+                    <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-2xl">
                       {otherUser?.firstName?.[0] || otherUser?.username?.[0] || '?'}
                     </AvatarFallback>
                   </Avatar>
-                  <p className="text-[#C7B7D8]/80 text-sm">
-                    {agora.connectionState === "connecting" ? "Connecting video..." : "Waiting for video..."}
+                  <p className="text-gray-400 text-sm">
+                    {webrtc.connectionState === "connecting" ? "Connecting video..." : "Waiting for video..."}
                   </p>
                 </div>
               )}
@@ -476,7 +474,7 @@ export default function SpeedDates() {
               <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm rounded-lg px-3 py-2">
                 <p className="text-white font-medium">{otherUser?.firstName || otherUser?.username || 'Your Date'}</p>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-[#C7B7D8]">Level {otherUser?.level || 1}</span>
+                  <span className="text-gray-300">Level {otherUser?.level || 1}</span>
                   {mySession.compatibilityScore && (
                     <span className="text-[#F04D98] flex items-center gap-1">
                       <Sparkles className="h-3 w-3" />
@@ -489,37 +487,40 @@ export default function SpeedDates() {
               {/* Connection status */}
               <div className="absolute top-4 right-4">
                 <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full ${
-                  agora.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-[#C6714E]/20 text-yellow-400'
+                  webrtc.isConnected ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'
                 }`}>
-                  <div className={`w-2 h-2 rounded-full ${agora.isConnected ? 'bg-green-500' : 'bg-[#C6714E] animate-pulse'}`} />
-                  <span className="text-xs font-medium">{agora.isConnected ? 'Connected' : 'Connecting...'}</span>
+                  <div className={`w-2 h-2 rounded-full ${webrtc.isConnected ? 'bg-green-500' : 'bg-yellow-500 animate-pulse'}`} />
+                  <span className="text-xs font-medium">{webrtc.isConnected ? 'Connected' : 'Connecting...'}</span>
                 </div>
               </div>
             </div>
             
             {/* Local Video (Picture-in-Picture) */}
-            <div className="absolute bottom-4 right-4 w-32 h-24 bg-[#1A0A12] rounded-xl overflow-hidden border-2 border-[#C6714E]/20 shadow-lg">
-              {agora.localVideoTrack ? (
-                <div
+            <div className="absolute bottom-4 right-4 w-32 h-24 bg-gray-800 rounded-xl overflow-hidden border-2 border-gray-600 shadow-lg">
+              {webrtc.localStream ? (
+                <video
                   ref={localVideoRef}
-                  className="w-full h-full"
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover"
                   data-testid="video-local"
                 />
               ) : (
                 <div className="flex items-center justify-center h-full">
-                  <User className="h-8 w-8 text-[#C7B7D8]/60" />
+                  <User className="h-8 w-8 text-gray-500" />
                 </div>
               )}
               
               {/* Mute/Video status indicators */}
               <div className="absolute bottom-1 right-1 flex gap-1">
-                {!agora.isAudioEnabled && (
-                  <div className="bg-[#F04D98]/80 rounded-full p-1">
+                {!webrtc.isAudioEnabled && (
+                  <div className="bg-red-500/80 rounded-full p-1">
                     <MicOff className="h-3 w-3 text-white" />
                   </div>
                 )}
-                {!agora.isVideoEnabled && (
-                  <div className="bg-[#F04D98]/80 rounded-full p-1">
+                {!webrtc.isVideoEnabled && (
+                  <div className="bg-red-500/80 rounded-full p-1">
                     <VideoOff className="h-3 w-3 text-white" />
                   </div>
                 )}
@@ -544,7 +545,7 @@ export default function SpeedDates() {
             <Button
               variant="ghost"
               size="sm"
-              className="mt-4 text-[#C7B7D8]/80 hover:text-white"
+              className="mt-4 text-gray-400 hover:text-white"
               onClick={() => setCurrentPromptIndex(prev => (prev + 1) % Math.max(prompts.length, 1))}
               data-testid="button-next-prompt"
             >
@@ -578,33 +579,33 @@ export default function SpeedDates() {
         </div>
 
         {/* Bottom Actions */}
-        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0D0208] to-transparent z-20">
+        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0B0714] to-transparent z-20">
           <div className="max-w-xl mx-auto">
             {/* Video Controls */}
             <div className="flex items-center justify-center gap-3 mb-4">
               <motion.button
                 whileTap={{ scale: 0.9 }}
-                onClick={agora.toggleAudio}
+                onClick={webrtc.toggleAudio}
                 className={`p-3 rounded-full transition-all ${
-                  agora.isAudioEnabled 
-                    ? 'bg-[#1A0A12] text-white hover:bg-[#3D0808]' 
-                    : 'bg-[#F04D98] text-white'
+                  webrtc.isAudioEnabled 
+                    ? 'bg-gray-700 text-white hover:bg-gray-600' 
+                    : 'bg-red-500 text-white'
                 }`}
                 data-testid="button-toggle-audio"
               >
-                {agora.isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
+                {webrtc.isAudioEnabled ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.9 }}
-                onClick={agora.toggleVideo}
+                onClick={webrtc.toggleVideo}
                 className={`p-3 rounded-full transition-all ${
-                  agora.isVideoEnabled 
-                    ? 'bg-[#1A0A12] text-white hover:bg-[#3D0808]' 
-                    : 'bg-[#F04D98] text-white'
+                  webrtc.isVideoEnabled 
+                    ? 'bg-gray-700 text-white hover:bg-gray-600' 
+                    : 'bg-red-500 text-white'
                 }`}
                 data-testid="button-toggle-video"
               >
-                {agora.isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
+                {webrtc.isVideoEnabled ? <Video className="h-5 w-5" /> : <VideoOff className="h-5 w-5" />}
               </motion.button>
             </div>
             
@@ -612,9 +613,9 @@ export default function SpeedDates() {
             <div className="flex items-center justify-between gap-4">
               <Button
                 variant="outline"
-                className="flex-1 border-[#F04D98]/50 text-[#F04D98] hover:bg-[#F04D98]/10 hover:border-[#F04D98]"
+                className="flex-1 border-red-500/50 text-red-400 hover:bg-red-500/10 hover:border-red-500"
                 onClick={() => {
-                  agora.disconnect();
+                  webrtc.disconnect();
                   mySession && endSessionMutation.mutate(mySession.id);
                 }}
                 data-testid="button-end-date"
@@ -629,14 +630,14 @@ export default function SpeedDates() {
                 className={`p-4 rounded-full transition-all ${
                   hearted 
                     ? 'bg-[#F04D98] text-white shadow-lg shadow-[#F04D98]/50' 
-                    : 'bg-[#1A0A12] text-[#C7B7D8]/80 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
+                    : 'bg-gray-800 text-gray-400 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
                 }`}
                 data-testid="button-heart"
               >
                 <Heart className={`h-8 w-8 ${hearted ? 'fill-current' : ''}`} />
               </motion.button>
               <Button
-                className="flex-1 bg-[#F04D98] hover:bg-[#4A0404]"
+                className="flex-1 bg-purple-600 hover:bg-purple-700"
                 data-testid="button-extend"
               >
                 <Zap className="h-4 w-4 mr-2" />
@@ -654,7 +655,7 @@ export default function SpeedDates() {
     const otherUser = mySession.user1Id === user?.id ? mySession.user2 : mySession.user1;
     
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] flex items-center justify-center z-50" data-testid="speed-date-countdown">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center z-50" data-testid="speed-date-countdown">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -680,14 +681,14 @@ export default function SpeedDates() {
             >
               <HeartHandshake className="h-8 w-8 text-[#F04D98]" />
             </motion.div>
-            <Avatar className="h-16 w-16 border-2 border-[#F04D98]">
+            <Avatar className="h-16 w-16 border-2 border-purple-500">
               <AvatarImage src={otherUser?.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-[#F04D98] text-white">
+              <AvatarFallback className="bg-purple-600 text-white">
                 {otherUser?.firstName?.[0] || '?'}
               </AvatarFallback>
             </Avatar>
           </div>
-          <p className="text-[#C7B7D8]/80">
+          <p className="text-gray-400">
             Connecting you with <span className="text-white font-semibold">{otherUser?.firstName || 'your date'}</span>
           </p>
         </motion.div>
@@ -718,7 +719,7 @@ export default function SpeedDates() {
                 💕
               </motion.div>
               <h2 className="text-3xl font-display text-white mb-2">It's a Match!</h2>
-              <p className="text-[#C7B7D8]/80 mb-8">You both hearted each other! Start a conversation now.</p>
+              <p className="text-gray-400 mb-8">You both hearted each other! Start a conversation now.</p>
               <div className="flex items-center gap-4 justify-center mb-8">
                 <Avatar className="h-20 w-20 border-4 border-[#F04D98]">
                   <AvatarImage src={user?.profileImageUrl || undefined} />
@@ -727,9 +728,9 @@ export default function SpeedDates() {
                   </AvatarFallback>
                 </Avatar>
                 <Heart className="h-10 w-10 text-[#F04D98] fill-current" />
-                <Avatar className="h-20 w-20 border-4 border-[#F04D98]">
+                <Avatar className="h-20 w-20 border-4 border-purple-500">
                   <AvatarImage src={otherUser?.profileImageUrl || undefined} />
-                  <AvatarFallback className="bg-[#F04D98] text-white">
+                  <AvatarFallback className="bg-purple-600 text-white">
                     {otherUser?.firstName?.[0] || '?'}
                   </AvatarFallback>
                 </Avatar>
@@ -741,7 +742,7 @@ export default function SpeedDates() {
                 </Button>
                 <Button 
                   variant="outline" 
-                  className="border-[#C6714E]/20"
+                  className="border-gray-600"
                   onClick={() => {
                     setShowFeedback(false);
                     setActiveSession(null);
@@ -755,7 +756,7 @@ export default function SpeedDates() {
           ) : (
             <>
               <h2 className="text-2xl font-display text-white mb-4">Date Complete!</h2>
-              <p className="text-[#C7B7D8]/80 mb-8">
+              <p className="text-gray-400 mb-8">
                 Thanks for being open. Keep practicing and you'll find your match!
               </p>
               <div className="glass-card p-6 mb-8">
@@ -766,7 +767,7 @@ export default function SpeedDates() {
                       key={emoji}
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="text-3xl p-2 hover:bg-[#1A0A12]/10 rounded-xl transition-colors"
+                      className="text-3xl p-2 hover:bg-white/10 rounded-xl transition-colors"
                       data-testid={`button-rating-${i + 1}`}
                     >
                       {emoji}
@@ -802,10 +803,10 @@ export default function SpeedDates() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden mb-6 h-48 sm:h-56 rounded-3xl"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F04D98]/30 via-[#F04D98]/20 to-[#F04D98]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F04D98]/30 via-purple-600/20 to-[#F04D98]/30" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.4) 0%, transparent 60%)' }}
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 60%)' }}
           animate={{ opacity: [0.4, 0.8, 0.4], scale: [1, 1.1, 1] }}
           transition={{ duration: 3, repeat: Infinity }}
         />
@@ -839,10 +840,10 @@ export default function SpeedDates() {
             <h1 className="text-3xl sm:text-5xl font-display font-bold text-white text-glow-strong mb-2">
               💕 Live Speed Dates
             </h1>
-            <p className="text-[#C7B7D8] text-lg mb-1">
+            <p className="text-gray-300 text-lg mb-1">
               3-minute live video dates with real people
             </p>
-            <p className="text-[#C7B7D8]/80 text-sm max-w-md">
+            <p className="text-gray-400 text-sm max-w-md">
               Get matched based on your cosmic profile and personality compatibility. 
               Connect via video, and if there's chemistry - send a heart to match!
             </p>
@@ -850,11 +851,11 @@ export default function SpeedDates() {
           <div className="hidden sm:flex items-center gap-4">
             <div className="glass-card p-4 text-center">
               <div className="text-3xl font-bold text-[#F04D98]">{stats?.totalConnections || 0}</div>
-              <div className="text-[#C7B7D8]/80 text-sm">Connections</div>
+              <div className="text-gray-400 text-sm">Connections</div>
             </div>
             <div className="glass-card p-4 text-center">
-              <div className="text-3xl font-bold text-[#F04D98]">{stats?.mutualMatchRate || 0}%</div>
-              <div className="text-[#C7B7D8]/80 text-sm">Match Rate</div>
+              <div className="text-3xl font-bold text-purple-400">{stats?.mutualMatchRate || 0}%</div>
+              <div className="text-gray-400 text-sm">Match Rate</div>
             </div>
           </div>
         </div>
@@ -879,7 +880,7 @@ export default function SpeedDates() {
                 </motion.div>
                 <div>
                   <h3 className="text-xl font-display text-white mb-2">Finding Your Match...</h3>
-                  <p className="text-[#C7B7D8]/80">Looking for someone special</p>
+                  <p className="text-gray-400">Looking for someone special</p>
                 </div>
                 <div className="flex justify-center gap-2">
                   {[...Array(3)].map((_, i) => (
@@ -893,7 +894,7 @@ export default function SpeedDates() {
                 </div>
                 <Button
                   variant="outline"
-                  className="border-[#C6714E]/20"
+                  className="border-gray-600"
                   onClick={() => cancelSearchMutation.mutate()}
                   data-testid="button-cancel-search"
                 >
@@ -905,14 +906,14 @@ export default function SpeedDates() {
                 <div className="mb-4">
                   <Video className="h-12 w-12 mx-auto mb-4 text-[#F04D98]" />
                   <h3 className="text-2xl font-display text-white mb-2">Ready for a Live Date?</h3>
-                  <p className="text-[#C7B7D8]/80">
+                  <p className="text-gray-400">
                     Get matched with someone for a 3-minute live video conversation
                   </p>
                 </div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button
                     size="lg"
-                    className="bg-gradient-to-r from-[#F04D98] to-[#F04D98] hover:from-[#F04D98]/90 hover:to-[#F04D98]/90 text-lg px-12 py-6 h-auto"
+                    className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#F04D98]/90 hover:to-purple-600/90 text-lg px-12 py-6 h-auto"
                     onClick={() => findMatchMutation.mutate()}
                     disabled={findMatchMutation.isPending}
                     data-testid="button-find-match"
@@ -921,7 +922,7 @@ export default function SpeedDates() {
                     Find My Date
                   </Button>
                 </motion.div>
-                <p className="text-[#C7B7D8]/60 text-sm">
+                <p className="text-gray-500 text-sm">
                   <Clock className="h-4 w-4 inline mr-1" />
                   Average wait: 30 seconds
                 </p>
@@ -941,7 +942,7 @@ export default function SpeedDates() {
                   <motion.div
                     key={conn.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-[#1A0A12]/5 rounded-xl p-4 text-center cursor-pointer"
+                    className="bg-white/5 rounded-xl p-4 text-center cursor-pointer"
                     data-testid={`connection-${conn.id}`}
                   >
                     <Avatar className="h-12 w-12 mx-auto mb-2 border-2 border-[#F04D98]">
@@ -953,7 +954,7 @@ export default function SpeedDates() {
                     <div className="text-white text-sm font-medium truncate">
                       {conn.otherUser?.firstName || 'Anonymous'}
                     </div>
-                    <div className="text-[#C7B7D8]/60 text-xs">
+                    <div className="text-gray-500 text-xs">
                       {formatDistanceToNow(new Date(conn.createdAt), { addSuffix: true })}
                     </div>
                   </motion.div>
@@ -968,30 +969,30 @@ export default function SpeedDates() {
           {/* Stats Card */}
           <div className="glass-card p-6">
             <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
-              <Star className="h-5 w-5 text-#C6714E" />
+              <Star className="h-5 w-5 text-amber-400" />
               Your Stats
             </h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-[#C7B7D8]/80">Total Dates</span>
+                <span className="text-gray-400">Total Dates</span>
                 <span className="text-white font-semibold">{stats?.totalSessions || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#C7B7D8]/80">Connections</span>
+                <span className="text-gray-400">Connections</span>
                 <span className="text-[#F04D98] font-semibold">{stats?.totalConnections || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#C7B7D8]/80">Hearts Given</span>
-                <span className="text-[#F04D98] font-semibold">{stats?.totalHeartsSent || 0}</span>
+                <span className="text-gray-400">Hearts Given</span>
+                <span className="text-pink-400 font-semibold">{stats?.totalHeartsSent || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#C7B7D8]/80">Hearts Received</span>
-                <span className="text-[#F04D98] font-semibold">{stats?.totalHeartsReceived || 0}</span>
+                <span className="text-gray-400">Hearts Received</span>
+                <span className="text-purple-400 font-semibold">{stats?.totalHeartsReceived || 0}</span>
               </div>
-              <div className="pt-2 border-t border-[#C6714E]/15">
+              <div className="pt-2 border-t border-gray-700">
                 <div className="flex justify-between items-center">
-                  <span className="text-[#C7B7D8]/80">Current Streak</span>
-                  <span className="text-#C6714E font-semibold flex items-center gap-1">
+                  <span className="text-gray-400">Current Streak</span>
+                  <span className="text-amber-400 font-semibold flex items-center gap-1">
                     <Flame className="h-4 w-4" />
                     {stats?.currentStreak || 0}
                   </span>
@@ -1003,7 +1004,7 @@ export default function SpeedDates() {
           {/* Upcoming Events */}
           <div className="glass-card p-6">
             <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-[#F04D98]" />
+              <Calendar className="h-5 w-5 text-purple-400" />
               Upcoming Events
             </h3>
             {upcomingEvents.length > 0 ? (
@@ -1012,19 +1013,19 @@ export default function SpeedDates() {
                   <motion.div
                     key={event.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-[#1A0A12]/5 rounded-xl p-4 cursor-pointer"
+                    className="bg-white/5 rounded-xl p-4 cursor-pointer"
                     data-testid={`event-${event.id}`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className={`p-2 rounded-lg ${event.eventType === 'in_person' ? 'bg-[#C7B7D8]/20 text-#C6714E' : 'bg-[#F04D98]/20 text-[#F04D98]'}`}>
+                      <div className={`p-2 rounded-lg ${event.eventType === 'in_person' ? 'bg-amber-500/20 text-amber-400' : 'bg-purple-500/20 text-purple-400'}`}>
                         {event.eventType === 'in_person' ? <MapPin className="h-4 w-4" /> : <Video className="h-4 w-4" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-white font-medium text-sm truncate">{event.name}</div>
-                        <div className="text-[#C7B7D8]/60 text-xs mt-1">
+                        <div className="text-gray-500 text-xs mt-1">
                           {new Date(event.startTime).toLocaleDateString()}
                         </div>
-                        <div className="text-[#C7B7D8]/80 text-xs mt-1">
+                        <div className="text-gray-400 text-xs mt-1">
                           {event.currentParticipants}/{event.maxParticipants} attending
                         </div>
                       </div>
@@ -1033,7 +1034,7 @@ export default function SpeedDates() {
                 ))}
               </div>
             ) : (
-              <p className="text-[#C7B7D8]/60 text-sm text-center py-4">
+              <p className="text-gray-500 text-sm text-center py-4">
                 No upcoming events
               </p>
             )}
@@ -1042,7 +1043,7 @@ export default function SpeedDates() {
           {/* Date History */}
           <div className="glass-card p-6">
             <h3 className="text-lg font-display text-white mb-4 flex items-center gap-2">
-              <Clock className="h-5 w-5 text-[#C7B7D8]/80" />
+              <Clock className="h-5 w-5 text-gray-400" />
               Recent Dates
             </h3>
             {history.length > 0 ? (
@@ -1050,20 +1051,20 @@ export default function SpeedDates() {
                 {history.slice(0, 5).map(session => (
                   <div
                     key={session.id}
-                    className="flex items-center gap-3 py-2 border-b border-[#C6714E]/15/50 last:border-0"
+                    className="flex items-center gap-3 py-2 border-b border-gray-700/50 last:border-0"
                     data-testid={`history-${session.id}`}
                   >
                     <Avatar className="h-8 w-8">
                       <AvatarImage src={session.otherUser?.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-[#1A0A12] text-[#C7B7D8] text-xs">
+                      <AvatarFallback className="bg-gray-700 text-gray-300 text-xs">
                         {session.otherUser?.firstName?.[0] || '?'}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[#C7B7D8] text-sm truncate">
+                      <div className="text-gray-300 text-sm truncate">
                         {session.otherUser?.firstName || 'Anonymous'}
                       </div>
-                      <div className="text-[#C7B7D8]/60 text-xs">
+                      <div className="text-gray-500 text-xs">
                         {formatDistanceToNow(new Date(session.createdAt), { addSuffix: true })}
                       </div>
                     </div>
@@ -1074,7 +1075,7 @@ export default function SpeedDates() {
                 ))}
               </div>
             ) : (
-              <p className="text-[#C7B7D8]/60 text-sm text-center py-4">
+              <p className="text-gray-500 text-sm text-center py-4">
                 No dates yet. Start swiping!
               </p>
             )}

@@ -266,8 +266,8 @@ export default function CosmicEvents() {
 
   const getCompatibilityColor = (score: number) => {
     if (score >= 80) return "from-pink-500 to-rose-500";
-    if (score >= 65) return "from-rose-500 to-pink-500";
-    return "from-blue-500 to-rose-500";
+    if (score >= 65) return "from-purple-500 to-pink-500";
+    return "from-blue-500 to-purple-500";
   };
 
   return (
@@ -279,10 +279,10 @@ export default function CosmicEvents() {
           className="text-center space-y-4"
         >
           <div className="flex items-center justify-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#F04D98] to-rose-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#F04D98] to-purple-500 flex items-center justify-center">
               <Calendar className="h-6 w-6 text-white" />
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#F04D98] via-rose-400 to-blue-400 bg-clip-text text-transparent">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#F04D98] via-purple-400 to-blue-400 bg-clip-text text-transparent">
               Cosmic Events
             </h1>
           </div>
@@ -517,7 +517,7 @@ export default function CosmicEvents() {
               <Button
                 data-testid="button-create-watch-event"
                 onClick={() => setShowCreateWatchEvent(true)}
-                className="bg-gradient-to-r from-pink-500 to-rose-600"
+                className="bg-gradient-to-r from-pink-500 to-purple-600"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Watch Party
@@ -526,17 +526,17 @@ export default function CosmicEvents() {
             
             {upcomingWatchEvents.length > 0 && (
               <div className="mb-8">
-                <h3 className="text-lg font-medium text-rose-400 mb-4">Your Upcoming Watch Parties</h3>
+                <h3 className="text-lg font-medium text-purple-400 mb-4">Your Upcoming Watch Parties</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {upcomingWatchEvents.map((event) => (
                     <Card
                       key={event.id}
                       data-testid={`card-upcoming-watch-${event.id}`}
-                      className="bg-rose-500/10 border-rose-500/30 overflow-hidden"
+                      className="bg-purple-500/10 border-purple-500/30 overflow-hidden"
                     >
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-center gap-2">
-                          <Play className="h-5 w-5 text-rose-400" />
+                          <Play className="h-5 w-5 text-purple-400" />
                           <h4 className="font-semibold text-white line-clamp-1">
                             {event.videoTitle || "Watch Party"}
                           </h4>
@@ -554,7 +554,7 @@ export default function CosmicEvents() {
                         <Button
                           size="sm"
                           onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
-                          className="w-full bg-rose-600 hover:bg-rose-700"
+                          className="w-full bg-purple-600 hover:bg-purple-700"
                         >
                           Join Room
                         </Button>
@@ -584,7 +584,7 @@ export default function CosmicEvents() {
                 <p className="text-gray-500 mb-4">Be the first to create a watch party!</p>
                 <Button
                   onClick={() => setShowCreateWatchEvent(true)}
-                  className="bg-gradient-to-r from-pink-500 to-rose-600"
+                  className="bg-gradient-to-r from-pink-500 to-purple-600"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Watch Party
@@ -606,7 +606,7 @@ export default function CosmicEvents() {
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
                               <Play className="h-5 w-5 text-white" />
                             </div>
                             <div>
@@ -653,7 +653,7 @@ export default function CosmicEvents() {
                               <Button
                                 size="sm"
                                 onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
-                                className="flex-1 bg-rose-600 hover:bg-rose-700"
+                                className="flex-1 bg-purple-600 hover:bg-purple-700"
                               >
                                 Join Room
                               </Button>
@@ -671,7 +671,7 @@ export default function CosmicEvents() {
                               data-testid={`button-rsvp-watch-${event.id}`}
                               size="sm"
                               onClick={() => watchRsvpMutation.mutate(event.id)}
-                              className="w-full bg-gradient-to-r from-pink-500 to-rose-600"
+                              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
                               disabled={(event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity) || false}
                             >
                               {event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity ? (
@@ -776,7 +776,7 @@ export default function CosmicEvents() {
               data-testid="button-submit-watch-event"
               onClick={handleCreateWatchEvent}
               disabled={!watchVideoUrl || !watchScheduledAt || createWatchEventMutation.isPending}
-              className="w-full bg-gradient-to-r from-pink-500 to-rose-600"
+              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
             >
               {createWatchEventMutation.isPending ? "Creating..." : "Create Watch Party"}
             </Button>
@@ -888,7 +888,7 @@ export default function CosmicEvents() {
                           >
                             <Avatar className="h-12 w-12 border-2 border-[#F04D98]/50">
                               <AvatarImage src={match.user.profileImageUrl || undefined} />
-                              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-500">
+                              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-500">
                                 {(match.user.username?.[0] || "?").toUpperCase()}
                               </AvatarFallback>
                             </Avatar>

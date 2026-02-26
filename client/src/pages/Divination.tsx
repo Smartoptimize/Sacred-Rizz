@@ -20,7 +20,7 @@ const DIVINATION_TOOLS = [
     emoji: "🎴",
     description: "Draw cards for mystical love guidance",
     path: "/tarot",
-    color: "from-rose-600 to-indigo-600",
+    color: "from-purple-600 to-indigo-600",
   },
   {
     id: "love_cards",
@@ -154,7 +154,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                 
                 <div className="bg-white/5 rounded-xl p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <Sparkles className="w-4 h-4 text-rose-400" />
+                    <Sparkles className="w-4 h-4 text-purple-400" />
                     <span className="text-sm font-medium text-white">Head Line</span>
                   </div>
                   <p className="text-gray-300 text-sm">{latestReading.headLine?.description}</p>
@@ -177,7 +177,7 @@ function PalmReadingPanel({ onClose }: { onClose: () => void }) {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
                 <h3 className="font-semibold text-white mb-3">Overall Interpretation</h3>
                 <p className="text-gray-300">{latestReading.overallInterpretation}</p>
               </div>
@@ -301,7 +301,7 @@ function IChingPanel({ onClose }: { onClose: () => void }) {
                 </div>
               )}
 
-              <div className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 rounded-xl p-6">
+              <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-3">
                   <Heart className="w-5 h-5 text-[#F04D98]" />
                   <h3 className="font-semibold text-white">Love Advice</h3>
@@ -641,14 +641,14 @@ function GeneKeyPanel({ onClose }: { onClose: () => void }) {
                 <div className="font-semibold text-white">{todaysGeneKey.gift}</div>
                 <div className="text-xs text-gray-400 mt-1">Higher expression</div>
               </div>
-              <div className="bg-rose-900/20 rounded-xl p-4 text-center border border-rose-500/30">
-                <div className="text-xs text-rose-400 uppercase tracking-wider mb-1">Siddhi</div>
+              <div className="bg-purple-900/20 rounded-xl p-4 text-center border border-purple-500/30">
+                <div className="text-xs text-purple-400 uppercase tracking-wider mb-1">Siddhi</div>
                 <div className="font-semibold text-white">{todaysGeneKey.siddhi}</div>
                 <div className="text-xs text-gray-400 mt-1">Highest potential</div>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 rounded-xl p-6">
+            <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
               <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
                 <Heart className="w-4 h-4 text-[#F04D98]" />
                 Contemplation for Relationships
@@ -726,7 +726,7 @@ export default function Divination() {
               animate={{ opacity: 1, y: 0 }}
               className="relative overflow-hidden rounded-3xl mb-8"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-rose-900/50 via-[#F04D98]/30 to-amber-900/50" />
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
               <div className="relative z-10 p-6 sm:p-8">
                 <div className="flex items-center gap-3 mb-2">
                   <Compass className="w-6 h-6 text-[#F04D98]" />
@@ -754,7 +754,7 @@ export default function Divination() {
             <Card className="mt-8 bg-gradient-to-r from-white/5 to-white/10 border-white/10">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
                     <Sparkles className="w-6 h-6 text-white" />
                   </div>
                   <div>

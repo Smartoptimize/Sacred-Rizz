@@ -47,7 +47,7 @@ export default function Leaderboard() {
         style={{ borderRadius: '24px' }}
       >
         <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.25) 0%, transparent 50%)' }}
@@ -166,7 +166,7 @@ export default function Leaderboard() {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-2xl font-bold bg-gradient-to-r from-[#F04D98] to-rose-400 bg-clip-text text-transparent">
+                  <p className="text-2xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
                     {user.highestScore}
                   </p>
                   <p className="text-xs text-gray-500">Highest Score</p>

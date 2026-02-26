@@ -108,7 +108,7 @@ export default function Premium() {
         className="relative overflow-hidden h-32 sm:h-48"
       >
         <img src={crownImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0D0208]/30 via-[#0D0208]/60 to-[#0D0208]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714]/30 via-[#0B0714]/60 to-[#0B0714]" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.3) 0%, transparent 60%)' }}
@@ -163,10 +163,10 @@ export default function Premium() {
               style={{ borderRadius: '16px' }}
             >
               <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/90 via-[#0D0208]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/90 via-[#0B0714]/60 to-transparent" />
               <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
                     <Sparkles className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                   </div>
                   <div>
@@ -190,7 +190,7 @@ export default function Premium() {
               style={{ borderRadius: '16px' }}
             >
               <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/80 via-[#0D0208]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-transparent" />
               <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
                 <div>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Text Message Muse</h3>
@@ -209,13 +209,13 @@ export default function Premium() {
               style={{ borderRadius: '16px' }}
             >
               <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/80 via-[#0D0208]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 via-[#0B0714]/50 to-transparent" />
               <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
                 <div>
                   <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-1 text-glow-strong">Date Evaluator</h3>
                   <p className="text-white/70 text-xs sm:text-sm italic-whisper">Post-date coaching with Saphira</p>
                 </div>
-                <ArrowRight className="h-6 w-6 text-rose-400" />
+                <ArrowRight className="h-6 w-6 text-purple-400" />
               </div>
             </motion.div>
           </Link>
@@ -228,11 +228,11 @@ export default function Premium() {
             className="relative overflow-hidden cursor-pointer h-32 sm:h-40 glow-pulse sm:col-span-2"
             style={{ borderRadius: '16px' }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-rose-900/90 via-[#F04D98]/40 to-amber-900/80" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/60 via-transparent to-[#0D0208]/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-900/90 via-[#F04D98]/40 to-amber-900/80" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/60 via-transparent to-[#0B0714]/60" />
             <div className="relative z-10 h-full flex items-center justify-between p-4 sm:p-6">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-[#F04D98] to-rose-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-[#F04D98] to-purple-600 flex items-center justify-center shadow-lg shadow-[#F04D98]/30">
                   <GraduationCap className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
                 </div>
                 <div>
@@ -287,7 +287,7 @@ export default function Premium() {
               style={{ borderRadius: '24px' }}
             >
               <img src={feature.image} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D0208]/90 via-[#0D0208]/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/90 via-[#0B0714]/50 to-transparent" />
               <motion.div
                 className="absolute inset-0"
                 style={{ background: 'radial-gradient(circle at 50% 100%, rgba(240, 77, 152, 0.3) 0%, transparent 60%)' }}
@@ -297,7 +297,7 @@ export default function Premium() {
               <div className="absolute inset-0 border border-white/10 rounded-3xl group-hover:border-[#F04D98]/50 transition-colors" />
               
               <div className="relative z-10 p-6 h-full min-h-[400px] flex flex-col">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center mb-4 shadow-lg shadow-[#F04D98]/30">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center mb-4 shadow-lg shadow-[#F04D98]/30">
                   <feature.icon className="h-7 w-7 text-white" />
                 </div>
                 
@@ -333,7 +333,7 @@ export default function Premium() {
               style={{ borderRadius: '24px' }}
             >
               <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/70 via-[#0D0208]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />
               <motion.div
                 className="absolute inset-0"
                 style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 50%)' }}
@@ -370,7 +370,7 @@ export default function Premium() {
               style={{ borderRadius: '24px' }}
             >
               <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/70 via-[#0D0208]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/70 via-[#0B0714]/40 to-transparent" />
               <motion.div
                 className="absolute inset-0"
                 style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 50%)' }}
@@ -390,9 +390,9 @@ export default function Premium() {
                     <ArrowRight className="h-8 w-8 text-white" />
                   </motion.div>
                 ) : (
-                  <div className="flex items-center gap-2 bg-rose-500/20 px-4 py-2 rounded-full">
-                    <Lock className="h-5 w-5 text-rose-400" />
-                    <span className="text-rose-400 font-medium">Premium</span>
+                  <div className="flex items-center gap-2 bg-purple-500/20 px-4 py-2 rounded-full">
+                    <Lock className="h-5 w-5 text-purple-400" />
+                    <span className="text-purple-400 font-medium">Premium</span>
                   </div>
                 )}
               </div>
@@ -474,7 +474,7 @@ export default function Premium() {
                 data-testid="button-subscribe"
                 onClick={() => checkoutMutation.mutate(selectedTier)}
                 disabled={checkoutMutation.isPending || !isAuthenticated}
-                className="px-12 py-6 text-lg bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700 shadow-xl shadow-[#F04D98]/30"
+                className="px-12 py-6 text-lg bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700 shadow-xl shadow-[#F04D98]/30"
                 style={{ borderRadius: '20px' }}
               >
                 {checkoutMutation.isPending ? (
@@ -506,7 +506,7 @@ export default function Premium() {
           style={{ borderRadius: '24px' }}
         >
           <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/80 to-[#0D0208]/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/80 to-[#0B0714]/60" />
           <div className="relative z-10 text-center max-w-2xl mx-auto">
             <Sparkles className="h-10 w-10 mx-auto mb-4 text-[#F04D98]" />
             <h3 className="text-xl font-display font-bold text-white mb-3">

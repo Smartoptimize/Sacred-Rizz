@@ -15,8 +15,8 @@ import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 
 const CARD_BACKS = [
-  "from-rose-900 to-indigo-900",
-  "from-[#F04D98] to-rose-600",
+  "from-purple-900 to-indigo-900",
+  "from-[#F04D98] to-purple-600",
   "from-amber-900 to-red-900",
 ];
 
@@ -164,7 +164,7 @@ export default function TarotReading() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl mb-8"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-rose-900/50 to-[#F04D98]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 to-[#F04D98]/30" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+CjxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KPC9zdmc+')] opacity-30" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
@@ -216,7 +216,7 @@ export default function TarotReading() {
                   className="space-y-6"
                 >
                   <div className="flex flex-col sm:flex-row gap-6 items-center">
-                    <div className="w-40 h-56 rounded-xl bg-gradient-to-br from-rose-900 to-indigo-900 border border-white/20 flex flex-col items-center justify-center p-4">
+                    <div className="w-40 h-56 rounded-xl bg-gradient-to-br from-purple-900 to-indigo-900 border border-white/20 flex flex-col items-center justify-center p-4">
                       <div className="text-5xl mb-2">{dailyCard.card?.emoji || "🃏"}</div>
                       <div className="text-white font-semibold text-center">{dailyCard.cardName}</div>
                       {dailyCard.isReversed && (
@@ -230,7 +230,7 @@ export default function TarotReading() {
                         <p className="text-gray-300">{dailyCard.meaning}</p>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 rounded-xl p-4">
+                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-4">
                         <div className="flex items-center gap-2 mb-2">
                           <Heart className="w-4 h-4 text-[#F04D98]" />
                           <span className="text-sm font-medium text-white">Love Focus</span>
@@ -252,7 +252,7 @@ export default function TarotReading() {
                   <Button
                     onClick={() => drawDailyMutation.mutate()}
                     disabled={drawDailyMutation.isPending}
-                    className="bg-gradient-to-r from-[#F04D98] to-rose-600"
+                    className="bg-gradient-to-r from-[#F04D98] to-purple-600"
                     data-testid="button-draw-daily"
                   >
                     {drawDailyMutation.isPending ? (
@@ -309,7 +309,7 @@ export default function TarotReading() {
               <Button
                 onClick={() => readingMutation.mutate()}
                 disabled={readingMutation.isPending}
-                className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-rose-600"
+                className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600"
                 data-testid="button-start-reading"
               >
                 {readingMutation.isPending ? (
@@ -367,12 +367,12 @@ export default function TarotReading() {
                       animate={{ opacity: 1 }}
                       className="space-y-4"
                     >
-                      <div className="bg-gradient-to-r from-rose-900/30 to-[#F04D98]/30 rounded-xl p-6">
+                      <div className="bg-gradient-to-r from-purple-900/30 to-[#F04D98]/30 rounded-xl p-6">
                         <h3 className="font-semibold text-white mb-3">Interpretation</h3>
                         <p className="text-gray-300">{reading.interpretation}</p>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-rose-600/20 rounded-xl p-6">
+                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
                         <div className="flex items-center gap-2 mb-3">
                           <Heart className="w-5 h-5 text-[#F04D98]" />
                           <h3 className="font-semibold text-white">Love Guidance</h3>
@@ -395,7 +395,7 @@ export default function TarotReading() {
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <Badge className="bg-rose-500/20 text-rose-300">
+                        <Badge className="bg-purple-500/20 text-purple-300">
                           {reading.spreadType}
                         </Badge>
                         {reading.isSaved && (

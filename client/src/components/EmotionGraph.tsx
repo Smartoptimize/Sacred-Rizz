@@ -32,7 +32,7 @@ interface EmotionGraphProps {
 
 export default function EmotionGraph({ data }: EmotionGraphProps) {
   return (
-    <div style={{ background: "#1A0A12", padding: 20, borderRadius: 14, marginTop: 20 }}>
+    <div style={{ background: "#151320", padding: 20, borderRadius: 14, marginTop: 20 }}>
       <h3 style={{ color: "#F7ECFF", marginBottom: 10 }}>Emotional Resonance</h3>
       <Line
         data={{

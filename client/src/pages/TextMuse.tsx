@@ -127,7 +127,7 @@ export default function TextMuse() {
             The Text Message Muse is an exclusive feature for Amara Collective members.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#F04D98] to-rose-600">
+            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
               Join the Collective
             </Button>
           </Link>
@@ -145,7 +145,7 @@ export default function TextMuse() {
         style={{ borderRadius: '24px' }}
       >
         <img src={lipsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 80% 50%, rgba(240, 77, 152, 0.3) 0%, transparent 50%)' }}

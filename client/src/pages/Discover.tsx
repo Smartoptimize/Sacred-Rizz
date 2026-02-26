@@ -37,7 +37,7 @@ function UserCard({
   const getLevelColor = (level: number) => {
     if (level >= 50) return "from-yellow-400 to-amber-600";
     if (level >= 25) return "from-pink-400 to-rose-600";
-    if (level >= 10) return "from-rose-400 to-violet-600";
+    if (level >= 10) return "from-purple-400 to-violet-600";
     return "from-blue-400 to-indigo-600";
   };
 
@@ -103,7 +103,7 @@ function UserCard({
           </p>
 
           <div className="flex items-center gap-3 text-xs">
-            <span className="text-rose-400 bg-rose-500/20 px-2 py-0.5 rounded-full">
+            <span className="text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded-full">
               Level {user.level || 1}
             </span>
             {user.highestScore && user.highestScore > 0 && (
@@ -131,7 +131,7 @@ function UserCard({
             className={`rounded-xl transition-all ${
               isFollowing 
                 ? 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20' 
-                : 'bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700'
+                : 'bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700'
             }`}
             data-testid={`button-follow-${user.id}`}
           >
@@ -240,7 +240,7 @@ export default function Discover() {
         style={{ borderRadius: '24px' }}
       >
         <img src={gazeImage} alt="" className="absolute inset-0 w-full h-full object-cover object-top" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(236, 72, 153, 0.3) 0%, transparent 50%)' }}
@@ -282,7 +282,7 @@ export default function Discover() {
           data-testid="button-mode-trending"
           variant={mode === "trending" ? "default" : "outline"}
           onClick={() => { setMode("trending"); setSearchQuery(""); }}
-          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-pink-500 to-rose-600" : "bg-white/5 border-white/20"}`}
+          className={`rounded-xl text-sm whitespace-nowrap ${mode === "trending" ? "bg-gradient-to-r from-pink-500 to-purple-600" : "bg-white/5 border-white/20"}`}
         >
           <TrendingUp className="h-4 w-4 mr-1" />
           Trending
@@ -292,7 +292,7 @@ export default function Discover() {
             data-testid="button-mode-suggested"
             variant={mode === "suggested" ? "default" : "outline"}
             onClick={() => { setMode("suggested"); setSearchQuery(""); }}
-            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-pink-500 to-rose-600" : "bg-white/5 border-white/20"}`}
+            className={`rounded-xl text-sm whitespace-nowrap ${mode === "suggested" ? "bg-gradient-to-r from-pink-500 to-purple-600" : "bg-white/5 border-white/20"}`}
           >
             <Sparkles className="h-4 w-4 mr-1" />
             For You
@@ -317,7 +317,7 @@ export default function Discover() {
           animate={{ opacity: 1 }}
           className="text-center py-16"
         >
-          <Users className="h-16 w-16 mx-auto mb-4 text-rose-500/30" />
+          <Users className="h-16 w-16 mx-auto mb-4 text-purple-500/30" />
           <p className="text-white/50 italic mb-4">
             {mode === "search" ? "No charmers found with that name" : "No charmers to show yet"}
           </p>

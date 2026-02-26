@@ -48,7 +48,7 @@ export default function JourneyPractice() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-md mx-auto text-center"
           >
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
               <Sparkles className="h-10 w-10 text-white" />
             </div>
             
@@ -78,7 +78,7 @@ export default function JourneyPractice() {
 
             <Link href="/score">
               <Button 
-                className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:opacity-90 py-6 text-lg"
+                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6 text-lg"
                 data-testid="button-start-practice"
               >
                 <Mic className="h-5 w-5 mr-2" />
@@ -99,7 +99,7 @@ export default function JourneyPractice() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
             <Target className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
@@ -124,7 +124,7 @@ export default function JourneyPractice() {
                 key={idx}
                 className={`flex-1 h-3 rounded-full ${
                   idx < sessionsCompleted 
-                    ? "bg-gradient-to-r from-[#F04D98] to-rose-600" 
+                    ? "bg-gradient-to-r from-[#F04D98] to-purple-600" 
                     : "bg-gray-700"
                 }`}
               />
@@ -151,7 +151,7 @@ export default function JourneyPractice() {
           data-testid="card-start-practice"
         >
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
               <Mic className="h-7 w-7 text-white" />
             </div>
             <div className="flex-1">

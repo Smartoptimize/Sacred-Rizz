@@ -142,7 +142,7 @@ function CoachRegistrationForm({ onSuccess }: { onSuccess: () => void }) {
             <p className="text-gray-400 mt-2">
               Transform lives with the power of Sacred Rizz
             </p>
-            <p className="text-rose-300/70 text-sm mt-3 text-left">
+            <p className="text-purple-300/70 text-sm mt-3 text-left">
               This is for professional dating coaches who want to manage their practice through Sacred Rizz. Invite clients, assign practice sessions with Saphira, track their progress, and celebrate their growth.
             </p>
           </CardHeader>
@@ -349,7 +349,7 @@ function ClientCard({ client }: { client: CoachClient }) {
     prospect: "bg-gray-500",
     onboarding: "bg-blue-500",
     active: "bg-green-500",
-    advanced: "bg-rose-500",
+    advanced: "bg-purple-500",
     graduating: "bg-amber-500",
   };
 
@@ -474,7 +474,7 @@ export default function CoachPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] p-4 md:p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -489,7 +489,7 @@ export default function CoachPortal() {
               <p className="text-gray-400 mt-1">
                 {dashboardData?.coach.businessName || "Your Coaching Practice"}
               </p>
-              <p className="text-sm text-rose-300/70 mt-2 max-w-lg">
+              <p className="text-sm text-purple-300/70 mt-2 max-w-lg">
                 Manage your dating coaching practice. Invite clients, track their progress with Saphira, schedule sessions, and celebrate their growth.
               </p>
             </div>

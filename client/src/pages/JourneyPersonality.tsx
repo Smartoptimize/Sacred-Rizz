@@ -251,7 +251,7 @@ export default function JourneyPersonality() {
         className="max-w-md mx-auto"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-2xl font-display font-bold text-white mb-2">
@@ -314,7 +314,7 @@ export default function JourneyPersonality() {
             <Button
               onClick={() => completeAllMutation.mutate()}
               disabled={completeAllMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {completeAllMutation.isPending ? (
