@@ -329,28 +329,28 @@ export default function WatchTogether() {
 
   if (room?.status === "completed") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#120808] to-[#0A0505] p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4">
         <div className="max-w-lg mx-auto pt-12">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="text-center"
           >
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center">
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
               <Sparkles className="w-12 h-12 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-2">Watch Party Complete!</h1>
             <div className="space-y-4 mt-8">
-              <Card className="bg-[#120808]/5 border-white/10">
+              <Card className="bg-white/5 border-white/10">
                 <CardContent className="p-6">
-                  <div className="text-4xl font-bold text-[#DC143C] mb-2">{room.syncScore}%</div>
+                  <div className="text-4xl font-bold text-pink-400 mb-2">{room.syncScore}%</div>
                   <div className="text-white/60">Sync Score</div>
                   <p className="text-sm text-white/40 mt-2">
                     How in sync were your reactions
                   </p>
                 </CardContent>
               </Card>
-              <Card className="bg-[#120808]/5 border-white/10">
+              <Card className="bg-white/5 border-white/10">
                 <CardContent className="p-6">
                   <div className="text-4xl font-bold text-green-400 mb-2">+{room.xpAwarded}</div>
                   <div className="text-white/60">XP Earned</div>
@@ -358,7 +358,7 @@ export default function WatchTogether() {
               </Card>
               <Button
                 onClick={() => setRoom(null)}
-                className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000] mt-6"
+                className="w-full bg-gradient-to-r from-pink-500 to-purple-600 mt-6"
                 data-testid="button-new-session"
               >
                 Start New Watch Party
@@ -372,10 +372,10 @@ export default function WatchTogether() {
 
   if (room) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#120808] to-[#0A0505]">
+      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714]">
         <div className="p-4 flex items-center justify-between bg-black/30">
           <div className="flex items-center gap-3">
-            <Users className="w-5 h-5 text-[#DC143C]" />
+            <Users className="w-5 h-5 text-pink-400" />
             <span className="text-white font-medium">
               {room.participants?.length || 1} watching
             </span>
@@ -397,7 +397,7 @@ export default function WatchTogether() {
               variant="outline"
               size="sm"
               onClick={handleEndSession}
-              className="border-[#8B0000]/50 text-[#DC143C] hover:bg-[#8B0000]/10"
+              className="border-pink-500/50 text-pink-400 hover:bg-pink-500/10"
               data-testid="button-end-session"
             >
               End Session
@@ -455,7 +455,7 @@ export default function WatchTogether() {
               <Button
                 variant="outline"
                 onClick={() => setShowPollCreator(true)}
-                className="flex-1 border-[#8B0000]/50 text-#DC143C"
+                className="flex-1 border-purple-500/50 text-purple-400"
                 data-testid="button-create-poll"
               >
                 <BarChart3 className="w-4 h-4 mr-2" />
@@ -467,7 +467,7 @@ export default function WatchTogether() {
           {polls.length > 0 && (
             <div className="space-y-3">
               {polls.map((poll) => (
-                <Card key={poll.id} className="bg-[#120808]/5 border-white/10">
+                <Card key={poll.id} className="bg-white/5 border-white/10">
                   <CardContent className="p-4">
                     <p className="text-white mb-3">{poll.question}</p>
                     {poll.pollType === "yes_no" && (
@@ -483,7 +483,7 @@ export default function WatchTogether() {
                         <Button
                           variant="outline"
                           onClick={() => handleVote(poll.id, "no")}
-                          className="flex-1 border-[#8B0000]/50 text-[#DC143C]"
+                          className="flex-1 border-red-500/50 text-red-400"
                           data-testid={`button-vote-no-${poll.id}`}
                         >
                           No
@@ -508,8 +508,8 @@ export default function WatchTogether() {
                       key={reaction.id} 
                       className={`flex items-center gap-1 px-2 py-1 rounded-full text-sm ${
                         isOwnReaction 
-                          ? 'bg-[#8B0000]/30 border border-[#8B0000]/50' 
-                          : 'bg-[#8B0000]/30 border border-[#8B0000]/50'
+                          ? 'bg-purple-500/30 border border-purple-500/50' 
+                          : 'bg-pink-500/30 border border-pink-500/50'
                       }`}
                       data-testid={`reaction-${reaction.id}`}
                     >
@@ -535,12 +535,12 @@ export default function WatchTogether() {
                 placeholder="Ask a question..."
                 value={pollQuestion}
                 onChange={(e) => setPollQuestion(e.target.value)}
-                className="bg-[#120808]/10 border-white/20 text-white"
+                className="bg-white/10 border-white/20 text-white"
                 data-testid="input-poll-question"
               />
               <Button
                 onClick={handleCreatePoll}
-                className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
+                className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
                 data-testid="button-submit-poll"
               >
                 Create Poll
@@ -553,10 +553,10 @@ export default function WatchTogether() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#120808] to-[#0A0505] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4">
       <div className="max-w-lg mx-auto pt-8">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#6B0000] flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
             <Play className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-white mb-2">Watch Together</h1>
@@ -566,7 +566,7 @@ export default function WatchTogether() {
         </div>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as "create" | "join")}>
-          <TabsList className="w-full bg-[#120808]/5 mb-6">
+          <TabsList className="w-full bg-white/5 mb-6">
             <TabsTrigger value="create" className="flex-1" data-testid="tab-create">
               Create Room
             </TabsTrigger>
@@ -576,7 +576,7 @@ export default function WatchTogether() {
           </TabsList>
 
           <TabsContent value="create">
-            <Card className="bg-[#120808]/5 border-white/10">
+            <Card className="bg-white/5 border-white/10">
               <CardHeader>
                 <CardTitle className="text-white">Start a Watch Party</CardTitle>
               </CardHeader>
@@ -589,14 +589,14 @@ export default function WatchTogether() {
                     placeholder="https://youtube.com/watch?v=..."
                     value={videoUrl}
                     onChange={(e) => setVideoUrl(e.target.value)}
-                    className="bg-[#120808]/10 border-white/20 text-white"
+                    className="bg-white/10 border-white/20 text-white"
                     data-testid="input-video-url"
                   />
                 </div>
                 <Button
                   onClick={handleCreateRoom}
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
+                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
                   data-testid="button-create-room"
                 >
                   {isLoading ? "Creating..." : "Create Watch Room"}
@@ -606,7 +606,7 @@ export default function WatchTogether() {
           </TabsContent>
 
           <TabsContent value="join">
-            <Card className="bg-[#120808]/5 border-white/10">
+            <Card className="bg-white/5 border-white/10">
               <CardHeader>
                 <CardTitle className="text-white">Join a Watch Party</CardTitle>
               </CardHeader>
@@ -620,14 +620,14 @@ export default function WatchTogether() {
                     value={joinCode}
                     onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                     maxLength={6}
-                    className="bg-[#120808]/10 border-white/20 text-white text-center text-2xl tracking-widest"
+                    className="bg-white/10 border-white/20 text-white text-center text-2xl tracking-widest"
                     data-testid="input-join-code"
                   />
                 </div>
                 <Button
                   onClick={handleJoinRoom}
                   disabled={isLoading || joinCode.length !== 6}
-                  className="w-full bg-gradient-to-r from-[#8B0000] to-[#6B0000]"
+                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
                   data-testid="button-join-room"
                 >
                   {isLoading ? "Joining..." : "Join Watch Party"}
@@ -637,23 +637,23 @@ export default function WatchTogether() {
           </TabsContent>
         </Tabs>
 
-        <div className="mt-8 p-6 rounded-xl bg-[#120808]/5 border border-white/10">
+        <div className="mt-8 p-6 rounded-xl bg-white/5 border border-white/10">
           <h3 className="text-white font-semibold mb-4">How it works</h3>
           <div className="space-y-3 text-white/60 text-sm">
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center text-[#DC143C] text-xs">1</div>
+              <div className="w-6 h-6 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-xs">1</div>
               <p>Create a room with a YouTube video or join with a code</p>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center text-[#DC143C] text-xs">2</div>
+              <div className="w-6 h-6 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-xs">2</div>
               <p>Share the room code with your date</p>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center text-[#DC143C] text-xs">3</div>
+              <div className="w-6 h-6 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-xs">3</div>
               <p>React together with emojis and create polls</p>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#8B0000]/20 flex items-center justify-center text-[#DC143C] text-xs">4</div>
+              <div className="w-6 h-6 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 text-xs">4</div>
               <p>See your "sync score" - how in-tune your reactions were!</p>
             </div>
           </div>

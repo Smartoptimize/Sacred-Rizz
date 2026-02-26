@@ -72,19 +72,20 @@ The app serves as a "middle ground" for shy people to build confidence through A
 - `onboardingChallenge`, `onboardingGoal`, `connectionStyle`
 
 ## Design System
-- **Color Palette**: Crimson & Bronze "Sacred" aesthetic
-  - Primary: Deep Crimson `#8B0000` (dark red, power)
-  - Bright Crimson: `#DC143C` (highlights, active states)
-  - Bronze: `#CD7F32` (warm accent, borders, text gradients)
-  - Bronze Burnished: `#A97142` (muted accent)
-  - Bronze Dark: `#8C5E32` (deep accent)
-  - Obsidian Background: `#0A0505` (near-black with warm undertone)
-  - Card Background: `#120808` (dark with subtle red)
-  - Gradients: `from-[#8B0000] to-[#DC143C]` (primary CTAs)
-  - Text gradient: White → Bronze `#CD7F32` → Burnished `#A97142`
-- **Fonts**: Plus Jakarta Sans (body), Cinzel (display/mystical headings), Material Symbols Outlined (icons)
-- **CSS Utilities**: `nebula-bg`, `bronze-frame`, `crimson-glow`, `glass-panel`, `crimson-aura`, `bronze-text-gradient`, `btn-bronze`, `btn-luxury`, `glow-text-crimson`, `card-seductive`, `luxury-card`
-- **Effects**: ParticleField (crimson/bronze particles), EmberGlow, AuroraBackground, CursorGlow
+- **Color Palette**: Rose & Merlot "Intimate" aesthetic
+  - Primary Accent: Rose Pink `#F04D98` (highlights, buttons, active states)
+  - Background: Deep Purple-Black `#0B0714` (main bg)
+  - Card Background: `#151320` (dark purple)
+  - Text Primary: `#F7ECFF` (lavender white)
+  - Text Muted: `#C7B7D8` (soft purple)
+  - Copper Accent: `#C6714E` (warm secondary accent)
+  - Merlot: `#3A001F` (deep berry)
+  - Blush: `#F7CED7` (soft pink)
+  - Moonlit Teal: `#174345` (cool accent)
+  - Gradients: `from-[#F04D98]` (primary CTAs)
+- **Fonts**: Playfair Display (display headings), Manrope (body)
+- **CSS Utilities**: `card-seductive`, `glass-premium`, `glass-panel`, `nebula-bg`, `btn-seductive`, `glow-rose`, `glow-ember`, `glow-merlot`, `bg-silk`, `bg-candlelight`, `text-gradient-warm`, `text-shimmer`
+- **Effects**: ParticleField (rose/copper particles), EmberGlow, AuroraBackground, CursorGlow
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

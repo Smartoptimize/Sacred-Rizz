@@ -55,14 +55,14 @@ function ThreadList({
   );
 
   return (
-    <div className="h-full flex flex-col bg-[#0A0505] border-r border-white/10">
+    <div className="h-full flex flex-col bg-[#0B0714] border-r border-white/10">
       <div className="p-4 border-b border-white/10">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-white">Messages</h2>
           <Button
             onClick={onNewMessage}
             size="sm"
-            className="bg-[#8B0000] hover:bg-[#6B0000]"
+            className="bg-pink-500 hover:bg-pink-600"
             data-testid="button-new-message"
           >
             <Users className="h-4 w-4 mr-1" />
@@ -75,7 +75,7 @@ function ThreadList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search conversations..."
-            className="pl-10 bg-[#120808]/5 border-white/10 text-white rounded-xl"
+            className="pl-10 bg-white/5 border-white/10 text-white rounded-xl"
             data-testid="input-search-messages"
           />
         </div>
@@ -108,8 +108,8 @@ function ThreadList({
                 onClick={() => onSelectThread(thread)}
                 className={`p-4 cursor-pointer transition-colors ${
                   selectedThreadId === thread.id 
-                    ? 'bg-[#120808]/10' 
-                    : 'hover:bg-[#120808]/5'
+                    ? 'bg-white/10' 
+                    : 'hover:bg-white/5'
                 }`}
                 data-testid={`thread-${thread.id}`}
               >
@@ -117,12 +117,12 @@ function ThreadList({
                   <div className="relative">
                     <Avatar className="h-12 w-12 border-2 border-white/20">
                       <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
                         {(thread.otherUser.firstName?.[0] || thread.otherUser.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     {thread.unreadCount > 0 && (
-                      <div className="absolute -top-1 -right-1 h-5 w-5 bg-[#8B0000] rounded-full flex items-center justify-center text-xs text-white font-bold">
+                      <div className="absolute -top-1 -right-1 h-5 w-5 bg-pink-500 rounded-full flex items-center justify-center text-xs text-white font-bold">
                         {thread.unreadCount}
                       </div>
                     )}
@@ -185,7 +185,7 @@ function ChatView({
   };
 
   return (
-    <div className="h-full flex flex-col bg-[#0A0505]">
+    <div className="h-full flex flex-col bg-[#0B0714]">
       <div className="p-4 border-b border-white/10 flex items-center gap-3">
         <Button
           variant="ghost"
@@ -198,7 +198,7 @@ function ChatView({
         
         <Avatar className="h-10 w-10 border border-white/20">
           <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-          <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
+          <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
             {(thread.otherUser.firstName?.[0] || "?").toUpperCase()}
           </AvatarFallback>
         </Avatar>
@@ -239,7 +239,7 @@ function ChatView({
           </div>
         ) : messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
-            <Sparkles className="h-12 w-12 text-[#8B0000]/50 mb-4" />
+            <Sparkles className="h-12 w-12 text-pink-500/50 mb-4" />
             <p className="text-white/60 font-medium">Start the conversation</p>
             <p className="text-white/40 text-sm mt-1">Say something rizzy!</p>
           </div>
@@ -257,7 +257,7 @@ function ChatView({
                   {!isOwn && (
                     <Avatar className="h-8 w-8 border border-white/20 flex-shrink-0">
                       <AvatarImage src={thread.otherUser.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-[#8B0000] text-white text-xs">
+                      <AvatarFallback className="bg-purple-500 text-white text-xs">
                         {(thread.otherUser.firstName?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -265,8 +265,8 @@ function ChatView({
                   <div className={`max-w-[70%] ${isOwn ? 'text-right' : ''}`}>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-[#8B0000] to-[#6B0000] text-white' 
-                        : 'bg-[#120808]/10 text-white'
+                        ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white' 
+                        : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
                     </div>
@@ -290,7 +290,7 @@ function ChatView({
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Type a message..."
-            className="bg-[#120808]/5 border-white/10 text-white rounded-xl flex-1"
+            className="bg-white/5 border-white/10 text-white rounded-xl flex-1"
             data-testid="input-dm-message"
             onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
           />
@@ -300,7 +300,7 @@ function ChatView({
           <Button 
             onClick={handleSend}
             disabled={!newMessage.trim() || isSending}
-            className="bg-[#8B0000] hover:bg-[#6B0000] rounded-xl flex-shrink-0"
+            className="bg-pink-500 hover:bg-pink-600 rounded-xl flex-shrink-0"
             data-testid="button-send-dm"
           >
             <Send className="h-4 w-4" />
@@ -348,7 +348,7 @@ function NewMessageModal({
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#120808] border border-white/10 rounded-2xl w-full max-w-md overflow-hidden"
+        className="bg-[#151320] border border-white/10 rounded-2xl w-full max-w-md overflow-hidden"
       >
         <div className="p-4 border-b border-white/10 flex items-center justify-between">
           <h3 className="text-lg font-bold text-white">New Message</h3>
@@ -364,7 +364,7 @@ function NewMessageModal({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search users..."
-              className="pl-10 bg-[#120808]/5 border-white/10 text-white rounded-xl"
+              className="pl-10 bg-white/5 border-white/10 text-white rounded-xl"
               autoFocus
             />
           </div>
@@ -386,11 +386,11 @@ function NewMessageModal({
                   <div
                     key={u.id}
                     onClick={() => onSelectUser(u)}
-                    className="p-4 flex items-center gap-3 cursor-pointer hover:bg-[#120808]/5 transition-colors"
+                    className="p-4 flex items-center gap-3 cursor-pointer hover:bg-white/5 transition-colors"
                   >
                     <Avatar className="h-10 w-10 border border-white/20">
                       <AvatarImage src={u.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#6B0000] text-white">
+                      <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
                         {(u.firstName?.[0] || u.username?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -466,9 +466,9 @@ export default function Messages() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0A0505]">
+      <div className="min-h-screen flex items-center justify-center bg-[#0B0714]">
         <div className="text-center">
-          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-[#8B0000]/50" />
+          <MessageCircle className="h-16 w-16 mx-auto mb-4 text-pink-500/50" />
           <p className="text-white/60">Please log in to access messages</p>
         </div>
       </div>
@@ -486,7 +486,7 @@ export default function Messages() {
         style={{ borderRadius: '24px' }}
       >
         <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <div className="relative z-10 h-full flex items-center p-4 sm:p-8">
           <div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-white text-glow-strong mb-1">Messages</h1>
@@ -522,14 +522,14 @@ export default function Messages() {
         )}
 
         {!selectedThread && !isMobile && (
-          <div className="flex-1 flex items-center justify-center bg-[#0A0505]">
+          <div className="flex-1 flex items-center justify-center bg-[#0B0714]">
             <div className="text-center">
               <MessageCircle className="h-16 w-16 mx-auto mb-4 text-white/20" />
               <p className="text-white/50 text-lg font-medium">Select a conversation</p>
               <p className="text-white/30 text-sm mt-1">Or start a new message</p>
               <Button
                 onClick={() => setShowNewMessage(true)}
-                className="mt-4 bg-[#8B0000] hover:bg-[#6B0000]"
+                className="mt-4 bg-pink-500 hover:bg-pink-600"
               >
                 <Heart className="h-4 w-4 mr-2" />
                 New Message

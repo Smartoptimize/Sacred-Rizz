@@ -133,10 +133,10 @@ export default function DateEvaluator() {
   if (!isAuthenticated) {
     return (
       <div className="max-w-2xl mx-auto p-6 text-center py-20">
-        <Heart className="h-16 w-16 mx-auto mb-4 text-[#A97142]/60" />
-        <p className="text-[#A97142]/80">Sign in to access the Date Evaluator</p>
+        <Heart className="h-16 w-16 mx-auto mb-4 text-gray-500" />
+        <p className="text-gray-400">Sign in to access the Date Evaluator</p>
         <a href="/api/login">
-          <Button className="mt-4 bg-[#8B0000]">Sign In</Button>
+          <Button className="mt-4 bg-[#F04D98]">Sign In</Button>
         </a>
       </div>
     );
@@ -150,13 +150,13 @@ export default function DateEvaluator() {
           animate={{ opacity: 1, scale: 1 }}
           className="luxury-card p-8"
         >
-          <Heart className="h-16 w-16 mx-auto mb-4 text-[#8B0000]" />
+          <Heart className="h-16 w-16 mx-auto mb-4 text-[#F04D98]" />
           <h2 className="text-2xl font-display font-bold text-white mb-2">Premium Feature</h2>
-          <p className="text-[#A97142]/80 mb-6 italic-whisper">
+          <p className="text-gray-400 mb-6 italic-whisper">
             The Date Evaluator is an exclusive feature for Amara Collective members.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]">
+            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
               Join the Collective
             </Button>
           </Link>
@@ -174,10 +174,10 @@ export default function DateEvaluator() {
         style={{ borderRadius: '24px' }}
       >
         <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
           animate={{ opacity: [0.4, 0.8, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
@@ -213,29 +213,29 @@ export default function DateEvaluator() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-1 block">Who was the date with?</label>
+                  <label className="text-sm text-gray-400 mb-1 block">Who was the date with?</label>
                   <Input
                     data-testid="input-date-with"
                     placeholder="Their name..."
                     value={newDate.dateWith}
                     onChange={(e) => setNewDate({ ...newDate, dateWith: e.target.value })}
-                    className="bg-[#120808]/5 border-white/10"
+                    className="bg-white/5 border-white/10"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-1 block">Where did you go?</label>
+                  <label className="text-sm text-gray-400 mb-1 block">Where did you go?</label>
                   <Input
                     data-testid="input-location"
                     placeholder="Location..."
                     value={newDate.dateLocation}
                     onChange={(e) => setNewDate({ ...newDate, dateLocation: e.target.value })}
-                    className="bg-[#120808]/5 border-white/10"
+                    className="bg-white/5 border-white/10"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-2 block">Type of date</label>
+                  <label className="text-sm text-gray-400 mb-2 block">Type of date</label>
                   <div className="flex flex-wrap gap-2">
                     {dateTypes.map((type) => (
                       <Button
@@ -245,8 +245,8 @@ export default function DateEvaluator() {
                         onClick={() => setNewDate({ ...newDate, dateType: type })}
                         className={`text-xs ${
                           newDate.dateType === type
-                            ? "bg-[#8B0000]/20 border-[#8B0000]/50 text-[#8B0000]"
-                            : "bg-[#120808]/5 border-white/10"
+                            ? "bg-[#F04D98]/20 border-[#F04D98]/50 text-[#F04D98]"
+                            : "bg-white/5 border-white/10"
                         }`}
                       >
                         {type}
@@ -256,7 +256,7 @@ export default function DateEvaluator() {
                 </div>
 
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-2 block">Overall Rating: {newDate.overallRating}/10</label>
+                  <label className="text-sm text-gray-400 mb-2 block">Overall Rating: {newDate.overallRating}/10</label>
                   <Slider
                     value={[newDate.overallRating]}
                     onValueChange={(v) => setNewDate({ ...newDate, overallRating: v[0] })}
@@ -269,7 +269,7 @@ export default function DateEvaluator() {
 
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-xs text-[#A97142]/80 mb-1 block">Connection: {newDate.connectionRating}</label>
+                    <label className="text-xs text-gray-400 mb-1 block">Connection: {newDate.connectionRating}</label>
                     <Slider
                       value={[newDate.connectionRating]}
                       onValueChange={(v) => setNewDate({ ...newDate, connectionRating: v[0] })}
@@ -279,7 +279,7 @@ export default function DateEvaluator() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-[#A97142]/80 mb-1 block">Conversation: {newDate.conversationRating}</label>
+                    <label className="text-xs text-gray-400 mb-1 block">Conversation: {newDate.conversationRating}</label>
                     <Slider
                       value={[newDate.conversationRating]}
                       onValueChange={(v) => setNewDate({ ...newDate, conversationRating: v[0] })}
@@ -289,7 +289,7 @@ export default function DateEvaluator() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-[#A97142]/80 mb-1 block">Chemistry: {newDate.chemistryRating}</label>
+                    <label className="text-xs text-gray-400 mb-1 block">Chemistry: {newDate.chemistryRating}</label>
                     <Slider
                       value={[newDate.chemistryRating]}
                       onValueChange={(v) => setNewDate({ ...newDate, chemistryRating: v[0] })}
@@ -301,24 +301,24 @@ export default function DateEvaluator() {
                 </div>
 
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-1 block">What went well?</label>
+                  <label className="text-sm text-gray-400 mb-1 block">What went well?</label>
                   <Textarea
                     data-testid="input-went-well"
                     placeholder="The highlights of the date..."
                     value={newDate.whatWentWell}
                     onChange={(e) => setNewDate({ ...newDate, whatWentWell: e.target.value })}
-                    className="bg-[#120808]/5 border-white/10"
+                    className="bg-white/5 border-white/10"
                   />
                 </div>
 
                 <div>
-                  <label className="text-sm text-[#A97142]/80 mb-1 block">What could have been better?</label>
+                  <label className="text-sm text-gray-400 mb-1 block">What could have been better?</label>
                   <Textarea
                     data-testid="input-improve"
                     placeholder="Areas for improvement..."
                     value={newDate.whatCouldImprove}
                     onChange={(e) => setNewDate({ ...newDate, whatCouldImprove: e.target.value })}
-                    className="bg-[#120808]/5 border-white/10"
+                    className="bg-white/5 border-white/10"
                   />
                 </div>
 
@@ -326,7 +326,7 @@ export default function DateEvaluator() {
                   data-testid="button-submit-evaluation"
                   onClick={() => createEvaluationMutation.mutate(newDate)}
                   disabled={!newDate.dateWith || createEvaluationMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                  className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600"
                 >
                   {createEvaluationMutation.isPending ? (
                     <Sparkles className="h-5 w-5 animate-spin" />
@@ -352,16 +352,16 @@ export default function DateEvaluator() {
                 data-testid="button-new-evaluation"
                 size="sm"
                 onClick={() => setShowNewEvaluation(true)}
-                className="bg-[#8B0000] hover:bg-[#4A0404]"
+                className="bg-[#F04D98] hover:bg-[#d4427f]"
               >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
 
             {isLoading ? (
-              <div className="text-center py-8 text-[#A97142]/80">Loading...</div>
+              <div className="text-center py-8 text-gray-400">Loading...</div>
             ) : evaluations.length === 0 ? (
-              <div className="text-center py-8 text-[#A97142]/80 italic-whisper">
+              <div className="text-center py-8 text-gray-400 italic-whisper">
                 <Heart className="h-12 w-12 mx-auto mb-2 opacity-30" />
                 <p>No evaluations yet</p>
                 <p className="text-sm">Add your first date above</p>
@@ -376,22 +376,22 @@ export default function DateEvaluator() {
                     data-testid={`evaluation-${evaluation.id}`}
                     className={`p-3 rounded-xl cursor-pointer transition-all ${
                       selectedEvaluation === evaluation.id
-                        ? "bg-[#8B0000]/20 border border-[#8B0000]/50"
-                        : "bg-[#120808]/5 border border-white/10 hover:bg-[#120808]/10"
+                        ? "bg-[#F04D98]/20 border border-[#F04D98]/50"
+                        : "bg-white/5 border border-white/10 hover:bg-white/10"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-white">{evaluation.dateWith}</span>
                       <div className="flex items-center gap-1">
-                        <Star className="h-3 w-3 text-#CD7F32" />
-                        <span className="text-xs text-#CD7F32">{evaluation.overallRating}</span>
+                        <Star className="h-3 w-3 text-amber-400" />
+                        <span className="text-xs text-amber-400">{evaluation.overallRating}</span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 mt-1 text-xs text-[#A97142]/80">
+                    <div className="flex items-center gap-2 mt-1 text-xs text-gray-400">
                       <MapPin className="h-3 w-3" />
                       <span className="truncate">{evaluation.dateLocation}</span>
                     </div>
-                    <div className="text-xs text-[#A97142]/60 mt-1">
+                    <div className="text-xs text-gray-500 mt-1">
                       {evaluation.createdAt && formatDistanceToNow(new Date(evaluation.createdAt), { addSuffix: true })}
                     </div>
                   </motion.div>
@@ -404,9 +404,9 @@ export default function DateEvaluator() {
         <div className="lg:col-span-2">
           {!selectedEvaluation ? (
             <div className="luxury-card p-8 text-center">
-              <Heart className="h-16 w-16 mx-auto mb-4 text-[#A97142]/60" />
+              <Heart className="h-16 w-16 mx-auto mb-4 text-gray-500" />
               <h3 className="text-xl font-display text-white mb-2">Select a Date</h3>
-              <p className="text-[#A97142]/80 italic-whisper">Choose a date from the left or add a new one</p>
+              <p className="text-gray-400 italic-whisper">Choose a date from the left or add a new one</p>
             </div>
           ) : currentEvaluation ? (
             <div className="space-y-4">
@@ -416,7 +416,7 @@ export default function DateEvaluator() {
                     <h3 className="font-display font-bold text-white text-xl mb-1">
                       Date with {currentEvaluation.dateWith}
                     </h3>
-                    <div className="flex items-center gap-4 text-sm text-[#A97142]/80">
+                    <div className="flex items-center gap-4 text-sm text-gray-400">
                       <span className="flex items-center gap-1">
                         <MapPin className="h-4 w-4" />
                         {currentEvaluation.dateLocation}
@@ -428,41 +428,41 @@ export default function DateEvaluator() {
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-display font-bold text-#CD7F32">{currentEvaluation.overallRating}</div>
-                    <div className="text-xs text-[#A97142]/80">Overall</div>
+                    <div className="text-3xl font-display font-bold text-amber-400">{currentEvaluation.overallRating}</div>
+                    <div className="text-xs text-gray-400">Overall</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-4 mb-4">
-                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
-                    <div className="text-xl font-bold text-[#8B0000]">{currentEvaluation.connectionRating}</div>
-                    <div className="text-xs text-[#A97142]/80">Connection</div>
+                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                    <div className="text-xl font-bold text-[#F04D98]">{currentEvaluation.connectionRating}</div>
+                    <div className="text-xs text-gray-400">Connection</div>
                   </div>
-                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
-                    <div className="text-xl font-bold text-[#DC143C]">{currentEvaluation.conversationRating}</div>
-                    <div className="text-xs text-[#A97142]/80">Conversation</div>
+                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                    <div className="text-xl font-bold text-purple-400">{currentEvaluation.conversationRating}</div>
+                    <div className="text-xs text-gray-400">Conversation</div>
                   </div>
-                  <div className="text-center p-3 bg-[#120808]/5 rounded-xl">
-                    <div className="text-xl font-bold text-[#DC143C]">{currentEvaluation.chemistryRating}</div>
-                    <div className="text-xs text-[#A97142]/80">Chemistry</div>
+                  <div className="text-center p-3 bg-white/5 rounded-xl">
+                    <div className="text-xl font-bold text-pink-400">{currentEvaluation.chemistryRating}</div>
+                    <div className="text-xs text-gray-400">Chemistry</div>
                   </div>
                 </div>
 
                 {currentEvaluation.saphiraAnalysis && (
-                  <div className="p-4 bg-[#8B0000]/10 rounded-xl border border-[#8B0000]/30 mb-4">
+                  <div className="p-4 bg-[#F04D98]/10 rounded-xl border border-[#F04D98]/30 mb-4">
                     <div className="flex items-center gap-2 mb-2">
-                      <Sparkles className="h-5 w-5 text-[#8B0000]" />
-                      <span className="font-medium text-[#8B0000]">Saphira's Analysis</span>
+                      <Sparkles className="h-5 w-5 text-[#F04D98]" />
+                      <span className="font-medium text-[#F04D98]">Saphira's Analysis</span>
                     </div>
                     <p className="text-white/80 text-sm italic-whisper">{currentEvaluation.saphiraAnalysis}</p>
                   </div>
                 )}
 
                 {currentEvaluation.saphiraAdvice && (
-                  <div className="p-4 bg-[#8B0000]/10 rounded-xl border border-[#8B0000]/30">
+                  <div className="p-4 bg-purple-500/10 rounded-xl border border-purple-500/30">
                     <div className="flex items-center gap-2 mb-2">
-                      <Target className="h-5 w-5 text-[#DC143C]" />
-                      <span className="font-medium text-[#DC143C]">Advice for Next Time</span>
+                      <Target className="h-5 w-5 text-purple-400" />
+                      <span className="font-medium text-purple-400">Advice for Next Time</span>
                     </div>
                     <p className="text-white/80 text-sm">{currentEvaluation.saphiraAdvice}</p>
                   </div>
@@ -471,13 +471,13 @@ export default function DateEvaluator() {
 
               <div className="luxury-card p-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <MessageCircle className="h-5 w-5 text-[#8B0000]" />
+                  <MessageCircle className="h-5 w-5 text-[#F04D98]" />
                   <h4 className="font-display font-semibold text-white">Chat with Saphira</h4>
                 </div>
 
                 <div className="min-h-[200px] max-h-[300px] overflow-y-auto mb-4 space-y-3">
                   {!currentEvaluation.messages?.length ? (
-                    <div className="text-center py-8 text-[#A97142]/80 italic-whisper">
+                    <div className="text-center py-8 text-gray-400 italic-whisper">
                       <p>Start a conversation with Saphira about your date...</p>
                     </div>
                   ) : (
@@ -488,11 +488,11 @@ export default function DateEvaluator() {
                         animate={{ opacity: 1, y: 0 }}
                         className={`p-3 rounded-xl ${
                           msg.role === "user"
-                            ? "bg-[#8B0000]/10 border border-[#8B0000]/30 ml-8"
-                            : "bg-[#120808]/5 border border-white/10 mr-8"
+                            ? "bg-[#F04D98]/10 border border-[#F04D98]/30 ml-8"
+                            : "bg-white/5 border border-white/10 mr-8"
                         }`}
                       >
-                        <div className="text-xs text-[#A97142]/80 mb-1">
+                        <div className="text-xs text-gray-400 mb-1">
                           {msg.role === "user" ? "You" : "Saphira"}
                         </div>
                         <p className="text-white text-sm">{msg.content}</p>
@@ -508,7 +508,7 @@ export default function DateEvaluator() {
                     placeholder="Ask Saphira about your date..."
                     value={chatMessage}
                     onChange={(e) => setChatMessage(e.target.value)}
-                    className="flex-1 bg-[#120808]/5 border-white/10 min-h-[60px]"
+                    className="flex-1 bg-white/5 border-white/10 min-h-[60px]"
                   />
                   <Button
                     data-testid="button-send-chat"
@@ -517,7 +517,7 @@ export default function DateEvaluator() {
                       content: chatMessage
                     })}
                     disabled={!chatMessage || sendChatMutation.isPending}
-                    className="bg-[#8B0000] hover:bg-[#4A0404] self-end"
+                    className="bg-[#F04D98] hover:bg-[#d4427f] self-end"
                   >
                     {sendChatMutation.isPending ? (
                       <Sparkles className="h-5 w-5 animate-spin" />
@@ -530,8 +530,8 @@ export default function DateEvaluator() {
             </div>
           ) : (
             <div className="luxury-card p-8 text-center">
-              <Sparkles className="h-8 w-8 mx-auto mb-4 text-[#8B0000] animate-spin" />
-              <p className="text-[#A97142]/80">Loading evaluation...</p>
+              <Sparkles className="h-8 w-8 mx-auto mb-4 text-[#F04D98] animate-spin" />
+              <p className="text-gray-400">Loading evaluation...</p>
             </div>
           )}
         </div>

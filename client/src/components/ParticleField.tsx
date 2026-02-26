@@ -17,11 +17,11 @@ export function ParticleField({ count = 30, className = "" }: { count?: number; 
 
   useEffect(() => {
     const colors = [
-      'rgba(139, 0, 0, 0.5)',
-      'rgba(205, 127, 50, 0.4)',
-      'rgba(220, 20, 60, 0.3)',
-      'rgba(169, 113, 66, 0.4)',
-      'rgba(255, 255, 255, 0.2)',
+      'rgba(240, 77, 152, 0.6)',
+      'rgba(255, 183, 77, 0.5)',
+      'rgba(247, 206, 215, 0.4)',
+      'rgba(198, 113, 78, 0.5)',
+      'rgba(255, 255, 255, 0.3)',
     ];
 
     const newParticles: Particle[] = [];
@@ -82,7 +82,7 @@ export function EmberGlow({ className = "" }: { className?: string }) {
       <motion.div
         className="absolute w-96 h-96 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(139, 0, 0, 0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(240, 77, 152, 0.15) 0%, transparent 70%)',
           filter: 'blur(40px)',
         }}
         animate={{
@@ -99,7 +99,7 @@ export function EmberGlow({ className = "" }: { className?: string }) {
       <motion.div
         className="absolute w-80 h-80 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(205, 127, 50, 0.1) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255, 183, 77, 0.12) 0%, transparent 70%)',
           filter: 'blur(50px)',
         }}
         animate={{
@@ -116,7 +116,7 @@ export function EmberGlow({ className = "" }: { className?: string }) {
       <motion.div
         className="absolute w-64 h-64 rounded-full"
         style={{
-          background: 'radial-gradient(circle, rgba(169, 113, 66, 0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(198, 113, 78, 0.1) 0%, transparent 70%)',
           filter: 'blur(35px)',
         }}
         animate={{
@@ -147,14 +147,14 @@ export function MorphingBlob({ className = "" }: { className?: string }) {
             <motion.stop
               offset="0%"
               animate={{
-                stopColor: ['#8B0000', '#CD7F32', '#A97142', '#8B0000'],
+                stopColor: ['#F04D98', '#FFB74D', '#C6714E', '#F04D98'],
               }}
               transition={{ duration: 8, repeat: Infinity }}
             />
             <motion.stop
               offset="100%"
               animate={{
-                stopColor: ['#DC143C', '#8B0000', '#CD7F32', '#DC143C'],
+                stopColor: ['#8B5CF6', '#F04D98', '#FFB74D', '#8B5CF6'],
               }}
               transition={{ duration: 8, repeat: Infinity }}
             />
@@ -180,5 +180,124 @@ export function MorphingBlob({ className = "" }: { className?: string }) {
         />
       </motion.svg>
     </div>
+  );
+}
+
+export function MagneticButton({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const springConfig = { damping: 15, stiffness: 150 };
+  const xSpring = useSpring(x, springConfig);
+  const ySpring = useSpring(y, springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const distanceX = (e.clientX - centerX) * 0.3;
+    const distanceY = (e.clientY - centerY) * 0.3;
+    x.set(distanceX);
+    y.set(distanceY);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ x: xSpring, y: ySpring }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function PulsingRing({ className = "", size = 200 }: { className?: string; size?: number }) {
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size }}>
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute inset-0 rounded-full border-2"
+          style={{
+            borderColor: 'rgba(240, 77, 152, 0.3)',
+          }}
+          animate={{
+            scale: [1, 2, 2.5],
+            opacity: [0.6, 0.3, 0],
+          }}
+          transition={{
+            duration: 3,
+            delay: i * 1,
+            repeat: Infinity,
+            ease: 'easeOut',
+          }}
+        />
+      ))}
+      <motion.div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background: 'radial-gradient(circle, rgba(240, 77, 152, 0.2) 0%, transparent 70%)',
+        }}
+        animate={{
+          scale: [1, 1.1, 1],
+          opacity: [0.8, 1, 0.8],
+        }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
+    </div>
+  );
+}
+
+export function GlowingOrb({ className = "", color = "#F04D98" }: { className?: string; color?: string }) {
+  return (
+    <motion.div
+      className={`relative ${className}`}
+      animate={{
+        scale: [1, 1.05, 1],
+      }}
+      transition={{
+        duration: 4,
+        repeat: Infinity,
+        ease: 'easeInOut',
+      }}
+    >
+      <motion.div
+        className="absolute inset-0 rounded-full"
+        style={{
+          background: `radial-gradient(circle, ${color}40 0%, transparent 70%)`,
+          filter: 'blur(20px)',
+        }}
+        animate={{
+          scale: [1, 1.3, 1],
+          opacity: [0.5, 0.8, 0.5],
+        }}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
+      <div
+        className="relative rounded-full w-full h-full"
+        style={{
+          background: `linear-gradient(135deg, ${color} 0%, ${color}80 100%)`,
+          boxShadow: `0 0 40px ${color}60, 0 0 80px ${color}30`,
+        }}
+      />
+    </motion.div>
   );
 }

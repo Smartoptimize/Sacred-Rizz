@@ -48,21 +48,21 @@ interface UserAura {
 }
 
 const rarityColors: Record<string, string> = {
-  common: "from-[#3D0808] to-[#1a0b0c]",
+  common: "from-gray-400 to-gray-600",
   uncommon: "from-green-400 to-emerald-600",
-  rare: "from-[#CD7F32] to-[#6B0000]",
-  epic: "from-[#DC143C] to-[#6B0000]",
-  legendary: "from-[#CD7F32] via-orange-500 to-[#8B0000]",
-  mythic: "from-[#8B0000] via-[#DC143C] to-[#CD7F32]",
+  rare: "from-blue-400 to-indigo-600",
+  epic: "from-purple-400 to-violet-600",
+  legendary: "from-amber-400 via-orange-500 to-red-500",
+  mythic: "from-pink-500 via-rose-400 to-amber-400",
 };
 
 const rarityBadgeColors: Record<string, string> = {
-  common: "bg-[#0A0505]0/20 text-[#A97142] border-[#CD7F32]/30/30",
+  common: "bg-gray-500/20 text-gray-300 border-gray-500/30",
   uncommon: "bg-green-500/20 text-green-300 border-green-500/30",
-  rare: "bg-[#8B0000]/20 text-blue-300 border-[#8B0000]/30",
-  epic: "bg-[#8B0000]/20 text-[#CD7F32] border-[#8B0000]/30",
-  legendary: "bg-[#A97142]/20 text-[#CD7F32] border-[#A97142]/30",
-  mythic: "bg-[#8B0000]/20 text-[#CD7F32] border-[#8B0000]/30",
+  rare: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+  epic: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+  legendary: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+  mythic: "bg-pink-500/20 text-pink-300 border-pink-500/30",
 };
 
 const powerUpIcons: Record<string, React.ReactNode> = {
@@ -124,7 +124,7 @@ function PowerUpCard({
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
             <span className="flex items-center gap-1">
-              <Zap className="w-4 h-4 text-[#CD7F32]" />
+              <Zap className="w-4 h-4 text-yellow-500" />
               {powerUp.cost} AP
             </span>
             {powerUp.duration > 0 && (
@@ -158,7 +158,7 @@ function PowerUpCard({
               <Button
                 onClick={onPurchase}
                 disabled={isPurchasing || !canAfford}
-                className={`w-full ${canAfford ? `bg-gradient-to-r ${gradient}` : "bg-[#3D0808]"} text-white border-0`}
+                className={`w-full ${canAfford ? `bg-gradient-to-r ${gradient}` : "bg-gray-600"} text-white border-0`}
                 data-testid={`button-buy-powerup-${powerUp.id}`}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
@@ -203,12 +203,12 @@ function AuraCard({
       whileHover={{ scale: 1.02 }}
       className="relative"
     >
-      <Card className={`bg-black/20 border-white/10 overflow-hidden ${isEquipped ? "ring-2 ring-#A97142" : ""}`}>
+      <Card className={`bg-black/20 border-white/10 overflow-hidden ${isEquipped ? "ring-2 ring-amber-500" : ""}`}>
         <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-10`} />
         
         {isEquipped && (
           <div className="absolute top-2 right-2">
-            <Badge className="bg-[#A97142]/20 text-[#CD7F32] border-[#A97142]/30">
+            <Badge className="bg-amber-500/20 text-amber-300 border-amber-500/30">
               <Check className="w-3 h-3 mr-1" />
               Equipped
             </Badge>
@@ -235,14 +235,14 @@ function AuraCard({
           </div>
 
           {aura.effect && (
-            <p className="text-xs text-#DC143C mb-4 italic">
+            <p className="text-xs text-purple-400 mb-4 italic">
               Effect: {aura.effect}
             </p>
           )}
 
           <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
             <span className="flex items-center gap-1">
-              <Star className="w-4 h-4 text-[#8B0000]" />
+              <Star className="w-4 h-4 text-pink-500" />
               {aura.cost} AP
             </span>
           </div>
@@ -254,7 +254,7 @@ function AuraCard({
                   onClick={onUnequip}
                   disabled={isEquipping}
                   variant="outline"
-                  className="w-full border-[#A97142]/50 text-#CD7F32"
+                  className="w-full border-amber-500/50 text-amber-400"
                   data-testid={`button-unequip-aura-${aura.id}`}
                 >
                   <EyeOff className="w-4 h-4 mr-2" />
@@ -275,7 +275,7 @@ function AuraCard({
               <Button
                 onClick={onPurchase}
                 disabled={isPurchasing || !canAfford}
-                className={`w-full ${canAfford ? `bg-gradient-to-r ${gradient}` : "bg-[#3D0808]"} text-white border-0`}
+                className={`w-full ${canAfford ? `bg-gradient-to-r ${gradient}` : "bg-gray-600"} text-white border-0`}
                 data-testid={`button-buy-aura-${aura.id}`}
               >
                 <Crown className="w-4 h-4 mr-2" />
@@ -393,7 +393,7 @@ export default function PowerUps() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#8B0000] via-[#8B0000] to-[#A97142] bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 bg-clip-text text-transparent"
           >
             Power-Ups & Auras
           </motion.h1>
@@ -410,10 +410,10 @@ export default function PowerUps() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 }}
-            className="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-gradient-to-r from-[#A97142]/20 to-orange-500/20 rounded-full border border-[#A97142]/30"
+            className="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-full border border-amber-500/30"
           >
-            <Star className="w-5 h-5 text-#CD7F32" />
-            <span className="font-semibold text-[#CD7F32]">{userAp} AP Available</span>
+            <Star className="w-5 h-5 text-amber-400" />
+            <span className="font-semibold text-amber-300">{userAp} AP Available</span>
           </motion.div>
         </div>
 

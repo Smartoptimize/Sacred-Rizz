@@ -87,8 +87,8 @@ function AuthenticatedRoutes() {
         <Route path="/coach/join/:token" component={CoachPortal} />
         <Route path="/cosmic-identity" component={CosmicIdentity} />
         <Route path="/cosmic-events" component={CosmicEvents} />
-        <Route path="/discover" component={Discover} />
         <Route path="/compatibility/:userId" component={CompatibilityResults} />
+        <Route path="/discover" component={Discover} />
         <Route path="/messages" component={Messages} />
         <Route path="/arena" component={Arena} />
         <Route path="/weekly-challenges" component={WeeklyChallenges} />
@@ -134,10 +134,10 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#120808] to-[#0A0505] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-[#8B0000] border-t-transparent rounded-full animate-spin" />
-          <p className="text-[#DC143C] animate-pulse">Awakening your rizz...</p>
+          <div className="w-12 h-12 border-4 border-[#F04D98] border-t-transparent rounded-full animate-spin" />
+          <p className="text-[#F04D98] animate-pulse">Awakening your rizz...</p>
         </div>
       </div>
     );

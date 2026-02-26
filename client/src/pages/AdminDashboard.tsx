@@ -51,7 +51,7 @@ export default function AdminDashboard() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
           <div style={{ background: "#1b1326", padding: 20, borderRadius: 12 }}>
             <h3>Users</h3>
-            <div style={{ fontSize: "2rem", color: "#8B0000" }}>{stats.users}</div>
+            <div style={{ fontSize: "2rem", color: "#F04D98" }}>{stats.users}</div>
           </div>
           <div style={{ background: "#1b1326", padding: 20, borderRadius: 12 }}>
             <h3>Sessions</h3>

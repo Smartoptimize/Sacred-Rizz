@@ -175,14 +175,14 @@ export default function SaphiraOnboarding() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#0A0A0F] via-[#1A1A2F] to-[#0A0A0F] flex flex-col">
       <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full">
-        <div className="p-4 text-center border-b border-[#CD7F32]/10/30">
+        <div className="p-4 text-center border-b border-gray-800/30">
           <div className="flex items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <span className="text-lg font-display font-bold text-white">Saphira</span>
           </div>
-          <p className="text-xs text-[#A97142]/60 mt-1">Your guide to magnetic connection</p>
+          <p className="text-xs text-gray-500 mt-1">Your guide to magnetic connection</p>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -197,16 +197,16 @@ export default function SaphiraOnboarding() {
                 <div
                   className={`max-w-[85%] p-4 rounded-2xl ${
                     message.role === "user"
-                      ? "bg-[#8B0000] text-white rounded-br-md"
-                      : "bg-[#120808]/80 text-white rounded-bl-md border border-[#CD7F32]/15/50"
+                      ? "bg-[#F04D98] text-white rounded-br-md"
+                      : "bg-gray-800/80 text-white rounded-bl-md border border-gray-700/50"
                   }`}
                 >
                   {message.role === "saphira" && (
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
                         <Sparkles className="h-3 w-3 text-white" />
                       </div>
-                      <span className="text-xs font-medium text-[#8B0000]">Saphira</span>
+                      <span className="text-xs font-medium text-[#F04D98]">Saphira</span>
                     </div>
                   )}
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
@@ -220,7 +220,7 @@ export default function SaphiraOnboarding() {
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.1 }}
                           onClick={() => handleUserResponse(option)}
-                          className="w-full text-left p-3 rounded-xl bg-[#1a0b0c]/50 hover:bg-[#8B0000]/20 border border-[#CD7F32]/20/50 hover:border-[#8B0000]/50 transition-all text-sm"
+                          className="w-full text-left p-3 rounded-xl bg-gray-700/50 hover:bg-[#F04D98]/20 border border-gray-600/50 hover:border-[#F04D98]/50 transition-all text-sm"
                           data-testid={`option-${idx}`}
                         >
                           {option}
@@ -237,15 +237,15 @@ export default function SaphiraOnboarding() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex items-center gap-2 text-[#A97142]/80"
+              className="flex items-center gap-2 text-gray-400"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-white" />
               </div>
               <div className="flex gap-1">
-                <span className="w-2 h-2 bg-[#0A0505]0 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                <span className="w-2 h-2 bg-[#0A0505]0 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                <span className="w-2 h-2 bg-[#0A0505]0 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
               </div>
             </motion.div>
           )}
@@ -254,11 +254,11 @@ export default function SaphiraOnboarding() {
         </div>
 
         {showContinue ? (
-          <div className="p-4 border-t border-[#CD7F32]/10/50">
+          <div className="p-4 border-t border-gray-800/50">
             <Button
               onClick={handleContinue}
               disabled={saveProfileMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {saveProfileMutation.isPending ? (
@@ -272,13 +272,13 @@ export default function SaphiraOnboarding() {
             </Button>
           </div>
         ) : currentFlow?.type === "text" && !isTyping && messages.length > 0 ? (
-          <div className="p-4 border-t border-[#CD7F32]/10/50 bg-[#0A0A0F]/80 backdrop-blur-sm">
+          <div className="p-4 border-t border-gray-800/50 bg-[#0A0A0F]/80 backdrop-blur-sm">
             <div className="flex gap-2">
               <Textarea
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 placeholder="Type your response..."
-                className="flex-1 bg-[#120808]/50 border-[#CD7F32]/15 text-white placeholder:text-[#A97142]/60 min-h-[50px] max-h-[100px] resize-none"
+                className="flex-1 bg-gray-800/50 border-gray-700 text-white placeholder:text-gray-500 min-h-[50px] max-h-[100px] resize-none"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey && userInput.trim()) {
                     e.preventDefault();
@@ -290,7 +290,7 @@ export default function SaphiraOnboarding() {
               <Button
                 onClick={() => userInput.trim() && handleUserResponse(userInput.trim())}
                 disabled={!userInput.trim()}
-                className="bg-[#8B0000] hover:bg-[#8B0000]/90 self-end"
+                className="bg-[#F04D98] hover:bg-[#F04D98]/90 self-end"
                 data-testid="button-send"
               >
                 <Send className="h-5 w-5" />

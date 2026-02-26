@@ -144,7 +144,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
       ) : (
         <Button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+          className="bg-gradient-to-r from-[#F04D98] to-purple-600"
           data-testid="button-open-camera"
         >
           <Camera className="w-4 h-4 mr-2" />
@@ -156,7 +156,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
         <DialogContent className="sm:max-w-md bg-[#1a1a2e] border-white/10">
           <DialogHeader>
             <DialogTitle className="text-white flex items-center gap-2">
-              <Camera className="w-5 h-5 text-[#8B0000]" />
+              <Camera className="w-5 h-5 text-[#F04D98]" />
               Take Your Photo
             </DialogTitle>
           </DialogHeader>
@@ -165,8 +165,8 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
             {error ? (
               <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
                 <div>
-                  <Camera className="w-12 h-12 text-[#A97142]/60 mx-auto mb-4" />
-                  <p className="text-[#A97142]/80 text-sm">{error}</p>
+                  <Camera className="w-12 h-12 text-gray-500 mx-auto mb-4" />
+                  <p className="text-gray-400 text-sm">{error}</p>
                   <Button
                     onClick={startCamera}
                     className="mt-4"
@@ -209,7 +209,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={retakePhoto}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-[#120808]/10"
+                  className="border-white/20 text-white hover:bg-white/10"
                   disabled={isUploading}
                   data-testid="button-retake-photo"
                 >
@@ -218,7 +218,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={confirmPhoto}
-                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
                   disabled={isUploading}
                   data-testid="button-confirm-photo"
                 >
@@ -235,14 +235,14 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={switchCamera}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-[#120808]/10"
+                  className="border-white/20 text-white hover:bg-white/10"
                   data-testid="button-switch-camera"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </Button>
                 <Button
                   onClick={capturePhoto}
-                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] px-8"
+                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 px-8"
                   disabled={!stream}
                   data-testid="button-capture-photo"
                 >
@@ -251,7 +251,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 <Button
                   onClick={handleClose}
                   variant="outline"
-                  className="border-white/20 text-white hover:bg-[#120808]/10"
+                  className="border-white/20 text-white hover:bg-white/10"
                   data-testid="button-close-camera"
                 >
                   <X className="w-4 h-4" />
@@ -260,7 +260,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
             )}
           </div>
 
-          <p className="text-xs text-[#A97142]/60 text-center mt-2">
+          <p className="text-xs text-gray-500 text-center mt-2">
             Camera-only photos help keep our community authentic
           </p>
         </DialogContent>

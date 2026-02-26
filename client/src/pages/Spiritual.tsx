@@ -28,7 +28,7 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
     <motion.div
       whileHover={{ scale: 1.02 }}
       className={`relative overflow-hidden rounded-xl border p-4 ${
-        owned ? "bg-gradient-to-br from-[#2A0202]/30 to-[#8B0000]/30 border-[#8B0000]/50" : "bg-white/5 border-white/10"
+        owned ? "bg-gradient-to-br from-purple-900/30 to-[#F04D98]/30 border-purple-500/50" : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-start justify-between">
@@ -36,7 +36,7 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
           <div className="text-3xl">{crystal.emoji}</div>
           <div>
             <h4 className="font-medium text-white">{crystal.name}</h4>
-            <p className="text-xs text-[#A97142]/80">{crystal.category}</p>
+            <p className="text-xs text-gray-400">{crystal.category}</p>
           </div>
         </div>
         {owned ? (
@@ -50,9 +50,9 @@ function CrystalCard({ crystal, owned, onAdd }: { crystal: any; owned: boolean; 
           </Button>
         )}
       </div>
-      <p className="text-sm text-[#A97142] mt-3">{crystal.properties}</p>
+      <p className="text-sm text-gray-300 mt-3">{crystal.properties}</p>
       {crystal.loveBoost && (
-        <div className="mt-2 text-xs text-[#8B0000]">
+        <div className="mt-2 text-xs text-[#F04D98]">
           <Heart className="w-3 h-3 inline mr-1" />
           +{crystal.loveBoost}% love energy
         </div>
@@ -66,18 +66,18 @@ function AffirmationCard({ affirmation, onComplete }: { affirmation: any; onComp
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-[#8B0000]/20 to-[#DC143C]/20 rounded-xl p-6 border border-[#8B0000]/30"
+      className="bg-gradient-to-br from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6 border border-[#F04D98]/30"
     >
       <div className="text-center">
         <div className="text-4xl mb-4">✨</div>
         <p className="text-xl font-medium text-white italic mb-4">
           "{affirmation.text}"
         </p>
-        <Badge className="bg-white/10 text-[#A97142] mb-4">{affirmation.category}</Badge>
+        <Badge className="bg-white/10 text-gray-300 mb-4">{affirmation.category}</Badge>
         {onComplete && (
           <Button
             onClick={onComplete}
-            className="w-full mt-4 bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+            className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600"
             data-testid="button-speak-affirmation"
           >
             <Sparkles className="w-4 h-4 mr-2" />
@@ -101,7 +101,7 @@ function RitualCard({ ritual, userRitual, onStart, onComplete }: {
   return (
     <div className={`rounded-xl border p-5 ${
       isCompleted ? "bg-green-900/20 border-green-500/30" :
-      isActive ? "bg-[#8B0000]/10 border-[#8B0000]/50" :
+      isActive ? "bg-[#F04D98]/10 border-[#F04D98]/50" :
       "bg-white/5 border-white/10"
     }`}>
       <div className="flex items-start justify-between mb-3">
@@ -109,7 +109,7 @@ function RitualCard({ ritual, userRitual, onStart, onComplete }: {
           <div className="text-3xl">{ritual.emoji}</div>
           <div>
             <h4 className="font-medium text-white">{ritual.name}</h4>
-            <div className="flex items-center gap-2 text-xs text-[#A97142]/80">
+            <div className="flex items-center gap-2 text-xs text-gray-400">
               <span>{ritual.duration} min</span>
               <span>•</span>
               <span>{ritual.difficulty}</span>
@@ -118,14 +118,14 @@ function RitualCard({ ritual, userRitual, onStart, onComplete }: {
         </div>
         <Badge className={`${
           isCompleted ? "bg-green-500/20 text-green-400" :
-          isActive ? "bg-[#8B0000]/20 text-[#8B0000]" :
-          "bg-white/10 text-[#A97142]/80"
+          isActive ? "bg-[#F04D98]/20 text-[#F04D98]" :
+          "bg-white/10 text-gray-400"
         }`}>
           {isCompleted ? "Completed" : isActive ? "In Progress" : `+${ritual.xpReward} XP`}
         </Badge>
       </div>
       
-      <p className="text-sm text-[#A97142] mb-4">{ritual.description}</p>
+      <p className="text-sm text-gray-300 mb-4">{ritual.description}</p>
       
       {isActive ? (
         <Button
@@ -161,27 +161,27 @@ function ArchetypeCard({ archetype, isPrimary, onDiscover }: {
       whileHover={{ scale: 1.02 }}
       className={`rounded-xl border p-5 ${
         isPrimary 
-          ? "bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 border-[#8B0000]/50" 
+          ? "bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 border-[#F04D98]/50" 
           : "bg-white/5 border-white/10"
       }`}
     >
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#6B0000] to-[#8B0000] flex items-center justify-center text-3xl">
+        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-600 to-[#F04D98] flex items-center justify-center text-3xl">
           {archetype.emoji}
         </div>
         <div>
           <h4 className="font-semibold text-white text-lg">{archetype.name}</h4>
           {isPrimary && (
-            <Badge className="bg-[#8B0000]/20 text-[#8B0000] mt-1">Your Primary</Badge>
+            <Badge className="bg-[#F04D98]/20 text-[#F04D98] mt-1">Your Primary</Badge>
           )}
         </div>
       </div>
       
-      <p className="text-sm text-[#A97142] mb-4">{archetype.description}</p>
+      <p className="text-sm text-gray-300 mb-4">{archetype.description}</p>
       
       {archetype.loveStyle && (
         <div className="bg-white/5 rounded-lg p-3 mb-4">
-          <div className="text-xs text-[#A97142]/80 mb-1">Love Style</div>
+          <div className="text-xs text-gray-400 mb-1">Love Style</div>
           <p className="text-sm text-white">{archetype.loveStyle}</p>
         </div>
       )}
@@ -214,30 +214,30 @@ export default function Spiritual() {
   
   if (!isPremium) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0A0505] via-[#2A0202]/20 to-[#0A0505] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 flex items-center justify-center p-4">
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md w-full text-center"
         >
-          <div className="bg-gradient-to-br from-[#A97142]/20 to-[#DC143C]/20 rounded-2xl p-8 border border-[#A97142]/30">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#CD7F32] to-[#8C5E32] flex items-center justify-center">
+          <div className="bg-gradient-to-br from-amber-500/20 to-purple-600/20 rounded-2xl p-8 border border-amber-500/30">
+            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
               <Crown className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-2xl font-bold text-white mb-3">Premium Feature</h2>
-            <p className="text-[#A97142] mb-6">
+            <p className="text-gray-300 mb-6">
               Daily Habits is a premium feature. Upgrade to unlock daily affirmations, rituals, crystal collection, and more spiritual tools.
             </p>
             <div className="space-y-3">
               <Link href="/premium">
-                <Button className="w-full bg-gradient-to-r from-[#A97142] to-[#8C5E32] hover:from-[#8C5E32] hover:to-[#4A0404]" data-testid="button-upgrade-premium">
+                <Button className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700" data-testid="button-upgrade-premium">
                   <Crown className="w-4 h-4 mr-2" />
                   Upgrade to Premium
                 </Button>
               </Link>
               <Button 
                 variant="ghost" 
-                className="w-full text-[#A97142]/80 hover:text-white"
+                className="w-full text-gray-400 hover:text-white"
                 onClick={() => setLocation("/")}
                 data-testid="button-go-home"
               >
@@ -379,15 +379,15 @@ export default function Spiritual() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl mb-8"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2A0202]/50 via-[#8B0000]/30 to-[#2A0202]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 via-[#F04D98]/30 to-amber-900/50" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
-            <Sun className="w-6 h-6 text-#CD7F32" />
+            <Sun className="w-6 h-6 text-amber-400" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
               Daily Habits
             </h1>
           </div>
-          <p className="text-[#A97142]/80 max-w-lg">
+          <p className="text-gray-400 max-w-lg">
             Build daily habits that boost your confidence and love energy.
             Crystals, affirmations, rituals, and archetypes to transform your presence.
           </p>
@@ -423,8 +423,8 @@ export default function Spiritual() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   selectedCategory === cat.id
-                    ? "bg-[#8B0000] text-white"
-                    : "bg-white/5 text-[#A97142]/80 hover:bg-white/10"
+                    ? "bg-[#F04D98] text-white"
+                    : "bg-white/5 text-gray-400 hover:bg-white/10"
                 }`}
                 data-testid={`category-${cat.id}`}
               >
@@ -443,7 +443,7 @@ export default function Spiritual() {
               />
             ))}
             {filteredCrystals.length === 0 && (
-              <div className="text-center py-8 text-[#A97142]/80">
+              <div className="text-center py-8 text-gray-400">
                 <Gem className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>No crystals in this category yet</p>
               </div>
@@ -455,7 +455,7 @@ export default function Spiritual() {
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="font-medium text-white">Your Collection</h4>
-                  <p className="text-sm text-[#A97142]/80">{userCrystals?.length || 0} crystals owned</p>
+                  <p className="text-sm text-gray-400">{userCrystals?.length || 0} crystals owned</p>
                 </div>
                 <div className="text-2xl">
                   {userCrystals?.slice(0, 5).map((uc: any) => (
@@ -471,7 +471,7 @@ export default function Spiritual() {
           <Card className="bg-white/5 border-white/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">
-                <Sun className="w-5 h-5 text-#CD7F32" />
+                <Sun className="w-5 h-5 text-amber-400" />
                 Daily Affirmation
               </CardTitle>
             </CardHeader>
@@ -482,7 +482,7 @@ export default function Spiritual() {
                   onComplete={() => completeAffirmationMutation.mutate(dailyAffirmation.id)}
                 />
               ) : (
-                <div className="text-center py-8 text-[#A97142]/80">
+                <div className="text-center py-8 text-gray-400">
                   <RefreshCw className="w-12 h-12 mx-auto mb-3 opacity-30 animate-spin" />
                   <p>Loading your affirmation...</p>
                 </div>
@@ -493,7 +493,7 @@ export default function Spiritual() {
           <Card className="bg-gradient-to-r from-white/5 to-white/10 border-white/10">
             <CardContent className="p-6">
               <h3 className="font-semibold text-white mb-2">Power of Affirmations</h3>
-              <p className="text-[#A97142]/80 text-sm">
+              <p className="text-gray-400 text-sm">
                 Speaking positive affirmations rewires your mindset for love and connection. 
                 Complete your daily affirmation to earn XP and build your streak.
               </p>
@@ -515,7 +515,7 @@ export default function Spiritual() {
             );
           })}
           {(!rituals || rituals.length === 0) && (
-            <div className="text-center py-12 text-[#A97142]/80">
+            <div className="text-center py-12 text-gray-400">
               <Flame className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p>Rituals coming soon...</p>
             </div>
@@ -524,7 +524,7 @@ export default function Spiritual() {
 
         <TabsContent value="archetypes" className="space-y-6">
           {userArchetype && (
-            <Card className="bg-gradient-to-r from-[#8B0000]/20 to-[#DC143C]/20 border-[#8B0000]/30">
+            <Card className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 border-[#F04D98]/30">
               <CardHeader>
                 <CardTitle className="text-white">Your Primary Archetype</CardTitle>
               </CardHeader>
@@ -548,7 +548,7 @@ export default function Spiritual() {
             ))}
           </div>
           {(!archetypes || archetypes.length === 0) && (
-            <div className="text-center py-12 text-[#A97142]/80">
+            <div className="text-center py-12 text-gray-400">
               <Star className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p>Archetypes coming soon...</p>
             </div>

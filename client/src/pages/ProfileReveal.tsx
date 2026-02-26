@@ -122,7 +122,7 @@ export default function ProfileReveal() {
         {[...Array(20)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-[#120808] rounded-full"
+            className="absolute w-1 h-1 bg-white rounded-full"
             initial={{ 
               x: Math.random() * window.innerWidth, 
               y: Math.random() * window.innerHeight,
@@ -151,10 +151,10 @@ export default function ProfileReveal() {
               exit={{ opacity: 0, scale: 1.2 }}
               className="text-center"
             >
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
                 <Sparkles className="h-10 w-10 text-white animate-pulse" />
               </div>
-              <p className="text-xl text-[#A97142] font-light italic">
+              <p className="text-xl text-gray-300 font-light italic">
                 "The stars have aligned..."
               </p>
             </motion.div>
@@ -167,11 +167,11 @@ export default function ProfileReveal() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center max-w-md"
             >
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
                 <Sparkles className="h-8 w-8 text-white" />
               </div>
               <motion.p
-                className="text-lg text-[#A97142] mb-8"
+                className="text-lg text-gray-300 mb-8"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
@@ -185,14 +185,14 @@ export default function ProfileReveal() {
                 className="mb-6"
               >
                 <div className="luxury-card p-6 text-center">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
-                    <Compass className="h-7 w-7 text-[#8B0000]" />
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-[#F04D98]/20 flex items-center justify-center">
+                    <Compass className="h-7 w-7 text-[#F04D98]" />
                   </div>
-                  <p className="text-sm text-[#8B0000] font-medium mb-1">{mbti}</p>
+                  <p className="text-sm text-[#F04D98] font-medium mb-1">{mbti}</p>
                   <h3 className="text-2xl font-display font-bold text-white mb-2">
                     {mbtiInfo.title}
                   </h3>
-                  <p className="text-[#A97142]/80 text-sm">{mbtiInfo.desc}</p>
+                  <p className="text-gray-400 text-sm">{mbtiInfo.desc}</p>
                 </div>
               </motion.div>
 
@@ -202,13 +202,13 @@ export default function ProfileReveal() {
                 className="grid grid-cols-2 gap-4"
               >
                 <div className="luxury-card p-4">
-                  <Star className="h-5 w-5 text-[#DC143C] mx-auto mb-2" />
-                  <p className="text-xs text-[#A97142]/60 mb-1">Core Drive</p>
+                  <Star className="h-5 w-5 text-purple-400 mx-auto mb-2" />
+                  <p className="text-xs text-gray-500 mb-1">Core Drive</p>
                   <p className="text-sm font-medium text-white">{enneagramInfo.title}</p>
                 </div>
                 <div className="luxury-card p-4">
-                  <Heart className="h-5 w-5 text-[#DC143C] mx-auto mb-2" />
-                  <p className="text-xs text-[#A97142]/60 mb-1">Love Language</p>
+                  <Heart className="h-5 w-5 text-rose-400 mx-auto mb-2" />
+                  <p className="text-xs text-gray-500 mb-1">Love Language</p>
                   <p className="text-sm font-medium text-white">{loveReceiveInfo.title}</p>
                 </div>
               </motion.div>
@@ -226,7 +226,7 @@ export default function ProfileReveal() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", bounce: 0.5 }}
-                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center"
               >
                 <Star className="h-10 w-10 text-white" />
               </motion.div>
@@ -234,18 +234,18 @@ export default function ProfileReveal() {
               <h1 className="text-3xl font-display font-bold text-white mb-2">
                 Your Cosmic Profile
               </h1>
-              <p className="text-[#A97142]/80 mb-8">
+              <p className="text-gray-400 mb-8">
                 {user?.firstName}'s unique constellation of traits
               </p>
 
               <div className="space-y-4 mb-8">
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
-                      <Compass className="h-6 w-6 text-[#8B0000]" />
+                    <div className="w-12 h-12 rounded-full bg-[#F04D98]/20 flex items-center justify-center">
+                      <Compass className="h-6 w-6 text-[#F04D98]" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="text-xs text-[#A97142]/60">Mind Style</p>
+                      <p className="text-xs text-gray-500">Mind Style</p>
                       <p className="font-medium text-white">{mbti} - {mbtiInfo.title}</p>
                     </div>
                   </div>
@@ -253,11 +253,11 @@ export default function ProfileReveal() {
 
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
-                      <Star className="h-6 w-6 text-[#DC143C]" />
+                    <div className="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                      <Star className="h-6 w-6 text-purple-400" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="text-xs text-[#A97142]/60">Core Drive</p>
+                      <p className="text-xs text-gray-500">Core Drive</p>
                       <p className="font-medium text-white">Type {enneagram} - {enneagramInfo.title}</p>
                     </div>
                   </div>
@@ -265,11 +265,11 @@ export default function ProfileReveal() {
 
                 <div className="luxury-card p-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-[#8B0000]/20 flex items-center justify-center">
-                      <Heart className="h-6 w-6 text-[#DC143C]" />
+                    <div className="w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
+                      <Heart className="h-6 w-6 text-rose-400" />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="text-xs text-[#A97142]/60">Love Language</p>
+                      <p className="text-xs text-gray-500">Love Language</p>
                       <p className="font-medium text-white">{loveReceiveInfo.title}</p>
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export default function ProfileReveal() {
               <Button
                 onClick={shareProfile}
                 variant="outline"
-                className="w-full mb-3 border-[#CD7F32]/15 hover:bg-[#120808]"
+                className="w-full mb-3 border-gray-700 hover:bg-gray-800"
                 data-testid="button-share"
               >
                 {copied ? (
@@ -297,7 +297,7 @@ export default function ProfileReveal() {
 
               <Button
                 onClick={() => setLocation("/journey/practice")}
-                className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90 py-6"
+                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6"
                 data-testid="button-continue"
               >
                 Continue to Practice

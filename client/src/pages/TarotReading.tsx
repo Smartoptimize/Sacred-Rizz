@@ -15,9 +15,9 @@ import { useSEO } from "@/hooks/useSEO";
 import { apiRequest } from "@/lib/queryClient";
 
 const CARD_BACKS = [
-  "from-[#2A0202] to-[#2A0202]",
-  "from-[#8B0000] to-[#DC143C]",
-  "from-[#2A0202] to-[#2A0202]",
+  "from-purple-900 to-indigo-900",
+  "from-[#F04D98] to-purple-600",
+  "from-amber-900 to-red-900",
 ];
 
 const SPREAD_TYPES = [
@@ -57,12 +57,12 @@ function TarotCard({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#120808]/10 to-white/5 border border-white/30 p-3 flex flex-col"
+          className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/10 to-white/5 border border-white/30 p-3 flex flex-col"
         >
           <div className="text-center text-2xl mb-1">{card.emoji || "🃏"}</div>
           <div className="text-xs font-semibold text-center text-white truncate">{card.name}</div>
           {card.isReversed && (
-            <Badge className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] bg-[#8B0000]/30 text-[#CD7F32]">
+            <Badge className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] bg-red-500/30 text-red-300">
               Reversed
             </Badge>
           )}
@@ -70,7 +70,7 @@ function TarotCard({
       )}
       
       {position && (
-        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-[#A97142]/80 whitespace-nowrap">
+        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-gray-400 whitespace-nowrap">
           {position}
         </div>
       )}
@@ -164,16 +164,16 @@ export default function TarotReading() {
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl mb-8"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2A0202]/50 to-[#8B0000]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/50 to-[#F04D98]/30" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCI+CjxyZWN0IHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIxIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz4KPC9zdmc+')] opacity-30" />
         <div className="relative z-10 p-6 sm:p-8">
           <div className="flex items-center gap-3 mb-2">
-            <Sparkles className="w-6 h-6 text-[#8B0000]" />
+            <Sparkles className="w-6 h-6 text-[#F04D98]" />
             <h1 className="text-2xl sm:text-3xl font-bold font-display text-glow-strong">
               Tarot Reading
             </h1>
           </div>
-          <p className="text-[#A97142]/80 max-w-lg">
+          <p className="text-gray-400 max-w-lg">
             Receive mystical guidance for your love life through the ancient art of tarot. 
             Each card reveals cosmic wisdom to help you navigate matters of the heart.
           </p>
@@ -181,7 +181,7 @@ export default function TarotReading() {
       </motion.div>
 
       <Tabs defaultValue="daily" className="space-y-6">
-        <TabsList className="grid grid-cols-3 bg-[#120808]/5 border border-white/10">
+        <TabsList className="grid grid-cols-3 bg-white/5 border border-white/10">
           <TabsTrigger value="daily" data-testid="tab-daily">
             <Sun className="w-4 h-4 mr-2" />
             Daily Card
@@ -197,17 +197,17 @@ export default function TarotReading() {
         </TabsList>
 
         <TabsContent value="daily" className="space-y-6">
-          <Card className="bg-[#120808]/5 border-white/10">
+          <Card className="bg-white/5 border-white/10">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-white">
-                <Sun className="w-5 h-5 text-#CD7F32" />
+                <Sun className="w-5 h-5 text-amber-400" />
                 Card of the Day
               </CardTitle>
             </CardHeader>
             <CardContent>
               {loadingDaily ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#8B0000]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#F04D98]" />
                 </div>
               ) : dailyCard ? (
                 <motion.div
@@ -216,31 +216,31 @@ export default function TarotReading() {
                   className="space-y-6"
                 >
                   <div className="flex flex-col sm:flex-row gap-6 items-center">
-                    <div className="w-40 h-56 rounded-xl bg-gradient-to-br from-[#2A0202] to-[#2A0202] border border-white/20 flex flex-col items-center justify-center p-4">
+                    <div className="w-40 h-56 rounded-xl bg-gradient-to-br from-purple-900 to-indigo-900 border border-white/20 flex flex-col items-center justify-center p-4">
                       <div className="text-5xl mb-2">{dailyCard.card?.emoji || "🃏"}</div>
                       <div className="text-white font-semibold text-center">{dailyCard.cardName}</div>
                       {dailyCard.isReversed && (
-                        <Badge className="mt-2 bg-[#8B0000]/30 text-[#CD7F32]">Reversed</Badge>
+                        <Badge className="mt-2 bg-red-500/30 text-red-300">Reversed</Badge>
                       )}
                     </div>
                     
                     <div className="flex-1 space-y-4">
                       <div>
                         <h3 className="text-lg font-semibold text-white mb-2">Today's Message</h3>
-                        <p className="text-[#A97142]">{dailyCard.meaning}</p>
+                        <p className="text-gray-300">{dailyCard.meaning}</p>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-[#8B0000]/20 to-[#DC143C]/20 rounded-xl p-4">
+                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-4">
                         <div className="flex items-center gap-2 mb-2">
-                          <Heart className="w-4 h-4 text-[#8B0000]" />
+                          <Heart className="w-4 h-4 text-[#F04D98]" />
                           <span className="text-sm font-medium text-white">Love Focus</span>
                         </div>
-                        <p className="text-[#A97142] text-sm">{dailyCard.loveFocus}</p>
+                        <p className="text-gray-300 text-sm">{dailyCard.loveFocus}</p>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="text-center text-[#A97142]/80 text-sm">
+                  <div className="text-center text-gray-400 text-sm">
                     <Clock className="w-4 h-4 inline mr-1" />
                     Drawn at {new Date(dailyCard.createdAt).toLocaleTimeString()}
                   </div>
@@ -248,11 +248,11 @@ export default function TarotReading() {
               ) : (
                 <div className="text-center py-8">
                   <div className="text-6xl mb-4">🎴</div>
-                  <p className="text-[#A97142]/80 mb-6">Draw your daily card to receive guidance</p>
+                  <p className="text-gray-400 mb-6">Draw your daily card to receive guidance</p>
                   <Button
                     onClick={() => drawDailyMutation.mutate()}
                     disabled={drawDailyMutation.isPending}
-                    className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                    className="bg-gradient-to-r from-[#F04D98] to-purple-600"
                     data-testid="button-draw-daily"
                   >
                     {drawDailyMutation.isPending ? (
@@ -269,7 +269,7 @@ export default function TarotReading() {
         </TabsContent>
 
         <TabsContent value="reading" className="space-y-6">
-          <Card className="bg-[#120808]/5 border-white/10">
+          <Card className="bg-white/5 border-white/10">
             <CardHeader>
               <CardTitle className="text-white">Choose Your Spread</CardTitle>
             </CardHeader>
@@ -281,27 +281,27 @@ export default function TarotReading() {
                     onClick={() => setSelectedSpread(type.id)}
                     className={`p-4 rounded-xl border transition-all ${
                       selectedSpread === type.id
-                        ? "bg-[#8B0000]/20 border-[#8B0000]"
-                        : "bg-[#120808]/5 border-white/10 hover:border-white/30"
+                        ? "bg-[#F04D98]/20 border-[#F04D98]"
+                        : "bg-white/5 border-white/10 hover:border-white/30"
                     }`}
                     data-testid={`spread-${type.id}`}
                   >
                     <div className="text-2xl mb-2">{"🎴".repeat(Math.min(type.cards, 3))}</div>
                     <div className="text-sm font-medium text-white">{type.name}</div>
-                    <div className="text-xs text-[#A97142]/80">{type.cards} cards</div>
+                    <div className="text-xs text-gray-400">{type.cards} cards</div>
                   </button>
                 ))}
               </div>
               
               <div className="mt-6">
-                <label className="text-sm text-[#A97142]/80 block mb-2">
+                <label className="text-sm text-gray-400 block mb-2">
                   Optional: Focus your reading with a question
                 </label>
                 <Textarea
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder="What guidance do I need about my love life?"
-                  className="bg-[#120808]/5 border-white/10"
+                  className="bg-white/5 border-white/10"
                   data-testid="input-question"
                 />
               </div>
@@ -309,7 +309,7 @@ export default function TarotReading() {
               <Button
                 onClick={() => readingMutation.mutate()}
                 disabled={readingMutation.isPending}
-                className="w-full mt-4 bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-purple-600"
                 data-testid="button-start-reading"
               >
                 {readingMutation.isPending ? (
@@ -327,7 +327,7 @@ export default function TarotReading() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Card className="bg-[#120808]/5 border-white/10">
+              <Card className="bg-white/5 border-white/10">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between text-white">
                     <span>Your Reading</span>
@@ -357,7 +357,7 @@ export default function TarotReading() {
                     ))}
                   </div>
                   
-                  <p className="text-center text-[#A97142]/80 text-sm mb-6">
+                  <p className="text-center text-gray-400 text-sm mb-6">
                     Click each card to reveal
                   </p>
                   
@@ -367,17 +367,17 @@ export default function TarotReading() {
                       animate={{ opacity: 1 }}
                       className="space-y-4"
                     >
-                      <div className="bg-gradient-to-r from-[#2A0202]/30 to-[#8B0000]/30 rounded-xl p-6">
+                      <div className="bg-gradient-to-r from-purple-900/30 to-[#F04D98]/30 rounded-xl p-6">
                         <h3 className="font-semibold text-white mb-3">Interpretation</h3>
-                        <p className="text-[#A97142]">{reading.interpretation}</p>
+                        <p className="text-gray-300">{reading.interpretation}</p>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-[#8B0000]/20 to-[#DC143C]/20 rounded-xl p-6">
+                      <div className="bg-gradient-to-r from-[#F04D98]/20 to-purple-600/20 rounded-xl p-6">
                         <div className="flex items-center gap-2 mb-3">
-                          <Heart className="w-5 h-5 text-[#8B0000]" />
+                          <Heart className="w-5 h-5 text-[#F04D98]" />
                           <h3 className="font-semibold text-white">Love Guidance</h3>
                         </div>
-                        <p className="text-[#A97142]">{reading.loveGuidance}</p>
+                        <p className="text-gray-300">{reading.loveGuidance}</p>
                       </div>
                     </motion.div>
                   )}
@@ -390,36 +390,36 @@ export default function TarotReading() {
         <TabsContent value="history" className="space-y-4">
           {history?.length > 0 ? (
             history.map((reading: any) => (
-              <Card key={reading.id} className="bg-[#120808]/5 border-white/10">
+              <Card key={reading.id} className="bg-white/5 border-white/10">
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <Badge className="bg-[#8B0000]/20 text-[#CD7F32]">
+                        <Badge className="bg-purple-500/20 text-purple-300">
                           {reading.spreadType}
                         </Badge>
                         {reading.isSaved && (
-                          <Badge className="bg-[#A97142]/20 text-[#CD7F32]">
+                          <Badge className="bg-amber-500/20 text-amber-300">
                             <Star className="w-3 h-3 mr-1" />
                             Saved
                           </Badge>
                         )}
                       </div>
-                      <p className="text-[#A97142] text-sm line-clamp-2">
+                      <p className="text-gray-300 text-sm line-clamp-2">
                         {reading.interpretation}
                       </p>
-                      <div className="flex items-center gap-2 mt-2 text-xs text-[#A97142]/60">
+                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
                         <Clock className="w-3 h-3" />
                         {new Date(reading.createdAt).toLocaleDateString()}
                       </div>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-[#A97142]/60" />
+                    <ChevronRight className="w-5 h-5 text-gray-500" />
                   </div>
                 </CardContent>
               </Card>
             ))
           ) : (
-            <div className="text-center py-12 text-[#A97142]/80">
+            <div className="text-center py-12 text-gray-400">
               <History className="w-12 h-12 mx-auto mb-3 opacity-30" />
               <p>No readings yet. Start your tarot journey!</p>
             </div>

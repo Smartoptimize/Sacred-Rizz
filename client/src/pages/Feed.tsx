@@ -55,17 +55,17 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
   const commentCount = score.comments?.length || 0;
 
   const getScoreColor = (s: number) => {
-    if (s >= 90) return "from-yellow-400 to-[#CD7F32]";
-    if (s >= 75) return "from-[#DC143C] to-[#8B0000]";
-    if (s >= 60) return "from-[#DC143C] to-[#8B0000]";
-    return "from-[#DC143C] to-[#8B0000]";
+    if (s >= 90) return "from-yellow-400 to-amber-600";
+    if (s >= 75) return "from-pink-400 to-rose-600";
+    if (s >= 60) return "from-purple-400 to-violet-600";
+    return "from-blue-400 to-indigo-600";
   };
 
   const getScoreTier = (s: number) => {
     if (s >= 95) return { tier: "LEGENDARY", icon: Crown, color: "text-yellow-400" };
-    if (s >= 85) return { tier: "ELITE", icon: Trophy, color: "text-[#DC143C]" };
-    if (s >= 70) return { tier: "RISING", icon: TrendingUp, color: "text-[#DC143C]" };
-    return { tier: "ASPIRING", icon: Star, color: "text-[#DC143C]" };
+    if (s >= 85) return { tier: "ELITE", icon: Trophy, color: "text-pink-400" };
+    if (s >= 70) return { tier: "RISING", icon: TrendingUp, color: "text-purple-400" };
+    return { tier: "ASPIRING", icon: Star, color: "text-blue-400" };
   };
 
   const tierInfo = getScoreTier(score.score);
@@ -78,7 +78,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
       className="bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl overflow-hidden"
     >
       <div className="relative p-4">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8B0000]/10 via-[#8B0000]/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-transparent" />
         
         <div className="relative flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
@@ -99,9 +99,9 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
 
           <div className="flex gap-4 text-center">
             {[
-              { label: "Confidence", value: score.confidence, color: "text-[#DC143C]" },
-              { label: "Warmth", value: score.warmth, color: "text-[#CD7F32]" },
-              { label: "Playful", value: score.playfulness, color: "text-[#DC143C]" },
+              { label: "Confidence", value: score.confidence, color: "text-rose-400" },
+              { label: "Warmth", value: score.warmth, color: "text-amber-400" },
+              { label: "Playful", value: score.playfulness, color: "text-purple-400" },
             ].map(stat => (
               <div key={stat.label} className="hidden sm:block">
                 <div className={`text-lg font-bold ${stat.color}`}>{stat.value}</div>
@@ -114,8 +114,8 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
         {score.saphiraFeedback && (
           <div className="bg-white/5 rounded-xl p-3 mb-4 border border-white/10">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="h-4 w-4 text-[#DC143C]" />
-              <span className="text-xs text-[#DC143C] font-medium">Saphira's Whisper</span>
+              <Sparkles className="h-4 w-4 text-pink-400" />
+              <span className="text-xs text-pink-400 font-medium">Saphira's Whisper</span>
             </div>
             <p className="text-white/80 text-sm italic line-clamp-2">"{score.saphiraFeedback}"</p>
           </div>
@@ -128,7 +128,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                 variant="ghost"
                 size="sm"
                 data-testid={`button-react-${score.id}`}
-                className="text-white/70 hover:text-[#DC143C] hover:bg-[#8B0000]/10 rounded-xl px-3"
+                className="text-white/70 hover:text-pink-400 hover:bg-pink-500/10 rounded-xl px-3"
                 onClick={() => setShowReactionPicker(!showReactionPicker)}
               >
                 <Heart className="h-4 w-4 mr-1" />
@@ -141,7 +141,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                     initial={{ opacity: 0, y: 10, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                    className="absolute bottom-full left-0 mb-2 p-2 bg-[#0A0505]/95 backdrop-blur-lg border border-white/20 rounded-2xl flex gap-1 z-50"
+                    className="absolute bottom-full left-0 mb-2 p-2 bg-gray-900/95 backdrop-blur-lg border border-white/20 rounded-2xl flex gap-1 z-50"
                   >
                     {REACTION_TYPES.map(r => (
                       <motion.button
@@ -153,7 +153,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                           setShowReactionPicker(false);
                         }}
                         className={`p-2 rounded-xl hover:bg-white/10 text-xl transition-colors ${
-                          reactionCounts.find(rx => rx.type === r.type)?.hasReacted ? 'bg-[#8B0000]/30' : ''
+                          reactionCounts.find(rx => rx.type === r.type)?.hasReacted ? 'bg-pink-500/30' : ''
                         }`}
                         title={r.label}
                       >
@@ -178,7 +178,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
             variant="ghost"
             size="sm"
             data-testid={`button-comment-${score.id}`}
-            className="text-white/70 hover:text-[#DC143C] hover:bg-[#8B0000]/10 rounded-xl px-3"
+            className="text-white/70 hover:text-purple-400 hover:bg-purple-500/10 rounded-xl px-3"
             onClick={() => setShowComments(!showComments)}
           >
             <MessageCircle className="h-4 w-4 mr-1" />
@@ -189,7 +189,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
             variant="ghost"
             size="sm"
             data-testid={`button-share-${score.id}`}
-            className="text-white/70 hover:text-[#DC143C] hover:bg-[#DC143C]/10 rounded-xl px-3"
+            className="text-white/70 hover:text-blue-400 hover:bg-blue-500/10 rounded-xl px-3"
           >
             <Share2 className="h-4 w-4" />
           </Button>
@@ -208,7 +208,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                   <div key={comment.id || idx} className="flex gap-2">
                     <Avatar className="h-6 w-6 border border-white/20">
                       <AvatarImage src={comment.user?.profileImageUrl} />
-                      <AvatarFallback className="bg-[#8B0000] text-white text-xs">
+                      <AvatarFallback className="bg-purple-500 text-white text-xs">
                         {comment.user?.firstName?.[0] || "?"}
                       </AvatarFallback>
                     </Avatar>
@@ -244,7 +244,7 @@ function ScoreCard({ score, user, onReact, onComment, currentUserId }: {
                           setNewComment("");
                         }
                       }}
-                      className="bg-[#8B0000] hover:bg-[#6B0000] rounded-xl"
+                      className="bg-purple-500 hover:bg-purple-600 rounded-xl"
                       data-testid={`button-submit-comment-${score.id}`}
                     >
                       <Send className="h-4 w-4" />
@@ -280,15 +280,15 @@ function ActivityCard({
   const getActivityIcon = (type: string) => {
     switch (type) {
       case "score": return <Zap className="h-5 w-5 text-yellow-400" />;
-      case "follow": return <Users className="h-5 w-5 text-[#DC143C]" />;
+      case "follow": return <Users className="h-5 w-5 text-blue-400" />;
       case "challenge": return <Flame className="h-5 w-5 text-orange-400" />;
       case "challenge_won": return <Trophy className="h-5 w-5 text-yellow-400" />;
-      case "club_joined": return <Users className="h-5 w-5 text-[#DC143C]" />;
-      case "club_created": return <Crown className="h-5 w-5 text-[#8B0000]" />;
+      case "club_joined": return <Users className="h-5 w-5 text-purple-400" />;
+      case "club_created": return <Crown className="h-5 w-5 text-[#F04D98]" />;
       case "level_up": return <TrendingUp className="h-5 w-5 text-green-400" />;
-      case "achievement": return <Star className="h-5 w-5 text-[#CD7F32]" />;
+      case "achievement": return <Star className="h-5 w-5 text-amber-400" />;
       case "streak": return <Flame className="h-5 w-5 text-orange-400" />;
-      default: return <Activity className="h-5 w-5 text-[#A97142]/80" />;
+      default: return <Activity className="h-5 w-5 text-gray-400" />;
     }
   };
 
@@ -298,21 +298,21 @@ function ActivityCard({
     
     switch (activity.type) {
       case "score":
-        return <><strong className="text-white">{name}</strong> <span className="text-white/70">dropped a</span> <span className="text-[#8B0000] font-bold">{meta?.score}</span> <span className="text-white/70">in a practice session</span></>;
+        return <><strong className="text-white">{name}</strong> <span className="text-white/70">dropped a</span> <span className="text-[#F04D98] font-bold">{meta?.score}</span> <span className="text-white/70">in a practice session</span></>;
       case "follow":
-        return <><strong className="text-white">{name}</strong> <span className="text-white/70">started following</span> <strong className="text-[#DC143C]">{meta?.targetName}</strong></>;
+        return <><strong className="text-white">{name}</strong> <span className="text-white/70">started following</span> <strong className="text-purple-400">{meta?.targetName}</strong></>;
       case "challenge":
         return <><strong className="text-white">{name}</strong> <span className="text-white/70">challenged someone to a Rizz Duel!</span></>;
       case "challenge_won":
         return <><strong className="text-white">{name}</strong> <span className="text-white/70">won a Rizz Duel with</span> <span className="text-yellow-400 font-bold">{meta?.score}</span></>;
       case "club_joined":
-        return <><strong className="text-white">{name}</strong> <span className="text-white/70">joined</span> <strong className="text-[#DC143C]">{meta?.clubName}</strong></>;
+        return <><strong className="text-white">{name}</strong> <span className="text-white/70">joined</span> <strong className="text-purple-400">{meta?.clubName}</strong></>;
       case "club_created":
-        return <><strong className="text-white">{name}</strong> <span className="text-white/70">created</span> <strong className="text-[#8B0000]">{meta?.clubName}</strong></>;
+        return <><strong className="text-white">{name}</strong> <span className="text-white/70">created</span> <strong className="text-[#F04D98]">{meta?.clubName}</strong></>;
       case "level_up":
         return <><strong className="text-white">{name}</strong> <span className="text-white/70">leveled up to</span> <span className="text-green-400 font-bold">Level {meta?.level}</span></>;
       case "achievement":
-        return <><strong className="text-white">{name}</strong> <span className="text-white/70">unlocked</span> <span className="text-[#CD7F32] font-bold">{meta?.achievementName}</span></>;
+        return <><strong className="text-white">{name}</strong> <span className="text-white/70">unlocked</span> <span className="text-amber-400 font-bold">{meta?.achievementName}</span></>;
       case "streak":
         return <><strong className="text-white">{name}</strong> <span className="text-white/70">is on a</span> <span className="text-orange-400 font-bold">{meta?.streak}-day streak!</span></>;
       default:
@@ -332,14 +332,14 @@ function ActivityCard({
           className="relative cursor-pointer group"
           onClick={() => setLocation(`/profile/${activity.user.id}`)}
         >
-          <Avatar className="h-12 w-12 border-2 border-white/20 group-hover:border-[#DC143C] transition-colors">
+          <Avatar className="h-12 w-12 border-2 border-white/20 group-hover:border-pink-400 transition-colors">
             <AvatarImage src={activity.user.profileImageUrl || undefined} />
-            <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#DC143C] text-white font-bold">
+            <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white font-bold">
               {(activity.user.firstName?.[0] || "?").toUpperCase()}
             </AvatarFallback>
           </Avatar>
           {activity.user.isOnline && (
-            <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-[#0A0505] rounded-full" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-gray-900 rounded-full" />
           )}
         </div>
 
@@ -349,11 +349,11 @@ function ActivityCard({
             <p className="text-sm">{getActivityText()}</p>
           </div>
           <div className="flex items-center gap-3 mt-1">
-            <p className="text-xs text-[#A97142]/60">
+            <p className="text-xs text-gray-500">
               {activity.createdAt ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true }) : "just now"}
             </p>
             {activity.user.level && (
-              <span className="text-xs text-[#DC143C] bg-[#8B0000]/20 px-2 py-0.5 rounded-full">
+              <span className="text-xs text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded-full">
                 Lvl {activity.user.level}
               </span>
             )}
@@ -365,7 +365,7 @@ function ActivityCard({
             size="sm"
             variant={isFollowing ? "outline" : "default"}
             onClick={() => onFollow(activity.user.id)}
-            className={`rounded-xl text-xs ${isFollowing ? 'border-white/20 text-white/70' : 'bg-[#8B0000] hover:bg-[#6B0000]'}`}
+            className={`rounded-xl text-xs ${isFollowing ? 'border-white/20 text-white/70' : 'bg-pink-500 hover:bg-pink-600'}`}
             data-testid={`button-follow-${activity.user.id}`}
           >
             {isFollowing ? "Following" : "Follow"}
@@ -450,17 +450,17 @@ export default function Feed() {
         style={{ borderRadius: '24px' }}
       >
         <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505]/95 via-[#0A0505]/70 to-[#0A0505]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
         <motion.div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%)' }}
+          style={{ background: 'radial-gradient(circle at 30% 50%, rgba(168, 85, 247, 0.3) 0%, transparent 50%)' }}
           animate={{ opacity: [0.4, 0.9, 0.4] }}
           transition={{ duration: 2.5, repeat: Infinity }}
         />
         <motion.div
           className="absolute inset-0 pointer-events-none"
           style={{ 
-            background: 'linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.15), transparent)',
+            background: 'linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.15), transparent)',
             backgroundSize: '200% 100%'
           }}
           animate={{ backgroundPosition: ['0% 0%', '200% 0%'] }}
@@ -515,7 +515,7 @@ export default function Feed() {
           <motion.div 
             animate={{ opacity: [0.5, 1, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-2 text-[#DC143C]"
+            className="flex items-center gap-2 text-rose-400"
           >
             <Activity className="h-6 w-6 animate-spin" />
             <span className="italic">Sensing the energy...</span>
@@ -532,12 +532,12 @@ export default function Feed() {
             transition={{ duration: 2, repeat: Infinity }}
             className="inline-block mb-4"
           >
-            <Activity className="h-16 w-16 text-[#8B0000]/30" />
+            <Activity className="h-16 w-16 text-purple-500/30" />
           </motion.div>
           <p className="text-white/50 italic mb-4">The room is quiet... be the first to make waves</p>
           <Button 
             onClick={() => window.location.href = "/score"}
-            className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:from-[#6B0000] hover:to-[#8B0000] rounded-xl"
+            className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-xl"
           >
             <Zap className="h-4 w-4 mr-2" />
             Start a Session

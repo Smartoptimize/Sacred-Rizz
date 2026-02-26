@@ -44,11 +44,11 @@ export default function SaphiraCheckIn({
 
   if (needsSetup || !voiceEnabled) {
     return (
-      <Card className="bg-gradient-to-br from-[#2A0202]/30 to-[#2A0202]/30 border-[#8B0000]/30 mb-6">
+      <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30 mb-6">
         <CardContent className="p-6 text-center">
-          <Sparkles className="w-8 h-8 text-#DC143C mx-auto mb-3" />
+          <Sparkles className="w-8 h-8 text-purple-400 mx-auto mb-3" />
           <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
-          <p className="text-[#A97142]/80 text-sm">
+          <p className="text-gray-400 text-sm">
             Voice features are not configured. Complete the modules below to prepare.
           </p>
         </CardContent>
@@ -64,7 +64,7 @@ export default function SaphiraCheckIn({
             <Sparkles className="w-6 h-6 text-green-400" />
           </div>
           <h3 className="text-lg font-semibold text-white mb-2">Check-in Complete</h3>
-          <p className="text-[#A97142]/80 text-sm mb-4">
+          <p className="text-gray-400 text-sm mb-4">
             Great conversation! Now review the modules below for additional tips.
           </p>
           <Button
@@ -81,14 +81,14 @@ export default function SaphiraCheckIn({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#2A0202]/30 to-[#2A0202]/30 border-[#8B0000]/30 mb-6 overflow-hidden">
+    <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30 mb-6 overflow-hidden">
       <CardContent className="p-6">
         <div className="flex items-center gap-3 mb-4">
           <div className="relative">
             <motion.div
               animate={isActive ? { scale: [1, 1.2, 1] } : {}}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000] to-[#8B0000] flex items-center justify-center"
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center"
             >
               <Sparkles className="w-6 h-6 text-white" />
             </motion.div>
@@ -96,13 +96,13 @@ export default function SaphiraCheckIn({
               <motion.div
                 animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
                 transition={{ duration: 1, repeat: Infinity }}
-                className="absolute inset-0 rounded-full bg-[#8B0000]"
+                className="absolute inset-0 rounded-full bg-purple-500"
               />
             )}
           </div>
           <div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
-            <p className="text-sm text-[#A97142]/80">
+            <p className="text-sm text-gray-400">
               {isActive ? (
                 status === "speaking" ? "Saphira is speaking..." : 
                 status === "listening" ? "Listening to you..." : 
@@ -113,18 +113,18 @@ export default function SaphiraCheckIn({
         </div>
 
         {error && (
-          <div className="bg-[#8B0000]/20 border border-[#8B0000]/50 rounded-lg p-3 mb-4">
-            <p className="text-[#DC143C] text-sm">{error}</p>
+          <div className="bg-red-500/20 border border-red-500/50 rounded-lg p-3 mb-4">
+            <p className="text-red-400 text-sm">{error}</p>
           </div>
         )}
 
         {isActive && (
           <div className="space-y-3 mb-4">
             <div className="flex items-center gap-2">
-              <Volume2 className="w-4 h-4 text-#DC143C" />
-              <div className="flex-1 h-2 bg-[#2A0202]/50 rounded-full overflow-hidden">
+              <Volume2 className="w-4 h-4 text-purple-400" />
+              <div className="flex-1 h-2 bg-purple-900/50 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-[#8B0000] to-[#8B0000]"
+                  className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
                   animate={{ width: `${Math.min(volumeLevel * 100, 100)}%` }}
                   transition={{ duration: 0.1 }}
                 />
@@ -132,14 +132,14 @@ export default function SaphiraCheckIn({
             </div>
 
             {saphiraResponse && (
-              <div className="bg-[#2A0202]/30 rounded-lg p-3">
-                <p className="text-sm text-[#CD7F32] italic">"{saphiraResponse}"</p>
+              <div className="bg-purple-900/30 rounded-lg p-3">
+                <p className="text-sm text-purple-200 italic">"{saphiraResponse}"</p>
               </div>
             )}
 
             {transcript && (
-              <div className="bg-[#120808]/5 rounded-lg p-3">
-                <p className="text-sm text-[#A97142]">You: "{transcript}"</p>
+              <div className="bg-white/5 rounded-lg p-3">
+                <p className="text-sm text-gray-300">You: "{transcript}"</p>
               </div>
             )}
           </div>
@@ -150,7 +150,7 @@ export default function SaphiraCheckIn({
             <Button
               onClick={startCall}
               disabled={status === "connecting"}
-              className="flex-1 bg-gradient-to-r from-[#6B0000] to-[#6B0000] hover:from-[#8B0000] hover:to-[#8B0000]"
+              className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
               data-testid="button-start-saphira-call"
             >
               <Phone className="w-4 h-4 mr-2" />
@@ -161,14 +161,14 @@ export default function SaphiraCheckIn({
               <Button
                 onClick={toggleMute}
                 variant="outline"
-                className={`border-[#8B0000]/50 ${isMuted ? "bg-[#8B0000]/20 text-[#DC143C]" : "text-#DC143C"}`}
+                className={`border-purple-500/50 ${isMuted ? "bg-red-500/20 text-red-400" : "text-purple-400"}`}
                 data-testid="button-toggle-mute"
               >
                 {isMuted ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
               </Button>
               <Button
                 onClick={handleEndCall}
-                className="flex-1 bg-[#6B0000] hover:bg-[#8B0000]"
+                className="flex-1 bg-red-600 hover:bg-red-500"
                 data-testid="button-end-saphira-call"
               >
                 <PhoneOff className="w-4 h-4 mr-2" />

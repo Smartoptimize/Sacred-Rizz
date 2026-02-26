@@ -90,7 +90,7 @@ function SlideViewer() {
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0A0505] flex flex-col h-full' : ''}`}
+      className={`relative rounded-2xl overflow-hidden border-2 border-[#C5A55A]/30 shadow-2xl ${isFullscreen ? 'bg-[#0B0714] flex flex-col h-full' : ''}`}
       data-testid="slide-deck-viewer"
       onTouchStart={(e) => setTouchStart(e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -135,10 +135,10 @@ function SlideViewer() {
         </button>
       </div>
 
-      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0A0505]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0A0505]'}`}>
+      <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 py-3 sm:py-4 ${isFullscreen ? 'bg-[#0B0714]' : 'bg-gradient-to-r from-[#1A1A2E] to-[#0B0714]'}`}>
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-[#C5A55A] font-mono text-sm font-bold whitespace-nowrap">{current + 1} / {TOTAL_SLIDES}</span>
-          <span className="text-[#A97142]/80 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
+          <span className="text-[#C7B7D8]/80 text-sm truncate hidden sm:block">{SLIDE_TITLES[current]}</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -147,14 +147,14 @@ function SlideViewer() {
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-[#120808]/20 hover:bg-[#120808]/40'}`}
+                className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-[#C5A55A] w-6' : 'bg-[#151320]/20 hover:bg-[#151320]/40'}`}
                 data-testid={`slide-dot-${i}`}
               />
             ))}
           </div>
           <button
             onClick={toggleFullscreen}
-            className="ml-2 p-2 rounded-lg hover:bg-[#120808]/10 text-[#A97142]/80 hover:text-[#C5A55A] transition-colors"
+            className="ml-2 p-2 rounded-lg hover:bg-[#151320]/10 text-[#C7B7D8]/80 hover:text-[#C5A55A] transition-colors"
             data-testid="button-slide-fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -177,24 +177,24 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0A0505] text-white overflow-hidden">
+    <div className="min-h-screen bg-[#0B0714] text-white overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#8B0000]/5 rounded-full blur-[150px]" />
+        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-[#F04D98]/5 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#2A0202]/5 rounded-full blur-[120px]" />
       </div>
 
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0505]/80 backdrop-blur-xl border-b border-white/5">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B0714]/80 backdrop-blur-xl border-b border-white/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-[#8B0000]" />
-            <span className="text-xl font-bold bg-gradient-to-r from-[#120808] to-white/80 bg-clip-text text-transparent">
+            <Sparkles className="h-6 w-6 text-[#F04D98]" />
+            <span className="text-xl font-bold bg-gradient-to-r from-[#151320] to-white/80 bg-clip-text text-transparent">
               Sacred Rizz
             </span>
           </div>
           <a href="/api/login">
             <Button
               data-testid="button-login"
-              className="bg-[#8B0000] hover:bg-[#6B0000] text-white px-5 py-2 text-sm font-semibold rounded-full"
+              className="bg-[#F04D98] hover:bg-[#F04D98] text-white px-5 py-2 text-sm font-semibold rounded-full"
             >
               Start Free
             </Button>
@@ -207,8 +207,8 @@ export default function Landing() {
         <section className="relative min-h-[90vh] flex items-center pt-20" data-testid="section-hero">
           <div className="absolute inset-0">
             <img src={heroImage} alt="" className="w-full h-full object-cover opacity-20" loading="eager" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A0505] via-[#0A0505]/90 to-[#0A0505]/70" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505] via-transparent to-[#0A0505]/50" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714] via-[#0B0714]/90 to-[#0B0714]/70" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-transparent to-[#0B0714]/50" />
           </div>
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
@@ -218,7 +218,7 @@ export default function Landing() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8B0000]/10 border border-[#8B0000]/20 text-[#8B0000] text-sm font-medium mb-6" data-testid="badge-hero">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F04D98]/10 border border-[#F04D98]/20 text-[#F04D98] text-sm font-medium mb-6" data-testid="badge-hero">
                   <Zap className="w-3.5 h-3.5" />
                   AI-Powered Confidence Training
                 </div>
@@ -232,7 +232,7 @@ export default function Landing() {
                 data-testid="text-hero-headline"
               >
                 Stop Freezing Up.{" "}
-                <span className="bg-gradient-to-r from-[#8B0000] via-red-400 to-[#CD7F32] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#F04D98] via-red-400 to-[#C6714E] bg-clip-text text-transparent">
                   Start Connecting.
                 </span>
               </motion.h1>
@@ -241,7 +241,7 @@ export default function Landing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-lg sm:text-xl text-[#A97142]/80 mb-4 max-w-2xl leading-relaxed"
+                className="text-lg sm:text-xl text-[#C7B7D8]/80 mb-4 max-w-2xl leading-relaxed"
                 data-testid="text-hero-subheadline"
               >
                 Sacred Rizz is a private AI training system that eliminates approach anxiety and builds
@@ -252,7 +252,7 @@ export default function Landing() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-base text-[#CD7F32]/90 font-medium mb-8"
+                className="text-base text-[#C6714E]/90 font-medium mb-8"
               >
                 Practice in private. Show up different in real life.
               </motion.p>
@@ -267,13 +267,13 @@ export default function Landing() {
                   <Button
                     data-testid="button-hero-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25 hover:shadow-red-900/40 transition-all"
+                    className="bg-gradient-to-r from-[#F04D98] to-[#4A0404] hover:from-[#F04D98] hover:to-[#F04D98] text-white px-8 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25 hover:shadow-red-900/40 transition-all"
                   >
                     Start Training Free
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </a>
-                <div className="flex items-center gap-2 text-sm text-[#A97142]/60">
+                <div className="flex items-center gap-2 text-sm text-[#C7B7D8]/60">
                   <Shield className="w-4 h-4" />
                   No credit card. No public profile. 100% private.
                 </div>
@@ -283,12 +283,12 @@ export default function Landing() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mt-10 flex items-center gap-6 text-sm text-[#A97142]/60"
+                className="mt-10 flex items-center gap-6 text-sm text-[#C7B7D8]/60"
               >
                 <div className="flex items-center gap-2" data-testid="text-social-proof-users">
                   <div className="flex -space-x-2">
                     {[1,2,3,4,5].map(i => (
-                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-[#DC143C] to-[#3D0808] border-2 border-[#0A0505] flex items-center justify-center text-[10px] font-bold text-white">
+                      <div key={i} className="w-7 h-7 rounded-full bg-gradient-to-br from-[#F04D98] to-[#3D0808] border-2 border-[#0B0714] flex items-center justify-center text-[10px] font-bold text-white">
                         {String.fromCharCode(64 + i)}
                       </div>
                     ))}
@@ -297,7 +297,7 @@ export default function Landing() {
                 </div>
                 <div className="flex items-center gap-1" data-testid="text-social-proof-rating">
                   {[1,2,3,4,5].map(i => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-[#CD7F32] text-[#CD7F32]" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-[#C6714E] text-[#C6714E]" />
                   ))}
                   <span className="ml-1">Early Access</span>
                 </div>
@@ -310,17 +310,17 @@ export default function Landing() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-6 leading-tight" data-testid="text-problem-heading">
-                You know <span className="text-[#8B0000]">exactly</span> what this feels like.
+                You know <span className="text-[#F04D98]">exactly</span> what this feels like.
               </h2>
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
               <div className="max-w-2xl mx-auto space-y-6 text-center mb-12">
-                <p className="text-lg text-[#A97142]/80 leading-relaxed">
+                <p className="text-lg text-[#C7B7D8]/80 leading-relaxed">
                   You see someone you're attracted to. Your mind goes blank. Your heart races.
                   You think of something to say — but it's too late. The moment passes.
                 </p>
-                <p className="text-lg text-[#A97142]/80 leading-relaxed">
+                <p className="text-lg text-[#C7B7D8]/80 leading-relaxed">
                   Or maybe you do approach, but you're so in your head that
                   the conversation feels forced, awkward, like you're performing instead of connecting.
                 </p>
@@ -335,9 +335,9 @@ export default function Landing() {
                   { text: "You've read the advice, watched the videos — but nothing changes in the moment", icon: Play },
                   { text: "You avoid situations where you might get rejected, then feel frustrated with yourself", icon: Shield },
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-[#8B0000]/5 border border-[#8B0000]/10">
-                    <item.icon className="w-5 h-5 text-[#DC143C] flex-shrink-0 mt-0.5" />
-                    <p className="text-sm sm:text-base text-[#A97142]">{item.text}</p>
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-[#F04D98]/5 border border-[#F04D98]/10">
+                    <item.icon className="w-5 h-5 text-[#F04D98] flex-shrink-0 mt-0.5" />
+                    <p className="text-sm sm:text-base text-[#C7B7D8]">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -345,9 +345,9 @@ export default function Landing() {
 
             <AnimatedSection delay={0.3}>
               <p className="text-center text-xl sm:text-2xl font-semibold mt-12 text-white">
-                The problem isn't <span className="italic text-[#A97142]/80">you.</span>{" "}
+                The problem isn't <span className="italic text-[#C7B7D8]/80">you.</span>{" "}
                 The problem is you've never had a place to{" "}
-                <span className="text-[#8B0000]">practice.</span>
+                <span className="text-[#F04D98]">practice.</span>
               </p>
             </AnimatedSection>
           </div>
@@ -356,29 +356,29 @@ export default function Landing() {
         <section className="py-16 sm:py-24 relative" data-testid="section-solution">
           <div className="absolute inset-0">
             <img src={trainingImage} alt="" className="w-full h-full object-cover opacity-15" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505]/95 to-[#0A0505]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714] via-[#0B0714]/95 to-[#0B0714]" />
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-4" data-testid="text-solution-heading">
                 What if you could practice{" "}
-                <span className="bg-gradient-to-r from-[#8B0000] to-[#DC143C] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#F04D98] to-[#F04D98] bg-clip-text text-transparent">
                   without the pressure?
                 </span>
               </h2>
-              <p className="text-lg text-[#A97142]/80 text-center max-w-2xl mx-auto mb-12">
+              <p className="text-lg text-[#C7B7D8]/80 text-center max-w-2xl mx-auto mb-12">
                 Athletes train before the game. Musicians rehearse before the concert.
                 Why would dating be any different?
               </p>
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <div className="bg-[#120808]/[0.03] border border-white/10 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
+              <div className="bg-[#151320]/[0.03] border border-white/10 rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto">
                 <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center" data-testid="text-saphira-intro">
-                  Introducing <span className="text-[#8B0000]">Saphira</span> — Your Private AI Dating Coach
+                  Introducing <span className="text-[#F04D98]">Saphira</span> — Your Private AI Dating Coach
                 </h3>
-                <p className="text-[#A97142]/80 text-center mb-8 max-w-xl mx-auto">
+                <p className="text-[#C7B7D8]/80 text-center mb-8 max-w-xl mx-auto">
                   Saphira is an AI that you actually <em>talk to</em> — out loud, with your real voice.
                   She responds like a real person. She challenges you. She scores you. And she never judges you.
                 </p>
@@ -390,11 +390,11 @@ export default function Landing() {
                     { icon: Lock, title: "100% Private", desc: "No one sees your practice. No public profile. Train in the dark, shine in the light." },
                   ].map((item, i) => (
                     <div key={i} className="text-center p-4" data-testid={`card-saphira-feature-${i}`}>
-                      <div className="w-12 h-12 rounded-xl bg-[#8B0000]/10 flex items-center justify-center mx-auto mb-3">
-                        <item.icon className="w-6 h-6 text-[#8B0000]" />
+                      <div className="w-12 h-12 rounded-xl bg-[#F04D98]/10 flex items-center justify-center mx-auto mb-3">
+                        <item.icon className="w-6 h-6 text-[#F04D98]" />
                       </div>
                       <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">{item.title}</h4>
-                      <p className="text-xs sm:text-sm text-[#A97142]/60">{item.desc}</p>
+                      <p className="text-xs sm:text-sm text-[#C7B7D8]/60">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -409,7 +409,7 @@ export default function Landing() {
               <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3" data-testid="text-how-heading">
                 How It Works
               </h2>
-              <p className="text-[#A97142]/80 text-center mb-12 text-lg">
+              <p className="text-[#C7B7D8]/80 text-center mb-12 text-lg">
                 Three steps. Zero awkwardness. Real results.
               </p>
             </AnimatedSection>
@@ -421,31 +421,31 @@ export default function Landing() {
                   title: "Meet Saphira",
                   desc: "She learns your goals, challenges, and personality through a natural conversation. No forms. No quizzes. Just talk.",
                   icon: Heart,
-                  color: "from-[#8B0000] to-[#4A0404]",
+                  color: "from-[#F04D98] to-[#4A0404]",
                 },
                 {
                   step: "02",
                   title: "Train Your Voice",
                   desc: "Practice speed dates with Saphira. Get scored on 5 dimensions. Review what worked, what didn't, and why. Repeat.",
                   icon: Mic,
-                  color: "from-[#4A0404] to-[#DC143C]",
+                  color: "from-[#4A0404] to-[#F04D98]",
                 },
                 {
                   step: "03",
                   title: "Go Live",
                   desc: "When you're ready, unlock real video speed dates with matched partners. Saphira coaches you before and after every date.",
                   icon: Users,
-                  color: "from-[#DC143C] to-[#CD7F32]",
+                  color: "from-[#F04D98] to-[#C6714E]",
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="relative p-6 sm:p-8 bg-[#120808]/[0.03] border border-white/10 rounded-2xl h-full" data-testid={`card-step-${i}`}>
+                  <div className="relative p-6 sm:p-8 bg-[#151320]/[0.03] border border-white/10 rounded-2xl h-full" data-testid={`card-step-${i}`}>
                     <div className="text-5xl font-black text-white/5 absolute top-4 right-6">{item.step}</div>
                     <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-4`}>
                       <item.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                    <p className="text-sm sm:text-base text-[#A97142]/80">{item.desc}</p>
+                    <p className="text-sm sm:text-base text-[#C7B7D8]/80">{item.desc}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -454,7 +454,7 @@ export default function Landing() {
         </section>
 
         <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-explainer-video">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714] via-[#0B0714] to-[#0B0714]" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
@@ -464,12 +464,12 @@ export default function Landing() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-video-heading">
                   See How{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#CD7F32] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#C6714E] bg-clip-text text-transparent">
                     Sacred Rizz
                   </span>{" "}
                   Works
                 </h2>
-                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
+                <p className="text-[#C7B7D8]/80 text-lg max-w-2xl mx-auto">
                   From AI-powered voice practice to real human connection — watch how our system transforms dating confidence.
                 </p>
               </div>
@@ -502,11 +502,11 @@ export default function Landing() {
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-slides-heading">
                   The Science Behind{" "}
-                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#CD7F32] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#C5A55A] to-[#C6714E] bg-clip-text text-transparent">
                     Real Connection
                   </span>
                 </h2>
-                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
+                <p className="text-[#C7B7D8]/80 text-lg max-w-2xl mx-auto">
                   Explore how Sacred Rizz synthesizes AI, psychometrics, and esoteric wisdom to create deeper human connections.
                 </p>
               </div>
@@ -517,7 +517,7 @@ export default function Landing() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.2}>
-              <p className="text-center text-sm text-[#A97142]/60 mt-4">
+              <p className="text-center text-sm text-[#C7B7D8]/60 mt-4">
                 Use arrow keys or swipe to navigate. Click expand for full-screen viewing.
               </p>
             </AnimatedSection>
@@ -525,23 +525,23 @@ export default function Landing() {
         </section>
 
         <section className="py-16 sm:py-24 relative overflow-hidden" data-testid="section-infographic">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0B0714] via-[#0B0714] to-[#0B0714]" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8B0000]/10 border border-[#8B0000]/20 text-[#8B0000] text-sm font-medium mb-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F04D98]/10 border border-[#F04D98]/20 text-[#F04D98] text-sm font-medium mb-4">
                   <TrendingUp className="w-3.5 h-3.5" />
                   Your Journey Map
                 </div>
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3" data-testid="text-infographic-heading">
                   From{" "}
-                  <span className="text-[#A97142]/80">Inner Work</span>{" "}
+                  <span className="text-[#C7B7D8]/80">Inner Work</span>{" "}
                   to{" "}
-                  <span className="bg-gradient-to-r from-[#8B0000] to-[#CD7F32] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#F04D98] to-[#C6714E] bg-clip-text text-transparent">
                     Cosmic Connection
                   </span>
                 </h2>
-                <p className="text-[#A97142]/80 text-lg max-w-2xl mx-auto">
+                <p className="text-[#C7B7D8]/80 text-lg max-w-2xl mx-auto">
                   The complete Sacred Rizz system at a glance — every stage, every tool, every milestone on your path to genuine confidence.
                 </p>
               </div>
@@ -561,13 +561,13 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-24 bg-gradient-to-b from-[#0A0505] via-[#0A0505] to-[#0A0505]" data-testid="section-value-stack">
+        <section className="py-16 sm:py-24 bg-gradient-to-b from-[#0B0714] via-[#0B0714] to-[#0B0714]" data-testid="section-value-stack">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3" data-testid="text-value-heading">
                 Everything You Get Inside
               </h2>
-              <p className="text-[#A97142]/80 text-center mb-12 text-lg max-w-2xl mx-auto">
+              <p className="text-[#C7B7D8]/80 text-center mb-12 text-lg max-w-2xl mx-auto">
                 We didn't just build an app. We built the complete confidence training system
                 you'd pay thousands for with a private dating coach.
               </p>
@@ -619,16 +619,16 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.05}>
-                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl hover:border-[#8B0000]/30 transition-colors" data-testid={`card-value-${i}`}>
-                    <div className="w-10 h-10 rounded-lg bg-[#8B0000]/10 flex items-center justify-center flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-[#8B0000]" />
+                  <div className="flex items-start gap-4 p-5 sm:p-6 bg-[#151320]/[0.03] border border-white/10 rounded-xl hover:border-[#F04D98]/30 transition-colors" data-testid={`card-value-${i}`}>
+                    <div className="w-10 h-10 rounded-lg bg-[#F04D98]/10 flex items-center justify-center flex-shrink-0">
+                      <item.icon className="w-5 h-5 text-[#F04D98]" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-2">
                         <h3 className="font-bold text-white text-base sm:text-lg">{item.title}</h3>
-                        <span className="text-[#A97142]/60 line-through text-sm whitespace-nowrap">{item.value} value</span>
+                        <span className="text-[#C7B7D8]/60 line-through text-sm whitespace-nowrap">{item.value} value</span>
                       </div>
-                      <p className="text-sm text-[#A97142]/80 mt-1">{item.desc}</p>
+                      <p className="text-sm text-[#C7B7D8]/80 mt-1">{item.desc}</p>
                     </div>
                   </div>
                 </AnimatedSection>
@@ -636,22 +636,22 @@ export default function Landing() {
             </div>
 
             <AnimatedSection>
-              <div className="text-center bg-gradient-to-br from-[#8B0000]/10 to-[#2A0202]/5 border border-[#8B0000]/20 rounded-2xl p-8 sm:p-10">
-                <p className="text-[#A97142]/80 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
+              <div className="text-center bg-gradient-to-br from-[#F04D98]/10 to-[#2A0202]/5 border border-[#F04D98]/20 rounded-2xl p-8 sm:p-10">
+                <p className="text-[#C7B7D8]/80 mb-2 text-sm uppercase tracking-wider font-medium">Total Value</p>
                 <p className="text-3xl sm:text-4xl font-bold text-white mb-1">
-                  <span className="line-through text-[#A97142]/60 text-2xl sm:text-3xl">$6,700</span>
+                  <span className="line-through text-[#C7B7D8]/60 text-2xl sm:text-3xl">$6,700</span>
                 </p>
-                <p className="text-lg text-[#A97142]/80 mb-4">Everything above. One platform.</p>
-                <div className="inline-block bg-gradient-to-r from-[#8B0000] to-[#4A0404] rounded-xl px-6 py-3 mb-4">
+                <p className="text-lg text-[#C7B7D8]/80 mb-4">Everything above. One platform.</p>
+                <div className="inline-block bg-gradient-to-r from-[#F04D98] to-[#4A0404] rounded-xl px-6 py-3 mb-4">
                   <p className="text-sm text-red-200">Start today for</p>
                   <p className="text-4xl sm:text-5xl font-black text-white">FREE</p>
                 </div>
-                <p className="text-sm text-[#A97142]/60 mb-6">Premium unlocks available as you progress. No surprise charges.</p>
+                <p className="text-sm text-[#C7B7D8]/60 mb-6">Premium unlocks available as you progress. No surprise charges.</p>
                 <a href="/api/login">
                   <Button
                     data-testid="button-value-stack-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25"
+                    className="bg-gradient-to-r from-[#F04D98] to-[#4A0404] hover:from-[#F04D98] hover:to-[#F04D98] text-white px-10 py-6 text-lg font-bold rounded-xl shadow-lg shadow-red-900/25"
                   >
                     Claim Your Free Access
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -668,7 +668,7 @@ export default function Landing() {
               <h2 className="text-3xl sm:text-4xl font-bold text-center mb-3" data-testid="text-proof-heading">
                 What Members Are Saying
               </h2>
-              <p className="text-[#A97142]/80 text-center mb-12 text-lg">
+              <p className="text-[#C7B7D8]/80 text-center mb-12 text-lg">
                 Early adopters who took the leap.
               </p>
             </AnimatedSection>
@@ -681,9 +681,9 @@ export default function Landing() {
                 { stat: "100%", label: "Private & Judgment-Free" },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="text-center p-4 sm:p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
-                    <p className="text-2xl sm:text-3xl font-black text-[#8B0000] mb-1">{item.stat}</p>
-                    <p className="text-xs sm:text-sm text-[#A97142]/60">{item.label}</p>
+                  <div className="text-center p-4 sm:p-6 bg-[#151320]/[0.03] border border-white/10 rounded-xl" data-testid={`text-stat-${i}`}>
+                    <p className="text-2xl sm:text-3xl font-black text-[#F04D98] mb-1">{item.stat}</p>
+                    <p className="text-xs sm:text-sm text-[#C7B7D8]/60">{item.label}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -708,16 +708,16 @@ export default function Landing() {
                 },
               ].map((item, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
-                  <div className="p-6 bg-[#120808]/[0.03] border border-white/10 rounded-xl h-full flex flex-col" data-testid={`card-testimonial-${i}`}>
+                  <div className="p-6 bg-[#151320]/[0.03] border border-white/10 rounded-xl h-full flex flex-col" data-testid={`card-testimonial-${i}`}>
                     <div className="flex gap-1 mb-4">
                       {[1,2,3,4,5].map(s => (
-                        <Star key={s} className="w-4 h-4 fill-[#CD7F32] text-[#CD7F32]" />
+                        <Star key={s} className="w-4 h-4 fill-[#C6714E] text-[#C6714E]" />
                       ))}
                     </div>
-                    <p className="text-sm sm:text-base text-[#A97142] leading-relaxed mb-4 flex-1" data-testid={`text-testimonial-quote-${i}`}>"{item.quote}"</p>
+                    <p className="text-sm sm:text-base text-[#C7B7D8] leading-relaxed mb-4 flex-1" data-testid={`text-testimonial-quote-${i}`}>"{item.quote}"</p>
                     <div>
                       <p className="font-semibold text-white text-sm" data-testid={`text-testimonial-name-${i}`}>{item.name}</p>
-                      <p className="text-xs text-[#A97142]/60">{item.detail}</p>
+                      <p className="text-xs text-[#C7B7D8]/60">{item.detail}</p>
                     </div>
                   </div>
                 </AnimatedSection>
@@ -729,14 +729,14 @@ export default function Landing() {
         <section className="py-16 sm:py-24" data-testid="section-guarantee">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <AnimatedSection>
-              <div className="bg-gradient-to-br from-[#8B0000]/10 to-red-950/10 border-2 border-[#8B0000]/30 rounded-2xl p-8 sm:p-12 text-center">
-                <div className="w-16 h-16 rounded-full bg-[#8B0000]/20 flex items-center justify-center mx-auto mb-6">
-                  <Shield className="w-8 h-8 text-[#8B0000]" />
+              <div className="bg-gradient-to-br from-[#F04D98]/10 to-red-950/10 border-2 border-[#F04D98]/30 rounded-2xl p-8 sm:p-12 text-center">
+                <div className="w-16 h-16 rounded-full bg-[#F04D98]/20 flex items-center justify-center mx-auto mb-6">
+                  <Shield className="w-8 h-8 text-[#F04D98]" />
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold mb-4" data-testid="text-guarantee-heading">
                   The "No Risk, All Reward" Guarantee
                 </h2>
-                <p className="text-[#A97142]/80 text-lg mb-6 max-w-xl mx-auto leading-relaxed">
+                <p className="text-[#C7B7D8]/80 text-lg mb-6 max-w-xl mx-auto leading-relaxed">
                   Start free. Practice as much as you want. If you upgrade to Premium and don't feel
                   noticeably more confident within 30 days, we'll refund every penny. No questions. No hassle. No risk.
                 </p>
@@ -770,7 +770,7 @@ export default function Landing() {
                       "You're willing to put in the reps, even when it's uncomfortable",
                       "You're tired of watching life from the sidelines",
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#A97142]" data-testid={`text-for-${i}`}>
+                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#C7B7D8]" data-testid={`text-for-${i}`}>
                         <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-1" />
                         {text}
                       </li>
@@ -780,8 +780,8 @@ export default function Landing() {
               </AnimatedSection>
 
               <AnimatedSection delay={0.2}>
-                <div className="p-6 bg-[#8B0000]/5 border border-[#8B0000]/20 rounded-xl h-full" data-testid="card-audience-not">
-                  <h3 className="font-bold text-[#DC143C] mb-4 flex items-center gap-2 text-lg">
+                <div className="p-6 bg-[#F04D98]/5 border border-[#F04D98]/20 rounded-xl h-full" data-testid="card-audience-not">
+                  <h3 className="font-bold text-[#F04D98] mb-4 flex items-center gap-2 text-lg">
                     <X className="w-5 h-5" /> This is NOT for you if:
                   </h3>
                   <ul className="space-y-3">
@@ -792,8 +792,8 @@ export default function Landing() {
                       "You're not willing to hear honest feedback about your communication",
                       "You just want to swipe — not actually grow",
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#A97142]/80" data-testid={`text-not-for-${i}`}>
-                        <X className="w-4 h-4 text-[#DC143C] flex-shrink-0 mt-1" />
+                      <li key={i} className="flex items-start gap-2 text-sm sm:text-base text-[#C7B7D8]/80" data-testid={`text-not-for-${i}`}>
+                        <X className="w-4 h-4 text-[#F04D98] flex-shrink-0 mt-1" />
                         {text}
                       </li>
                     ))}
@@ -843,17 +843,17 @@ export default function Landing() {
                   <button
                     data-testid={`faq-toggle-${i}`}
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    className="w-full text-left p-5 bg-[#120808]/[0.03] border border-white/10 rounded-xl hover:border-white/20 transition-colors"
+                    className="w-full text-left p-5 bg-[#151320]/[0.03] border border-white/10 rounded-xl hover:border-white/20 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-4">
                       <h3 className="font-semibold text-white text-sm sm:text-base">{item.q}</h3>
-                      <ChevronDown className={`w-5 h-5 text-[#A97142]/60 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-5 h-5 text-[#C7B7D8]/60 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
                     </div>
                     {openFaq === i && (
                       <motion.p
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
-                        className="text-sm sm:text-base text-[#A97142]/80 mt-3 leading-relaxed"
+                        className="text-sm sm:text-base text-[#C7B7D8]/80 mt-3 leading-relaxed"
                       >
                         {item.a}
                       </motion.p>
@@ -874,18 +874,18 @@ export default function Landing() {
         <section className="relative py-20 sm:py-32" data-testid="section-final-cta">
           <div className="absolute inset-0">
             <img src={connectionImage} alt="" className="w-full h-full object-cover opacity-25" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0505] via-[#0A0505]/85 to-[#0A0505]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/85 to-[#0B0714]/60" />
           </div>
 
           <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
             <AnimatedSection>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight" data-testid="text-final-cta-heading">
                 A Year From Now, You'll Wish{" "}
-                <span className="bg-gradient-to-r from-[#8B0000] to-[#CD7F32] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#F04D98] to-[#C6714E] bg-clip-text text-transparent">
                   You Started Today.
                 </span>
               </h2>
-              <p className="text-lg text-[#A97142]/80 mb-4 max-w-xl mx-auto">
+              <p className="text-lg text-[#C7B7D8]/80 mb-4 max-w-xl mx-auto">
                 Every conversation you avoid is a connection you'll never make.
                 Every moment you freeze is a version of yourself you never got to be.
               </p>
@@ -902,14 +902,14 @@ export default function Landing() {
                   <Button
                     data-testid="button-final-cta"
                     size="lg"
-                    className="bg-gradient-to-r from-[#8B0000] to-[#4A0404] hover:from-[#6B0000] hover:to-[#6B0000] text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-red-900/30"
+                    className="bg-gradient-to-r from-[#F04D98] to-[#4A0404] hover:from-[#F04D98] hover:to-[#F04D98] text-white px-12 py-7 text-xl font-bold rounded-xl shadow-2xl shadow-red-900/30"
                   >
                     Start Training Free — No Card Required
                   </Button>
                 </motion.div>
               </a>
 
-              <p className="mt-6 text-sm text-[#A97142]/60 flex items-center justify-center gap-2">
+              <p className="mt-6 text-sm text-[#C7B7D8]/60 flex items-center justify-center gap-2">
                 <Shield className="w-4 h-4" /> Free to start. Private forever. 30-day money-back on Premium.
               </p>
             </AnimatedSection>
@@ -921,11 +921,11 @@ export default function Landing() {
       <footer className="border-t border-white/5 py-8 px-4 sm:px-6" role="contentinfo">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#8B0000]" />
+            <Sparkles className="h-5 w-5 text-[#F04D98]" />
             <span className="text-sm font-semibold text-white/80">Sacred Rizz</span>
           </div>
-          <p className="text-xs text-[#A97142]/50">&copy; 2025 Sacred Rizz. All rights reserved.</p>
-          <p className="text-xs text-[#A97142]/50">Confidence is trained, not given.</p>
+          <p className="text-xs text-[#C7B7D8]/50">&copy; 2025 Sacred Rizz. All rights reserved.</p>
+          <p className="text-xs text-[#C7B7D8]/50">Confidence is trained, not given.</p>
         </div>
       </footer>
     </div>
@@ -974,16 +974,16 @@ function ContactForm() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="max-w-md mx-auto text-center p-8 bg-[#120808]/[0.03] border border-white/10 rounded-2xl"
+        className="max-w-md mx-auto text-center p-8 bg-[#151320]/[0.03] border border-white/10 rounded-2xl"
       >
         <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-white mb-2">Message Sent</h3>
-        <p className="text-[#A97142]/80 mb-4">We'll get back to you soon.</p>
+        <p className="text-[#C7B7D8]/80 mb-4">We'll get back to you soon.</p>
         <Button
           data-testid="button-send-another"
           variant="outline"
           onClick={() => setIsSubmitted(false)}
-          className="border-white/20 text-white hover:bg-[#120808]/5"
+          className="border-white/20 text-white hover:bg-[#151320]/5"
         >
           Send Another Message
         </Button>
@@ -994,10 +994,10 @@ function ContactForm() {
   return (
     <div className="max-w-lg mx-auto">
       <div className="flex items-center justify-center gap-2 mb-3">
-        <Mail className="w-5 h-5 text-[#8B0000]" />
+        <Mail className="w-5 h-5 text-[#F04D98]" />
         <h2 className="text-xl sm:text-2xl font-bold">Questions? Reach Out.</h2>
       </div>
-      <p className="text-sm text-[#A97142]/80 text-center mb-6">
+      <p className="text-sm text-[#C7B7D8]/80 text-center mb-6">
         We respond to every message within 24 hours.
       </p>
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -1006,7 +1006,7 @@ function ContactForm() {
           placeholder="Your name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
+          className="bg-[#151320]/5 border-white/10 text-white placeholder:text-[#C7B7D8]/50 rounded-xl"
           required
         />
         <Input
@@ -1015,7 +1015,7 @@ function ContactForm() {
           placeholder="Your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl"
+          className="bg-[#151320]/5 border-white/10 text-white placeholder:text-[#C7B7D8]/50 rounded-xl"
           required
         />
         <Textarea
@@ -1024,14 +1024,14 @@ function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
-          className="bg-[#120808]/5 border-white/10 text-white placeholder:text-[#A97142]/50 rounded-xl resize-none"
+          className="bg-[#151320]/5 border-white/10 text-white placeholder:text-[#C7B7D8]/50 rounded-xl resize-none"
           required
         />
         <Button
           data-testid="button-contact-submit"
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-[#8B0000] hover:bg-[#6B0000] text-white py-3 rounded-xl font-semibold"
+          className="w-full bg-[#F04D98] hover:bg-[#F04D98] text-white py-3 rounded-xl font-semibold"
         >
           {isSubmitting ? "Sending..." : "Send Message"}
           <Send className="ml-2 w-4 h-4" />

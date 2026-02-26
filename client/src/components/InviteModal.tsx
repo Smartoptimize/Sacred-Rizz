@@ -118,10 +118,10 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-gradient-to-br from-[#0A0505] via-[#2A0202]/20 to-[#0A0505] border-[#8B0000]/30">
+      <DialogContent className="sm:max-w-md bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 border-purple-500/30">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl text-glow">
-            <Crown className="w-6 h-6 text-#CD7F32" />
+            <Crown className="w-6 h-6 text-amber-400" />
             Invite Friends
           </DialogTitle>
         </DialogHeader>
@@ -133,13 +133,13 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
             animate={{ opacity: 1, y: 0 }}
           >
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Users className="w-5 h-5 text-#DC143C" />
-              <span className="text-sm text-[#CD7F32]">Total Referrals</span>
+              <Users className="w-5 h-5 text-purple-400" />
+              <span className="text-sm text-purple-300">Total Referrals</span>
             </div>
             <div className="text-4xl font-bold text-glow">
               {referralData?.referralCount || 0}
             </div>
-            <div className="text-xs text-[#A97142]/80 mt-1">
+            <div className="text-xs text-gray-400 mt-1">
               Earned: {referralData?.referralXpEarned || 0} XP | {referralData?.referralApEarned || 0} AP
             </div>
           </motion.div>
@@ -153,28 +153,28 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <reward.icon className="w-5 h-5 mx-auto text-#CD7F32 mb-1" />
-                <div className="text-xs text-[#A97142]/80">{reward.label}</div>
+                <reward.icon className="w-5 h-5 mx-auto text-amber-400 mb-1" />
+                <div className="text-xs text-gray-400">{reward.label}</div>
                 <div className="text-sm font-bold text-white">{reward.value}</div>
               </motion.div>
             ))}
           </div>
 
           <div className="space-y-2">
-            <Label className="text-[#CD7F32]">Your Referral Code</Label>
+            <Label className="text-purple-300">Your Referral Code</Label>
             <div className="flex gap-2">
               <div className="flex-1 relative">
                 <Input
                   value={referralData?.referralCode || "Loading..."}
                   readOnly
-                  className="bg-[#120808]/50 border-[#8B0000]/30 text-center text-lg font-mono tracking-widest"
+                  className="bg-gray-800/50 border-purple-500/30 text-center text-lg font-mono tracking-widest"
                   data-testid="referral-code-display"
                 />
               </div>
               <Button
                 onClick={copyToClipboard}
                 variant="outline"
-                className="border-[#8B0000]/30 hover:bg-[#8B0000]/20"
+                className="border-purple-500/30 hover:bg-purple-500/20"
                 data-testid="button-copy-referral"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -184,27 +184,27 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
 
           <Button
             onClick={shareReferral}
-            className="w-full glow-pulse bg-gradient-to-r from-[#6B0000] to-[#6B0000] hover:from-[#8B0000] hover:to-[#8B0000]"
+            className="w-full glow-pulse bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
             data-testid="button-share-referral"
           >
             <Share2 className="w-4 h-4 mr-2" />
             Share & Invite Friends
           </Button>
 
-          <div className="border-t border-[#8B0000]/20 pt-4 space-y-2">
-            <Label className="text-[#CD7F32]">Have a referral code?</Label>
+          <div className="border-t border-purple-500/20 pt-4 space-y-2">
+            <Label className="text-purple-300">Have a referral code?</Label>
             <div className="flex gap-2">
               <Input
                 value={referralInput}
                 onChange={(e) => setReferralInput(e.target.value.toUpperCase())}
                 placeholder="Enter code"
-                className="bg-[#120808]/50 border-[#8B0000]/30 font-mono tracking-widest"
+                className="bg-gray-800/50 border-purple-500/30 font-mono tracking-widest"
                 data-testid="input-referral-code"
               />
               <Button
                 onClick={handleApplyReferral}
                 disabled={!referralInput.trim() || applyReferralMutation.isPending}
-                className="bg-[#8C5E32] hover:bg-[#A97142]"
+                className="bg-amber-600 hover:bg-amber-500"
                 data-testid="button-apply-referral"
               >
                 <Gift className="w-4 h-4" />
@@ -220,14 +220,14 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
                 exit={{ opacity: 0, height: 0 }}
                 className="space-y-2"
               >
-                <Label className="text-[#CD7F32]">Recent Referrals</Label>
+                <Label className="text-purple-300">Recent Referrals</Label>
                 <div className="max-h-32 overflow-y-auto space-y-1">
                   {referralData.referrals.slice(0, 5).map((ref: any) => (
                     <div
                       key={ref.id}
-                      className="flex justify-between items-center p-2 rounded bg-[#120808]/30"
+                      className="flex justify-between items-center p-2 rounded bg-gray-800/30"
                     >
-                      <span className="text-sm text-[#A97142]">Friend #{ref.id}</span>
+                      <span className="text-sm text-gray-300">Friend #{ref.id}</span>
                       <span className="text-xs text-green-400">+{ref.xpReward} XP</span>
                     </div>
                   ))}

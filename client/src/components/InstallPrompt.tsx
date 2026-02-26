@@ -59,22 +59,22 @@ export default function InstallPrompt() {
         exit={{ opacity: 0, y: 100 }}
         className="fixed bottom-20 left-4 right-4 z-50 md:left-auto md:right-4 md:max-w-sm"
       >
-        <div className="bg-gradient-to-br from-[#1a1528] to-[#0f0a15] border border-[#8B0000]/40 rounded-2xl p-4 shadow-2xl">
+        <div className="bg-gradient-to-br from-[#1a1528] to-[#0f0a15] border border-[#F04D98]/40 rounded-2xl p-4 shadow-2xl">
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 text-[#A97142]/80 hover:text-white"
+            className="absolute top-3 right-3 text-gray-400 hover:text-white"
             data-testid="button-dismiss-install"
           >
             <X className="w-5 h-5" />
           </button>
           
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#8B0000] to-[#D946EF] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#F04D98] to-[#D946EF] flex items-center justify-center flex-shrink-0">
               <Smartphone className="w-6 h-6 text-white" />
             </div>
             <div className="flex-1">
               <h3 className="text-white font-semibold text-lg">Install Sacred Rizz</h3>
-              <p className="text-[#A97142]/80 text-sm mt-1">
+              <p className="text-gray-400 text-sm mt-1">
                 Add to your home screen for the full mobile experience
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function InstallPrompt() {
           
           <Button
             onClick={handleInstall}
-            className="w-full mt-4 bg-gradient-to-r from-[#8B0000] to-[#D946EF] hover:opacity-90"
+            className="w-full mt-4 bg-gradient-to-r from-[#F04D98] to-[#D946EF] hover:opacity-90"
             data-testid="button-install-app"
           >
             <Download className="w-4 h-4 mr-2" />

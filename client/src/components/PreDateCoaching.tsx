@@ -96,37 +96,37 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
     >
       <button
         onClick={onCancel}
-        className="absolute top-4 right-4 text-[#A97142]/80 hover:text-white transition-colors"
+        className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
       >
         <X className="h-6 w-6" />
       </button>
 
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
             <Sparkles className="h-8 w-8 text-white" />
           </div>
           <h2 className="text-2xl font-display font-bold text-white mb-2">
             {coaching.title}
           </h2>
-          <p className="text-[#A97142]/80 text-sm">
+          <p className="text-gray-400 text-sm">
             Saphira's guidance for you
           </p>
         </div>
 
         {matchedUser && (
           <div className="luxury-card p-4 mb-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B0000]/30 to-[#DC143C]/30 flex items-center justify-center overflow-hidden">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 flex items-center justify-center overflow-hidden">
               {matchedUser.profileImageUrl ? (
                 <img src={matchedUser.profileImageUrl} alt="" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-lg font-bold text-[#8B0000]">
+                <span className="text-lg font-bold text-[#F04D98]">
                   {matchedUser.firstName?.[0] || matchedUser.username?.[0] || "?"}
                 </span>
               )}
             </div>
             <div className="flex-1">
-              <p className="text-xs text-[#A97142]/60">Meeting</p>
+              <p className="text-xs text-gray-500">Meeting</p>
               <p className="font-medium text-white">
                 {matchedUser.firstName || matchedUser.username}
               </p>
@@ -144,12 +144,12 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: showAllTips ? 0 : 0.2 }}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-[#120808]/50 border border-[#CD7F32]/15/50"
+                  className="flex items-start gap-3 p-4 rounded-xl bg-gray-800/50 border border-gray-700/50"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#8B0000]/20 flex items-center justify-center flex-shrink-0">
-                    <Icon className="h-4 w-4 text-[#8B0000]" />
+                  <div className="w-8 h-8 rounded-full bg-[#F04D98]/20 flex items-center justify-center flex-shrink-0">
+                    <Icon className="h-4 w-4 text-[#F04D98]" />
                   </div>
-                  <p className="text-sm text-[#A97142] pt-1">{tip.text}</p>
+                  <p className="text-sm text-gray-300 pt-1">{tip.text}</p>
                 </motion.div>
               );
             })}
@@ -160,13 +160,13 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="luxury-card p-5 mb-8 border-[#8B0000]/20"
+            className="luxury-card p-5 mb-8 border-[#F04D98]/20"
           >
-            <p className="text-sm text-[#8B0000] font-medium mb-3">{coaching.matchTips.intro}</p>
+            <p className="text-sm text-[#F04D98] font-medium mb-3">{coaching.matchTips.intro}</p>
             <ul className="space-y-2">
               {coaching.matchTips.tips.map((tip, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-[#A97142]">
-                  <span className="text-[#8B0000] mt-0.5">•</span>
+                <li key={idx} className="flex items-start gap-2 text-sm text-gray-300">
+                  <span className="text-[#F04D98] mt-0.5">•</span>
                   {tip}
                 </li>
               ))}
@@ -181,7 +181,7 @@ export function PreDateCoaching({ matchedUser, activityType, onContinue, onCance
           >
             <Button
               onClick={onContinue}
-              className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C] hover:opacity-90 py-6"
+              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6"
               data-testid="button-start-date"
             >
               I'm Ready

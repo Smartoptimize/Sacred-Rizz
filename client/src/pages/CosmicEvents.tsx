@@ -261,13 +261,13 @@ export default function CosmicEvents() {
   const getFitScoreColor = (score: number) => {
     if (score >= 80) return "text-green-400";
     if (score >= 60) return "text-yellow-400";
-    return "text-[#A97142]/80";
+    return "text-gray-400";
   };
 
   const getCompatibilityColor = (score: number) => {
-    if (score >= 80) return "from-[#8B0000] to-[#8B0000]";
-    if (score >= 65) return "from-[#8B0000] to-[#8B0000]";
-    return "from-[#8B0000] to-[#8B0000]";
+    if (score >= 80) return "from-pink-500 to-rose-500";
+    if (score >= 65) return "from-purple-500 to-pink-500";
+    return "from-blue-500 to-purple-500";
   };
 
   return (
@@ -279,14 +279,14 @@ export default function CosmicEvents() {
           className="text-center space-y-4"
         >
           <div className="flex items-center justify-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#8B0000] to-[#8B0000] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#F04D98] to-purple-500 flex items-center justify-center">
               <Calendar className="h-6 w-6 text-white" />
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#8B0000] via-[#DC143C] to-[#CD7F32] bg-clip-text text-transparent">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[#F04D98] via-purple-400 to-blue-400 bg-clip-text text-transparent">
               Cosmic Events
             </h1>
           </div>
-          <p className="text-[#A97142]/80 max-w-xl mx-auto">
+          <p className="text-gray-400 max-w-xl mx-auto">
             Discover local events matched to your cosmic profile. Meet compatible souls who share your vibe.
           </p>
         </motion.div>
@@ -294,13 +294,13 @@ export default function CosmicEvents() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A97142]/80" />
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
                 data-testid="input-city"
                 placeholder="Enter city..."
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="pl-10 bg-[#120808]/5 border-white/10 w-48"
+                className="pl-10 bg-white/5 border-white/10 w-48"
               />
             </div>
             <Button
@@ -324,7 +324,7 @@ export default function CosmicEvents() {
         </div>
 
         <Tabs defaultValue="recommended" className="w-full">
-          <TabsList className="bg-[#120808]/5 border border-white/10">
+          <TabsList className="bg-white/5 border border-white/10">
             <TabsTrigger value="recommended" data-testid="tab-recommended">
               <Star className="h-4 w-4 mr-2" />
               For You
@@ -343,11 +343,11 @@ export default function CosmicEvents() {
             {loadingEvents ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3, 4, 5, 6].map(i => (
-                  <Card key={i} className="bg-[#120808]/5 border-white/10 animate-pulse">
-                    <div className="h-48 bg-[#120808]/10 rounded-t-lg" />
+                  <Card key={i} className="bg-white/5 border-white/10 animate-pulse">
+                    <div className="h-48 bg-white/10 rounded-t-lg" />
                     <CardContent className="p-4 space-y-3">
-                      <div className="h-6 bg-[#120808]/10 rounded w-3/4" />
-                      <div className="h-4 bg-[#120808]/10 rounded w-1/2" />
+                      <div className="h-6 bg-white/10 rounded w-3/4" />
+                      <div className="h-4 bg-white/10 rounded w-1/2" />
                     </CardContent>
                   </Card>
                 ))}
@@ -364,7 +364,7 @@ export default function CosmicEvents() {
                     >
                       <Card
                         data-testid={`card-event-${event.id}`}
-                        className="bg-[#120808]/5 border-white/10 overflow-hidden hover:border-[#8B0000]/50 transition-all cursor-pointer group"
+                        className="bg-white/5 border-white/10 overflow-hidden hover:border-[#F04D98]/50 transition-all cursor-pointer group"
                         onClick={() => setSelectedEvent(event)}
                       >
                         <div className="relative h-48 overflow-hidden">
@@ -388,13 +388,13 @@ export default function CosmicEvents() {
                         </div>
 
                         <CardContent className="p-4 space-y-3">
-                          <div className="flex items-center gap-2 text-sm text-[#A97142]/80">
+                          <div className="flex items-center gap-2 text-sm text-gray-400">
                             <MapPin className="h-4 w-4" />
                             <span>{event.venue || "Venue TBA"} • {event.city}</span>
                           </div>
 
                           {event.startDate && (
-                            <div className="flex items-center gap-2 text-sm text-[#A97142]/80">
+                            <div className="flex items-center gap-2 text-sm text-gray-400">
                               <Clock className="h-4 w-4" />
                               <span>{format(new Date(event.startDate), "MMM d, yyyy 'at' h:mm a")}</span>
                             </div>
@@ -410,7 +410,7 @@ export default function CosmicEvents() {
                             </div>
 
                             {event.priceMin !== null && (
-                              <div className="flex items-center text-sm text-[#A97142]/80">
+                              <div className="flex items-center text-sm text-gray-400">
                                 <DollarSign className="h-3 w-3" />
                                 <span>{event.priceMin}{event.priceMax && event.priceMax !== event.priceMin ? `-${event.priceMax}` : ""}</span>
                               </div>
@@ -427,8 +427,8 @@ export default function CosmicEvents() {
                               variant={isRsvped(event.id) ? "default" : "outline"}
                               size="sm"
                               className={isRsvped(event.id) 
-                                ? "bg-[#8B0000] hover:bg-[#4A0404] flex-1" 
-                                : "border-[#8B0000]/50 text-[#8B0000] hover:bg-[#8B0000]/10 flex-1"
+                                ? "bg-[#F04D98] hover:bg-[#d4427f] flex-1" 
+                                : "border-[#F04D98]/50 text-[#F04D98] hover:bg-[#F04D98]/10 flex-1"
                               }
                             >
                               {isRsvped(event.id) ? (
@@ -466,9 +466,9 @@ export default function CosmicEvents() {
           <TabsContent value="attending" className="mt-6">
             {userRsvps.length === 0 ? (
               <div className="text-center py-12">
-                <Heart className="h-12 w-12 mx-auto text-[#A97142]/50 mb-4" />
-                <h3 className="text-lg font-medium text-[#A97142]/80">No events yet</h3>
-                <p className="text-[#A97142]/60">Find events that match your cosmic vibe and RSVP</p>
+                <Heart className="h-12 w-12 mx-auto text-gray-600 mb-4" />
+                <h3 className="text-lg font-medium text-gray-400">No events yet</h3>
+                <p className="text-gray-500">Find events that match your cosmic vibe and RSVP</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -478,7 +478,7 @@ export default function CosmicEvents() {
                     <Card
                       key={event.id}
                       data-testid={`card-attending-${event.id}`}
-                      className="bg-[#120808]/5 border-[#8B0000]/30 overflow-hidden"
+                      className="bg-white/5 border-[#F04D98]/30 overflow-hidden"
                     >
                       <div className="relative h-32 overflow-hidden">
                         <img
@@ -487,14 +487,14 @@ export default function CosmicEvents() {
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                        <Badge className="absolute top-2 right-2 bg-[#8B0000]">
+                        <Badge className="absolute top-2 right-2 bg-[#F04D98]">
                           <Check className="h-3 w-3 mr-1" />
                           Going
                         </Badge>
                       </div>
                       <CardContent className="p-4">
                         <h3 className="font-semibold line-clamp-1">{event.name}</h3>
-                        <p className="text-sm text-[#A97142]/80">{event.startDate && format(new Date(event.startDate), "MMM d")}</p>
+                        <p className="text-sm text-gray-400">{event.startDate && format(new Date(event.startDate), "MMM d")}</p>
                         <Button
                           size="sm"
                           variant="ghost"
@@ -517,7 +517,7 @@ export default function CosmicEvents() {
               <Button
                 data-testid="button-create-watch-event"
                 onClick={() => setShowCreateWatchEvent(true)}
-                className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                className="bg-gradient-to-r from-pink-500 to-purple-600"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Watch Party
@@ -526,35 +526,35 @@ export default function CosmicEvents() {
             
             {upcomingWatchEvents.length > 0 && (
               <div className="mb-8">
-                <h3 className="text-lg font-medium text-[#DC143C] mb-4">Your Upcoming Watch Parties</h3>
+                <h3 className="text-lg font-medium text-purple-400 mb-4">Your Upcoming Watch Parties</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {upcomingWatchEvents.map((event) => (
                     <Card
                       key={event.id}
                       data-testid={`card-upcoming-watch-${event.id}`}
-                      className="bg-[#8B0000]/10 border-[#8B0000]/30 overflow-hidden"
+                      className="bg-purple-500/10 border-purple-500/30 overflow-hidden"
                     >
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-center gap-2">
-                          <Play className="h-5 w-5 text-[#DC143C]" />
+                          <Play className="h-5 w-5 text-purple-400" />
                           <h4 className="font-semibold text-white line-clamp-1">
                             {event.videoTitle || "Watch Party"}
                           </h4>
                         </div>
                         {event.scheduledAt && (
-                          <div className="flex items-center gap-2 text-sm text-[#A97142]/80">
+                          <div className="flex items-center gap-2 text-sm text-gray-400">
                             <Clock className="h-4 w-4" />
                             {format(new Date(event.scheduledAt), "MMM d, h:mm a")}
                           </div>
                         )}
-                        <div className="flex items-center gap-2 text-sm text-[#A97142]/80">
+                        <div className="flex items-center gap-2 text-sm text-gray-400">
                           <Users className="h-4 w-4" />
                           {event.rsvpCount || 0}/{event.capacity || 10} attending
                         </div>
                         <Button
                           size="sm"
                           onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
-                          className="w-full bg-[#6B0000] hover:bg-[#4A0404]"
+                          className="w-full bg-purple-600 hover:bg-purple-700"
                         >
                           Join Room
                         </Button>
@@ -565,26 +565,26 @@ export default function CosmicEvents() {
               </div>
             )}
             
-            <h3 className="text-lg font-medium text-[#A97142] mb-4">Public Watch Parties</h3>
+            <h3 className="text-lg font-medium text-gray-300 mb-4">Public Watch Parties</h3>
             {loadingWatchEvents ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[1, 2, 3].map(i => (
-                  <Card key={i} className="bg-[#120808]/5 border-white/10 animate-pulse">
+                  <Card key={i} className="bg-white/5 border-white/10 animate-pulse">
                     <CardContent className="p-4 space-y-3">
-                      <div className="h-6 bg-[#120808]/10 rounded w-3/4" />
-                      <div className="h-4 bg-[#120808]/10 rounded w-1/2" />
+                      <div className="h-6 bg-white/10 rounded w-3/4" />
+                      <div className="h-4 bg-white/10 rounded w-1/2" />
                     </CardContent>
                   </Card>
                 ))}
               </div>
             ) : watchEvents.length === 0 ? (
               <div className="text-center py-12">
-                <Video className="h-12 w-12 mx-auto text-[#A97142]/50 mb-4" />
-                <h3 className="text-lg font-medium text-[#A97142]/80">No watch parties yet</h3>
-                <p className="text-[#A97142]/60 mb-4">Be the first to create a watch party!</p>
+                <Video className="h-12 w-12 mx-auto text-gray-600 mb-4" />
+                <h3 className="text-lg font-medium text-gray-400">No watch parties yet</h3>
+                <p className="text-gray-500 mb-4">Be the first to create a watch party!</p>
                 <Button
                   onClick={() => setShowCreateWatchEvent(true)}
-                  className="bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                  className="bg-gradient-to-r from-pink-500 to-purple-600"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Create Watch Party
@@ -601,26 +601,26 @@ export default function CosmicEvents() {
                   >
                     <Card
                       data-testid={`card-watch-event-${event.id}`}
-                      className="bg-[#120808]/5 border-white/10 overflow-hidden hover:border-[#8B0000]/50 transition-all"
+                      className="bg-white/5 border-white/10 overflow-hidden hover:border-pink-500/50 transition-all"
                     >
                       <CardContent className="p-4 space-y-3">
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#8B0000] to-[#DC143C] flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
                               <Play className="h-5 w-5 text-white" />
                             </div>
                             <div>
                               <h4 className="font-semibold text-white line-clamp-1">
                                 {event.videoTitle || "Watch Party"}
                               </h4>
-                              <p className="text-xs text-[#A97142]/80">
+                              <p className="text-xs text-gray-400">
                                 by {event.host?.username || "Anonymous"}
                               </p>
                             </div>
                           </div>
                           <Badge className={event.visibility === "public" 
                             ? "bg-green-500/20 text-green-400" 
-                            : "bg-[#0A0505]0/20 text-[#A97142]/80"
+                            : "bg-gray-500/20 text-gray-400"
                           }>
                             {event.visibility === "public" ? (
                               <><Globe className="h-3 w-3 mr-1" /> Public</>
@@ -631,10 +631,10 @@ export default function CosmicEvents() {
                         </div>
                         
                         {event.description && (
-                          <p className="text-sm text-[#A97142]/80 line-clamp-2">{event.description}</p>
+                          <p className="text-sm text-gray-400 line-clamp-2">{event.description}</p>
                         )}
                         
-                        <div className="flex items-center gap-4 text-sm text-[#A97142]/80">
+                        <div className="flex items-center gap-4 text-sm text-gray-400">
                           {event.scheduledAt && (
                             <div className="flex items-center gap-1">
                               <Clock className="h-4 w-4" />
@@ -653,7 +653,7 @@ export default function CosmicEvents() {
                               <Button
                                 size="sm"
                                 onClick={() => setLocation(`/watch?code=${event.roomCode}`)}
-                                className="flex-1 bg-[#6B0000] hover:bg-[#4A0404]"
+                                className="flex-1 bg-purple-600 hover:bg-purple-700"
                               >
                                 Join Room
                               </Button>
@@ -661,7 +661,7 @@ export default function CosmicEvents() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => cancelWatchRsvpMutation.mutate(event.id)}
-                                className="border-[#8B0000]/50 text-[#DC143C] hover:bg-[#8B0000]/10"
+                                className="border-red-500/50 text-red-400 hover:bg-red-500/10"
                               >
                                 <X className="h-4 w-4" />
                               </Button>
@@ -671,7 +671,7 @@ export default function CosmicEvents() {
                               data-testid={`button-rsvp-watch-${event.id}`}
                               size="sm"
                               onClick={() => watchRsvpMutation.mutate(event.id)}
-                              className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+                              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
                               disabled={(event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity) || false}
                             >
                               {event.capacity && event.rsvpCount && event.rsvpCount >= event.capacity ? (
@@ -706,41 +706,41 @@ export default function CosmicEvents() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm text-[#A97142]/80 mb-1 block">YouTube Video URL</label>
+              <label className="text-sm text-gray-400 mb-1 block">YouTube Video URL</label>
               <Input
                 data-testid="input-watch-video-url"
                 placeholder="https://youtube.com/watch?v=..."
                 value={watchVideoUrl}
                 onChange={(e) => setWatchVideoUrl(e.target.value)}
-                className="bg-[#120808]/10 border-white/20 text-white"
+                className="bg-white/10 border-white/20 text-white"
               />
             </div>
             <div>
-              <label className="text-sm text-[#A97142]/80 mb-1 block">Event Title</label>
+              <label className="text-sm text-gray-400 mb-1 block">Event Title</label>
               <Input
                 data-testid="input-watch-title"
                 placeholder="Movie Night, Documentary Club, etc."
                 value={watchTitle}
                 onChange={(e) => setWatchTitle(e.target.value)}
-                className="bg-[#120808]/10 border-white/20 text-white"
+                className="bg-white/10 border-white/20 text-white"
               />
             </div>
             <div>
-              <label className="text-sm text-[#A97142]/80 mb-1 block">Description (optional)</label>
+              <label className="text-sm text-gray-400 mb-1 block">Description (optional)</label>
               <Textarea
                 data-testid="input-watch-description"
                 placeholder="What's this watch party about?"
                 value={watchDescription}
                 onChange={(e) => setWatchDescription(e.target.value)}
-                className="bg-[#120808]/10 border-white/20 text-white"
+                className="bg-white/10 border-white/20 text-white"
                 rows={2}
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-[#A97142]/80 mb-1 block">Visibility</label>
+                <label className="text-sm text-gray-400 mb-1 block">Visibility</label>
                 <Select value={watchVisibility} onValueChange={setWatchVisibility}>
-                  <SelectTrigger className="bg-[#120808]/10 border-white/20 text-white" data-testid="select-watch-visibility">
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white" data-testid="select-watch-visibility">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -750,7 +750,7 @@ export default function CosmicEvents() {
                 </Select>
               </div>
               <div>
-                <label className="text-sm text-[#A97142]/80 mb-1 block">Max Capacity</label>
+                <label className="text-sm text-gray-400 mb-1 block">Max Capacity</label>
                 <Input
                   data-testid="input-watch-capacity"
                   type="number"
@@ -758,25 +758,25 @@ export default function CosmicEvents() {
                   max="50"
                   value={watchCapacity}
                   onChange={(e) => setWatchCapacity(e.target.value)}
-                  className="bg-[#120808]/10 border-white/20 text-white"
+                  className="bg-white/10 border-white/20 text-white"
                 />
               </div>
             </div>
             <div>
-              <label className="text-sm text-[#A97142]/80 mb-1 block">Scheduled Time</label>
+              <label className="text-sm text-gray-400 mb-1 block">Scheduled Time</label>
               <Input
                 data-testid="input-watch-scheduled-at"
                 type="datetime-local"
                 value={watchScheduledAt}
                 onChange={(e) => setWatchScheduledAt(e.target.value)}
-                className="bg-[#120808]/10 border-white/20 text-white"
+                className="bg-white/10 border-white/20 text-white"
               />
             </div>
             <Button
               data-testid="button-submit-watch-event"
               onClick={handleCreateWatchEvent}
               disabled={!watchVideoUrl || !watchScheduledAt || createWatchEventMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#8B0000] to-[#DC143C]"
+              className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
             >
               {createWatchEventMutation.isPending ? "Creating..." : "Create Watch Party"}
             </Button>
@@ -799,7 +799,7 @@ export default function CosmicEvents() {
 
               <DialogHeader>
                 <DialogTitle className="text-2xl">{selectedEvent.name}</DialogTitle>
-                <DialogDescription className="text-[#A97142]/80">
+                <DialogDescription className="text-gray-400">
                   {selectedEvent.venue} • {selectedEvent.city}, {selectedEvent.state}
                 </DialogDescription>
               </DialogHeader>
@@ -820,7 +820,7 @@ export default function CosmicEvents() {
                 </div>
 
                 {selectedEvent.description && (
-                  <p className="text-[#A97142]">{selectedEvent.description}</p>
+                  <p className="text-gray-300">{selectedEvent.description}</p>
                 )}
 
                 <div className="flex items-center gap-3">
@@ -828,8 +828,8 @@ export default function CosmicEvents() {
                     data-testid={`button-rsvp-modal-${selectedEvent.id}`}
                     onClick={() => handleRsvp(selectedEvent)}
                     className={isRsvped(selectedEvent.id)
-                      ? "bg-[#8B0000] hover:bg-[#4A0404]"
-                      : "bg-[#120808]/10 hover:bg-[#120808]/20"
+                      ? "bg-[#F04D98] hover:bg-[#d4427f]"
+                      : "bg-white/10 hover:bg-white/20"
                     }
                   >
                     {isRsvped(selectedEvent.id) ? (
@@ -858,24 +858,24 @@ export default function CosmicEvents() {
                 {isRsvped(selectedEvent.id) && (
                   <div className="border-t border-white/10 pt-6">
                     <div className="flex items-center gap-2 mb-4">
-                      <Users className="h-5 w-5 text-[#8B0000]" />
+                      <Users className="h-5 w-5 text-[#F04D98]" />
                       <h3 className="text-lg font-semibold">Compatible Matches Going</h3>
                     </div>
 
                     {!preferences?.shareEventInterest ? (
-                      <div className="bg-[#120808]/5 rounded-lg p-4 text-center">
-                        <p className="text-[#A97142]/80 mb-3">Enable event visibility to see compatible matches</p>
+                      <div className="bg-white/5 rounded-lg p-4 text-center">
+                        <p className="text-gray-400 mb-3">Enable event visibility to see compatible matches</p>
                         <Button
                           size="sm"
                           onClick={() => updatePrefsMutation.mutate({ shareEventInterest: true })}
-                          className="bg-[#8B0000] hover:bg-[#4A0404]"
+                          className="bg-[#F04D98] hover:bg-[#d4427f]"
                         >
                           Enable Visibility
                         </Button>
                       </div>
                     ) : compatibleAttendees.length === 0 ? (
-                      <div className="bg-[#120808]/5 rounded-lg p-4 text-center">
-                        <p className="text-[#A97142]/80">No visible matches yet. Be the first to RSVP!</p>
+                      <div className="bg-white/5 rounded-lg p-4 text-center">
+                        <p className="text-gray-400">No visible matches yet. Be the first to RSVP!</p>
                       </div>
                     ) : (
                       <div className="space-y-3">
@@ -884,11 +884,11 @@ export default function CosmicEvents() {
                             key={match.user.id}
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
-                            className="flex items-center gap-4 p-3 bg-[#120808]/5 rounded-lg hover:bg-[#120808]/10 transition-colors"
+                            className="flex items-center gap-4 p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
                           >
-                            <Avatar className="h-12 w-12 border-2 border-[#8B0000]/50">
+                            <Avatar className="h-12 w-12 border-2 border-[#F04D98]/50">
                               <AvatarImage src={match.user.profileImageUrl || undefined} />
-                              <AvatarFallback className="bg-gradient-to-br from-[#8B0000] to-[#8B0000]">
+                              <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-500">
                                 {(match.user.username?.[0] || "?").toUpperCase()}
                               </AvatarFallback>
                             </Avatar>
@@ -902,11 +902,11 @@ export default function CosmicEvents() {
                                   {match.compatibilityScore}%
                                 </Badge>
                               </div>
-                              <p className="text-sm text-[#A97142]/80 truncate">{match.astroMatch}</p>
-                              <p className="text-xs text-[#8B0000]">{match.matchReason}</p>
+                              <p className="text-sm text-gray-400 truncate">{match.astroMatch}</p>
+                              <p className="text-xs text-[#F04D98]">{match.matchReason}</p>
                             </div>
 
-                            <Sparkles className="h-5 w-5 text-[#8B0000] flex-shrink-0" />
+                            <Sparkles className="h-5 w-5 text-[#F04D98] flex-shrink-0" />
                           </motion.div>
                         ))}
                       </div>
@@ -932,7 +932,7 @@ export default function CosmicEvents() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Share Event Interest</p>
-                <p className="text-sm text-[#A97142]/80">Let compatible users see you're attending events</p>
+                <p className="text-sm text-gray-400">Let compatible users see you're attending events</p>
               </div>
               <Switch
                 data-testid="switch-share-interest"
@@ -944,7 +944,7 @@ export default function CosmicEvents() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-medium">Show Only Compatible</p>
-                <p className="text-sm text-[#A97142]/80">Filter matches by minimum compatibility score</p>
+                <p className="text-sm text-gray-400">Filter matches by minimum compatibility score</p>
               </div>
               <Switch
                 data-testid="switch-only-compatible"
@@ -962,7 +962,7 @@ export default function CosmicEvents() {
                 onChange={(e) => updatePrefsMutation.mutate({ minCompatibilityScore: parseInt(e.target.value) })}
                 min={0}
                 max={100}
-                className="bg-[#120808]/5 border-white/10 w-32"
+                className="bg-white/5 border-white/10 w-32"
               />
             </div>
 
@@ -973,7 +973,7 @@ export default function CosmicEvents() {
                 value={preferences?.preferredCity || ""}
                 onChange={(e) => updatePrefsMutation.mutate({ preferredCity: e.target.value })}
                 placeholder="e.g., Los Angeles"
-                className="bg-[#120808]/5 border-white/10"
+                className="bg-white/5 border-white/10"
               />
             </div>
           </div>
