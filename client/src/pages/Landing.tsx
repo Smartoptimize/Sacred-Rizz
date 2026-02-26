@@ -34,7 +34,7 @@ export default function Landing() {
           >
             <Sparkles className="h-6 sm:h-8 w-6 sm:w-8 text-[#F04D98]" aria-hidden="true" />
           </motion.div>
-          <span className="text-xl sm:text-2xl font-display font-bold bg-gradient-to-r from-[#F04D98] via-[#F7CED7] to-[#F04D98] bg-clip-text text-transparent">
+          <span className="text-xl sm:text-2xl font-display font-bold text-[#F04D98]">
             Sacred Rizz
           </span>
         </motion.div>
@@ -61,7 +61,7 @@ export default function Landing() {
           >
             <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold mb-4 sm:mb-6 leading-tight hero-text">
               Confidence Is Trained{" "}
-              <span className="bg-gradient-to-r from-[#F04D98] via-[#F7CED7] to-[#F04D98] bg-clip-text text-transparent">
+              <span className="text-[#F04D98]">
                 in the Dark.
               </span>
             </h1>
@@ -81,7 +81,7 @@ export default function Landing() {
                 <Button 
                   data-testid="button-get-started"
                   size="lg" 
-                  className="bg-gradient-to-r from-[#F04D98] to-[#d4427f] hover:from-[#d4427f] hover:to-[#F04D98] text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
+                  className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-8 sm:px-12 py-5 sm:py-7 text-base sm:text-lg font-semibold touch-manipulation active:scale-95 transition-transform"
                   style={{ borderRadius: '28px' }}
                 >
                   Enter Sacred Rizz
@@ -355,7 +355,7 @@ export default function Landing() {
                     <Button 
                       data-testid="button-enter-final"
                       size="lg" 
-                      className="bg-gradient-to-r from-[#F04D98] to-[#d4427f] hover:from-[#d4427f] hover:to-[#F04D98] text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
+                      className="bg-[#F04D98] hover:bg-[#d4427f] text-white px-10 sm:px-14 py-6 sm:py-8 text-lg sm:text-xl font-semibold touch-manipulation active:scale-95 transition-transform"
                       style={{ borderRadius: '32px' }}
                     >
                       Enter Sacred Rizz
