@@ -84,8 +84,8 @@ const LOVE_LANGUAGE_NAMES: Record<string, string> = {
 
 function CosmicBadge({ label, value, color = "pink" }: { label: string; value: string; color?: string }) {
   const colors: Record<string, string> = {
-    pink: "from-[#F04D98]/20 to-purple-600/20 border-[#F04D98]/30 text-[#F04D98]",
-    purple: "from-purple-600/20 to-indigo-600/20 border-purple-500/30 text-purple-400",
+    pink: "from-[#F04D98]/20 to-rose-600/20 border-[#F04D98]/30 text-[#F04D98]",
+    purple: "from-rose-600/20 to-indigo-600/20 border-rose-500/30 text-rose-400",
     amber: "from-amber-600/20 to-yellow-600/20 border-amber-500/30 text-amber-400",
     blue: "from-blue-600/20 to-cyan-600/20 border-blue-500/30 text-blue-400",
     green: "from-emerald-600/20 to-green-600/20 border-emerald-500/30 text-emerald-400",
@@ -214,7 +214,7 @@ function ProfileCard({ title, icon: Icon, children, completed }: {
       <div className="relative p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
               <Icon className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
@@ -437,7 +437,7 @@ export default function Profile() {
         style={{ borderRadius: '24px' }}
       >
         <img src={moonImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/50" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 50% 50%, rgba(240, 77, 152, 0.25) 0%, transparent 60%)' }}
@@ -463,7 +463,7 @@ export default function Profile() {
                 isUploading={isUploadingPhoto}
                 trigger={
                   <button
-                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-r from-[#F04D98] to-purple-600 flex items-center justify-center border-2 border-[#0B0714] hover:scale-110 transition-transform cursor-pointer"
+                    className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-gradient-to-r from-[#F04D98] to-rose-600 flex items-center justify-center border-2 border-[#0D0208] hover:scale-110 transition-transform cursor-pointer"
                     data-testid="button-change-photo"
                   >
                     <Camera className="w-4 h-4 text-white" />
@@ -520,12 +520,12 @@ export default function Profile() {
                     {user.username || user.firstName || "Mysterious Soul"}
                   </h1>
                   {(user as any).title && (
-                    <Badge className="bg-gradient-to-r from-[#F04D98]/30 to-purple-600/30 border-[#F04D98]/50 text-[#F04D98]">
+                    <Badge className="bg-gradient-to-r from-[#F04D98]/30 to-rose-600/30 border-[#F04D98]/50 text-[#F04D98]">
                       {(user as any).title}
                     </Badge>
                   )}
                   {personalityProfile?.nickname && (
-                    <Badge className="bg-gradient-to-r from-purple-600/30 to-indigo-600/30 border-purple-500/50 text-purple-400">
+                    <Badge className="bg-gradient-to-r from-rose-600/30 to-indigo-600/30 border-rose-500/50 text-rose-400">
                       <Sparkles className="w-3 h-3 mr-1" />
                       {personalityProfile.nickname}
                     </Badge>
@@ -574,7 +574,7 @@ export default function Profile() {
                 disabled={followMutation.isPending}
                 className={isFollowing 
                   ? "bg-white/10 text-white hover:bg-white/20" 
-                  : "bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                  : "bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700"
                 }
                 data-testid="button-follow"
               >
@@ -653,7 +653,7 @@ export default function Profile() {
                 <Button
                   onClick={() => saveBirthDataMutation.mutate()}
                   disabled={saveBirthDataMutation.isPending || calculateProfileMutation.isPending || (!birthDate && !personalityProfile?.birthData?.birthDate)}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  className="bg-gradient-to-r from-[#F04D98] to-rose-600"
                   data-testid="button-save-birth"
                 >
                   {(saveBirthDataMutation.isPending || calculateProfileMutation.isPending) ? (
@@ -737,7 +737,7 @@ export default function Profile() {
 
           {hasHD && (
             <ProfileCard title="Human Design" icon={Zap} completed>
-              <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center mb-4">
+              <div className="bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 rounded-xl p-6 text-center mb-4">
                 <div className="text-4xl mb-2">✨</div>
                 <div className="text-2xl font-bold text-white mb-1">{personalityProfile!.humanDesign!.type}</div>
                 {personalityProfile!.humanDesign!.profile && (
@@ -819,7 +819,7 @@ export default function Profile() {
           <ProfileCard title="MBTI Type" icon={Brain} completed={mbti?.quizCompleted}>
             {mbti?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">{mbti.primaryType}</div>
                   <div className="text-gray-400 text-sm">Verified through assessment</div>
                 </div>
@@ -833,7 +833,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Discover your personality type through a 20-question assessment.</p>
-                <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-mbti">
+                <Button onClick={() => setActiveQuiz("mbti")} className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600" data-testid="button-take-mbti">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (5 min)
                 </Button>
@@ -849,7 +849,7 @@ export default function Profile() {
           <ProfileCard title="Enneagram Type" icon={Heart} completed={enneagram?.quizCompleted}>
             {enneagram?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 rounded-xl p-6 text-center">
                   <div className="text-4xl font-bold text-white mb-2">Type {enneagram.primaryType}</div>
                   <div className="text-[#F04D98]">{ENNEAGRAM_NAMES[enneagram.primaryType]}</div>
                 </div>
@@ -863,7 +863,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Uncover your core motivations through a 27-question assessment.</p>
-                <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-enneagram">
+                <Button onClick={() => setActiveQuiz("enneagram")} className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600" data-testid="button-take-enneagram">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (7 min)
                 </Button>
@@ -879,7 +879,7 @@ export default function Profile() {
           <ProfileCard title="Love Language" icon={Heart} completed={loveLang?.quizCompleted}>
             {loveLang?.quizCompleted ? (
               <div className="space-y-4">
-                <div className="bg-gradient-to-br from-[#F04D98]/30 to-purple-600/30 rounded-xl p-6 text-center">
+                <div className="bg-gradient-to-br from-[#F04D98]/30 to-rose-600/30 rounded-xl p-6 text-center">
                   <div className="text-4xl mb-2">💕</div>
                   <div className="text-2xl font-bold text-white mb-1">{LOVE_LANGUAGE_NAMES[loveLang.primaryType]}</div>
                 </div>
@@ -893,7 +893,7 @@ export default function Profile() {
             ) : isOwnProfile ? (
               <div className="space-y-4">
                 <p className="text-gray-400 text-sm">Discover how you give and receive love through 30 paired questions.</p>
-                <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600" data-testid="button-take-love">
+                <Button onClick={() => setActiveQuiz("love_languages")} className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600" data-testid="button-take-love">
                   <Play className="w-4 h-4 mr-2" />
                   Take Test (8 min)
                 </Button>
@@ -924,7 +924,7 @@ export default function Profile() {
                   className="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="text-3xl font-bold bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent">
+                    <div className="text-3xl font-bold bg-gradient-to-r from-[#F04D98] to-rose-400 bg-clip-text text-transparent">
                       {score.score}
                     </div>
                     <div>
@@ -937,7 +937,7 @@ export default function Profile() {
                   <div className="flex gap-2 text-xs">
                     <span className="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">C: {score.confidence}</span>
                     <span className="bg-pink-500/20 text-pink-400 px-2 py-1 rounded">W: {score.warmth}</span>
-                    <span className="bg-purple-500/20 text-purple-400 px-2 py-1 rounded">P: {score.playfulness}</span>
+                    <span className="bg-rose-500/20 text-rose-400 px-2 py-1 rounded">P: {score.playfulness}</span>
                   </div>
                 </motion.div>
               ))}
@@ -987,7 +987,7 @@ function ImageStatBox({ image, value, label }: { image: string; value: number; l
       style={{ borderRadius: '16px' }}
     >
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0D0208]/95 via-[#0D0208]/60 to-[#0D0208]/30" />
       <motion.div
         className="absolute inset-0"
         style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}

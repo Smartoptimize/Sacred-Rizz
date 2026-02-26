@@ -25,7 +25,7 @@ export default function PatternReading() {
 
   if (isLoading) {
     return (
-      <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 animate-pulse">
+      <Card className="bg-gradient-to-br from-rose-900/30 to-indigo-900/30 border-rose-500/30 animate-pulse">
         <CardContent className="p-6 h-48" />
       </Card>
     );
@@ -39,12 +39,12 @@ export default function PatternReading() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
-      <Card className="bg-gradient-to-br from-purple-900/30 to-indigo-900/30 border-purple-500/30 overflow-hidden">
+      <Card className="bg-gradient-to-br from-rose-900/30 to-indigo-900/30 border-rose-500/30 overflow-hidden">
         <CardContent className="p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5 text-purple-400" />
+            <Sparkles className="w-5 h-5 text-rose-400" />
             <h3 className="text-lg font-semibold text-white">Your Pattern Today</h3>
-            <span className="ml-auto text-sm text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded-full">
+            <span className="ml-auto text-sm text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded-full">
               {reading.cosmicMood}
             </span>
           </div>

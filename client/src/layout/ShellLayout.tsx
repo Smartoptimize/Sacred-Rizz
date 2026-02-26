@@ -40,7 +40,7 @@ const desktopBottomNavItems = [
 ];
 
 const desktopMoreMenuItems = [
-  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", isPro: true },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-rose-400", isPro: true },
 ];
 
 const mobileNavItems = [
@@ -51,7 +51,7 @@ const mobileNavItems = [
 const mobileMenuItems = [
   { href: "/profile", label: "My Profile", icon: User, color: "text-gray-300", category: "Account" },
   { href: "/journey", label: "My Journey", icon: Compass, color: "text-[#F04D98]", category: "Journey" },
-  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-purple-400", category: "Pro", isPro: true },
+  { href: "/premium/saphira-coach", label: "Saphira Coach", icon: Bot, color: "text-rose-400", category: "Pro", isPro: true },
 ];
 
 export default function ShellLayout({ children }: { children: React.ReactNode }) {
@@ -63,7 +63,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
   useWebSocket();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] text-white relative overflow-hidden">
       <AuroraBackground className="opacity-60" />
       <EmberGlow />
       <ParticleField count={25} />
@@ -78,7 +78,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                 size="sm"
                 className={`px-2 md:px-3 py-1.5 md:py-2 rounded-xl font-semibold transition-all shadow-lg ${
                   location === "/" 
-                    ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                    ? "bg-gradient-to-r from-[#F04D98] to-rose-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
                     : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                 }`}
               >
@@ -133,7 +133,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     variant="ghost"
                     className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        ? "bg-gradient-to-r from-[#F04D98] to-rose-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
                         : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >
@@ -163,12 +163,12 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         <ChevronDown className="h-3 w-3 text-amber-400" />
                       </motion.button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+                    <DropdownMenuContent className="w-56 bg-[#1A0A12] border-white/10" align="end">
                       <Link href="/profile">
                         <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="mobile-pro-profile">
                           <Avatar className="h-6 w-6 mr-2 border border-[#F04D98]/50">
                             <AvatarImage src={user?.profileImageUrl || undefined} />
-                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-xs font-bold">
+                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600 text-white text-xs font-bold">
                               {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -228,12 +228,12 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                         <ChevronDown className="h-3 w-3 text-amber-400" />
                       </motion.button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56 bg-[#151320] border-white/10" align="end">
+                    <DropdownMenuContent className="w-56 bg-[#1A0A12] border-white/10" align="end">
                       <Link href="/profile">
                         <DropdownMenuItem className="cursor-pointer hover:bg-white/10 focus:bg-white/10" data-testid="desktop-pro-profile">
                           <Avatar className="h-6 w-6 mr-2 border border-[#F04D98]/50">
                             <AvatarImage src={user?.profileImageUrl || undefined} />
-                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-purple-600 text-white text-xs font-bold">
+                            <AvatarFallback className="bg-gradient-to-br from-[#F04D98] to-rose-600 text-white text-xs font-bold">
                               {(user?.firstName?.[0] || user?.email?.[0] || "U").toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -281,7 +281,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
               </>
             ) : (
               <a href="/api/login">
-                <Button data-testid="button-login" className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-500 text-white font-medium">
+                <Button data-testid="button-login" className="bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-500 text-white font-medium">
                   Sign In
                 </Button>
               </a>
@@ -318,7 +318,7 @@ export default function ShellLayout({ children }: { children: React.ReactNode })
                     variant="ghost"
                     className={`px-4 py-2.5 rounded-xl font-semibold transition-all shadow-lg ${
                       isActive 
-                        ? "bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
+                        ? "bg-gradient-to-r from-[#F04D98] to-rose-600 text-white border-2 border-[#F04D98]/60 shadow-[#F04D98]/30" 
                         : "bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 hover:border-white/40 hover:shadow-xl"
                     }`}
                   >

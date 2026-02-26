@@ -52,7 +52,7 @@ interface Mentorship {
 const specialtyColors: Record<string, string> = {
   confidence: "from-amber-500 to-orange-500",
   conversation: "from-pink-500 to-rose-500",
-  authenticity: "from-purple-500 to-indigo-500",
+  authenticity: "from-rose-500 to-indigo-500",
   dating: "from-red-500 to-pink-500",
   charisma: "from-cyan-500 to-blue-500",
   presence: "from-green-500 to-emerald-500",
@@ -67,7 +67,7 @@ function MentorCard({
   onConnect: () => void;
   isConnecting: boolean;
 }) {
-  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-purple-500 to-pink-500";
+  const gradient = specialtyColors[mentor.specialty?.toLowerCase()] || "from-rose-500 to-pink-500";
 
   return (
     <motion.div
@@ -346,7 +346,7 @@ export default function Mentorship() {
           >
             <Link href="/coach">
               <Button
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg"
+                className="bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white shadow-lg"
                 data-testid="link-coach-portal"
               >
                 <Crown className="w-4 h-4 mr-2" />
@@ -430,7 +430,7 @@ export default function Mentorship() {
                       </p>
                       <Button
                         onClick={() => setActiveTab("find")}
-                        className="bg-gradient-to-r from-purple-500 to-pink-500"
+                        className="bg-gradient-to-r from-rose-500 to-pink-500"
                       >
                         Find a Mentor
                       </Button>
@@ -447,7 +447,7 @@ export default function Mentorship() {
                     </p>
                     <Button
                       onClick={() => window.location.href = "/api/login"}
-                      className="bg-gradient-to-r from-pink-500 to-purple-500"
+                      className="bg-gradient-to-r from-pink-500 to-rose-500"
                     >
                       Sign In
                     </Button>

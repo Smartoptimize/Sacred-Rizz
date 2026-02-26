@@ -129,8 +129,8 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0B0714] flex flex-col">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#F04D98]/10 via-purple-900/20 to-transparent" />
+    <div className="fixed inset-0 z-50 bg-[#0D0208] flex flex-col">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#F04D98]/10 via-rose-900/20 to-transparent" />
       
       <div className="relative z-10 flex flex-col h-full">
         <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -169,7 +169,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 className="w-full max-w-lg"
               >
                 <div className="text-center mb-8">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center text-2xl font-bold">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center text-2xl font-bold">
                     {currentIndex + 1}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-white leading-relaxed">
@@ -227,13 +227,13 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center"
               >
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
                   <Sparkles className="w-12 h-12 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2">
                   {config.resultPrefix}
                 </h3>
-                <div className="text-4xl font-bold text-glow-strong bg-gradient-to-r from-[#F04D98] to-purple-400 bg-clip-text text-transparent mb-4">
+                <div className="text-4xl font-bold text-glow-strong bg-gradient-to-r from-[#F04D98] to-rose-400 bg-clip-text text-transparent mb-4">
                   {resultName}
                 </div>
                 <p className="text-gray-400 mb-8">
@@ -241,7 +241,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 </p>
                 <Button
                   onClick={onClose}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                  className="bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700"
                   data-testid="button-finish-quiz"
                 >
                   <Check className="w-4 h-4 mr-2" />
@@ -270,7 +270,7 @@ export default function QuizWizard({ framework, onComplete, onClose }: QuizWizar
                 <Button
                   onClick={handleComplete}
                   disabled={isSubmitting}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                  className="bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700"
                   data-testid="button-submit-quiz"
                 >
                   {isSubmitting ? (

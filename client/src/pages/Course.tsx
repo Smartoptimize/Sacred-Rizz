@@ -95,7 +95,7 @@ export default function Course() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-[#F04D98] border-t-transparent rounded-full animate-spin" />
           <p className="text-[#F04D98] animate-pulse">Loading course...</p>
@@ -146,7 +146,7 @@ export default function Course() {
                       ? "bg-gray-900/50 opacity-60 border-gray-700" 
                       : isCompleted
                         ? "bg-gradient-to-br from-green-900/30 to-green-800/20 border-green-500/50 hover:border-green-400"
-                        : "bg-gradient-to-br from-[#151320] to-[#1a1528] border-[#F04D98]/30 hover:border-[#F04D98]"
+                        : "bg-gradient-to-br from-[#1A0A12] to-[#1a1528] border-[#F04D98]/30 hover:border-[#F04D98]"
                   }`}
                   onClick={() => !isLocked && setSelectedLevel(level)}
                   data-testid={`card-course-level-${level.levelNumber}`}
@@ -223,7 +223,7 @@ export default function Course() {
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-[#151320] border border-[#F04D98]/30 rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto"
+                className="bg-[#1A0A12] border border-[#F04D98]/30 rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto"
                 onClick={e => e.stopPropagation()}
               >
                 <div 

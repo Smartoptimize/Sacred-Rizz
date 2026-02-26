@@ -30,11 +30,11 @@ function NotificationItem({
     switch (type) {
       case "follow": return <Users className="h-5 w-5 text-blue-400" />;
       case "reaction": return <Heart className="h-5 w-5 text-pink-400" />;
-      case "comment": return <MessageCircle className="h-5 w-5 text-purple-400" />;
+      case "comment": return <MessageCircle className="h-5 w-5 text-rose-400" />;
       case "challenge": return <Flame className="h-5 w-5 text-orange-400" />;
       case "challenge_won": return <Trophy className="h-5 w-5 text-yellow-400" />;
       case "achievement": return <Star className="h-5 w-5 text-amber-400" />;
-      case "club_invite": return <Crown className="h-5 w-5 text-purple-400" />;
+      case "club_invite": return <Crown className="h-5 w-5 text-rose-400" />;
       case "level_up": return <TrendingUp className="h-5 w-5 text-green-400" />;
       case "weekly_challenge": return <Calendar className="h-5 w-5 text-cyan-400" />;
       default: return <Sparkles className="h-5 w-5 text-pink-400" />;
@@ -77,12 +77,12 @@ function NotificationItem({
           {notification.actor ? (
             <Avatar className="h-10 w-10 border border-white/20">
               <AvatarImage src={notification.actor.profileImageUrl || undefined} />
-              <AvatarFallback className="bg-gradient-to-br from-pink-500 to-purple-600 text-white">
+              <AvatarFallback className="bg-gradient-to-br from-pink-500 to-rose-600 text-white">
                 {(notification.actor.firstName?.[0] || "?").toUpperCase()}
               </AvatarFallback>
             </Avatar>
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
               {getIcon(notification.type)}
             </div>
           )}
@@ -172,7 +172,7 @@ export default function NotificationCenter() {
         </Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="w-full sm:w-96 bg-[#151320] border-white/10 p-0">
+      <SheetContent side="right" className="w-full sm:w-96 bg-[#1A0A12] border-white/10 p-0">
         <SheetHeader className="p-4 border-b border-white/10">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-white flex items-center gap-2">

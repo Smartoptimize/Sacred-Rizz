@@ -118,7 +118,7 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 border-purple-500/30">
+      <DialogContent className="sm:max-w-md bg-gradient-to-br from-gray-900 via-rose-900/20 to-gray-900 border-rose-500/30">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl text-glow">
             <Crown className="w-6 h-6 text-amber-400" />
@@ -133,8 +133,8 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
             animate={{ opacity: 1, y: 0 }}
           >
             <div className="flex items-center justify-center gap-2 mb-2">
-              <Users className="w-5 h-5 text-purple-400" />
-              <span className="text-sm text-purple-300">Total Referrals</span>
+              <Users className="w-5 h-5 text-rose-400" />
+              <span className="text-sm text-rose-300">Total Referrals</span>
             </div>
             <div className="text-4xl font-bold text-glow">
               {referralData?.referralCount || 0}
@@ -161,20 +161,20 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
           </div>
 
           <div className="space-y-2">
-            <Label className="text-purple-300">Your Referral Code</Label>
+            <Label className="text-rose-300">Your Referral Code</Label>
             <div className="flex gap-2">
               <div className="flex-1 relative">
                 <Input
                   value={referralData?.referralCode || "Loading..."}
                   readOnly
-                  className="bg-gray-800/50 border-purple-500/30 text-center text-lg font-mono tracking-widest"
+                  className="bg-gray-800/50 border-rose-500/30 text-center text-lg font-mono tracking-widest"
                   data-testid="referral-code-display"
                 />
               </div>
               <Button
                 onClick={copyToClipboard}
                 variant="outline"
-                className="border-purple-500/30 hover:bg-purple-500/20"
+                className="border-rose-500/30 hover:bg-rose-500/20"
                 data-testid="button-copy-referral"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -184,21 +184,21 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
 
           <Button
             onClick={shareReferral}
-            className="w-full glow-pulse bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500"
+            className="w-full glow-pulse bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500"
             data-testid="button-share-referral"
           >
             <Share2 className="w-4 h-4 mr-2" />
             Share & Invite Friends
           </Button>
 
-          <div className="border-t border-purple-500/20 pt-4 space-y-2">
-            <Label className="text-purple-300">Have a referral code?</Label>
+          <div className="border-t border-rose-500/20 pt-4 space-y-2">
+            <Label className="text-rose-300">Have a referral code?</Label>
             <div className="flex gap-2">
               <Input
                 value={referralInput}
                 onChange={(e) => setReferralInput(e.target.value.toUpperCase())}
                 placeholder="Enter code"
-                className="bg-gray-800/50 border-purple-500/30 font-mono tracking-widest"
+                className="bg-gray-800/50 border-rose-500/30 font-mono tracking-widest"
                 data-testid="input-referral-code"
               />
               <Button
@@ -220,7 +220,7 @@ export function InviteModal({ open, onOpenChange }: InviteModalProps) {
                 exit={{ opacity: 0, height: 0 }}
                 className="space-y-2"
               >
-                <Label className="text-purple-300">Recent Referrals</Label>
+                <Label className="text-rose-300">Recent Referrals</Label>
                 <div className="max-h-32 overflow-y-auto space-y-1">
                   {referralData.referrals.slice(0, 5).map((ref: any) => (
                     <div

@@ -74,7 +74,7 @@ function ClubChat({
                 >
                   <Avatar className="h-8 w-8 border border-white/20 flex-shrink-0">
                     <AvatarImage src={msg.user?.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-purple-500 text-white text-xs">
+                    <AvatarFallback className="bg-rose-500 text-white text-xs">
                       {(msg.user?.firstName?.[0] || "?").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -84,7 +84,7 @@ function ClubChat({
                     </p>
                     <div className={`rounded-2xl px-4 py-2 ${
                       isOwn 
-                        ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white' 
+                        ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white' 
                         : 'bg-white/10 text-white'
                     }`}>
                       <p className="text-sm">{msg.content}</p>
@@ -265,7 +265,7 @@ function ClubDetailView({
                 >
                   <Avatar className="h-10 w-10 border border-white/20">
                     <AvatarImage src={member.profileImageUrl || undefined} />
-                    <AvatarFallback className="bg-purple-500 text-white">
+                    <AvatarFallback className="bg-rose-500 text-white">
                       {(member.firstName?.[0] || "?").toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
@@ -279,7 +279,7 @@ function ClubDetailView({
                     {member.id === club.ownerId && (
                       <Crown className="h-4 w-4 text-yellow-400" />
                     )}
-                    <span className="text-xs text-purple-400 bg-purple-500/20 px-2 py-1 rounded-full">
+                    <span className="text-xs text-rose-400 bg-rose-500/20 px-2 py-1 rounded-full">
                       Lvl {member.level || 1}
                     </span>
                   </div>
@@ -339,7 +339,7 @@ function ClubDetailView({
                     </div>
                     <Avatar className="h-8 w-8 border border-white/20">
                       <AvatarImage src={member.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-purple-500 text-white text-xs">
+                      <AvatarFallback className="bg-rose-500 text-white text-xs">
                         {(member.firstName?.[0] || "?").toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -436,7 +436,7 @@ export default function Clubs() {
         style={{ borderRadius: '24px' }}
       >
         <img src={toastImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(236, 72, 153, 0.3) 0%, transparent 50%)' }}
@@ -461,7 +461,7 @@ export default function Clubs() {
                 Create Club
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#151320] border-white/10">
+            <DialogContent className="bg-[#1A0A12] border-white/10">
               <DialogHeader>
                 <DialogTitle className="text-white">Create a New Club</DialogTitle>
               </DialogHeader>
@@ -557,7 +557,7 @@ export default function Clubs() {
                         e.stopPropagation();
                         setSelectedClub(club);
                       }}
-                      className="bg-purple-500 hover:bg-purple-600"
+                      className="bg-rose-500 hover:bg-rose-600"
                     >
                       Enter
                     </Button>

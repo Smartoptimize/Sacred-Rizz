@@ -177,7 +177,7 @@ export default function SaphiraOnboarding() {
       <div className="flex-1 flex flex-col max-w-2xl mx-auto w-full">
         <div className="p-4 text-center border-b border-gray-800/30">
           <div className="flex items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <span className="text-lg font-display font-bold text-white">Saphira</span>
@@ -203,7 +203,7 @@ export default function SaphiraOnboarding() {
                 >
                   {message.role === "saphira" && (
                     <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
                         <Sparkles className="h-3 w-3 text-white" />
                       </div>
                       <span className="text-xs font-medium text-[#F04D98]">Saphira</span>
@@ -239,7 +239,7 @@ export default function SaphiraOnboarding() {
               animate={{ opacity: 1 }}
               className="flex items-center gap-2 text-gray-400"
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
                 <Sparkles className="h-4 w-4 text-white" />
               </div>
               <div className="flex gap-1">
@@ -258,7 +258,7 @@ export default function SaphiraOnboarding() {
             <Button
               onClick={handleContinue}
               disabled={saveProfileMutation.isPending}
-              className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90 py-6 text-lg"
+              className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:opacity-90 py-6 text-lg"
               data-testid="button-continue"
             >
               {saveProfileMutation.isPending ? (

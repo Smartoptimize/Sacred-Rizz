@@ -342,7 +342,7 @@ export default function SpeedDates() {
             This protects both you and your future matches.
           </p>
           
-          <div className="bg-[#151320]/5 rounded-2xl p-6 mb-6 border border-white/10">
+          <div className="bg-[#1A0A12]/5 rounded-2xl p-6 mb-6 border border-white/10">
             <div className="space-y-6">
               {/* Sessions Progress */}
               <div>
@@ -409,7 +409,7 @@ export default function SpeedDates() {
     const currentPrompt = prompts[currentPromptIndex];
     
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0B0714] to-[#0a0a1a] z-50" data-testid="speed-date-active">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#1a0a1a] via-[#0D0208] to-[#0a0a1a] z-50" data-testid="speed-date-active">
         {/* Romantic ambient lighting */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
@@ -437,7 +437,7 @@ export default function SpeedDates() {
             </div>
             <Progress 
               value={(dateTimer / ((mySession.duration || 180) + (mySession.extendedDuration || 0))) * 100} 
-              className="h-2 bg-[#151320]"
+              className="h-2 bg-[#1A0A12]"
             />
           </div>
         </div>
@@ -451,7 +451,7 @@ export default function SpeedDates() {
             className="relative w-full max-w-2xl mb-8"
           >
             {/* Remote Video (Main) */}
-            <div className="relative aspect-[4/3] bg-[#0B0714] rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-xl shadow-[#F04D98]/20">
+            <div className="relative aspect-[4/3] bg-[#0D0208] rounded-2xl overflow-hidden border-2 border-[#F04D98]/30 shadow-xl shadow-[#F04D98]/20">
               {remoteVideoTrack ? (
                 <div
                   ref={remoteVideoRef}
@@ -498,7 +498,7 @@ export default function SpeedDates() {
             </div>
             
             {/* Local Video (Picture-in-Picture) */}
-            <div className="absolute bottom-4 right-4 w-32 h-24 bg-[#151320] rounded-xl overflow-hidden border-2 border-[#C6714E]/20 shadow-lg">
+            <div className="absolute bottom-4 right-4 w-32 h-24 bg-[#1A0A12] rounded-xl overflow-hidden border-2 border-[#C6714E]/20 shadow-lg">
               {agora.localVideoTrack ? (
                 <div
                   ref={localVideoRef}
@@ -578,7 +578,7 @@ export default function SpeedDates() {
         </div>
 
         {/* Bottom Actions */}
-        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0B0714] to-transparent z-20">
+        <div className="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#0D0208] to-transparent z-20">
           <div className="max-w-xl mx-auto">
             {/* Video Controls */}
             <div className="flex items-center justify-center gap-3 mb-4">
@@ -587,7 +587,7 @@ export default function SpeedDates() {
                 onClick={agora.toggleAudio}
                 className={`p-3 rounded-full transition-all ${
                   agora.isAudioEnabled 
-                    ? 'bg-[#151320] text-white hover:bg-[#3D0808]' 
+                    ? 'bg-[#1A0A12] text-white hover:bg-[#3D0808]' 
                     : 'bg-[#F04D98] text-white'
                 }`}
                 data-testid="button-toggle-audio"
@@ -599,7 +599,7 @@ export default function SpeedDates() {
                 onClick={agora.toggleVideo}
                 className={`p-3 rounded-full transition-all ${
                   agora.isVideoEnabled 
-                    ? 'bg-[#151320] text-white hover:bg-[#3D0808]' 
+                    ? 'bg-[#1A0A12] text-white hover:bg-[#3D0808]' 
                     : 'bg-[#F04D98] text-white'
                 }`}
                 data-testid="button-toggle-video"
@@ -629,7 +629,7 @@ export default function SpeedDates() {
                 className={`p-4 rounded-full transition-all ${
                   hearted 
                     ? 'bg-[#F04D98] text-white shadow-lg shadow-[#F04D98]/50' 
-                    : 'bg-[#151320] text-[#C7B7D8]/80 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
+                    : 'bg-[#1A0A12] text-[#C7B7D8]/80 hover:bg-[#F04D98]/20 hover:text-[#F04D98]'
                 }`}
                 data-testid="button-heart"
               >
@@ -654,7 +654,7 @@ export default function SpeedDates() {
     const otherUser = mySession.user1Id === user?.id ? mySession.user2 : mySession.user1;
     
     return (
-      <div className="fixed inset-0 bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center z-50" data-testid="speed-date-countdown">
+      <div className="fixed inset-0 bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] flex items-center justify-center z-50" data-testid="speed-date-countdown">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -766,7 +766,7 @@ export default function SpeedDates() {
                       key={emoji}
                       whileHover={{ scale: 1.2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="text-3xl p-2 hover:bg-[#151320]/10 rounded-xl transition-colors"
+                      className="text-3xl p-2 hover:bg-[#1A0A12]/10 rounded-xl transition-colors"
                       data-testid={`button-rating-${i + 1}`}
                     >
                       {emoji}
@@ -941,7 +941,7 @@ export default function SpeedDates() {
                   <motion.div
                     key={conn.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-[#151320]/5 rounded-xl p-4 text-center cursor-pointer"
+                    className="bg-[#1A0A12]/5 rounded-xl p-4 text-center cursor-pointer"
                     data-testid={`connection-${conn.id}`}
                   >
                     <Avatar className="h-12 w-12 mx-auto mb-2 border-2 border-[#F04D98]">
@@ -1012,7 +1012,7 @@ export default function SpeedDates() {
                   <motion.div
                     key={event.id}
                     whileHover={{ scale: 1.02 }}
-                    className="bg-[#151320]/5 rounded-xl p-4 cursor-pointer"
+                    className="bg-[#1A0A12]/5 rounded-xl p-4 cursor-pointer"
                     data-testid={`event-${event.id}`}
                   >
                     <div className="flex items-start gap-3">
@@ -1055,7 +1055,7 @@ export default function SpeedDates() {
                   >
                     <Avatar className="h-8 w-8">
                       <AvatarImage src={session.otherUser?.profileImageUrl || undefined} />
-                      <AvatarFallback className="bg-[#151320] text-[#C7B7D8] text-xs">
+                      <AvatarFallback className="bg-[#1A0A12] text-[#C7B7D8] text-xs">
                         {session.otherUser?.firstName?.[0] || '?'}
                       </AvatarFallback>
                     </Avatar>

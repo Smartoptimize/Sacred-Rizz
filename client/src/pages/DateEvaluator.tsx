@@ -156,7 +156,7 @@ export default function DateEvaluator() {
             The Date Evaluator is an exclusive feature for Amara Collective members.
           </p>
           <Link href="/premium">
-            <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+            <Button className="bg-gradient-to-r from-[#F04D98] to-rose-600">
               Join the Collective
             </Button>
           </Link>
@@ -174,7 +174,7 @@ export default function DateEvaluator() {
         style={{ borderRadius: '24px' }}
       >
         <img src={handsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
@@ -326,7 +326,7 @@ export default function DateEvaluator() {
                   data-testid="button-submit-evaluation"
                   onClick={() => createEvaluationMutation.mutate(newDate)}
                   disabled={!newDate.dateWith || createEvaluationMutation.isPending}
-                  className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600"
                 >
                   {createEvaluationMutation.isPending ? (
                     <Sparkles className="h-5 w-5 animate-spin" />
@@ -439,7 +439,7 @@ export default function DateEvaluator() {
                     <div className="text-xs text-gray-400">Connection</div>
                   </div>
                   <div className="text-center p-3 bg-white/5 rounded-xl">
-                    <div className="text-xl font-bold text-purple-400">{currentEvaluation.conversationRating}</div>
+                    <div className="text-xl font-bold text-rose-400">{currentEvaluation.conversationRating}</div>
                     <div className="text-xs text-gray-400">Conversation</div>
                   </div>
                   <div className="text-center p-3 bg-white/5 rounded-xl">
@@ -459,10 +459,10 @@ export default function DateEvaluator() {
                 )}
 
                 {currentEvaluation.saphiraAdvice && (
-                  <div className="p-4 bg-purple-500/10 rounded-xl border border-purple-500/30">
+                  <div className="p-4 bg-rose-500/10 rounded-xl border border-rose-500/30">
                     <div className="flex items-center gap-2 mb-2">
-                      <Target className="h-5 w-5 text-purple-400" />
-                      <span className="font-medium text-purple-400">Advice for Next Time</span>
+                      <Target className="h-5 w-5 text-rose-400" />
+                      <span className="font-medium text-rose-400">Advice for Next Time</span>
                     </div>
                     <p className="text-white/80 text-sm">{currentEvaluation.saphiraAdvice}</p>
                   </div>

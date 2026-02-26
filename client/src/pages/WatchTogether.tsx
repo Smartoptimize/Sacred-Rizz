@@ -329,14 +329,14 @@ export default function WatchTogether() {
 
   if (room?.status === "completed") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] p-4">
         <div className="max-w-lg mx-auto pt-12">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="text-center"
           >
-            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
               <Sparkles className="w-12 h-12 text-white" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-2">Watch Party Complete!</h1>
@@ -358,7 +358,7 @@ export default function WatchTogether() {
               </Card>
               <Button
                 onClick={() => setRoom(null)}
-                className="w-full bg-gradient-to-r from-pink-500 to-purple-600 mt-6"
+                className="w-full bg-gradient-to-r from-pink-500 to-rose-600 mt-6"
                 data-testid="button-new-session"
               >
                 Start New Watch Party
@@ -372,7 +372,7 @@ export default function WatchTogether() {
 
   if (room) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714]">
+      <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208]">
         <div className="p-4 flex items-center justify-between bg-black/30">
           <div className="flex items-center gap-3">
             <Users className="w-5 h-5 text-pink-400" />
@@ -455,7 +455,7 @@ export default function WatchTogether() {
               <Button
                 variant="outline"
                 onClick={() => setShowPollCreator(true)}
-                className="flex-1 border-purple-500/50 text-purple-400"
+                className="flex-1 border-rose-500/50 text-rose-400"
                 data-testid="button-create-poll"
               >
                 <BarChart3 className="w-4 h-4 mr-2" />
@@ -508,7 +508,7 @@ export default function WatchTogether() {
                       key={reaction.id} 
                       className={`flex items-center gap-1 px-2 py-1 rounded-full text-sm ${
                         isOwnReaction 
-                          ? 'bg-purple-500/30 border border-purple-500/50' 
+                          ? 'bg-rose-500/30 border border-rose-500/50' 
                           : 'bg-pink-500/30 border border-pink-500/50'
                       }`}
                       data-testid={`reaction-${reaction.id}`}
@@ -540,7 +540,7 @@ export default function WatchTogether() {
               />
               <Button
                 onClick={handleCreatePoll}
-                className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
+                className="w-full bg-gradient-to-r from-pink-500 to-rose-600"
                 data-testid="button-submit-poll"
               >
                 Create Poll
@@ -553,10 +553,10 @@ export default function WatchTogether() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] p-4">
       <div className="max-w-lg mx-auto pt-8">
         <div className="text-center mb-8">
-          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+          <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
             <Play className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-white mb-2">Watch Together</h1>
@@ -596,7 +596,7 @@ export default function WatchTogether() {
                 <Button
                   onClick={handleCreateRoom}
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
+                  className="w-full bg-gradient-to-r from-pink-500 to-rose-600"
                   data-testid="button-create-room"
                 >
                   {isLoading ? "Creating..." : "Create Watch Room"}
@@ -627,7 +627,7 @@ export default function WatchTogether() {
                 <Button
                   onClick={handleJoinRoom}
                   disabled={isLoading || joinCode.length !== 6}
-                  className="w-full bg-gradient-to-r from-pink-500 to-purple-600"
+                  className="w-full bg-gradient-to-r from-pink-500 to-rose-600"
                   data-testid="button-join-room"
                 >
                   {isLoading ? "Joining..." : "Join Watch Party"}

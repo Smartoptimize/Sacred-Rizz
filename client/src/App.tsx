@@ -134,7 +134,7 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0B0714] via-[#151320] to-[#0B0714] flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#0D0208] via-[#1A0A12] to-[#0D0208] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-[#F04D98] border-t-transparent rounded-full animate-spin" />
           <p className="text-[#F04D98] animate-pulse">Awakening your rizz...</p>

@@ -92,7 +92,7 @@ export default function Challenges() {
         style={{ borderRadius: '24px' }}
       >
         <img src={swordsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
@@ -270,7 +270,7 @@ export default function Challenges() {
       {completed.length > 0 && (
         <div>
           <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-purple-400" />
+            <Trophy className="h-5 w-5 text-rose-400" />
             Completed Duels
           </h2>
           <div className="space-y-3">

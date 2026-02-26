@@ -39,7 +39,7 @@ const TIERS = [
     priceLabel: "$9.99/month",
     description: "Unlock your full potential",
     icon: Zap,
-    color: "from-[#F04D98] to-purple-600",
+    color: "from-[#F04D98] to-rose-600",
     popular: true,
     features: [
       "15 AI practice sessions/day",
@@ -142,7 +142,7 @@ export default function Pricing() {
   const currentTier = user?.tier || "free";
 
   return (
-    <div className="min-h-screen bg-[#0B0714] p-4 sm:p-6 pb-24">
+    <div className="min-h-screen bg-[#0D0208] p-4 sm:p-6 pb-24">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -183,7 +183,7 @@ export default function Pricing() {
                 data-testid={`pricing-card-${tier.id}`}
               >
                 {tier.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#F04D98] to-purple-600 text-white border-0">
+                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#F04D98] to-rose-600 text-white border-0">
                     Most Popular
                   </Badge>
                 )}
@@ -224,7 +224,7 @@ export default function Pricing() {
                   disabled={isCurrentTier || checkoutMutation.isPending}
                   className={`w-full ${
                     tier.popular
-                      ? "bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700"
+                      ? "bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700"
                       : tier.id === "premium"
                       ? "bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700"
                       : "bg-white/10 hover:bg-white/20"

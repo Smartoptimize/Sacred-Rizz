@@ -146,7 +146,7 @@ export default function Arena() {
         style={{ borderRadius: '24px' }}
       >
         <img src={swordsImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(240, 77, 152, 0.4) 0%, transparent 50%)' }}
@@ -333,7 +333,7 @@ export default function Arena() {
                   whileTap={{ scale: 0.98 }}
                   data-testid="button-match-type-casual"
                 >
-                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-purple-400" />
+                  <Sparkles className="h-6 w-6 mx-auto mb-2 text-rose-400" />
                   <div className="text-white font-semibold">Casual</div>
                   <div className="text-xs text-white/60">Practice mode</div>
                 </motion.button>
@@ -409,7 +409,7 @@ export default function Arena() {
           {/* Live Duels to Spectate */}
           <div className="luxury-card p-6">
             <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-              <Eye className="h-5 w-5 text-purple-400" />
+              <Eye className="h-5 w-5 text-rose-400" />
               Live Duels
               <span className="ml-auto text-sm text-white/60">{activeDuels.length} active</span>
             </h2>
@@ -508,7 +508,7 @@ export default function Arena() {
           {/* Arena Rules */}
           <div className="luxury-card p-6">
             <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <Shield className="h-5 w-5 text-purple-400" />
+              <Shield className="h-5 w-5 text-rose-400" />
               Arena Rules
             </h3>
             <ul className="space-y-2 text-sm text-white/70">
@@ -646,7 +646,7 @@ function DuelCard({ duel, isParticipant, isSpectator }: {
         <Button
           size="sm"
           variant="outline"
-          className="w-full mt-3 border-purple-500/50 text-purple-400 hover:bg-purple-500/20"
+          className="w-full mt-3 border-rose-500/50 text-rose-400 hover:bg-rose-500/20"
           data-testid={`button-spectate-${duel.id}`}
         >
           <Eye className="h-4 w-4 mr-2" />

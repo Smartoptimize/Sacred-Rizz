@@ -144,7 +144,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
       ) : (
         <Button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+          className="bg-gradient-to-r from-[#F04D98] to-rose-600"
           data-testid="button-open-camera"
         >
           <Camera className="w-4 h-4 mr-2" />
@@ -218,7 +218,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={confirmPhoto}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600"
+                  className="bg-gradient-to-r from-[#F04D98] to-rose-600"
                   disabled={isUploading}
                   data-testid="button-confirm-photo"
                 >
@@ -242,7 +242,7 @@ export function CameraCapture({ onCapture, isUploading = false, trigger }: Camer
                 </Button>
                 <Button
                   onClick={capturePhoto}
-                  className="bg-gradient-to-r from-[#F04D98] to-purple-600 px-8"
+                  className="bg-gradient-to-r from-[#F04D98] to-rose-600 px-8"
                   disabled={!stream}
                   data-testid="button-capture-photo"
                 >

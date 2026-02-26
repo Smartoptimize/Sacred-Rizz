@@ -40,7 +40,7 @@ const RARITY_COLORS: Record<string, { bg: string; border: string; text: string; 
   common: { bg: "from-gray-600/30 to-gray-700/30", border: "border-gray-500/50", text: "text-gray-300", glow: "" },
   uncommon: { bg: "from-green-600/30 to-green-700/30", border: "border-green-500/50", text: "text-green-400", glow: "shadow-green-500/20" },
   rare: { bg: "from-blue-600/30 to-blue-700/30", border: "border-blue-500/50", text: "text-blue-400", glow: "shadow-blue-500/30" },
-  epic: { bg: "from-purple-600/30 to-purple-700/30", border: "border-purple-500/50", text: "text-purple-400", glow: "shadow-purple-500/40" },
+  epic: { bg: "from-rose-600/30 to-rose-700/30", border: "border-rose-500/50", text: "text-rose-400", glow: "shadow-rose-500/40" },
   legendary: { bg: "from-amber-500/30 to-yellow-600/30", border: "border-yellow-500/50", text: "text-yellow-400", glow: "shadow-yellow-500/50" },
 };
 
@@ -106,7 +106,7 @@ export default function Achievements() {
         style={{ borderRadius: '24px' }}
       >
         <img src={phoenixImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 50%)' }}
@@ -159,7 +159,7 @@ export default function Achievements() {
             <div className="w-2 h-2 rounded-full bg-blue-400" /> Rare
           </span>
           <span className="flex items-center gap-1">
-            <div className="w-2 h-2 rounded-full bg-purple-400" /> Epic
+            <div className="w-2 h-2 rounded-full bg-rose-400" /> Epic
           </span>
           <span className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-full bg-yellow-400" /> Legendary
@@ -212,7 +212,7 @@ export default function Achievements() {
                     style={{ borderRadius: '20px' }}
                   >
                     <img src={rarityImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D0208]/95 via-[#0D0208]/60 to-[#0D0208]/30" />
                     
                     <motion.div
                       className="absolute inset-0"

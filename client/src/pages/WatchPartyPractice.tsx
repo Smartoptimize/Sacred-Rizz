@@ -385,7 +385,7 @@ export default function WatchPartyPractice() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <Card className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 border-[#F04D98]/30">
+            <Card className="bg-gradient-to-r from-[#F04D98]/10 to-rose-600/10 border-[#F04D98]/30">
               <CardContent className="p-6 text-center">
                 <Sparkles className="h-8 w-8 text-[#F04D98] mx-auto mb-3" />
                 <h3 className="text-lg font-bold mb-2">Ready for Watch Together!</h3>
@@ -394,7 +394,7 @@ export default function WatchPartyPractice() {
                   Watch Together session and put these skills into practice.
                 </p>
                 <Link href="/watch">
-                  <Button className="bg-gradient-to-r from-[#F04D98] to-purple-600">
+                  <Button className="bg-gradient-to-r from-[#F04D98] to-rose-600">
                     Join Watch Together
                     <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>

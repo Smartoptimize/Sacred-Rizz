@@ -134,7 +134,7 @@ export default function Gamification() {
         style={{ borderRadius: '24px' }}
       >
         <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 50%)' }}
@@ -300,13 +300,13 @@ export default function Gamification() {
           className="bg-white/5 border border-white/10 rounded-2xl p-6"
         >
           <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
-            <TrendingUp className="h-5 w-5 text-purple-400" />
+            <TrendingUp className="h-5 w-5 text-rose-400" />
             Combo Multiplier
           </h3>
           
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-4xl font-bold text-purple-400">{gameStatus.currentCombo}x</p>
+              <p className="text-4xl font-bold text-rose-400">{gameStatus.currentCombo}x</p>
               <p className="text-sm text-gray-400">Current Combo</p>
             </div>
             <div className="text-right">
@@ -320,7 +320,7 @@ export default function Gamification() {
               <div
                 key={threshold}
                 className={`text-center p-2 rounded ${
-                  gameStatus.currentCombo >= threshold ? "bg-purple-500/30" : "bg-white/5"
+                  gameStatus.currentCombo >= threshold ? "bg-rose-500/30" : "bg-white/5"
                 }`}
               >
                 <p className="text-sm font-bold">{threshold}x</p>
@@ -392,7 +392,7 @@ export default function Gamification() {
         style={{ borderRadius: '24px' }}
       >
         <img src={giftImage} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B0714]/95 via-[#0B0714]/85 to-[#0B0714]/75" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0D0208]/95 via-[#0D0208]/85 to-[#0D0208]/75" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 70% 30%, rgba(245, 158, 11, 0.2) 0%, transparent 50%)' }}
@@ -415,7 +415,7 @@ export default function Gamification() {
               <p className="text-xs text-gray-400 italic-whisper">XP Earned</p>
             </div>
             <div className="luxury-card p-4 text-center">
-              <p className="text-3xl font-display font-bold text-purple-400">{referralStats?.totalApEarned || 0}</p>
+              <p className="text-3xl font-display font-bold text-rose-400">{referralStats?.totalApEarned || 0}</p>
               <p className="text-xs text-gray-400 italic-whisper">AP Earned</p>
             </div>
           </div>
@@ -507,7 +507,7 @@ function ImageStatCard({ image, label, value }: { image: string; label: string; 
       style={{ borderRadius: '20px' }}
     >
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0714]/95 via-[#0B0714]/60 to-[#0B0714]/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0D0208]/95 via-[#0D0208]/60 to-[#0D0208]/30" />
       <motion.div
         className="absolute inset-0"
         style={{ background: 'radial-gradient(circle at 50% 80%, rgba(240, 77, 152, 0.15) 0%, transparent 50%)' }}

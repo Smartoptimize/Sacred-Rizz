@@ -269,7 +269,7 @@ export default function Settings() {
         style={{ borderRadius: '24px' }}
       >
         <img src={mirrorImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0714]/95 via-[#0B0714]/70 to-[#0B0714]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0208]/95 via-[#0D0208]/70 to-[#0D0208]/40" />
         <motion.div
           className="absolute inset-0"
           style={{ background: 'radial-gradient(circle at 30% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)' }}
@@ -738,7 +738,7 @@ export default function Settings() {
             data-testid="button-cancel-settings"
             variant="outline"
             onClick={handleReset}
-            className="border-white/20 bg-[#151320]/90 backdrop-blur-sm"
+            className="border-white/20 bg-[#1A0A12]/90 backdrop-blur-sm"
             style={{ borderRadius: '16px' }}
           >
             <X className="h-4 w-4 mr-2" />

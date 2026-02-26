@@ -55,7 +55,7 @@ const challengeThemes: Record<string, { icon: React.ReactNode; gradient: string;
   },
   best_streak: { 
     icon: <Zap className="w-6 h-6" />, 
-    gradient: "from-purple-500 via-violet-500 to-indigo-500",
+    gradient: "from-rose-500 via-violet-500 to-indigo-500",
     description: "Maintain the longest daily streak"
   },
   most_reactions: { 
@@ -161,7 +161,7 @@ function ActiveChallengeCard({
           </div>
           {challenge.badgeReward && (
             <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg backdrop-blur-sm">
-              <Award className="w-4 h-4 text-purple-500" />
+              <Award className="w-4 h-4 text-rose-500" />
               <span className="font-medium">{challenge.badgeReward}</span>
             </div>
           )}

@@ -82,7 +82,7 @@ export default function Home() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-8"
       >
-        <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center">
+        <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center">
           <Sparkles className="h-10 w-10 text-white" />
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-bold mb-2">
@@ -99,7 +99,7 @@ export default function Home() {
         transition={{ delay: 0.1 }}
         className="mb-8"
       >
-        <Card className="bg-gradient-to-r from-[#F04D98]/10 to-purple-600/10 border-[#F04D98]/30">
+        <Card className="bg-gradient-to-r from-[#F04D98]/10 to-rose-600/10 border-[#F04D98]/30">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -120,7 +120,7 @@ export default function Home() {
             <Progress value={progress} className="h-3 mb-4" />
             
             <Link href="/journey">
-              <Button className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:opacity-90" data-testid="button-continue-journey">
+              <Button className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:opacity-90" data-testid="button-continue-journey">
                 Continue Your Journey
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -161,7 +161,7 @@ export default function Home() {
                   <p className="text-xs text-muted-foreground">XP</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
-                  <p className="text-2xl font-bold text-purple-400">Lv.{user?.level || 1}</p>
+                  <p className="text-2xl font-bold text-rose-400">Lv.{user?.level || 1}</p>
                   <p className="text-xs text-muted-foreground">Level</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-muted/30">
@@ -186,8 +186,8 @@ export default function Home() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
-                    <Trophy className="h-5 w-5 text-purple-400" />
+                  <div className="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center">
+                    <Trophy className="h-5 w-5 text-rose-400" />
                   </div>
                   <div>
                     <h3 className="font-semibold">Community</h3>

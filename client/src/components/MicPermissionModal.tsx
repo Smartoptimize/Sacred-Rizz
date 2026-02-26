@@ -60,7 +60,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-[#151320] border border-white/10 rounded-3xl max-w-md w-full p-6 relative"
+          className="bg-[#1A0A12] border border-white/10 rounded-3xl max-w-md w-full p-6 relative"
           onClick={(e) => e.stopPropagation()}
         >
           <button
@@ -157,7 +157,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               <motion.div
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-purple-600 flex items-center justify-center"
+                className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#F04D98] to-rose-600 flex items-center justify-center"
               >
                 <Mic className="h-10 w-10 text-white" />
               </motion.div>
@@ -169,7 +169,7 @@ export default function MicPermissionModal({ onPermissionGranted, onClose }: Mic
               
               <Button
                 onClick={requestMicrophoneAccess}
-                className="w-full bg-gradient-to-r from-[#F04D98] to-purple-600 hover:from-[#d4427f] hover:to-purple-700 py-6"
+                className="w-full bg-gradient-to-r from-[#F04D98] to-rose-600 hover:from-[#d4427f] hover:to-rose-700 py-6"
                 style={{ borderRadius: '16px' }}
                 data-testid="button-allow-microphone"
               >
